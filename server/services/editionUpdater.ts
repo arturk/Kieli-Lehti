@@ -71,34 +71,60 @@ export class EditionUpdater {
 
     const analyzer = LinguisticAnalyzer.getInstance();
     let newlyAddedCount = 0;
+    const batchSize = Math.max(1, serverConfig.maxArticlesPerBatch);
 
-    for (let idx = 0; idx < unseenRaw.length; idx += 1) {
-      const raw = unseenRaw[idx];
-      log(`[${idx + 1}/${unseenRaw.length}] Analyzing (${raw.source}): ${raw.titleFi}`);
-      const analyzed = await analyzer.analyzeArticle(raw);
-      const savedFile = await this.repository.writeArticle(analyzed);
-      retainedByGuid.set(analyzed.guid, { article: analyzed, file: savedFile });
-      newlyAddedCount += 1;
-    }
+    const persistIndex = async (): Promise<EditionIndex> => {
+      const summaries: ArticleSummary[] = Array.from(retainedByGuid.values())
+        .map(({ article, file }) =>
+          toArticleSummary(article, file || toArticleFileName(article.id))
+        )
+        .sort((a, b) => {
+          const tA = Date.parse(a.publishedAt || a.analyzedAt || "") || 0;
+          const tB = Date.parse(b.publishedAt || b.analyzedAt || "") || 0;
+          return tB - tA;
+        });
 
-    const summaries: ArticleSummary[] = Array.from(retainedByGuid.values())
-      .map(({ article, file }) =>
-        toArticleSummary(article, file || toArticleFileName(article.id))
-      )
-      .sort((a, b) => {
-        const tA = Date.parse(a.publishedAt || a.analyzedAt || "") || 0;
-        const tB = Date.parse(b.publishedAt || b.analyzedAt || "") || 0;
-        return tB - tA;
-      });
-
-    const index: EditionIndex = {
-      updatedAt: new Date().toISOString(),
-      retentionDays: serverConfig.retentionDays,
-      languageSignature: LANGUAGE_SIGNATURE,
-      items: summaries,
+      const nextIndex: EditionIndex = {
+        updatedAt: new Date().toISOString(),
+        retentionDays: serverConfig.retentionDays,
+        languageSignature: LANGUAGE_SIGNATURE,
+        items: summaries,
+      };
+      await this.repository.writeIndex(nextIndex);
+      return nextIndex;
     };
 
-    await this.repository.writeIndex(index);
+    for (let start = 0; start < unseenRaw.length; start += batchSize) {
+      const chunk = unseenRaw.slice(start, start + batchSize);
+      const batchNum = Math.floor(start / batchSize) + 1;
+      const totalBatches = Math.ceil(unseenRaw.length / batchSize);
+      log(
+        `[Batch ${batchNum}/${totalBatches}] Analyzing ${chunk.length} article(s) in 1 Gemini request: ${chunk
+          .map((a) => a.titleFi)
+          .join(" | ")}`
+      );
+
+      try {
+        const analyzedList = await analyzer.analyzeArticleBatch(chunk, log);
+        for (const analyzed of analyzedList) {
+          const savedFile = await this.repository.writeArticle(analyzed);
+          retainedByGuid.set(analyzed.guid, { article: analyzed, file: savedFile });
+          newlyAddedCount += 1;
+        }
+        await persistIndex();
+      } catch (err) {
+        if (newlyAddedCount > 0) {
+          const msg = err instanceof Error ? err.message : String(err);
+          log(
+            `Stopped early after saving ${newlyAddedCount} new article(s) (${msg}). Remaining articles will run on the next update.`
+          );
+          break;
+        }
+        throw err;
+      }
+    }
+
+    const index = await persistIndex();
 
     return {
       index,
@@ -106,7 +132,7 @@ export class EditionUpdater {
         existingCount: retainedByGuid.size - newlyAddedCount,
         newlyAddedCount,
         prunedCount,
-        totalCount: summaries.length,
+        totalCount: index.items.length,
       },
     };
   }

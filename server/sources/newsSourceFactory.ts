@@ -32,11 +32,11 @@ export class NewsSourceFactory {
       )
     );
 
-    const collected: RawNewsArticle[] = [];
+    const perProviderLists: RawNewsArticle[][] = [];
     for (let i = 0; i < settled.length; i += 1) {
       const outcome = settled[i];
       if (outcome.status === "fulfilled") {
-        collected.push(...outcome.value);
+        perProviderLists.push(outcome.value);
       } else {
         const reasonMsg =
           outcome.reason instanceof Error
@@ -46,6 +46,16 @@ export class NewsSourceFactory {
           `Source ${providers[i].displayName} skipped due to fetch error:`,
           reasonMsg
         );
+      }
+    }
+
+    const collected: RawNewsArticle[] = [];
+    const maxLen = Math.max(0, ...perProviderLists.map((list) => list.length));
+    for (let idx = 0; idx < maxLen; idx += 1) {
+      for (const list of perProviderLists) {
+        if (idx < list.length) {
+          collected.push(list[idx]);
+        }
       }
     }
 
