@@ -1,0 +1,1704 @@
+{
+  "id": "14f0eff2f4cc",
+  "guid": "is-2000012443864",
+  "contentHash": "63cba24c736ea265",
+  "languageSignature": "en,ru",
+  "source": "Ilta-Sanomat",
+  "section": "Maastohiihto",
+  "titleFi": "Katastrofi Rukan sprintissä",
+  "titleTranslations": {
+    "en": "Disaster in the Ruka sprint",
+    "ru": "Катастрофа в спринте в Руке"
+  },
+  "url": "https://www.is.fi/maastohiihto/art-2000012443864.html",
+  "publishedAt": "2026-11-28T09:00:00.000Z",
+  "leadFi": "Lauri Vuoriselle kävi köpelösti. Suomen huippusprintterin huolestuttava trendi näyttää jatkuvan myös tänä talvena.",
+  "leadTranslations": {
+    "en": "Things went badly for Lauri Vuorinen. The worrying trend of Finland's top sprinter seems to be continuing this winter as well.",
+    "ru": "У Лаури Вуоринена дела пошли скверно. Тревожная тенденция ведущего финского спринтера, похоже, продолжается и этой зимой."
+  },
+  "readingMinutes": 2,
+  "sentences": [
+    {
+      "id": "14f0eff2f4cc-sent-0",
+      "paragraphIndex": 0,
+      "fiSegments": [
+        {
+          "text": "Lauri Vuoriselle",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "kävi köpelösti",
+          "spanId": "s2"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Things "
+          },
+          {
+            "text": "went badly",
+            "spanId": "s2"
+          },
+          {
+            "text": " for "
+          },
+          {
+            "text": "Lauri Vuorinen",
+            "spanId": "s1"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "У "
+          },
+          {
+            "text": "Лаури Вуоринена",
+            "spanId": "s1"
+          },
+          {
+            "text": " дела "
+          },
+          {
+            "text": "пошли скверно",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Allatiivi",
+          "lemma": "Lauri Vuorinen",
+          "finnishFeature": "Allatiivi (-lle) kokijan ilmaisussa verbin käydä kanssa",
+          "mappings": {
+            "en": "Prepositional phrase (for + noun)",
+            "ru": "Предложная конструкция (у + родительный падеж)"
+          },
+          "explanations": {
+            "en": "With the impersonal verb käydä ('to turn out/happen to'), Finnish marks the affected person in the allative case (-lle). English expresses this experiencer role with a 'for' prepositional phrase.",
+            "ru": "При безличном глаголе käydä («обернуться, случиться») лицо, испытывающее действие, ставится в финском языке в аллативе (-lle). В русском языке этому соответствует конструкция «у + родительный падеж» или дательный падеж."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "clause",
+          "label": "Idiomaattinen yksipersoonainen verbi",
+          "lemma": "käydä köpelösti",
+          "finnishFeature": "Yksipersoonainen imperfekti (kävi) + adverbi (-sti)",
+          "mappings": {
+            "en": "Active verb + adverbial (went badly)",
+            "ru": "Глагол с наречием (пошли скверно)"
+          },
+          "explanations": {
+            "en": "Finnish uses an impersonal 3rd-person singular verb without a grammatical subject to describe how an event turned out. English requires a dummy subject such as 'things' or 'it'.",
+            "ru": "Финский язык использует безличную форму глагола в 3-м лице единственного числа без подлежащего. В русском языке в данном контексте естественно ввести подлежащее «дела»."
+          }
+        }
+      ]
+    },
+    {
+      "id": "14f0eff2f4cc-sent-1",
+      "paragraphIndex": 0,
+      "fiSegments": [
+        {
+          "text": "Suomen huippusprintterin "
+        },
+        {
+          "text": "huolestuttava",
+          "spanId": "s1"
+        },
+        {
+          "text": " trendi "
+        },
+        {
+          "text": "näyttää jatkuvan",
+          "spanId": "s2"
+        },
+        {
+          "text": " myös "
+        },
+        {
+          "text": "tänä talvena",
+          "spanId": "s3"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The "
+          },
+          {
+            "text": "worrying",
+            "spanId": "s1"
+          },
+          {
+            "text": " trend of Finland's top sprinter "
+          },
+          {
+            "text": "seems to be continuing",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "this winter",
+            "spanId": "s3"
+          },
+          {
+            "text": " as well."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Тревожная",
+            "spanId": "s1"
+          },
+          {
+            "text": " тенденция ведущего финского спринтера, "
+          },
+          {
+            "text": "похоже, продолжается",
+            "spanId": "s2"
+          },
+          {
+            "text": " и "
+          },
+          {
+            "text": "этой зимой",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "VA-partisiippi",
+          "lemma": "huolestuttaa",
+          "finnishFeature": "Aktiivin 1. partisiippi (-vA) adjektiivisena määritteenä",
+          "mappings": {
+            "en": "Present participle adjective (worrying)",
+            "ru": "Прилагательное (тревожная)"
+          },
+          "explanations": {
+            "en": "The active present participle (-vA) functions as an adjective modifying 'trendi'. It corresponds directly to the English '-ing' participle.",
+            "ru": "Действительное причастие настоящего времени (-vA) выступает в роли определения к существительному «trendi». На русский язык оно переводится прилагательным или действительным причастием."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "clause",
+          "label": "Referatiivirakenne",
+          "lemma": "näyttää + -vAn",
+          "finnishFeature": "näyttää + aktiivin 1. partisiipin genetiivi (-vAn)",
+          "mappings": {
+            "en": "Verb + infinitive complement (seems to be continuing)",
+            "ru": "Вводное слово + личный глагол (похоже, продолжается)"
+          },
+          "explanations": {
+            "en": "With perception and appearance verbs like näyttää ('to seem'), Finnish uses the genitive-like -vAn participle (referatiivirakenne) to express a simultaneous action. English uses 'seem + to-infinitive'.",
+            "ru": "С глаголами видимости (näyttää «казаться») в финском языке используется реферативная конструкция с причастием на -vAn для обозначения одновременного действия. В русском языке этому обычно соответствует вводное слово «похоже» с личной формой глагола."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "case",
+          "label": "Essiivi",
+          "lemma": "tämä talvi",
+          "finnishFeature": "Essiivi (-nA) ajanilmauksessa",
+          "mappings": {
+            "en": "Bare temporal noun phrase (this winter)",
+            "ru": "Творительный падеж времени (этой зимой)"
+          },
+          "explanations": {
+            "en": "Finnish uses the essive case (-nA) for specific periods of time such as seasons, days of the week, or holidays. English uses a bare noun phrase without a preposition.",
+            "ru": "Финский эссив (-nA) используется для обозначения определённых временных отрезков (времена года, дни недели). В русском языке названия времён года в этом значении ставятся в творительном падеже."
+          }
+        }
+      ]
+    },
+    {
+      "id": "14f0eff2f4cc-sent-2",
+      "paragraphIndex": 1,
+      "fiSegments": [
+        {
+          "text": "Rukan sprinttipäivä sai "
+        },
+        {
+          "text": "suomalaisittain",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "katastrofaalisen käänteen",
+          "spanId": "s2"
+        },
+        {
+          "text": " jo "
+        },
+        {
+          "text": "aamun aika-ajoissa",
+          "spanId": "s3"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The Ruka sprint day took "
+          },
+          {
+            "text": "a catastrophic turn",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "from a Finnish perspective",
+            "spanId": "s1"
+          },
+          {
+            "text": " already "
+          },
+          {
+            "text": "in the morning's qualifiers",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Спринтерский день в Руке принял "
+          },
+          {
+            "text": "для финнов",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "катастрофический поворот",
+            "spanId": "s2"
+          },
+          {
+            "text": " уже "
+          },
+          {
+            "text": "в утренней квалификации",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Adverbinjohdin -ittain",
+          "lemma": "suomalaisittain",
+          "finnishFeature": "Näkökulmaa ilmaiseva adverbi (-ittain)",
+          "mappings": {
+            "en": "Prepositional phrase (from a Finnish perspective)",
+            "ru": "Предложно-падежная форма (для финнов)"
+          },
+          "explanations": {
+            "en": "The derivational suffix -ittain/-ittäin attached to nationality or group stems expresses 'from the perspective of' or 'as far as X is concerned'.",
+            "ru": "Суффикс наречий -ittain/-ittäin, присоединяемый к основам со значением национальности или группы, передаёт значение «с точки зрения кого-либо / для кого-либо»."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "case",
+          "label": "Akkusatiivi (totaaliobjekti)",
+          "lemma": "katastrofaalinen käänne",
+          "finnishFeature": "Genetiivimuotoinen totaaliobjekti (-n)",
+          "mappings": {
+            "en": "Direct object (a catastrophic turn)",
+            "ru": "Прямое дополнение в винительном падеже (катастрофический поворот)"
+          },
+          "explanations": {
+            "en": "Because 'saada käänne' denotes a completed, bounded event in an affirmative clause, the singular object takes the genitive-like total object ending -n.",
+            "ru": "Поскольку глагол saada («получить/принять») в утвердительном предложении обозначает завершённое действие, прямое дополнение в единственном числе стоит в форме тотального объекта на -n."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "case",
+          "label": "Inessiivi",
+          "lemma": "aamun aika-ajot",
+          "finnishFeature": "Monikon inessiivi (-issA) tapahtuman ilmaisussa",
+          "mappings": {
+            "en": "Prepositional phrase (in the morning's qualifiers)",
+            "ru": "Предложный падеж (в утренней квалификации)"
+          },
+          "explanations": {
+            "en": "Finnish uses the plural inessive (-issA) for sporting events and competitions that consist of multiple heats or runs, such as aika-ajot (qualifiers).",
+            "ru": "Для обозначения соревнований, состоящих из нескольких этапов или заездов (aika-ajot), финский язык использует множественное число инессива (-issA). В русском языке «квалификация» обычно употребляется в единственном числе."
+          }
+        }
+      ]
+    },
+    {
+      "id": "14f0eff2f4cc-sent-3",
+      "paragraphIndex": 2,
+      "fiSegments": [
+        {
+          "text": "Miehissä Suomen "
+        },
+        {
+          "text": "kovimmaksi menestystoivoksi",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "povattu",
+          "spanId": "s2"
+        },
+        {
+          "text": " Lauri Vuorinen ei selviytynyt "
+        },
+        {
+          "text": "30 parhaan joukkoon",
+          "spanId": "s3"
+        },
+        {
+          "text": " ja "
+        },
+        {
+          "text": "karsiutui erävaiheesta",
+          "spanId": "s4"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Lauri Vuorinen, "
+          },
+          {
+            "text": "touted",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "as Finland's biggest medal hope",
+            "spanId": "s1"
+          },
+          {
+            "text": " in the men's race, did not make it "
+          },
+          {
+            "text": "into the top 30",
+            "spanId": "s3"
+          },
+          {
+            "text": " and "
+          },
+          {
+            "text": "was eliminated from the heats",
+            "spanId": "s4"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Лаури Вуоринен, "
+          },
+          {
+            "text": "называвшийся",
+            "spanId": "s2"
+          },
+          {
+            "text": " у мужчин "
+          },
+          {
+            "text": "главной надеждой Финляндии на успех",
+            "spanId": "s1"
+          },
+          {
+            "text": ", не пробился "
+          },
+          {
+            "text": "в число 30 лучших",
+            "spanId": "s3"
+          },
+          {
+            "text": " и "
+          },
+          {
+            "text": "выбыл из финальных забегов",
+            "spanId": "s4"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Translatiivi",
+          "lemma": "kova menestystoivo",
+          "finnishFeature": "Translatiivi (-ksi) verbin povata yhteydessä",
+          "mappings": {
+            "en": "Prepositional phrase (as + noun phrase)",
+            "ru": "Творительный предикативный (главной надеждой)"
+          },
+          "explanations": {
+            "en": "The verb povata ('to predict/tout as') governs the translative case (-ksi) for the predicted role or status. English introduces this role with 'as'.",
+            "ru": "Глагол povata («прочить, называть кем-либо») требует после себя транслатива (-ksi) для обозначения приписываемой роли. В русском языке в этой функции выступает творительный падеж."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "clause",
+          "label": "TU-partisiippi",
+          "lemma": "povata",
+          "finnishFeature": "Passiivin 2. partisiippi (-ttU) etumääritteenä",
+          "mappings": {
+            "en": "Past participle modifier (touted)",
+            "ru": "Причастный оборот (называвшийся)"
+          },
+          "explanations": {
+            "en": "The passive past participle (-ttU) forms a pre-modifying participial phrase before the noun 'Lauri Vuorinen', whereas English places such a participial modifier after the name.",
+            "ru": "Страдательное причастие прошедшего времени (-ttU) образует распространённое препозитивное определение перед именем собственным. В русском языке причастный оборот обычно ставится после определяемого имени."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "case",
+          "label": "Illatiivi",
+          "lemma": "joukko",
+          "finnishFeature": "Illatiivi (-On) postpositiomaisessa rakenteessa joukkoon",
+          "mappings": {
+            "en": "Directional prepositional phrase (into the top 30)",
+            "ru": "Винительный направления (в число 30 лучших)"
+          },
+          "explanations": {
+            "en": "The verb selviytyä ('to make it into') requires the illative case (-On) to express reaching a target group ('joukkoon', literally 'into the group').",
+            "ru": "Глагол selviytyä («пробиться, пройти») требует направления в иллативе (-On): существительное joukko («группа, число») в форме joukkoon передаёт попадание в определённый круг."
+          }
+        },
+        {
+          "spanId": "s4",
+          "category": "rection",
+          "label": "Verbirektio (elatiivi)",
+          "lemma": "karsiutua",
+          "finnishFeature": "karsiutua + elatiivi (-stA)",
+          "mappings": {
+            "en": "Passive verb + from-phrase (was eliminated from the heats)",
+            "ru": "Глагол + отложительный предлог (выбыл из финальных забегов)"
+          },
+          "explanations": {
+            "en": "The intransitive verb karsiutua ('to be eliminated/dropped') governs the elative case (-stA) to indicate the stage from which one is excluded.",
+            "ru": "Непереходный глагол karsiutua («выбыть, отсеяться») управляет элативом (-stA), что соответствует русскому «выбыть из + родительный падеж»."
+          }
+        }
+      ]
+    },
+    {
+      "id": "14f0eff2f4cc-sent-4",
+      "paragraphIndex": 2,
+      "fiSegments": [
+        {
+          "text": "Hän oli 31:s ja "
+        },
+        {
+          "text": "jäi jatkopaikasta",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "0,14 sekuntia",
+          "spanId": "s2"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "He finished 31st and "
+          },
+          {
+            "text": "missed advancing",
+            "spanId": "s1"
+          },
+          {
+            "text": " by "
+          },
+          {
+            "text": "0.14 seconds",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Он стал 31-м и "
+          },
+          {
+            "text": "отстал от проходного места",
+            "spanId": "s1"
+          },
+          {
+            "text": " на "
+          },
+          {
+            "text": "0,14 секунды",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "rection",
+          "label": "Verbirektio (elatiivi)",
+          "lemma": "jäädä",
+          "finnishFeature": "jäädä + elatiivi (-stA) merkityksessä 'jäädä jälkeen'",
+          "mappings": {
+            "en": "Verb + object/gerund (missed advancing)",
+            "ru": "Глагол + предлог от + род. п. (отстал от проходного места)"
+          },
+          "explanations": {
+            "en": "In sports contexts, jäädä + elative (-stA) means 'to fall short of' or 'to miss' a qualifying mark. English translates the idea with 'miss' + gerund.",
+            "ru": "В спортивном контексте конструкция jäädä + элатив (-stA) означает «отстать от чего-либо, не дотянуть до чего-либо», что соответствует русскому «отстать от + родительный падеж»."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "case",
+          "label": "Partitiivi (määrän ilmaus)",
+          "lemma": "sekunti",
+          "finnishFeature": "Yksikön partitiivi (-A) lukusanan jälkeen",
+          "mappings": {
+            "en": "Prepositional phrase of margin (by 0.14 seconds)",
+            "ru": "Винительный меры с предлогом «на» (на 0,14 секунды)"
+          },
+          "explanations": {
+            "en": "Numbers other than one (including decimals) require the singular partitive in Finnish, and the margin of difference appears without a preposition.",
+            "ru": "После числительных (включая десятичные дроби) в финском языке используется партитив единственного числа, а величина отставания выражается беспредложно."
+          }
+        }
+      ]
+    },
+    {
+      "id": "14f0eff2f4cc-sent-5",
+      "paragraphIndex": 3,
+      "fiSegments": [
+        {
+          "text": "Vuorinen on "
+        },
+        {
+          "text": "sprintin MM-pronssimitalisti",
+          "spanId": "s1"
+        },
+        {
+          "text": " ja "
+        },
+        {
+          "text": "viime talven olympianelonen",
+          "spanId": "s2"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Vuorinen is "
+          },
+          {
+            "text": "the World Championship bronze medalist in the sprint",
+            "spanId": "s1"
+          },
+          {
+            "text": " and "
+          },
+          {
+            "text": "fourth-place finisher at last winter's Olympics",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Вуоринен — "
+          },
+          {
+            "text": "бронзовый призёр чемпионата мира в спринте",
+            "spanId": "s1"
+          },
+          {
+            "text": " и "
+          },
+          {
+            "text": "обладатель четвёртого места на прошлогодней Олимпиаде",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Genetiivimäärite",
+          "lemma": "sprintti",
+          "finnishFeature": "Genetiivimäärite (-n) lajin ilmaisemiseen",
+          "mappings": {
+            "en": "Prepositional phrase (in the sprint)",
+            "ru": "Предложный падеж (в спринте)"
+          },
+          "explanations": {
+            "en": "Finnish places the discipline in the genitive before the title ('sprintin MM-pronssimitalisti'), whereas English and Russian attach it after the noun with a preposition.",
+            "ru": "Финский язык ставит название дисциплины в родительном падеже перед существительным, тогда как в русском языке оно следует за определяемым словом с предлогом «в»."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "case",
+          "label": "Genetiivi + yhdysnimitys (-nelonen)",
+          "lemma": "olympianelonen",
+          "finnishFeature": "Genetiivimäärite + sijoitusta ilmaiseva johdos (-nelonen)",
+          "mappings": {
+            "en": "Compound noun + prepositional phrase (fourth-place finisher at last winter's Olympics)",
+            "ru": "Именное словосочетание (обладатель четвёртого места на прошлогодней Олимпиаде)"
+          },
+          "explanations": {
+            "en": "Finnish sports journalism compactly combines the event with an ordinal-derived noun (-nelonen, 'fourth-place finisher'). Both English and Russian must unpack this into a longer phrase.",
+            "ru": "В финской спортивной прессе широко используются компактные сложные существительные с суффиксом порядкового номера (-nelonen «занявший четвёртое место»), которые на русский переводятся описательно."
+          }
+        }
+      ]
+    },
+    {
+      "id": "14f0eff2f4cc-sent-6",
+      "paragraphIndex": 3,
+      "fiSegments": [
+        {
+          "text": "Hän "
+        },
+        {
+          "text": "on jäänyt",
+          "spanId": "s1"
+        },
+        {
+          "text": " Rukalla "
+        },
+        {
+          "text": "karsintaan",
+          "spanId": "s2"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "edellisen kerran",
+          "spanId": "s3"
+        },
+        {
+          "text": " kymmenen vuotta sitten."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The "
+          },
+          {
+            "text": "last time",
+            "spanId": "s3"
+          },
+          {
+            "text": " he "
+          },
+          {
+            "text": "was eliminated",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "in qualification",
+            "spanId": "s2"
+          },
+          {
+            "text": " in Ruka was ten years ago."
+          }
+        ],
+        "ru": [
+          {
+            "text": "В "
+          },
+          {
+            "text": "последний раз",
+            "spanId": "s3"
+          },
+          {
+            "text": " он "
+          },
+          {
+            "text": "оставался",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "на стадии квалификации",
+            "spanId": "s2"
+          },
+          {
+            "text": " в Руке десять лет назад."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "Perfekti",
+          "lemma": "jäädä",
+          "finnishFeature": "Perfekti (on jäänyt) menneen tapahtuman ilmaisussa",
+          "mappings": {
+            "en": "Simple past (was eliminated)",
+            "ru": "Прошедшее время (оставался)"
+          },
+          "explanations": {
+            "en": "Even with a specific past time expression ('kymmenen vuotta sitten'), Finnish can use the perfect tense when viewing the past event as part of the subject's career experience up to the present. English requires the simple past.",
+            "ru": "Даже при наличии точного указания на прошлое («десять лет назад») финский язык может использовать перфект, если событие рассматривается как часть опыта к настоящему моменту. В русском языке используется обычное прошедшее время."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "case",
+          "label": "Illatiivi",
+          "lemma": "karsinta",
+          "finnishFeature": "Illatiivi (-An) verbin jäädä kanssa",
+          "mappings": {
+            "en": "Locative prepositional phrase (in qualification)",
+            "ru": "Предложный падеж (на стадии квалификации)"
+          },
+          "explanations": {
+            "en": "The verb jäädä ('to remain/stop at') takes the illative case (-An) to indicate the stage where a competitor's progress halts.",
+            "ru": "Глагол jäädä («остаться, застрять на каком-то этапе») в финском языке требует иллатива (-An), хотя в русском языке в этом значении употребляется статичный предложный падеж («на стадии»)."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "case",
+          "label": "Genetiivin kaltainen ajanmääre",
+          "lemma": "edellinen kerta",
+          "finnishFeature": "Aikaa ilmaiseva akkusatiivi/genetiivi (-n)",
+          "mappings": {
+            "en": "Temporal noun phrase (the last time)",
+            "ru": "Предложное выражение времени (в последний раз)"
+          },
+          "explanations": {
+            "en": "Frequency and occurrence expressions with 'kerta' ('time') take the -n ending in Finnish without a preposition.",
+            "ru": "Выражения со словом kerta («раз») для обозначения времени события оформляются в финском языке окончанием -n без предлога, тогда как в русском требуется предлог «в»."
+          }
+        }
+      ]
+    },
+    {
+      "id": "14f0eff2f4cc-sent-7",
+      "paragraphIndex": 4,
+      "fiSegments": [
+        {
+          "text": "– Totta kai "
+        },
+        {
+          "text": "olen pettynyt",
+          "spanId": "s1"
+        },
+        {
+          "text": " ja "
+        },
+        {
+          "text": "on huono fiilis",
+          "spanId": "s2"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "– Of course "
+          },
+          {
+            "text": "I am disappointed",
+            "spanId": "s1"
+          },
+          {
+            "text": " and "
+          },
+          {
+            "text": "it's a bad feeling",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "— Конечно, "
+          },
+          {
+            "text": "я разочарован",
+            "spanId": "s1"
+          },
+          {
+            "text": ", и "
+          },
+          {
+            "text": "настроение скверное",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "Predikatiivinen partisiippi",
+          "lemma": "pettyä",
+          "finnishFeature": "olla + aktiivin 2. partisiippi (pettynyt) tilan ilmaisuna",
+          "mappings": {
+            "en": "Copula + participial adjective (I am disappointed)",
+            "ru": "Краткое страдательное причастие (я разочарован)"
+          },
+          "explanations": {
+            "en": "The active past participle 'pettynyt' functions as a predicative adjective describing the speaker's resulting emotional state.",
+            "ru": "Действительное причастие прошедшего времени pettynyt употребляется как предикативное прилагательное, обозначая эмоциональное состояние субъекта."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "subject",
+          "label": "Eksistentiaalinen / omistusrakenne",
+          "lemma": "olla",
+          "finnishFeature": "3. persoonan yksikön verbi on ilman persoonapronominia",
+          "mappings": {
+            "en": "Dummy-subject clause (it's a bad feeling)",
+            "ru": "Безсвязочное именное предложение (настроение скверное)"
+          },
+          "explanations": {
+            "en": "In colloquial speech, Finnish omits the possessor ('minulla') and uses a bare existential 'on' + noun phrase. English supplies a dummy 'it', while Russian uses a nominal predicate.",
+            "ru": "В разговорной речи в финском языке обладатель состояния (minulla) часто опускается, оставляя конструкцию «on + существительное». В русском языке в настоящем времени связка опускается."
+          }
+        }
+      ]
+    },
+    {
+      "id": "14f0eff2f4cc-sent-8",
+      "paragraphIndex": 4,
+      "fiSegments": [
+        {
+          "text": "Hämmentynyt fiilis, "
+        },
+        {
+          "text": "kun",
+          "spanId": "s1"
+        },
+        {
+          "text": " jatkoonmeneminen on ollut yleensä "
+        },
+        {
+          "text": "peruskauraa",
+          "spanId": "s2"
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "eikä sitä ole tarvinnut edes miettiä",
+          "spanId": "s3"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "A bewildered feeling, "
+          },
+          {
+            "text": "since",
+            "spanId": "s1"
+          },
+          {
+            "text": " advancing has usually been "
+          },
+          {
+            "text": "routine",
+            "spanId": "s2"
+          },
+          {
+            "text": ", "
+          },
+          {
+            "text": "and there hasn't even been a need to think about it",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Растерянное чувство, "
+          },
+          {
+            "text": "ведь",
+            "spanId": "s1"
+          },
+          {
+            "text": " выход в следующий раунд обычно был "
+          },
+          {
+            "text": "обычным делом",
+            "spanId": "s2"
+          },
+          {
+            "text": ", "
+          },
+          {
+            "text": "и об этом даже не приходилось задумываться",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "connector",
+          "label": "Kausaalinen konjunktio",
+          "lemma": "kun",
+          "finnishFeature": "Alistuskonjunktio kun syyn ilmaisussa",
+          "mappings": {
+            "en": "Causal conjunction (since)",
+            "ru": "Причинный союз (ведь)"
+          },
+          "explanations": {
+            "en": "Although 'kun' primarily means 'when', in spoken and journalistic Finnish it frequently introduces a reason or background explanation ('since/given that').",
+            "ru": "Хотя союз kun в основном имеет временное значение («когда»), в разговорном и публицистическом финском языке он часто вводит причину или пояснение («ведь, поскольку»)."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "case",
+          "label": "Partitiivipredikatiivi",
+          "lemma": "peruskaura",
+          "finnishFeature": "Yksikön partitiivi (-A) ainesanamaisena predikatiivina",
+          "mappings": {
+            "en": "Uncountable predicate noun (routine)",
+            "ru": "Творительный предикативный (обычным делом)"
+          },
+          "explanations": {
+            "en": "The idiomatic mass noun 'peruskaura' (literally 'basic oats') takes the partitive case as a predicative complement because it denotes an uncountable quality or substance.",
+            "ru": "Идиоматическое существительное peruskaura (букв. «обычный овёс», т. е. «обычное дело») стоит в предикативе в партитиве, так как обозначает неисчисляемое качество или массу."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "case",
+          "label": "Kieltolauseen partitiiviobjekti + nesessiivirakenne",
+          "lemma": "tarvita",
+          "finnishFeature": "eikä + partitiiviobjekti (sitä) + ei ole tarvinnut + 1. infinitiivi",
+          "mappings": {
+            "en": "Negative existential necessity (and there hasn't even been a need to think about it)",
+            "ru": "Отрицательная безличная конструкция (и об этом даже не приходилось задумываться)"
+          },
+          "explanations": {
+            "en": "Negated necessity uses 'ei ole tarvinnut + infinitive' without an explicit subject, and the object 'sitä' is obligatorily in the partitive due to negation.",
+            "ru": "Отрицательная модальность отсутствия необходимости выражается безличной формой ei ole tarvinnut + инфинитив, а прямое дополнение при отрицании обязательно стоит в партитиве (sitä)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "14f0eff2f4cc-sent-9",
+      "paragraphIndex": 5,
+      "fiSegments": [
+        {
+          "text": "Vuorinen sanoi, "
+        },
+        {
+          "text": "että",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "hänen hiihdostaan puuttui",
+          "spanId": "s2"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "herkkyyttä ja vauhtia",
+          "spanId": "s3"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Vuorinen said "
+          },
+          {
+            "text": "that",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "his skiing lacked",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "sharpness and speed",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Вуоринен сказал, "
+          },
+          {
+            "text": "что",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "его лыжному ходу не хватало",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "резкости и скорости",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "connector",
+          "label": "Alistuskonjunktio että",
+          "lemma": "että",
+          "finnishFeature": "Objektilauseen aloittava konjunktio että",
+          "mappings": {
+            "en": "Complementizer (that)",
+            "ru": "Изъяснительный союз (что)"
+          },
+          "explanations": {
+            "en": "In standard written Finnish, 'että' is obligatory and always preceded by a comma when introducing reported speech, unlike English 'that' which is often omitted.",
+            "ru": "В финском языке союз että, вводящий косвенную речь, является обязательным и всегда выделяется запятой, как и русский союз «что»."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "rection",
+          "label": "Verbirektio (elatiivi)",
+          "lemma": "puuttua",
+          "finnishFeature": "elatiivi (-stA) + yksipersoonainen puuttua",
+          "mappings": {
+            "en": "Subject + transitive verb (his skiing lacked)",
+            "ru": "Дательный падеж + безличный глагол (его лыжному ходу не хватало)"
+          },
+          "explanations": {
+            "en": "The verb puuttua ('to be missing') takes the locus of the lack in the elative case (-stA). English converts this into the subject of 'lack'.",
+            "ru": "Глагол puuttua («не хватать, отсутствовать») обозначает носителя недостатка с помощью элатива (-stA), тогда как в русском языке при глаголе «не хватать» используется дательный падеж."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "case",
+          "label": "Partitiivisubjekti",
+          "lemma": "herkkyys ja vauhti",
+          "finnishFeature": "Ainesanamainen partitiivisubjekti puuttua-verbin kanssa",
+          "mappings": {
+            "en": "Uncountable direct object (sharpness and speed)",
+            "ru": "Родительный падеж при глаголе нехватки (резкости и скорости)"
+          },
+          "explanations": {
+            "en": "Abstract uncountable nouns functioning as the existential subject of 'puuttua' take the partitive case, paralleling the Russian genitive with 'не хватать'.",
+            "ru": "Абстрактные неисчисляемые существительные при глаголе puuttua стоят в партитиве, что точно соответствует русскому родительному падежу при глаголе «не хватать»."
+          }
+        }
+      ]
+    },
+    {
+      "id": "14f0eff2f4cc-sent-10",
+      "paragraphIndex": 6,
+      "fiSegments": [
+        {
+          "text": "– "
+        },
+        {
+          "text": "Pakko myöntää",
+          "spanId": "s1"
+        },
+        {
+          "text": ", että kesän aikana "
+        },
+        {
+          "text": "on tullut",
+          "spanId": "s2"
+        },
+        {
+          "text": " aika vähän "
+        },
+        {
+          "text": "sprintattua",
+          "spanId": "s2"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "– "
+          },
+          {
+            "text": "I have to admit",
+            "spanId": "s1"
+          },
+          {
+            "text": " that during the summer "
+          },
+          {
+            "text": "there hasn't been much sprinting done",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "— "
+          },
+          {
+            "text": "Надо признать",
+            "spanId": "s1"
+          },
+          {
+            "text": ", что за лето "
+          },
+          {
+            "text": "пришлось",
+            "spanId": "s2"
+          },
+          {
+            "text": " довольно мало "
+          },
+          {
+            "text": "побегать спринт",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "Elliptinen nesessiivirakenne",
+          "lemma": "olla pakko",
+          "finnishFeature": "(On) pakko + 1. infinitiivi",
+          "mappings": {
+            "en": "Modal clause (I have to admit)",
+            "ru": "Безличная модальная конструкция (Надо признать)"
+          },
+          "explanations": {
+            "en": "In speech, the copula 'on' and personal genitive 'minun' are often dropped from '(Minun on) pakko myöntää'. English requires an explicit subject 'I'.",
+            "ru": "В устной речи в конструкции (Minun on) pakko myöntää часто опускаются и субъект в генитиве, и глагол-связка on, что делает её близкой к русскому «Надо признать»."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "clause",
+          "label": "tulla + TU-partisiipin partitiivi",
+          "lemma": "tulla + sprintata",
+          "finnishFeature": "on tullut + passiivin 2. partisiipin partitiivi (-ttUA)",
+          "mappings": {
+            "en": "Impersonal passive perfect (there hasn't been much sprinting done)",
+            "ru": "Безличный глагол + инфинитив (пришлось ... побегать спринт)"
+          },
+          "explanations": {
+            "en": "The idiomatic construction 'tulla + -ttUA' (partitive of the passive past participle) expresses an accumulated or somewhat unintended result ('ended up doing').",
+            "ru": "Идиоматическая конструкция tulla + партитив страдательного причастия прошедшего времени (-ttUA) обозначает действие, которое сложилось само собой или в силу обстоятельств («довелось, получилось поделать»)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "14f0eff2f4cc-sent-11",
+      "paragraphIndex": 6,
+      "fiSegments": [
+        {
+          "text": "Linja on ollut, että "
+        },
+        {
+          "text": "on tehty",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "paljon fysiikkaa ja kestävyyspainotteista harjoittelua",
+          "spanId": "s2"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The approach has been that "
+          },
+          {
+            "text": "we have done",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "a lot of physical and endurance-focused training",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Линия была такова, что "
+          },
+          {
+            "text": "было проделано",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "много физической работы и тренировок на выносливость",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "subject",
+          "label": "Passiivin perfekti",
+          "lemma": "tehdä",
+          "finnishFeature": "Passiivin perfekti (on tehty) yleistävänä 1. persoonana",
+          "mappings": {
+            "en": "1st person plural active (we have done)",
+            "ru": "Страдательная безличная форма (было проделано)"
+          },
+          "explanations": {
+            "en": "Finnish frequently uses the impersonal passive ('on tehty') to include the speaker and their team ('we have done'). English prefers an explicit 'we' in interviews.",
+            "ru": "Финский пассив (on tehty) в речи спортсменов часто подразумевает «мы сделали / нами проделано», а в русском языке здесь естественно звучит безлично-страдательная конструкция."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "case",
+          "label": "Partitiivi määränilmaisun jälkeen",
+          "lemma": "fysiikka, harjoittelu",
+          "finnishFeature": "paljon + yksikön partitiivi (-A)",
+          "mappings": {
+            "en": "Quantifier + uncountable noun phrase (a lot of physical and endurance-focused training)",
+            "ru": "Наречие меры + родительный падеж (много физической работы и тренировок на выносливость)"
+          },
+          "explanations": {
+            "en": "The quantifier 'paljon' ('a lot of') governs the partitive singular for uncountable nouns ('fysiikkaa', 'harjoittelua').",
+            "ru": "Квантификатор paljon («много») требует после себя партитива единственного числа для неисчисляемых существительных, что соответствует русскому родительному падежу после «много»."
+          }
+        }
+      ]
+    },
+    {
+      "id": "14f0eff2f4cc-sent-12",
+      "paragraphIndex": 6,
+      "fiSegments": [
+        {
+          "text": "Pieni rutiininomaisuus",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "puuttuu",
+          "spanId": "s2"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "A slight sense of routine",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "is missing",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Небольшой автоматизм",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "отсутствует",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "subject",
+          "label": "Nominatiivisubjekti",
+          "lemma": "pieni rutiininomaisuus",
+          "finnishFeature": "Yksikön nominatiivi abstraktisubjektina",
+          "mappings": {
+            "en": "Singular subject noun phrase (A slight sense of routine)",
+            "ru": "Подлежащее в именительном падеже (Небольшой автоматизм)"
+          },
+          "explanations": {
+            "en": "When the noun phrase precedes the verb 'puuttua' as a bounded topic ('pieni rutiininomaisuus'), it appears in the nominative rather than the partitive.",
+            "ru": "Когда существительное стоит перед глаголом puuttua как определённая тема высказывания («небольшой автоматизм»), оно оформляется номинативом, а не партитивом."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "rection",
+          "label": "Eksistentiaalinen verbi puuttua",
+          "lemma": "puuttua",
+          "finnishFeature": "Yksikön 3. persoonan preesens ilman paikanilmausta",
+          "mappings": {
+            "en": "Present continuous passive-like verb (is missing)",
+            "ru": "Глагол состояния (отсутствует)"
+          },
+          "explanations": {
+            "en": "Here 'puuttua' is used without an elative locus ('hiihdosta'), meaning simply 'to be missing/absent'.",
+            "ru": "Здесь глагол puuttua употреблён абсолютно, без указания источника в элативе, и переводится как «отсутствует / не хватает»."
+          }
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "14f0eff2f4cc-vocab-0",
+      "lemma": "käydä köpelösti",
+      "formInArticle": "kävi köpelösti",
+      "partOfSpeech": "ilmaus",
+      "morphologyNote": "yksipers. + allatiivi (-lle)",
+      "glosses": {
+        "en": "to go badly, to turn out poorly for someone",
+        "ru": "пойти скверно, обернуться неудачей (для кого-либо)"
+      },
+      "contextFi": "Lauri Vuoriselle kävi köpelösti.",
+      "contextTranslations": {
+        "en": "Things went badly for Lauri Vuorinen.",
+        "ru": "У Лаури Вуоринена дела пошли скверно."
+      }
+    },
+    {
+      "id": "14f0eff2f4cc-vocab-1",
+      "lemma": "huolestuttava",
+      "formInArticle": "huolestuttava",
+      "partOfSpeech": "adjektiivi",
+      "morphologyNote": "gen. -n, part. -a; VA-partisiippi verbistä huolestuttaa",
+      "glosses": {
+        "en": "worrying, alarming, concerning",
+        "ru": "тревожный, вызывающий беспокойство"
+      },
+      "contextFi": "Suomen huippusprintterin huolestuttava trendi näyttää jatkuvan myös tänä talvena.",
+      "contextTranslations": {
+        "en": "The worrying trend of Finland's top sprinter seems to be continuing this winter as well.",
+        "ru": "Тревожная тенденция ведущего финского спринтера, похоже, продолжается и этой зимой."
+      }
+    },
+    {
+      "id": "14f0eff2f4cc-vocab-2",
+      "lemma": "käänne",
+      "formInArticle": "käänteen",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. käänteen, part. käännettä",
+      "glosses": {
+        "en": "turn, turning point, twist",
+        "ru": "поворот, перелом"
+      },
+      "contextFi": "Rukan sprinttipäivä sai suomalaisittain katastrofaalisen käänteen jo aamun aika-ajoissa.",
+      "contextTranslations": {
+        "en": "The Ruka sprint day took a catastrophic turn from a Finnish perspective already in the morning's qualifiers.",
+        "ru": "Спринтерский день в Руке принял для финнов катастрофический поворот уже в утренней квалификации."
+      }
+    },
+    {
+      "id": "14f0eff2f4cc-vocab-3",
+      "lemma": "povata",
+      "formInArticle": "povattu",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "prees. povaa, impf. povasi; rektio + translatiivi (-ksi)",
+      "glosses": {
+        "en": "to tout as, to predict, to tip as",
+        "ru": "прочить, предсказывать, называть (кем-либо)"
+      },
+      "contextFi": "Miehissä Suomen kovimmaksi menestystoivoksi povattu Lauri Vuorinen ei selviytynyt 30 parhaan joukkoon ja karsiutui erävaiheesta.",
+      "contextTranslations": {
+        "en": "Lauri Vuorinen, touted as Finland's biggest medal hope in the men's race, did not make it into the top 30 and was eliminated from the heats.",
+        "ru": "Лаури Вуоринен, называвшийся у мужчин главной надеждой Финляндии на успех, не пробился в число 30 лучших и выбыл из финальных забегов."
+      }
+    },
+    {
+      "id": "14f0eff2f4cc-vocab-4",
+      "lemma": "selviytyä",
+      "formInArticle": "selviytynyt",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "prees. selviytyy; rektio + illatiivi (-Vn) / elatiivi (-stA)",
+      "glosses": {
+        "en": "to make it into, to advance, to get through",
+        "ru": "пробиться, пройти, справиться"
+      },
+      "contextFi": "Miehissä Suomen kovimmaksi menestystoivoksi povattu Lauri Vuorinen ei selviytynyt 30 parhaan joukkoon ja karsiutui erävaiheesta.",
+      "contextTranslations": {
+        "en": "Lauri Vuorinen, touted as Finland's biggest medal hope in the men's race, did not make it into the top 30 and was eliminated from the heats.",
+        "ru": "Лаури Вуоринен, называвшийся у мужчин главной надеждой Финляндии на успех, не пробился в число 30 лучших и выбыл из финальных забегов."
+      }
+    },
+    {
+      "id": "14f0eff2f4cc-vocab-5",
+      "lemma": "karsiutua",
+      "formInArticle": "karsiutui",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "prees. karsiutuu; rektio + elatiivi (-stA)",
+      "glosses": {
+        "en": "to be eliminated, to be knocked out",
+        "ru": "выбыть, отсеяться"
+      },
+      "contextFi": "Miehissä Suomen kovimmaksi menestystoivoksi povattu Lauri Vuorinen ei selviytynyt 30 parhaan joukkoon ja karsiutui erävaiheesta.",
+      "contextTranslations": {
+        "en": "Lauri Vuorinen, touted as Finland's biggest medal hope in the men's race, did not make it into the top 30 and was eliminated from the heats.",
+        "ru": "Лаури Вуоринен, называвшийся у мужчин главной надеждой Финляндии на успех, не пробился в число 30 лучших и выбыл из финальных забегов."
+      }
+    },
+    {
+      "id": "14f0eff2f4cc-vocab-6",
+      "lemma": "jatkopaikka",
+      "formInArticle": "jatkopaikasta",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. jatkopaikan, part. jatkopaikkaa",
+      "glosses": {
+        "en": "advancing spot, qualifying berth",
+        "ru": "проходное место, путёвка в следующий этап"
+      },
+      "contextFi": "Hän oli 31:s ja jäi jatkopaikasta 0,14 sekuntia.",
+      "contextTranslations": {
+        "en": "He finished 31st and missed advancing by 0.14 seconds.",
+        "ru": "Он стал 31-м и отстал от проходного места на 0,14 секунды."
+      }
+    },
+    {
+      "id": "14f0eff2f4cc-vocab-7",
+      "lemma": "pettynyt",
+      "formInArticle": "pettynyt",
+      "partOfSpeech": "adjektiivi",
+      "morphologyNote": "gen. pettyneen, part. pettynyttä; rektio + illatiivi (-Vn)",
+      "glosses": {
+        "en": "disappointed",
+        "ru": "разочарованный"
+      },
+      "contextFi": "– Totta kai olen pettynyt ja on huono fiilis.",
+      "contextTranslations": {
+        "en": "– Of course I am disappointed and it's a bad feeling.",
+        "ru": "— Конечно, я разочарован, и настроение скверное."
+      }
+    },
+    {
+      "id": "14f0eff2f4cc-vocab-8",
+      "lemma": "peruskaura",
+      "formInArticle": "peruskauraa",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. peruskauran, part. peruskauraa (arkikielinen)",
+      "glosses": {
+        "en": "routine, bread and butter, standard stuff",
+        "ru": "обычное дело, рутина"
+      },
+      "contextFi": "Hämmentynyt fiilis, kun jatkoonmeneminen on ollut yleensä peruskauraa, eikä sitä ole tarvinnut edes miettiä.",
+      "contextTranslations": {
+        "en": "A bewildered feeling, since advancing has usually been routine, and there hasn't even been a need to think about it.",
+        "ru": "Растерянное чувство, ведь выход в следующий раунд обычно был обычным делом, и об этом даже не приходилось задумываться."
+      }
+    },
+    {
+      "id": "14f0eff2f4cc-vocab-9",
+      "lemma": "herkkyys",
+      "formInArticle": "herkkyyttä",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. herkkyyden, part. herkkyyttä",
+      "glosses": {
+        "en": "sharpness, responsiveness, snap (in sports)",
+        "ru": "резкость, лёгкость, чувствительность"
+      },
+      "contextFi": "Vuorinen sanoi, että hänen hiihdostaan puuttui herkkyyttä ja vauhtia.",
+      "contextTranslations": {
+        "en": "Vuorinen said that his skiing lacked sharpness and speed.",
+        "ru": "Вуоринен сказал, что его лыжному ходу не хватало резкости и скорости."
+      }
+    },
+    {
+      "id": "14f0eff2f4cc-vocab-10",
+      "lemma": "kestävyyspainotteinen",
+      "formInArticle": "kestävyyspainotteista",
+      "partOfSpeech": "adjektiivi",
+      "morphologyNote": "gen. -sen, part. -sta",
+      "glosses": {
+        "en": "endurance-focused, endurance-oriented",
+        "ru": "направленный на выносливость, с акцентом на выносливость"
+      },
+      "contextFi": "Linja on ollut, että on tehty paljon fysiikkaa ja kestävyyspainotteista harjoittelua.",
+      "contextTranslations": {
+        "en": "The approach has been that we have done a lot of physical and endurance-focused training.",
+        "ru": "Линия была такова, что было проделано много физической работы и тренировок на выносливость."
+      }
+    },
+    {
+      "id": "14f0eff2f4cc-vocab-11",
+      "lemma": "rutiininomaisuus",
+      "formInArticle": "rutiininomaisuus",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -uuden, part. -uutta",
+      "glosses": {
+        "en": "sense of routine, automaticity",
+        "ru": "автоматизм, привычность, рутинность"
+      },
+      "contextFi": "Pieni rutiininomaisuus puuttuu.",
+      "contextTranslations": {
+        "en": "A slight sense of routine is missing.",
+        "ru": "Небольшой автоматизм отсутствует."
+      }
+    }
+  ],
+  "analyzedAt": "2026-11-28T09:21:58.942Z"
+}

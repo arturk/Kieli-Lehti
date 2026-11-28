@@ -1,0 +1,91 @@
+{
+  "updatedAt": "2026-11-28T09:21:58.942Z",
+  "retentionDays": 30,
+  "languageSignature": "en,ru",
+  "items": [
+    {
+      "id": "0f16514b545a",
+      "guid": "https://yle.fi/a/74-20257769",
+      "file": "0f16514b545a.json",
+      "languageSignature": "en,ru",
+      "source": "Yle Uutiset",
+      "section": "Luonnonsuojelu",
+      "titleFi": "Viitasammakko on Oulun seudulla kuin liito-orava Etelä-Suomessa: se on estänyt useita rakennushankkeita",
+      "titleTranslations": {
+        "en": "The moor frog in the Oulu region is like the flying squirrel in Southern Finland: it has halted several construction projects",
+        "ru": "Остромордая лягушка в регионе Оулу — как белка-летяга в Южной Финляндии: она заблокировала несколько строительных проектов"
+      },
+      "url": "https://yle.fi/a/74-20257769",
+      "publishedAt": "2026-11-28T09:06:27.000Z",
+      "analyzedAt": "2026-11-28T09:21:58.942Z",
+      "leadFi": "Suojellun viitasammakon kannat laskevat maailmalla, mutta Oulun alueella ne ovat vahvat. Siellä rakennushankkeet viivästyvät toistuvasti sammakon takia.",
+      "readingMinutes": 2,
+      "sentenceCount": 8,
+      "annotationCount": 22,
+      "vocabularyCount": 12
+    },
+    {
+      "id": "0249b884a6e1",
+      "guid": "https://yle.fi/a/74-20258401",
+      "file": "0249b884a6e1.json",
+      "languageSignature": "en,ru",
+      "source": "Yle Uutiset",
+      "section": "Elinkeinoelämä",
+      "titleFi": "Kuopio kaavoittaa metsää teollisuusalueeksi – datakeskus tulisi alle sadan metrin päähän lähimmästä kodista",
+      "titleTranslations": {
+        "en": "Kuopio is zoning forest into an industrial area – a data center would come within less than a hundred meters of the nearest home",
+        "ru": "Куопио отводит лес под промышленную зону — дата-центр может появиться менее чем в ста метрах от ближайшего дома"
+      },
+      "url": "https://yle.fi/a/74-20258401",
+      "publishedAt": "2026-11-28T08:30:15.000Z",
+      "analyzedAt": "2026-11-28T09:21:58.942Z",
+      "leadFi": "Datakeskusyhtiö on varannut osan teollisuusalueesta. Asukkaat eivät halua datakeskusta naapuriinsa. Kaupungin viranomaiset pitävät yva-ohjelmaa puutteellisena.",
+      "readingMinutes": 2,
+      "sentenceCount": 18,
+      "annotationCount": 45,
+      "vocabularyCount": 12
+    },
+    {
+      "id": "14f0eff2f4cc",
+      "guid": "is-2000012443864",
+      "file": "14f0eff2f4cc.json",
+      "languageSignature": "en,ru",
+      "source": "Ilta-Sanomat",
+      "section": "Maastohiihto",
+      "titleFi": "Katastrofi Rukan sprintissä",
+      "titleTranslations": {
+        "en": "Disaster in the Ruka sprint",
+        "ru": "Катастрофа в спринте в Руке"
+      },
+      "url": "https://www.is.fi/maastohiihto/art-2000012443864.html",
+      "publishedAt": "2026-11-28T09:00:00.000Z",
+      "analyzedAt": "2026-11-28T09:21:58.942Z",
+      "leadFi": "Lauri Vuoriselle kävi köpelösti. Suomen huippusprintterin huolestuttava trendi näyttää jatkuvan myös tänä talvena.",
+      "readingMinutes": 2,
+      "sentenceCount": 13,
+      "annotationCount": 33,
+      "vocabularyCount": 12
+    },
+    {
+      "id": "769c6be3491e",
+      "guid": "is-2000012443624",
+      "file": "769c6be3491e.json",
+      "languageSignature": "en,ru",
+      "source": "Ilta-Sanomat",
+      "section": "Urheilu",
+      "titleFi": "Suomen lasten urheiluun iso muutos – historiallinen sopimus julki",
+      "titleTranslations": {
+        "en": "Major change to children's sports in Finland – historic agreement unveiled",
+        "ru": "Крупное изменение в детском спорте Финляндии — обнародовано историческое соглашение"
+      },
+      "url": "https://www.is.fi/urheilu/art-2000012443624.html",
+      "publishedAt": "2026-11-28T09:00:00.000Z",
+      "analyzedAt": "2026-11-28T09:21:58.942Z",
+      "leadFi": "Suomen Olympiakomitea on tehnyt yhdessä lajiliittojen kanssa Lasten urheilun sopimuksen.",
+      "readingMinutes": 2,
+      "sentenceCount": 12,
+      "annotationCount": 32,
+      "vocabularyCount": 12
+    }
+  ]
+}

@@ -1,0 +1,1634 @@
+{
+  "id": "769c6be3491e",
+  "guid": "is-2000012443624",
+  "contentHash": "f42a394b2cc802e6",
+  "languageSignature": "en,ru",
+  "source": "Ilta-Sanomat",
+  "section": "Urheilu",
+  "titleFi": "Suomen lasten urheiluun iso muutos – historiallinen sopimus julki",
+  "titleTranslations": {
+    "en": "Major change to children's sports in Finland – historic agreement unveiled",
+    "ru": "Крупное изменение в детском спорте Финляндии — обнародовано историческое соглашение"
+  },
+  "url": "https://www.is.fi/urheilu/art-2000012443624.html",
+  "publishedAt": "2026-11-28T09:00:00.000Z",
+  "leadFi": "Suomen Olympiakomitea on tehnyt yhdessä lajiliittojen kanssa Lasten urheilun sopimuksen.",
+  "leadTranslations": {
+    "en": "The Finnish Olympic Committee, together with sports federations, has concluded the Children's Sports Agreement.",
+    "ru": "Олимпийский комитет Финляндии совместно со спортивными федерациями заключил Соглашение о детском спорте."
+  },
+  "readingMinutes": 2,
+  "sentences": [
+    {
+      "id": "769c6be3491e-sent-0",
+      "paragraphIndex": 0,
+      "fiSegments": [
+        {
+          "text": "Suomen Olympiakomitea on tehnyt "
+        },
+        {
+          "text": "yhdessä lajiliittojen kanssa",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "Lasten urheilun sopimuksen",
+          "spanId": "s2"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The Finnish Olympic Committee, "
+          },
+          {
+            "text": "together with sports federations",
+            "spanId": "s1"
+          },
+          {
+            "text": ", has concluded "
+          },
+          {
+            "text": "the Children's Sports Agreement",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Олимпийский комитет Финляндии "
+          },
+          {
+            "text": "совместно со спортивными федерациями",
+            "spanId": "s1"
+          },
+          {
+            "text": " заключил "
+          },
+          {
+            "text": "Соглашение о детском спорте",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "connector",
+          "label": "Postpositiorakenne",
+          "lemma": "yhdessä ... kanssa",
+          "finnishFeature": "yhdessä + genetiivi + kanssa",
+          "mappings": {
+            "en": "prepositional phrase (together with + noun)",
+            "ru": "предложная конструкция (совместно с + творительный падеж)"
+          },
+          "explanations": {
+            "en": "The postposition 'kanssa' governs the genitive case ('lajiliittojen') and is reinforced by the adverb 'yhdessä' to express joint agency.",
+            "ru": "Послелог 'kanssa' требует генитива ('lajiliittojen') и усиливается наречием 'yhdessä', что соответствует русскому «совместно с + творительный падеж»."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "case",
+          "label": "Akkusatiivi (n-objekti)",
+          "lemma": "sopimus",
+          "finnishFeature": "totaaliobjekti (-n) myönteisessä perfektissä",
+          "mappings": {
+            "en": "definite direct object",
+            "ru": "прямое дополнение в винительном падеже (совершенный вид)"
+          },
+          "explanations": {
+            "en": "Because the action ('on tehnyt') is completed and affirmative, the singular countable object takes the genitive-like -n ending (total object).",
+            "ru": "Поскольку действие завершено и предложение утвердительное, исчисляемый объект в единственном числе стоит в форме тотального объекта на -n, что соответствует совершенному виду в русском языке."
+          }
+        }
+      ]
+    },
+    {
+      "id": "769c6be3491e-sent-1",
+      "paragraphIndex": 1,
+      "fiSegments": [
+        {
+          "text": "Suomen Olympiakomitea ja "
+        },
+        {
+          "text": "49 lajiliittoa",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "ovat solmineet",
+          "spanId": "s2"
+        },
+        {
+          "text": " historiallisen Lasten urheilun sopimuksen, kertoo Suomen Olympiakomitea "
+        },
+        {
+          "text": "tiedotteessaan",
+          "spanId": "s3"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The Finnish Olympic Committee and "
+          },
+          {
+            "text": "49 sports federations",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "have signed",
+            "spanId": "s2"
+          },
+          {
+            "text": " the historic Children's Sports Agreement, the Finnish Olympic Committee states "
+          },
+          {
+            "text": "in its press release",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Олимпийский комитет Финляндии и "
+          },
+          {
+            "text": "49 спортивных федераций",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "заключили",
+            "spanId": "s2"
+          },
+          {
+            "text": " историческое Соглашение о детском спорте, сообщает Олимпийский комитет Финляндии "
+          },
+          {
+            "text": "в своём пресс-релизе",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Lukusana + partitiivi",
+          "lemma": "lajiliitto",
+          "finnishFeature": "yksikön partitiivi perusluvun jälkeen",
+          "mappings": {
+            "en": "numeral + plural noun",
+            "ru": "числительное + родительный падеж множественного числа"
+          },
+          "explanations": {
+            "en": "In Finnish, cardinal numbers greater than one require the following noun to be in the partitive singular, unlike English which uses the plural.",
+            "ru": "В финском языке после количественных числительных больше единицы существительное всегда ставится в партитив единственного числа (в отличие от русского родительного падежа множественного числа после 49)."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "clause",
+          "label": "Perfekti",
+          "lemma": "solmia",
+          "finnishFeature": "aktiivin perfekti monikon 3. persoonassa",
+          "mappings": {
+            "en": "present perfect (have signed)",
+            "ru": "прошедшее время совершенного вида (заключили)"
+          },
+          "explanations": {
+            "en": "The Finnish perfect ('olla' + plural NUT-participle '-neet') expresses a past action with current relevance, closely matching the English present perfect.",
+            "ru": "Финский перфект (вспомогательный глагол 'olla' + причастие на -neet во множественном числе) обозначает совершившееся действие, результат которого актуален в настоящем."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "case",
+          "label": "Inessiivi + possessiivisuffiksi",
+          "lemma": "tiedote",
+          "finnishFeature": "inessiivi (-ssa) + 3. persoonan omistusliite (-an)",
+          "mappings": {
+            "en": "prepositional phrase with possessive determiner (in its press release)",
+            "ru": "предложный падеж с возвратным местоимением (в своём пресс-релизе)"
+          },
+          "explanations": {
+            "en": "The inessive case ('-ssa') marks location inside a text, while the 3rd-person possessive suffix ('-an', vowel lengthening + n) refers back to the clause subject.",
+            "ru": "Инессив ('-ssa') указывает на местонахождение в тексте, а притяжательный суффикс 3-го лица ('-an') отсылает к подлежащему этого предложения («в своём»)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "769c6be3491e-sent-2",
+      "paragraphIndex": 1,
+      "fiSegments": [
+        {
+          "text": "Sopimus "
+        },
+        {
+          "text": "julkistettiin",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "lauantaina",
+          "spanId": "s2"
+        },
+        {
+          "text": " Olympiakomitean "
+        },
+        {
+          "text": "vuosikokouksen yhteydessä",
+          "spanId": "s3"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The agreement "
+          },
+          {
+            "text": "was announced",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "on Saturday",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "in connection with the annual meeting",
+            "spanId": "s3"
+          },
+          {
+            "text": " of the Olympic Committee."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Соглашение "
+          },
+          {
+            "text": "было обнародовано",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "в субботу",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "в рамках ежегодного собрания",
+            "spanId": "s3"
+          },
+          {
+            "text": " Олимпийского комитета."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "Passiivin imperfekti",
+          "lemma": "julkistaa",
+          "finnishFeature": "passiivin imperfekti (-ttiin)",
+          "mappings": {
+            "en": "past simple passive (was announced)",
+            "ru": "краткое страдательное причастие прошедшего времени (было обнародовано)"
+          },
+          "explanations": {
+            "en": "The Finnish past passive ('-ttiin') expresses an action performed by an unspecified human agent, leaving 'sopimus' as the grammatical object in nominative form.",
+            "ru": "Финский пассив имперфекта ('-ttiin') обозначает действие неопределённого лица; при этом прямое дополнение ('sopimus') в пассивной конструкции стоит в номинативе."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "case",
+          "label": "Essiivi (ajanilmaus)",
+          "lemma": "lauantai",
+          "finnishFeature": "essiivi (-na) ajanilmauksena",
+          "mappings": {
+            "en": "prepositional time phrase (on Saturday)",
+            "ru": "винительный падеж времени (в субботу)"
+          },
+          "explanations": {
+            "en": "Days of the week and specific calendar dates take the essive case ('-na') in Finnish to express 'on [day]'.",
+            "ru": "Названия дней недели и конкретных дат в финском языке ставятся в эссив ('-na') для обозначения времени действия («в субботу»)."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "connector",
+          "label": "Postpositiorakenne",
+          "lemma": "yhteys",
+          "finnishFeature": "genetiivi + postpositio yhteydessä",
+          "mappings": {
+            "en": "complex preposition (in connection with)",
+            "ru": "предложный оборот (в рамках / в связи с)"
+          },
+          "explanations": {
+            "en": "The noun 'yhteys' in the inessive ('yhteydessä') functions as a postposition governing the genitive ('vuosikokouksen') to frame the event's context.",
+            "ru": "Существительное 'yhteys' в форме инессива ('yhteydessä') выступает в роли послелога, требующего генитива ('vuosikokouksen')."
+          }
+        }
+      ]
+    },
+    {
+      "id": "769c6be3491e-sent-3",
+      "paragraphIndex": 2,
+      "fiSegments": [
+        {
+          "text": "Sopimuksen "
+        },
+        {
+          "text": "tavoitteena on",
+          "spanId": "s1"
+        },
+        {
+          "text": " uudistaa 12-vuotiaiden ja "
+        },
+        {
+          "text": "sitä nuorempien",
+          "spanId": "s2"
+        },
+        {
+          "text": " lasten "
+        },
+        {
+          "text": "urheilua",
+          "spanId": "s3"
+        },
+        {
+          "text": " Suomessa."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The "
+          },
+          {
+            "text": "goal",
+            "spanId": "s1"
+          },
+          {
+            "text": " of the agreement is to reform "
+          },
+          {
+            "text": "sports",
+            "spanId": "s3"
+          },
+          {
+            "text": " for children aged 12 and "
+          },
+          {
+            "text": "younger",
+            "spanId": "s2"
+          },
+          {
+            "text": " in Finland."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Цель",
+            "spanId": "s1"
+          },
+          {
+            "text": " соглашения — обновить "
+          },
+          {
+            "text": "спорт",
+            "spanId": "s3"
+          },
+          {
+            "text": " для детей 12 лет и "
+          },
+          {
+            "text": "младше",
+            "spanId": "s2"
+          },
+          {
+            "text": " в Финляндии."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Essiivi (tavoite)",
+          "lemma": "tavoite",
+          "finnishFeature": "essiivi (-na) predikatiiviadverbiaalina",
+          "mappings": {
+            "en": "nominative subject complement (the goal is)",
+            "ru": "именительный падеж в безглагольной связке (цель —)"
+          },
+          "explanations": {
+            "en": "Finnish frequently places the role or purpose noun in the essive case ('tavoitteena') before 'on' when introducing an infinitive subject ('uudistaa').",
+            "ru": "Финский язык часто ставит существительное, обозначающее цель или роль, в эссив ('tavoitteena') перед глаголом 'on', когда подлежащим выступает инфинитив ('uudistaa')."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "case",
+          "label": "Partitiivi (vertailu)",
+          "lemma": "nuori",
+          "finnishFeature": "sitä + komparatiivi (genetiivi monikossa)",
+          "mappings": {
+            "en": "comparative adjective (younger)",
+            "ru": "сравнительная степень прилагательного (младше)"
+          },
+          "explanations": {
+            "en": "The partitive pronoun 'sitä' serves as the standard of comparison ('than that') before the comparative 'nuorempien', which agrees in genitive plural with 'lasten'.",
+            "ru": "Местоимение 'sitä' в партитиве выступает объектом сравнения («моложе этого»), а сравнительная форма 'nuorempien' согласуется с 'lasten' в генитиве множественного числа."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "case",
+          "label": "Partitiiviobjekti",
+          "lemma": "urheilu",
+          "finnishFeature": "partitiiviobjekti (-a) rajattomassa toiminnassa",
+          "mappings": {
+            "en": "uncountable direct object (sports)",
+            "ru": "прямое дополнение (спорт)"
+          },
+          "explanations": {
+            "en": "As an abstract/mass noun undergoing an ongoing process of reform ('uudistaa'), 'urheilu' appears in the partitive case.",
+            "ru": "Поскольку 'urheilu' — неисчисляемое существительное и процесс обновления носит длительный, незавершённый характер, объект стоит в партитиве."
+          }
+        }
+      ]
+    },
+    {
+      "id": "769c6be3491e-sent-4",
+      "paragraphIndex": 2,
+      "fiSegments": [
+        {
+          "text": "Taustalla on "
+        },
+        {
+          "text": "huoli siitä, että",
+          "spanId": "s1"
+        },
+        {
+          "text": " lapset liikkuvat liian vähän, "
+        },
+        {
+          "text": "keskittyvät yhteen lajiin",
+          "spanId": "s2"
+        },
+        {
+          "text": " liian varhain ja lopettavat urheiluharrastuksensa "
+        },
+        {
+          "text": "nuorena",
+          "spanId": "s3"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Behind this is "
+          },
+          {
+            "text": "a concern that",
+            "spanId": "s1"
+          },
+          {
+            "text": " children exercise too little, "
+          },
+          {
+            "text": "focus on a single sport",
+            "spanId": "s2"
+          },
+          {
+            "text": " too early, and quit their sports hobby "
+          },
+          {
+            "text": "at a young age",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "В основе лежит "
+          },
+          {
+            "text": "обеспокоенность тем, что",
+            "spanId": "s1"
+          },
+          {
+            "text": " дети двигаются слишком мало, слишком рано "
+          },
+          {
+            "text": "сосредотачиваются на одном виде спорта",
+            "spanId": "s2"
+          },
+          {
+            "text": " и бросают занятия спортом "
+          },
+          {
+            "text": "в юном возрасте",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "connector",
+          "label": "Korrelaatti + että-lause",
+          "lemma": "huoli",
+          "finnishFeature": "elatiivi-korrelaatti (siitä) + että-sivulause",
+          "mappings": {
+            "en": "noun + complementizer 'that'",
+            "ru": "соотносительное слово в творительном падеже + союз 'что' (тем, что)"
+          },
+          "explanations": {
+            "en": "Because 'huoli' governs the elative ('huoli jostakin'), Finnish requires the placeholder pronoun 'siitä' before an 'että'-clause.",
+            "ru": "Поскольку существительное 'huoli' требует элатива ('huoli jostakin'), перед придаточным с 'että' обязательно ставится соотносительное местоимение 'siitä', аналогично русскому «обеспокоенность тем, что»."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "rection",
+          "label": "Verbirektio (+ illatiivi)",
+          "lemma": "keskittyä",
+          "finnishFeature": "keskittyä + illatiivi (-Vn)",
+          "mappings": {
+            "en": "prepositional verb (focus on)",
+            "ru": "глагольное управление (сосредоточиться на + предложный падеж)"
+          },
+          "explanations": {
+            "en": "The verb 'keskittyä' governs the illative case ('yhteen lajiin'), expressing direction toward a target.",
+            "ru": "Глагол 'keskittyä' управляет иллативом ('yhteen lajiin'), указывая на направленность внимания на объект."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "case",
+          "label": "Essiivi (elämänvaihe)",
+          "lemma": "nuori",
+          "finnishFeature": "essiivi (-na) ikää/elämänvaihetta ilmaisemassa",
+          "mappings": {
+            "en": "prepositional phrase (at a young age)",
+            "ru": "предложный падеж (в юном возрасте)"
+          },
+          "explanations": {
+            "en": "The essive singular of an adjective ('nuorena') expresses a temporary state or stage of life ('while young').",
+            "ru": "Эссив прилагательного ('nuorena') обозначает возрастной период или состояние во время действия («будучи молодым / в юном возрасте»)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "769c6be3491e-sent-5",
+      "paragraphIndex": 3,
+      "fiSegments": [
+        {
+          "text": "Sopimuksen keskeinen ajatus on "
+        },
+        {
+          "text": "siirtää lasten urheilun painopistettä",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "kilpailullisuudesta, varhaisesta erikoistumisesta ja tuloskeskeisyydestä",
+          "spanId": "s2"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "kohti liikunnan iloa, monipuolisuutta ja lapsen omaa kehitystä",
+          "spanId": "s3"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The central idea of the agreement is to "
+          },
+          {
+            "text": "shift the focus of children's sports",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "away from competitiveness, early specialization, and result-orientation",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "toward the joy of physical activity, versatility, and the child's own development",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Ключевая идея соглашения заключается в том, чтобы "
+          },
+          {
+            "text": "сместить акцент в детском спорте",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "с соревновательности, ранней специализации и ориентации на результат",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "в сторону радости движения, разносторонности и собственного развития ребёнка",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Partitiiviobjekti",
+          "lemma": "painopiste",
+          "finnishFeature": "partitiiviobjekti (-ttä)",
+          "mappings": {
+            "en": "direct object (the focus)",
+            "ru": "прямое дополнение (акцент)"
+          },
+          "explanations": {
+            "en": "'Painopiste' takes the partitive ('painopistettä') because shifting an abstract emphasis is presented as an ongoing, directional process.",
+            "ru": "Существительное 'painopiste' стоит в партитиве ('painopistettä'), так как смещение абстрактного акцента представлено как длительный, направленный процесс."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "case",
+          "label": "Elatiivi (lähtökohta)",
+          "lemma": "kilpailullisuus, erikoistuminen, tuloskeskeisyys",
+          "finnishFeature": "elatiivi (-sta) ilmaisemassa mistä siirrytään pois",
+          "mappings": {
+            "en": "prepositional phrase (away from ...)",
+            "ru": "предлог 'с' + родительный падеж"
+          },
+          "explanations": {
+            "en": "The elative case ('-sta/-stä') marks the starting point from which the focus is being moved away.",
+            "ru": "Элатив ('-sta/-stä') обозначает исходную точку, от которой происходит смещение («с чего»)."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "rection",
+          "label": "Prepositio kohti + partitiivi",
+          "lemma": "kohti",
+          "finnishFeature": "prepositio kohti + partitiivi",
+          "mappings": {
+            "en": "preposition 'toward' + noun phrase",
+            "ru": "предлог 'в сторону' + родительный падеж"
+          },
+          "explanations": {
+            "en": "Unlike most Finnish adpositions that take the genitive, the preposition 'kohti' (toward) always governs the partitive case for all coordinated nouns.",
+            "ru": "В отличие от большинства финских послелогов, требующих генитива, предлог 'kohti' («в сторону / по направлению к») всегда управляет партитивом всех однородных членов."
+          }
+        }
+      ]
+    },
+    {
+      "id": "769c6be3491e-sent-6",
+      "paragraphIndex": 4,
+      "fiSegments": [
+        {
+          "text": "Sopimuksessa on",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "neljä keskeistä lupausta",
+          "spanId": "s2"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The agreement contains",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "four key pledges",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "В соглашении содержатся",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "четыре ключевых обещания",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "Eksistentiaalilause",
+          "lemma": "sopimus",
+          "finnishFeature": "paikallissija-alkuinen eksistentiaalilause (inessiivi + on)",
+          "mappings": {
+            "en": "transitive verb (contains) / existential 'there are'",
+            "ru": "бытийная конструкция (в соглашении есть/содержатся)"
+          },
+          "explanations": {
+            "en": "Finnish uses an existential clause (locative + 3rd-person singular 'on' + subject) to introduce new information, even when the subject is plural or quantified.",
+            "ru": "В финской экзистенциальной конструкции (местный падеж + 'on' в единственном числе + подлежащее) глагол всегда остаётся в 3-м лице единственного числа."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "case",
+          "label": "Lukusana + partitiivi",
+          "lemma": "lupaus",
+          "finnishFeature": "yksikön partitiivi perusluvun jälkeen",
+          "mappings": {
+            "en": "numeral + plural noun",
+            "ru": "числительное + родительный падеж единственного числа"
+          },
+          "explanations": {
+            "en": "Both the modifier ('keskeistä') and the head noun ('lupausta') appear in the partitive singular after the numeral 'neljä'.",
+            "ru": "После числительного 'neljä' и определение ('keskeistä'), и определяемое слово ('lupausta') стоят в партитиве единственного числа."
+          }
+        }
+      ]
+    },
+    {
+      "id": "769c6be3491e-sent-7",
+      "paragraphIndex": 4,
+      "fiSegments": [
+        {
+          "text": "Ensinnäkin harjoitus- ja kilpailutoimintaa "
+        },
+        {
+          "text": "kehitetään",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "niin, että",
+          "spanId": "s2"
+        },
+        {
+          "text": " ne "
+        },
+        {
+          "text": "tukisivat",
+          "spanId": "s3"
+        },
+        {
+          "text": " paremmin lasten innostusta, oppimista ja kehittymistä."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "First, training and competition activities "
+          },
+          {
+            "text": "will be developed",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "so that",
+            "spanId": "s2"
+          },
+          {
+            "text": " they better "
+          },
+          {
+            "text": "support",
+            "spanId": "s3"
+          },
+          {
+            "text": " children's enthusiasm, learning, and development."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Во-первых, тренировочную и соревновательную деятельность "
+          },
+          {
+            "text": "будут развивать",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "так, чтобы",
+            "spanId": "s2"
+          },
+          {
+            "text": " она лучше "
+          },
+          {
+            "text": "поддерживала",
+            "spanId": "s3"
+          },
+          {
+            "text": " энтузиазм, обучение и развитие детей."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "Passiivin preesens",
+          "lemma": "kehittää",
+          "finnishFeature": "passiivin preesens (-tään) tulevaisuuden merkityksessä",
+          "mappings": {
+            "en": "future passive (will be developed)",
+            "ru": "неопределённо-личная форма будущего времени (будут развивать)"
+          },
+          "explanations": {
+            "en": "Finnish lacks a dedicated future tense; the present passive ('kehitetään') expresses planned future action.",
+            "ru": "В финском языке нет отдельного будущего времени, поэтому пассив настоящего времени ('kehitetään') здесь выражает запланированное действие в будущем."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "connector",
+          "label": "Tapa-/tarkoituskonnektori",
+          "lemma": "niin että",
+          "finnishFeature": "konnektori niin, että + konditionaali",
+          "mappings": {
+            "en": "purpose/manner conjunction (so that)",
+            "ru": "союз цели/образа действия (так, чтобы)"
+          },
+          "explanations": {
+            "en": "'Niin, että' introduces a result or purpose clause; when paired with the conditional mood, it expresses an intended goal.",
+            "ru": "Союз 'niin, että' вводит придаточное образа действия и цели; в сочетании с условным наклонением он передаёт желаемый результат."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "clause",
+          "label": "Konditionaali",
+          "lemma": "tukea",
+          "finnishFeature": "konditionaalin preesens (-isi-) tavoitelauseessa",
+          "mappings": {
+            "en": "present subjunctive/indicative (support)",
+            "ru": "сослагательное наклонение (чтобы поддерживала)"
+          },
+          "explanations": {
+            "en": "The conditional marker '-isi-' ('tukisivat') indicates that the desired outcome is a goal rather than an established fact.",
+            "ru": "Показатель условного наклонения '-isi-' ('tukisivat') указывает на желаемый характер действия, что точно соответствует русскому сослагательному наклонению после «чтобы»."
+          }
+        }
+      ]
+    },
+    {
+      "id": "769c6be3491e-sent-8",
+      "paragraphIndex": 5,
+      "fiSegments": [
+        {
+          "text": "Toiseksi "
+        },
+        {
+          "text": "seuroja kannustetaan",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "lisäämään",
+          "spanId": "s2"
+        },
+        {
+          "text": " liikkumisen monipuolisuutta."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Secondly, "
+          },
+          {
+            "text": "clubs are encouraged",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "to increase",
+            "spanId": "s2"
+          },
+          {
+            "text": " the versatility of physical activity."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Во-вторых, "
+          },
+          {
+            "text": "клубы поощряют",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "увеличивать",
+            "spanId": "s2"
+          },
+          {
+            "text": " разнообразие двигательной активности."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Partitiiviobjekti + passiivi",
+          "lemma": "seura",
+          "finnishFeature": "passiivin partitiiviobjekti (kannustaa + partitiivi)",
+          "mappings": {
+            "en": "passive subject (clubs are encouraged)",
+            "ru": "прямое дополнение в неопределённо-личном предложении (клубы поощряют)"
+          },
+          "explanations": {
+            "en": "Because 'kannustaa' (to encourage) inherently takes a partitive object, 'seuroja' remains in the partitive plural even in a passive clause.",
+            "ru": "Глагол 'kannustaa' («поощрять») всегда требует партитива объекта, поэтому 'seuroja' сохраняет форму партитива множественного числа и в пассивном предложении."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "rection",
+          "label": "MA-infinitiivin illatiivi",
+          "lemma": "lisätä",
+          "finnishFeature": "kannustaa + MA-infinitiivin illatiivi (-maan)",
+          "mappings": {
+            "en": "to-infinitive (to increase)",
+            "ru": "инфинитив (увеличивать)"
+          },
+          "explanations": {
+            "en": "Verbs of encouragement and persuasion ('kannustaa') govern the illative of the MA-infinitive ('lisäämään') to express the action someone is urged to do.",
+            "ru": "Глаголы побуждения ('kannustaa') требуют иллатива MA-инфинитива ('lisäämään'), обозначая действие, к которому побуждают."
+          }
+        }
+      ]
+    },
+    {
+      "id": "769c6be3491e-sent-9",
+      "paragraphIndex": 5,
+      "fiSegments": [
+        {
+          "text": "Kannustamaan "
+        },
+        {
+          "text": "harrastamaan",
+          "spanId": "s1"
+        },
+        {
+          "text": " useampaa lajia ja "
+        },
+        {
+          "text": "innostamaan lapsia omaehtoiseen liikkumiseen",
+          "spanId": "s2"
+        },
+        {
+          "text": " ja kisailuun myös "
+        },
+        {
+          "text": "ohjattujen harrastusten ulkopuolella",
+          "spanId": "s3"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "(They are encouraged) to encourage "
+          },
+          {
+            "text": "practicing",
+            "spanId": "s1"
+          },
+          {
+            "text": " multiple sports and "
+          },
+          {
+            "text": "to inspire children toward self-directed physical activity",
+            "spanId": "s2"
+          },
+          {
+            "text": " and playful competition even "
+          },
+          {
+            "text": "outside guided hobbies",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "(Клубы поощряют) побуждать детей "
+          },
+          {
+            "text": "заниматься",
+            "spanId": "s1"
+          },
+          {
+            "text": " несколькими видами спорта и "
+          },
+          {
+            "text": "вдохновлять их на самостоятельную двигательную активность",
+            "spanId": "s2"
+          },
+          {
+            "text": " и состязания также "
+          },
+          {
+            "text": "за пределами организованных секций",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "rection",
+          "label": "MA-infinitiivin illatiivi",
+          "lemma": "harrastaa",
+          "finnishFeature": "kannustaa + MA-infinitiivin illatiivi (-maan)",
+          "mappings": {
+            "en": "gerund/infinitive complement (practicing)",
+            "ru": "инфинитив (заниматься)"
+          },
+          "explanations": {
+            "en": "This elliptical sentence continues the previous passive clause ('seuroja kannustetaan'), chaining a nested MA-infinitive ('kannustamaan harrastamaan').",
+            "ru": "Это эллиптическое предложение продолжает предыдущую пассивную конструкцию ('seuroja kannustetaan'), образуя цепочку MA-инфинитивов ('kannustamaan harrastamaan')."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "rection",
+          "label": "Verbirektio (+ illatiivi)",
+          "lemma": "innostaa",
+          "finnishFeature": "innostaa + partitiivi + illatiivi (-seen)",
+          "mappings": {
+            "en": "inspire [someone] toward [something]",
+            "ru": "вдохновлять [кого] на [что]"
+          },
+          "explanations": {
+            "en": "'Innostaa' takes the person in the partitive ('lapsia') and the target activity in the illative ('omaehtoiseen liikkumiseen').",
+            "ru": "Глагол 'innostaa' управляет партитивом лица ('lapsia') и иллативом цели ('omaehtoiseen liikkumiseen')."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "connector",
+          "label": "Postpositiorakenne",
+          "lemma": "ulkopuolella",
+          "finnishFeature": "genetiivi + postpositio ulkopuolella",
+          "mappings": {
+            "en": "preposition (outside)",
+            "ru": "предложный оборот (за пределами + родительный падеж)"
+          },
+          "explanations": {
+            "en": "The postposition 'ulkopuolella' governs the genitive plural ('ohjattujen harrastusten') to indicate location outside a domain.",
+            "ru": "Послелог 'ulkopuolella' требует генитива ('ohjattujen harrastusten'), обозначая нахождение за пределами чего-либо."
+          }
+        }
+      ]
+    },
+    {
+      "id": "769c6be3491e-sent-10",
+      "paragraphIndex": 6,
+      "fiSegments": [
+        {
+          "text": "Kolmanneksi "
+        },
+        {
+          "text": "lasten valmennusta kehitetään",
+          "spanId": "s1"
+        },
+        {
+          "text": " ja neljänneksi harrastamisen kustannuksia "
+        },
+        {
+          "text": "pyritään hillitsemään",
+          "spanId": "s2"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Thirdly, "
+          },
+          {
+            "text": "children's coaching will be developed",
+            "spanId": "s1"
+          },
+          {
+            "text": ", and fourthly, "
+          },
+          {
+            "text": "efforts will be made to curb",
+            "spanId": "s2"
+          },
+          {
+            "text": " the costs of participation."
+          }
+        ],
+        "ru": [
+          {
+            "text": "В-третьих, "
+          },
+          {
+            "text": "будет развиваться тренерская работа с детьми",
+            "spanId": "s1"
+          },
+          {
+            "text": ", а в-четвёртых, "
+          },
+          {
+            "text": "будут стремиться сдерживать",
+            "spanId": "s2"
+          },
+          {
+            "text": " расходы на занятия спортом."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Partitiiviobjekti + passiivi",
+          "lemma": "valmennus",
+          "finnishFeature": "partitiiviobjekti (-ta) passiivilauseessa",
+          "mappings": {
+            "en": "passive subject (children's coaching will be developed)",
+            "ru": "подлежащее возвратного глагола (будет развиваться тренерская работа)"
+          },
+          "explanations": {
+            "en": "'Valmennus' is an uncountable abstract noun undergoing ongoing development, so it appears in the partitive ('valmennusta') in this passive clause.",
+            "ru": "Неисчисляемое существительное 'valmennus' стоит в партитиве ('valmennusta'), так как развитие носит длительный, процессуальный характер."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "rection",
+          "label": "Verbirektio (+ MA-infinitiivi)",
+          "lemma": "pyrkiä",
+          "finnishFeature": "pyrkiä + MA-infinitiivin illatiivi (-mään)",
+          "mappings": {
+            "en": "strive/make efforts to + infinitive",
+            "ru": "стремиться + инфинитив"
+          },
+          "explanations": {
+            "en": "The verb 'pyrkiä' (to strive/aim) always governs the illative of the MA-infinitive ('hillitsemään'), and its object ('kustannuksia') takes the partitive.",
+            "ru": "Глагол 'pyrkiä' («стремиться») всегда управляет иллативом MA-инфинитива ('hillitsemään')."
+          }
+        }
+      ]
+    },
+    {
+      "id": "769c6be3491e-sent-11",
+      "paragraphIndex": 6,
+      "fiSegments": [
+        {
+          "text": "Lajiliitot etsivät "
+        },
+        {
+          "text": "keinoja vähentää",
+          "spanId": "s1"
+        },
+        {
+          "text": " esimerkiksi "
+        },
+        {
+          "text": "kilpailumatkoista, varusteista ja kilpailemisesta",
+          "spanId": "s2"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "aiheutuvia kustannuksia",
+          "spanId": "s3"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Sports federations are looking for "
+          },
+          {
+            "text": "ways to reduce",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "costs arising",
+            "spanId": "s3"
+          },
+          {
+            "text": " from, for example, "
+          },
+          {
+            "text": "competition travel, equipment, and competing",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Спортивные федерации ищут "
+          },
+          {
+            "text": "способы снизить",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "расходы, возникающие",
+            "spanId": "s3"
+          },
+          {
+            "text": ", например, из-за "
+          },
+          {
+            "text": "поездок на соревнования, экипировки и участия в соревнованиях",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "A-infinitiivi substantiivin määritteenä",
+          "lemma": "vähentää",
+          "finnishFeature": "substantiivi (keinoja) + A-infinitiivi",
+          "mappings": {
+            "en": "noun + to-infinitive (ways to reduce)",
+            "ru": "существительное + инфинитив (способы снизить)"
+          },
+          "explanations": {
+            "en": "The basic A-infinitive ('vähentää') directly modifies the noun 'keinoja' ('ways'), functioning just like 'ways to reduce' in English.",
+            "ru": "Первый инфинитив ('vähentää') выступает определением к существительному 'keinoja' («способы снизить»)."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "case",
+          "label": "Elatiivi (syy/lähde)",
+          "lemma": "kilpailumatka, varuste, kilpaileminen",
+          "finnishFeature": "elatiivi (-sta) partisiipin määritteenä (aiheutua + elatiivi)",
+          "mappings": {
+            "en": "preposition 'from' + noun phrase",
+            "ru": "предлог 'из-за' + родительный падеж"
+          },
+          "explanations": {
+            "en": "The verb 'aiheutua' (to arise from) governs the elative case ('-sta'), so all three coordinated sources appear in the elative.",
+            "ru": "Глагол 'aiheutua' («возникать из-за») управляет элативом ('-sta'), поэтому все три однородных источника расходов стоят в элативе."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "clause",
+          "label": "VA-partisiippi (aktiivi)",
+          "lemma": "aiheutua",
+          "finnishFeature": "aktiivin 1. partisiippi (-va) adjektiiviattribuuttina",
+          "mappings": {
+            "en": "post-nominal present participle (costs arising)",
+            "ru": "действительное причастие настоящего времени (расходы, возникающие)"
+          },
+          "explanations": {
+            "en": "The VA-participle ('aiheutuvia') precedes the noun 'kustannuksia' and agrees with it in partitive plural, whereas English and Russian place the participial modifier after the noun.",
+            "ru": "Причастие на -va ('aiheutuvia') стоит перед определяемым словом 'kustannuksia' и согласуется с ним в партитиве множественного числа, тогда как в русском причастный оборот обычно следует за существительным."
+          }
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "769c6be3491e-vocab-0",
+      "lemma": "lajiliitto",
+      "formInArticle": "lajiliittojen",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. lajiliiton, part. lajiliittoa, mon. gen. lajiliittojen",
+      "glosses": {
+        "en": "sports federation, national governing body for a sport",
+        "ru": "спортивная федерация (по виду спорта)"
+      },
+      "contextFi": "Suomen Olympiakomitea on tehnyt yhdessä lajiliittojen kanssa Lasten urheilun sopimuksen.",
+      "contextTranslations": {
+        "en": "The Finnish Olympic Committee, together with sports federations, has concluded the Children's Sports Agreement.",
+        "ru": "Олимпийский комитет Финляндии совместно со спортивными федерациями заключил Соглашение о детском спорте."
+      }
+    },
+    {
+      "id": "769c6be3491e-vocab-1",
+      "lemma": "solmia",
+      "formInArticle": "solmineet",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "tyyppi 1; minä solmin, hän solmi, part. perf. solminut",
+      "glosses": {
+        "en": "to conclude, sign (an agreement, peace, ties)",
+        "ru": "заключить (соглашение, договор)"
+      },
+      "contextFi": "Suomen Olympiakomitea ja 49 lajiliittoa ovat solmineet historiallisen Lasten urheilun sopimuksen, kertoo Suomen Olympiakomitea tiedotteessaan.",
+      "contextTranslations": {
+        "en": "The Finnish Olympic Committee and 49 sports federations have signed the historic Children's Sports Agreement, the Finnish Olympic Committee states in its press release.",
+        "ru": "Олимпийский комитет Финляндии и 49 спортивных федераций заключили историческое Соглашение о детском спорте, сообщает Олимпийский комитет Финляндии в своём пресс-релизе."
+      }
+    },
+    {
+      "id": "769c6be3491e-vocab-2",
+      "lemma": "tiedote",
+      "formInArticle": "tiedotteessaan",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. tiedotteen, part. tiedotetta, iness. tiedotteessa",
+      "glosses": {
+        "en": "press release, bulletin, announcement",
+        "ru": "пресс-релиз, официальное сообщение"
+      },
+      "contextFi": "Suomen Olympiakomitea ja 49 lajiliittoa ovat solmineet historiallisen Lasten urheilun sopimuksen, kertoo Suomen Olympiakomitea tiedotteessaan.",
+      "contextTranslations": {
+        "en": "The Finnish Olympic Committee and 49 sports federations have signed the historic Children's Sports Agreement, the Finnish Olympic Committee states in its press release.",
+        "ru": "Олимпийский комитет Финляндии и 49 спортивных федераций заключили историческое Соглашение о детском спорте, сообщает Олимпийский комитет Финляндии в своём пресс-релизе."
+      }
+    },
+    {
+      "id": "769c6be3491e-vocab-3",
+      "lemma": "julkistaa",
+      "formInArticle": "julkistettiin",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "tyyppi 1; minä julkistan, pass. impf. julkistettiin",
+      "glosses": {
+        "en": "to make public, unveil, announce",
+        "ru": "обнародовать, опубликовать, объявить"
+      },
+      "contextFi": "Sopimus julkistettiin lauantaina Olympiakomitean vuosikokouksen yhteydessä.",
+      "contextTranslations": {
+        "en": "The agreement was announced on Saturday in connection with the Olympic Committee's annual meeting.",
+        "ru": "Соглашение было обнародовано в субботу в рамках ежегодного собрания Олимпийского комитета."
+      }
+    },
+    {
+      "id": "769c6be3491e-vocab-4",
+      "lemma": "uudistaa",
+      "formInArticle": "uudistaa",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "tyyppi 1; minä uudistan, hän uudisti",
+      "glosses": {
+        "en": "to reform, renew, modernize",
+        "ru": "обновить, реформировать"
+      },
+      "contextFi": "Sopimuksen tavoitteena on uudistaa 12-vuotiaiden ja sitä nuorempien lasten urheilua Suomessa.",
+      "contextTranslations": {
+        "en": "The goal of the agreement is to reform sports for children aged 12 and younger in Finland.",
+        "ru": "Цель соглашения — обновить спорт для детей 12 лет и младше в Финляндии."
+      }
+    },
+    {
+      "id": "769c6be3491e-vocab-5",
+      "lemma": "keskeinen",
+      "formInArticle": "keskeinen",
+      "partOfSpeech": "adjektiivi",
+      "morphologyNote": "gen. keskeisen, part. keskeistä",
+      "glosses": {
+        "en": "central, key, core",
+        "ru": "ключевой, центральный"
+      },
+      "contextFi": "Sopimuksen keskeinen ajatus on siirtää lasten urheilun painopistettä kilpailullisuudesta, varhaisesta erikoistumisesta ja tuloskeskeisyydestä kohti liikunnan iloa, monipuolisuutta ja lapsen omaa kehitystä.",
+      "contextTranslations": {
+        "en": "The central idea of the agreement is to shift the focus of children's sports away from competitiveness, early specialization, and result-orientation toward the joy of physical activity, versatility, and the child's own development.",
+        "ru": "Ключевая идея соглашения заключается в том, чтобы сместить акцент в детском спорте с соревновательности, ранней специализации и ориентации на результат в сторону радости движения, разносторонности и собственного развития ребёнка."
+      }
+    },
+    {
+      "id": "769c6be3491e-vocab-6",
+      "lemma": "painopiste",
+      "formInArticle": "painopistettä",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. painopisteen, part. painopistettä",
+      "glosses": {
+        "en": "focus, emphasis, center of gravity",
+        "ru": "акцент, центр тяжести, приоритет"
+      },
+      "contextFi": "Sopimuksen keskeinen ajatus on siirtää lasten urheilun painopistettä kilpailullisuudesta, varhaisesta erikoistumisesta ja tuloskeskeisyydestä kohti liikunnan iloa, monipuolisuutta ja lapsen omaa kehitystä.",
+      "contextTranslations": {
+        "en": "The central idea of the agreement is to shift the focus of children's sports away from competitiveness, early specialization, and result-orientation toward the joy of physical activity, versatility, and the child's own development.",
+        "ru": "Ключевая идея соглашения заключается в том, чтобы сместить акцент в детском спорте с соревновательности, ранней специализации и ориентации на результат в сторону радости движения, разносторонности и собственного развития ребёнка."
+      }
+    },
+    {
+      "id": "769c6be3491e-vocab-7",
+      "lemma": "erikoistuminen",
+      "formInArticle": "erikoistumisesta",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. erikoistumisen, part. erikoistumista, elat. erikoistumisesta",
+      "glosses": {
+        "en": "specialization",
+        "ru": "специализация"
+      },
+      "contextFi": "Sopimuksen keskeinen ajatus on siirtää lasten urheilun painopistettä kilpailullisuudesta, varhaisesta erikoistumisesta ja tuloskeskeisyydestä kohti liikunnan iloa, monipuolisuutta ja lapsen omaa kehitystä.",
+      "contextTranslations": {
+        "en": "The central idea of the agreement is to shift the focus of children's sports away from competitiveness, early specialization, and result-orientation toward the joy of physical activity, versatility, and the child's own development.",
+        "ru": "Ключевая идея соглашения заключается в том, чтобы сместить акцент в детском спорте с соревновательности, ранней специализации и ориентации на результат в сторону радости движения, разносторонности и собственного развития ребёнка."
+      }
+    },
+    {
+      "id": "769c6be3491e-vocab-8",
+      "lemma": "monipuolisuus",
+      "formInArticle": "monipuolisuutta",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. monipuolisuuden, part. monipuolisuutta",
+      "glosses": {
+        "en": "versatility, diversity, all-roundedness",
+        "ru": "разносторонность, разнообразие"
+      },
+      "contextFi": "Toiseksi seuroja kannustetaan lisäämään liikkumisen monipuolisuutta.",
+      "contextTranslations": {
+        "en": "Secondly, clubs are encouraged to increase the versatility of physical activity.",
+        "ru": "Во-вторых, клубы поощряют увеличивать разнообразие двигательной активности."
+      }
+    },
+    {
+      "id": "769c6be3491e-vocab-9",
+      "lemma": "kannustaa",
+      "formInArticle": "kannustetaan",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "tyyppi 1; rektio: + part. + MA-inf. illatiivi (-maan)",
+      "glosses": {
+        "en": "to encourage, motivate",
+        "ru": "поощрять, побуждать, стимулировать"
+      },
+      "contextFi": "Toiseksi seuroja kannustetaan lisäämään liikkumisen monipuolisuutta.",
+      "contextTranslations": {
+        "en": "Secondly, clubs are encouraged to increase the versatility of physical activity.",
+        "ru": "Во-вторых, клубы поощряют увеличивать разнообразие двигательной активности."
+      }
+    },
+    {
+      "id": "769c6be3491e-vocab-10",
+      "lemma": "omaehtoinen",
+      "formInArticle": "omaehtoiseen",
+      "partOfSpeech": "adjektiivi",
+      "morphologyNote": "gen. omaehtoisen, part. omaehtoista, illat. omaehtoiseen",
+      "glosses": {
+        "en": "self-directed, voluntary, spontaneous",
+        "ru": "самостоятельный, добровольный, по собственной инициативе"
+      },
+      "contextFi": "Kannustamaan harrastamaan useampaa lajia ja innostamaan lapsia omaehtoiseen liikkumiseen ja kisailuun myös ohjattujen harrastusten ulkopuolella.",
+      "contextTranslations": {
+        "en": "(They are encouraged) to encourage practicing multiple sports and to inspire children toward self-directed physical activity and playful competition even outside guided hobbies.",
+        "ru": "(Клубы поощряют) побуждать детей заниматься несколькими видами спорта и вдохновлять их на самостоятельную двигательную активность и состязания также за пределами организованных секций."
+      }
+    },
+    {
+      "id": "769c6be3491e-vocab-11",
+      "lemma": "hillitä",
+      "formInArticle": "hillitsemään",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "tyyppi 5; minä hillitsen, hän hillitsi; rektio + partitiivi",
+      "glosses": {
+        "en": "to curb, restrain, keep in check",
+        "ru": "сдерживать, ограничивать"
+      },
+      "contextFi": "Kolmanneksi lasten valmennusta kehitetään ja neljänneksi harrastamisen kustannuksia pyritään hillitsemään.",
+      "contextTranslations": {
+        "en": "Thirdly, children's coaching will be developed, and fourthly, efforts will be made to curb the costs of participation.",
+        "ru": "В-третьих, будет развиваться тренерская работа с детьми, а в-четвёртых, будут стремиться сдерживать расходы на занятия спортом."
+      }
+    }
+  ],
+  "analyzedAt": "2026-11-28T09:21:58.942Z"
+}
