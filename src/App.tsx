@@ -26,11 +26,13 @@ function filterActiveSummaries(
   items: ArticleSummary[],
   retentionDays: number
 ): ArticleSummary[] {
-  const cutoffMs = Date.now() - retentionDays * MS_PER_DAY;
+  const cutoffMs =
+    retentionDays > 0 ? Date.now() - retentionDays * MS_PER_DAY : null;
   return items
     .filter((item) => {
       if (item.languageSignature !== LANGUAGE_SIGNATURE) return false;
       if (!SAFE_ARTICLE_FILE_REGEX.test(item.file)) return false;
+      if (cutoffMs === null) return true;
       const parsed = Date.parse(item.publishedAt || item.analyzedAt || "");
       if (Number.isNaN(parsed)) return true;
       return parsed >= cutoffMs;
@@ -88,7 +90,8 @@ export default function App() {
       }
 
       const rawIndex = (await response.json()) as EditionIndex;
-      const retentionDays = rawIndex.retentionDays || 30;
+      const retentionDays =
+        typeof rawIndex.retentionDays === "number" ? rawIndex.retentionDays : 0;
       const activeItems = filterActiveSummaries(rawIndex.items ?? [], retentionDays);
 
       const cleaned: EditionIndex = {
@@ -240,7 +243,7 @@ export default function App() {
                 Loading Finnish articles, translations, and linguistic notes...
               </h1>
               <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
-                Reading prepared trilingual news archive from the past 30 days.
+                Reading prepared trilingual Finnish news archive.
               </p>
             </div>
 

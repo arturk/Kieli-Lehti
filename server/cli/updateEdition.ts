@@ -10,7 +10,7 @@ async function main() {
   });
 
   console.log(
-    `Done. Existing retained: ${summary.existingCount}, newly parsed: ${summary.newlyAddedCount}, pruned (>30d): ${summary.prunedCount}, total available: ${summary.totalCount}.`
+    `Done. Existing retained: ${summary.existingCount}, newly parsed: ${summary.newlyAddedCount}, pruned: ${summary.prunedCount}, total available: ${summary.totalCount}.`
   );
 }
 

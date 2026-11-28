@@ -57,7 +57,9 @@ export class EditionUpdater {
 
     const knownGuids = new Set(retainedByGuid.keys());
     log(
-      `Loaded ${retainedByGuid.size} active article file(s) from folder (removed ${prunedCount} older than ${serverConfig.retentionDays} days).`
+      serverConfig.retentionDays > 0
+        ? `Loaded ${retainedByGuid.size} active article file(s) from folder (removed ${prunedCount} older than ${serverConfig.retentionDays} days).`
+        : `Loaded ${retainedByGuid.size} article file(s) from folder (accumulating archive; pruning disabled).`
     );
 
     const unseenRaw: RawNewsArticle[] = await NewsSourceFactory.fetchNewFromAllSources(

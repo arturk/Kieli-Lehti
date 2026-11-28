@@ -18,6 +18,7 @@ export function isArticleExpired(
   retentionDays = serverConfig.retentionDays,
   nowMs = Date.now()
 ): boolean {
+  if (retentionDays <= 0) return false;
   const cutoffMs = nowMs - retentionDays * MS_PER_DAY;
   const dateStr = publishedAt || analyzedAt || "";
   const parsed = Date.parse(dateStr);
@@ -150,12 +151,19 @@ export class EditionRepository {
       if (!parsed || !Array.isArray(parsed.items)) {
         return null;
       }
+      const effectiveRetention =
+        serverConfig.retentionDays <= 0
+          ? 0
+          : typeof parsed.retentionDays === "number"
+            ? parsed.retentionDays
+            : serverConfig.retentionDays;
+
       const activeItems = parsed.items
         .filter(
           (item) =>
             item.languageSignature === LANGUAGE_SIGNATURE &&
             SAFE_ARTICLE_FILE_REGEX.test(item.file) &&
-            !isArticleExpired(item.publishedAt, item.analyzedAt)
+            !isArticleExpired(item.publishedAt, item.analyzedAt, effectiveRetention)
         )
         .sort((a, b) => {
           const tA = Date.parse(a.publishedAt || a.analyzedAt || "") || 0;
@@ -165,7 +173,7 @@ export class EditionRepository {
 
       return {
         updatedAt: parsed.updatedAt || new Date().toISOString(),
-        retentionDays: parsed.retentionDays || serverConfig.retentionDays,
+        retentionDays: effectiveRetention,
         languageSignature: parsed.languageSignature || LANGUAGE_SIGNATURE,
         items: activeItems,
       };

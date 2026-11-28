@@ -65,7 +65,8 @@ export function EditionView({
             </h1>
           </div>
           <div className="text-xs text-[var(--ink-muted)] font-mono-code">
-            {index.items.length} articles · past {index.retentionDays} days · updated{" "}
+            {index.items.length} articles ·{" "}
+            {index.retentionDays > 0 ? `past ${index.retentionDays} days · ` : ""}updated{" "}
             {formatDateFi(index.updatedAt)}
           </div>
         </div>

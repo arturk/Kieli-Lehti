@@ -6,7 +6,7 @@ export const serverConfig = {
   port: Number(process.env.PORT) || 3000,
   isProduction: process.env.NODE_ENV === "production",
   articlesPerSource: 10,
-  retentionDays: 30,
+  retentionDays: 0,
   dataDir: DATA_DIR,
   articlesDir: path.join(DATA_DIR, "articles"),
   indexFile: path.join(DATA_DIR, "index.json"),
