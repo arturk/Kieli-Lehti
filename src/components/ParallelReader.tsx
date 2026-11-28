@@ -12,6 +12,7 @@ import {
   type GrammarCategory,
   type TargetLanguage,
 } from "../types/linguistics";
+import { SupportSection } from "./SupportSection";
 
 type TranslationMode = "all" | "en" | "ru" | "none";
 
@@ -352,6 +353,8 @@ export function ParallelReader({
             })}
           </section>
         ))}
+
+        <SupportSection variant="article-end" />
       </div>
     </div>
   );

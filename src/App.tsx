@@ -3,6 +3,7 @@ import { EditionView } from "./components/EditionView";
 import { LexiconView } from "./components/LexiconView";
 import { LinguisticMarginRail } from "./components/LinguisticMarginRail";
 import { ParallelReader } from "./components/ParallelReader";
+import { SiteFooter } from "./components/SupportSection";
 import { TopBar, type AppView } from "./components/TopBar";
 import {
   LANGUAGE_SIGNATURE,
@@ -220,7 +221,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
+    <div className="flex min-h-screen flex-col bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
       <TopBar
         activeView={activeView}
         onSelectView={setActiveView}
@@ -228,7 +229,7 @@ export default function App() {
         hasArticles={Boolean(index && index.items.length > 0)}
       />
 
-      <main>
+      <main className="flex-1">
         {isLoadingIndex && !index && (
           <div className="mx-auto max-w-[1040px] px-6 py-16">
             <div className="max-w-2xl space-y-4">
@@ -378,6 +379,8 @@ export default function App() {
           </>
         )}
       </main>
+
+      <SiteFooter showFullSupport={activeView !== "reader"} />
     </div>
   );
 }
