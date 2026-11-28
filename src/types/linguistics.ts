@@ -139,3 +139,16 @@ export const GRAMMAR_CATEGORIES: ReadonlyArray<{
     swatchClass: "grammar-span-connector",
   },
 ];
+
+export function toSafeExternalUrl(rawUrl: string): string | null {
+  try {
+    const parsed = new URL(rawUrl);
+    if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+      return parsed.toString();
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+

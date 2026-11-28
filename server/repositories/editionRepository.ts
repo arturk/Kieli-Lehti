@@ -26,11 +26,11 @@ export function isArticleExpired(
 }
 
 export function sanitizeArticleId(rawId: string): string {
-  const cleaned = rawId.toLowerCase().replace(/[^a-z0-9_-]/g, "");
-  if (!SAFE_ARTICLE_ID_REGEX.test(cleaned)) {
-    throw new Error(`Invalid article identifier: ${rawId}`);
+  const normalized = rawId.toLowerCase();
+  if (!SAFE_ARTICLE_ID_REGEX.test(normalized)) {
+    throw new Error("Invalid article identifier.");
   }
-  return cleaned;
+  return normalized;
 }
 
 export function toArticleFileName(articleId: string): string {

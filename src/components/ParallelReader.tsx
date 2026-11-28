@@ -4,6 +4,7 @@ import {
   GRAMMAR_CATEGORIES,
   LANGUAGE_LABELS,
   TARGET_LANGUAGES,
+  toSafeExternalUrl,
   type AlignedSentence,
   type AnalyzedArticle,
   type ArticleSummary,
@@ -187,16 +188,24 @@ export function ParallelReader({
           <span>{article.section}</span>
           <span aria-hidden="true">·</span>
           <span className="font-mono-code">{article.readingMinutes} min read</span>
-          <span aria-hidden="true">·</span>
-          <a
-            href={article.url}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1 hover:text-[var(--ink-primary)] underline decoration-[var(--hairline)] underline-offset-4"
-          >
-            <span>Original</span>
-            <ExternalLink className="h-3 w-3" aria-hidden="true" />
-          </a>
+          {(() => {
+            const safeUrl = toSafeExternalUrl(article.url);
+            if (!safeUrl) return null;
+            return (
+              <>
+                <span aria-hidden="true">·</span>
+                <a
+                  href={safeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 hover:text-[var(--ink-primary)] underline decoration-[var(--hairline)] underline-offset-4"
+                >
+                  <span>Original</span>
+                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                </a>
+              </>
+            );
+          })()}
         </div>
 
         <h1 className="mt-3 font-serif-editorial text-3xl sm:text-[2.25rem] font-semibold leading-[1.2] tracking-tight text-[var(--ink-primary)] [text-wrap:balance]">

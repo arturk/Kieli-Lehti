@@ -56,7 +56,11 @@ async function startServer() {
           res.status(403).json({ error: "Forbidden." });
           return;
         }
-        res.sendFile(distSafePath);
+        res.sendFile(distSafePath, (err) => {
+          if (err && !res.headersSent) {
+            res.status(404).json({ error: "Article file not found." });
+          }
+        });
         return;
       }
       // In dev, verify the path is strictly inside public/data/articles before handing to Vite

@@ -15,6 +15,7 @@ async function main() {
 }
 
 main().catch((err) => {
-  console.error("Failed to update parsed news edition:", err);
+  const message = err instanceof Error ? err.message : String(err);
+  console.error("Failed to update parsed news edition:", message);
   process.exit(1);
 });

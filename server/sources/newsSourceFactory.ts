@@ -38,9 +38,13 @@ export class NewsSourceFactory {
       if (outcome.status === "fulfilled") {
         collected.push(...outcome.value);
       } else {
+        const reasonMsg =
+          outcome.reason instanceof Error
+            ? outcome.reason.message
+            : String(outcome.reason);
         console.warn(
           `Source ${providers[i].displayName} skipped due to fetch error:`,
-          outcome.reason
+          reasonMsg
         );
       }
     }

@@ -1,6 +1,10 @@
 import { ArrowUpRight, BookOpen, Search } from "lucide-react";
 import { useMemo, useState } from "react";
-import type { EditionIndex, NewsSource } from "../types/linguistics";
+import {
+  toSafeExternalUrl,
+  type EditionIndex,
+  type NewsSource,
+} from "../types/linguistics";
 
 interface EditionViewProps {
   index: EditionIndex;
@@ -204,15 +208,21 @@ export function EditionView({
                       <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>{isCurrent ? "Continue Reading" : "Open in Reader"}</span>
                     </button>
-                    <a
-                      href={item.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`Open original article on ${item.source}`}
-                      className="inline-flex items-center text-xs text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
-                    >
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
+                    {(() => {
+                      const safeUrl = toSafeExternalUrl(item.url);
+                      if (!safeUrl) return null;
+                      return (
+                        <a
+                          href={safeUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Open original article on ${item.source}`}
+                          className="inline-flex items-center text-xs text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+                        >
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </a>
+                      );
+                    })()}
                   </div>
                 </div>
               </article>
