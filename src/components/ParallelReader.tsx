@@ -1,7 +1,6 @@
 import { ChevronLeft, ChevronRight, ExternalLink, List } from "lucide-react";
 import { useState } from "react";
 import { useI18n } from "../i18n/I18nContext";
-import { getArticleCefrLevel } from "../utils/difficulty";
 import { buildUrlForRoute } from "../utils/urlSync";
 import {
   getVisibleLanguages,
@@ -55,7 +54,6 @@ export function ParallelReader({
   const { messages, t } = useI18n();
   const [revealedSentenceIds, setRevealedSentenceIds] = useState<Record<string, boolean>>({});
   const headerLangs = getVisibleLanguages(translationMode);
-  const cefrLevel = getArticleCefrLevel(article);
 
   const currentIndex = items.findIndex((a) => a.id === article.id);
   const prevItem = currentIndex > 0 ? items[currentIndex - 1] : null;
@@ -151,13 +149,6 @@ export function ParallelReader({
           <span aria-hidden="true">·</span>
           <span className="font-mono-code">
             {t(messages.reader.minRead, { minutes: article.readingMinutes })}
-          </span>
-          <span aria-hidden="true">·</span>
-          <span
-            className="font-mono-code font-medium text-[var(--ink-secondary)]"
-            title={messages.edition.cefrTitles[cefrLevel]}
-          >
-            {cefrLevel}
           </span>
           {(() => {
             const safeUrl = toSafeExternalUrl(article.url);

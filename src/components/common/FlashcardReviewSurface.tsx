@@ -65,8 +65,6 @@ export function FlashcardReviewSurface({
           </span>
           <span aria-hidden="true">·</span>
           <span>{currentCard.kindLabel}</span>
-          <span aria-hidden="true">·</span>
-          <span>{currentCard.cefrLevel}</span>
           {currentCard.mastered && (
             <>
               <span aria-hidden="true">·</span>

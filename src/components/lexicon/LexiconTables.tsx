@@ -264,8 +264,7 @@ export function SavedDeckTable({
               <div className="mt-1 text-xs text-[var(--ink-muted)] font-mono-code">
                 {row.kind === "grammar"
                   ? messages.lexicon.kindGrammar
-                  : messages.lexicon.kindVocabulary}{" "}
-                · {row.cefrLevel}
+                  : messages.lexicon.kindVocabulary}
               </div>
             </td>
             <td className="px-4 py-4 min-w-[175px] text-xs leading-relaxed text-[var(--ink-secondary)]">

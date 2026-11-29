@@ -4,6 +4,7 @@ export const ruMessages: TranslationMessages = {
   meta: {
     pageTitle: "Kieli & Lehti — Трёхъязычный разбор финских новостей",
     uiLanguageLabel: "Язык интерфейса",
+    uiLanguageShortLabel: "Язык сайта:",
     switchLanguageAria: "Выбрать язык интерфейса сайта",
   },
   translationModes: {
@@ -12,6 +13,7 @@ export const ruMessages: TranslationMessages = {
     ru: "FI + RU",
     none: "Только FI",
   },
+  translationModeLabel: "Переводы:",
   translationModeGroupAria: "Режим отображения переводов",
   grammarCategories: {
     case: {
@@ -64,13 +66,6 @@ export const ruMessages: TranslationMessages = {
     updatedLabel: "обновлено {{date}}",
     filterBySourceAria: "Фильтр статей по источнику",
     allSources: "Все источники ({{count}})",
-    filterByDifficultyAria: "Фильтр статей по уровню сложности CEFR",
-    allLevels: "Все уровни",
-    cefrTitles: {
-      B1: "B1 · Средний",
-      B2: "B2 · Выше среднего",
-      C1: "C1 · Продвинутый",
-    },
     searchPlaceholder: "Поиск по заголовкам и рубрикам...",
     noMatchingArticles: "Нет статей, подходящих под выбранный фильтр.",
     minRead: "{{minutes}} мин чтения",
@@ -130,7 +125,7 @@ export const ruMessages: TranslationMessages = {
     pairsPlural: { one: "разбор", few: "разбора", many: "разборов" },
   },
   lexicon: {
-    kicker: "Контекстный глоссарий · Лексика B1–B2",
+    kicker: "Контекстный глоссарий · Параллельная лексика",
     savedDeckKicker: "Локальная колода браузера · Хранится только на вашем устройстве",
     savedDeckTitle: "Мои сохранённые карточки",
     backToReader: "Вернуться в читалку",
@@ -201,6 +196,29 @@ export const ruMessages: TranslationMessages = {
     next: "Вперёд",
     pageAria: "Страница {{page}}",
     rangeSummary: "{{start}}–{{end}} из {{total}}",
+  },
+  guide: {
+    helpButton: "Справка",
+    helpButtonAria: "Как пользоваться Kieli & Lehti",
+    dialogAria: "Как пользоваться Kieli & Lehti",
+    kicker: "Краткая памятка",
+    title: "Как пользоваться Kieli & Lehti",
+    closeAria: "Закрыть справку",
+    dismissButton: "Понятно, скрыть",
+    steps: [
+      {
+        title: "Выберите языки перевода",
+        body: "Настройте строку Переводы: FI + EN, FI + RU, все три языка или только финский. Переключатель Язык сайта вверху меняет только меню и кнопки.",
+      },
+      {
+        title: "Наводите и нажимайте на финские фразы",
+        body: "Наведите курсор на подчёркнутое выражение в статье, чтобы подсветить перевод, или нажмите на фразу, чтобы закрепить грамматическую заметку на полях.",
+      },
+      {
+        title: "Сохраняйте карточки для повторения",
+        body: "Добавляйте нужные слова и грамматические заметки в браузерную колоду и открывайте её в любой момент кнопкой в верхней панели.",
+      },
+    ],
   },
   support: {
     sectionAria: "Поддержать Kieli & Lehti",

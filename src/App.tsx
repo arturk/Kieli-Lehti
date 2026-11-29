@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { EditionView } from "./components/EditionView";
+import { GuideModal } from "./components/GuideSection";
 import { LexiconView } from "./components/LexiconView";
 import { LinguisticMarginRail } from "./components/LinguisticMarginRail";
 import { ParallelReader } from "./components/ParallelReader";
@@ -13,15 +14,37 @@ import { useSavedDeck } from "./hooks/useSavedDeck";
 import { useI18n } from "./i18n/I18nContext";
 import type { GrammarCategory, TranslationMode } from "./types/linguistics";
 import { makeGrammarDeckId } from "./utils/savedDeckStorage";
+import {
+  readInitialTranslationMode,
+  readOnboardingDismissed,
+  saveOnboardingDismissed,
+  saveTranslationMode,
+} from "./utils/userPreferences";
 
 export default function App() {
   const { messages, t } = useI18n();
   const [activeCategoryFilter, setActiveCategoryFilter] = useState<
     GrammarCategory | "all"
   >("all");
-  const [translationMode, setTranslationMode] = useState<TranslationMode>("all");
+  const [translationMode, setTranslationMode] = useState<TranslationMode>(() =>
+    readInitialTranslationMode()
+  );
   const [editionPage, setEditionPage] = useState(1);
   const [isSavedModalOpen, setIsSavedModalOpen] = useState(false);
+  const [isHelpModalOpen, setIsHelpModalOpen] = useState(false);
+  const [showOnboarding, setShowOnboarding] = useState(
+    () => !readOnboardingDismissed()
+  );
+
+  const handleChangeTranslationMode = (mode: TranslationMode) => {
+    setTranslationMode(mode);
+    saveTranslationMode(mode);
+  };
+
+  const handleDismissOnboarding = () => {
+    setShowOnboarding(false);
+    saveOnboardingDismissed(true);
+  };
 
   const resetGrammarSelectionRef = useRef<() => void>(() => {});
   const route = useAppRoute(() => resetGrammarSelectionRef.current());
@@ -48,6 +71,7 @@ export default function App() {
         onGoHome={() => route.navigateTo("edition", route.selectedArticleId)}
         savedCount={savedDeck.items.length}
         onOpenSavedModal={() => setIsSavedModalOpen(true)}
+        onOpenHelpModal={() => setIsHelpModalOpen(true)}
       />
 
       <main className="flex-1">
@@ -137,9 +161,11 @@ export default function App() {
                 currentPage={editionPage}
                 onChangePage={setEditionPage}
                 translationMode={translationMode}
-                onChangeTranslationMode={setTranslationMode}
+                onChangeTranslationMode={handleChangeTranslationMode}
                 onOpenArticle={(id) => route.navigateTo("reader", id)}
                 onOpenLexicon={(id) => route.navigateTo("lexicon", id)}
+                showOnboarding={showOnboarding}
+                onDismissOnboarding={handleDismissOnboarding}
               />
             )}
 
@@ -158,7 +184,7 @@ export default function App() {
                         activeFilter={activeCategoryFilter}
                         onChangeFilter={setActiveCategoryFilter}
                         translationMode={translationMode}
-                        onChangeTranslationMode={setTranslationMode}
+                        onChangeTranslationMode={handleChangeTranslationMode}
                         activeSpanKey={grammar.hoveredSpanKey}
                         lockedSpanKey={grammar.lockedSpanKey}
                         onHoverSpan={grammar.handleHoverSpan}
@@ -224,7 +250,7 @@ export default function App() {
                   items={archive.index.items}
                   activeArticle={archive.activeArticle}
                   translationMode={translationMode}
-                  onChangeTranslationMode={setTranslationMode}
+                  onChangeTranslationMode={handleChangeTranslationMode}
                   onSelectArticle={route.selectArticle}
                   onBackToList={() =>
                     route.navigateTo("edition", archive.activeArticle!.id)
@@ -267,6 +293,10 @@ export default function App() {
           route.navigateTo("reader", articleId);
         }}
         availableArticleIds={availableArticleIds}
+      />
+      <GuideModal
+        isOpen={isHelpModalOpen}
+        onClose={() => setIsHelpModalOpen(false)}
       />
     </div>
   );

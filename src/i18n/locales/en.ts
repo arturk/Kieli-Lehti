@@ -4,6 +4,7 @@ export const enMessages: TranslationMessages = {
   meta: {
     pageTitle: "Kieli & Lehti — Trilingual Finnish News & Grammar Reader",
     uiLanguageLabel: "Interface language",
+    uiLanguageShortLabel: "Interface:",
     switchLanguageAria: "Select website interface language",
   },
   translationModes: {
@@ -12,6 +13,7 @@ export const enMessages: TranslationMessages = {
     ru: "FI + RU",
     none: "FI Only",
   },
+  translationModeLabel: "Translations:",
   translationModeGroupAria: "Translation display mode",
   grammarCategories: {
     case: {
@@ -64,13 +66,6 @@ export const enMessages: TranslationMessages = {
     updatedLabel: "updated {{date}}",
     filterBySourceAria: "Filter articles by source",
     allSources: "All Sources ({{count}})",
-    filterByDifficultyAria: "Filter articles by CEFR difficulty",
-    allLevels: "All Levels",
-    cefrTitles: {
-      B1: "B1 · Intermediate",
-      B2: "B2 · Upper-Intermediate",
-      C1: "C1 · Advanced",
-    },
     searchPlaceholder: "Filter headlines or section...",
     noMatchingArticles: "No prepared articles match your filter.",
     minRead: "{{minutes}} min read",
@@ -130,7 +125,7 @@ export const enMessages: TranslationMessages = {
     pairsPlural: { one: "pair", many: "pairs" },
   },
   lexicon: {
-    kicker: "Contextual Glossary · B1–B2 Vocabulary",
+    kicker: "Contextual Glossary · Parallel Vocabulary",
     savedDeckKicker: "Browser-Local Study Deck · Stored on This Device Only",
     savedDeckTitle: "My Saved Flashcards",
     backToReader: "Back to Reader",
@@ -201,6 +196,29 @@ export const enMessages: TranslationMessages = {
     next: "Next",
     pageAria: "Page {{page}}",
     rangeSummary: "{{start}}–{{end}} of {{total}}",
+  },
+  guide: {
+    helpButton: "Help",
+    helpButtonAria: "How to use Kieli & Lehti",
+    dialogAria: "How to use Kieli & Lehti",
+    kicker: "Quick Start Guide",
+    title: "How to use Kieli & Lehti",
+    closeAria: "Close quick guide",
+    dismissButton: "Got it, hide guide",
+    steps: [
+      {
+        title: "Choose your translation lines",
+        body: "Use Translations to display FI + EN, FI + RU, all three languages, or Finnish only. Use Interface in the top bar to switch site menus.",
+      },
+      {
+        title: "Hover or click Finnish phrases",
+        body: "Inside any story, hover underlined Finnish words to illuminate matching translations, or click a phrase to lock the grammar explanation in the margin.",
+      },
+      {
+        title: "Save words and review anytime",
+        body: "Bookmark useful vocabulary or grammar notes into your browser storage and open Saved in the top bar whenever you want to practice.",
+      },
+    ],
   },
   support: {
     sectionAria: "Support Kieli & Lehti",

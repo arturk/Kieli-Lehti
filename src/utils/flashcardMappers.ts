@@ -1,5 +1,5 @@
 import type { ReviewCardViewModel, SavedDeckItem } from "../types/flashcards";
-import type { AnalyzedArticle, CefrLevel, VocabEntry } from "../types/linguistics";
+import type { AnalyzedArticle, VocabEntry } from "../types/linguistics";
 import { makeVocabDeckId } from "./savedDeckStorage";
 
 interface MapperLabels {
@@ -19,7 +19,6 @@ export function savedItemToReviewCard(
     source: item.source,
     kindLabel:
       item.kind === "grammar" ? labels.kindGrammar : labels.kindVocabulary,
-    cefrLevel: item.cefrLevel,
     promptFi: item.promptFi,
     subtitleFi: item.subtitleFi,
     metaNote: item.metaNote,
@@ -34,7 +33,6 @@ export function savedItemToReviewCard(
 export function vocabEntryToReviewCard(
   entry: VocabEntry,
   article: Pick<AnalyzedArticle, "id" | "titleFi" | "source">,
-  cefrLevel: CefrLevel,
   labels: Pick<MapperLabels, "kindVocabulary" | "inTextLabel">
 ): ReviewCardViewModel {
   return {
@@ -43,7 +41,6 @@ export function vocabEntryToReviewCard(
     articleTitleFi: article.titleFi,
     source: article.source,
     kindLabel: labels.kindVocabulary,
-    cefrLevel,
     promptFi: entry.lemma,
     subtitleFi:
       entry.formInArticle !== entry.lemma

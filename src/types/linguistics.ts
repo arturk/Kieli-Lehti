@@ -39,10 +39,6 @@ export type GrammarCategory =
   | "subject"
   | "connector";
 
-export type CefrLevel = "B1" | "B2" | "C1";
-
-export const CEFR_LEVELS: ReadonlyArray<CefrLevel> = ["B1", "B2", "C1"];
-
 export interface TextSegment {
   text: string;
   spanId?: string;
@@ -84,7 +80,6 @@ export interface AnalyzedArticle {
   languageSignature: string;
   source: NewsSource;
   section: string;
-  cefrLevel?: CefrLevel;
   titleFi: string;
   titleTranslations: Record<TargetLanguage, string>;
   url: string;
@@ -104,7 +99,6 @@ export interface ArticleSummary {
   languageSignature: string;
   source: NewsSource;
   section: string;
-  cefrLevel?: CefrLevel;
   titleFi: string;
   titleTranslations: Record<TargetLanguage, string>;
   url: string;

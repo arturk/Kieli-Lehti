@@ -4,6 +4,7 @@ export const fiMessages: TranslationMessages = {
   meta: {
     pageTitle: "Kieli & Lehti — Kolmikielinen uutis- ja kielioppilukija",
     uiLanguageLabel: "Käyttöliittymän kieli",
+    uiLanguageShortLabel: "Käyttöliittymä:",
     switchLanguageAria: "Valitse käyttöliittymän kieli",
   },
   translationModes: {
@@ -12,6 +13,7 @@ export const fiMessages: TranslationMessages = {
     ru: "FI + RU",
     none: "Vain FI",
   },
+  translationModeLabel: "Käännökset:",
   translationModeGroupAria: "Käännösten näyttötapa",
   grammarCategories: {
     case: {
@@ -64,13 +66,6 @@ export const fiMessages: TranslationMessages = {
     updatedLabel: "päivitetty {{date}}",
     filterBySourceAria: "Suodata artikkelit lähteen mukaan",
     allSources: "Kaikki lähteet ({{count}})",
-    filterByDifficultyAria: "Suodata artikkelit CEFR-taitotason mukaan",
-    allLevels: "Kaikki tasot",
-    cefrTitles: {
-      B1: "B1 · Keskitaso",
-      B2: "B2 · Ylempi keskitaso",
-      C1: "C1 · Edistynyt",
-    },
     searchPlaceholder: "Hae otsikoista tai osastoista...",
     noMatchingArticles: "Suodatusehtoja vastaavia artikkeleita ei löytynyt.",
     minRead: "{{minutes}} min lukuaika",
@@ -201,6 +196,29 @@ export const fiMessages: TranslationMessages = {
     next: "Seuraava",
     pageAria: "Sivu {{page}}",
     rangeSummary: "{{start}}–{{end}} / {{total}}",
+  },
+  guide: {
+    helpButton: "Ohje",
+    helpButtonAria: "Näin käytät Kieli & Lehti -palvelua",
+    dialogAria: "Näin käytät Kieli & Lehti -palvelua",
+    kicker: "Pikaopas",
+    title: "Näin käytät Kieli & Lehti -lukijaa",
+    closeAria: "Sulje pikaopas",
+    dismissButton: "Selvä, piilota ohje",
+    steps: [
+      {
+        title: "Valitse näytettävät käännökset",
+        body: "Valitse Käännökset-riviltä FI + EN, FI + RU, kaikki kolme kieltä tai pelkkä suomi. Yläpalkin Käyttöliittymä-valinta vaihtaa sivuston valikot.",
+      },
+      {
+        title: "Osoita tai napsauta suomen ilmauksia",
+        body: "Vie artikkelissa osoitin alleviivatun ilmauksen päälle nähdäksesi käännösvastineet, tai napsauta ilmausta lukitaksesi kielioppiselityksen marginaaliin.",
+      },
+      {
+        title: "Tallenna kortteja ja kertaa milloin vain",
+        body: "Lisää hyödyllisiä sanoja tai kielioppihuomioita selaimesi pakkaan ja avaa yläpalkin Tallennetut-ikkuna kertaamista varten.",
+      },
+    ],
   },
   support: {
     sectionAria: "Tue Kieli & Lehti -palvelua",

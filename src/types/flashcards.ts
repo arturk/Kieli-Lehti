@@ -1,4 +1,4 @@
-import type { CefrLevel, NewsSource, TargetLanguage } from "./linguistics";
+import type { NewsSource, TargetLanguage } from "./linguistics";
 
 export type SavedDeckKind = "vocabulary" | "grammar";
 
@@ -8,7 +8,6 @@ export interface SavedDeckItem {
   articleId: string;
   articleTitleFi: string;
   source: NewsSource;
-  cefrLevel: CefrLevel;
   promptFi: string;
   subtitleFi: string;
   metaNote: string;
@@ -25,7 +24,6 @@ export interface ReviewCardViewModel {
   articleTitleFi: string;
   source: NewsSource;
   kindLabel: string;
-  cefrLevel: string;
   promptFi: string;
   subtitleFi: string;
   metaNote: string;

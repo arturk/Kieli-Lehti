@@ -5,7 +5,6 @@ import type {
   TargetLanguage,
   VocabEntry,
 } from "../types/linguistics";
-import { getArticleCefrLevel } from "./difficulty";
 
 export const SAVED_DECK_STORAGE_KEY = "kieli-lehti-saved-deck-v1";
 
@@ -55,7 +54,6 @@ export function createVocabSavedItem(
     articleId: article.id,
     articleTitleFi: article.titleFi,
     source: article.source,
-    cefrLevel: getArticleCefrLevel(article),
     promptFi: entry.lemma,
     subtitleFi:
       entry.formInArticle !== entry.lemma
@@ -83,7 +81,6 @@ export function createGrammarSavedItem(
     articleId: article.id,
     articleTitleFi: article.titleFi,
     source: article.source,
-    cefrLevel: getArticleCefrLevel(article),
     promptFi: annotation.finnishFeature,
     subtitleFi: annotation.label,
     metaNote: annotation.lemma,

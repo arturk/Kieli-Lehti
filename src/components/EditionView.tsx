@@ -2,18 +2,16 @@ import { ArrowUpRight, BookOpen, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useI18n } from "../i18n/I18nContext";
 import {
-  CEFR_LEVELS,
   getVisibleLanguages,
   toSafeExternalUrl,
-  type CefrLevel,
   type EditionIndex,
   type NewsSource,
   type TranslationMode,
 } from "../types/linguistics";
-import { getArticleCefrLevel } from "../utils/difficulty";
 import { paginateItems } from "../utils/pagination";
 import { PaginationBar } from "./common/PaginationBar";
 import { TranslationModeToggle } from "./common/TranslationModeToggle";
+import { OnboardingBanner } from "./GuideSection";
 
 const STORIES_PER_PAGE = 10;
 
@@ -26,6 +24,8 @@ interface EditionViewProps {
   onChangeTranslationMode: (mode: TranslationMode) => void;
   onOpenArticle: (articleId: string) => void;
   onOpenLexicon: (articleId: string) => void;
+  showOnboarding: boolean;
+  onDismissOnboarding: () => void;
 }
 
 export function EditionView({
@@ -37,20 +37,16 @@ export function EditionView({
   onChangeTranslationMode,
   onOpenArticle,
   onOpenLexicon,
+  showOnboarding,
+  onDismissOnboarding,
 }: EditionViewProps) {
   const { messages, t, plural, formatDate } = useI18n();
   const [sourceFilter, setSourceFilter] = useState<"all" | NewsSource>("all");
-  const [difficultyFilter, setDifficultyFilter] = useState<"all" | CefrLevel>("all");
   const [query, setQuery] = useState("");
   const visibleLangs = getVisibleLanguages(translationMode);
 
   const handleSourceFilterChange = (next: "all" | NewsSource) => {
     setSourceFilter(next);
-    onChangePage(1);
-  };
-
-  const handleDifficultyFilterChange = (next: "all" | CefrLevel) => {
-    setDifficultyFilter(next);
     onChangePage(1);
   };
 
@@ -72,21 +68,10 @@ export function EditionView({
     }
   };
 
-  const cefrById = useMemo(() => {
-    const map = new Map<string, CefrLevel>();
-    for (const item of index.items) {
-      map.set(item.id, getArticleCefrLevel(item));
-    }
-    return map;
-  }, [index.items]);
-
   const filteredItems = useMemo(() => {
     const q = query.trim().toLowerCase();
     return index.items.filter((item) => {
       if (sourceFilter !== "all" && item.source !== sourceFilter) {
-        return false;
-      }
-      if (difficultyFilter !== "all" && cefrById.get(item.id) !== difficultyFilter) {
         return false;
       }
       if (!q) return true;
@@ -97,7 +82,7 @@ export function EditionView({
         item.section.toLowerCase().includes(q)
       );
     });
-  }, [index.items, sourceFilter, difficultyFilter, cefrById, query]);
+  }, [index.items, sourceFilter, query]);
 
   const pagination = useMemo(
     () => paginateItems(filteredItems, currentPage, STORIES_PER_PAGE),
@@ -205,47 +190,16 @@ export function EditionView({
             </label>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-[auto_auto] md:items-center md:justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <TranslationModeToggle
               value={translationMode}
               onChange={onChangeTranslationMode}
             />
-
-            <div
-              role="group"
-              aria-label={messages.edition.filterByDifficultyAria}
-              className="inline-flex flex-wrap items-center gap-1 rounded-lg bg-[var(--bg-surface)] p-1 w-fit max-w-full"
-            >
-              <button
-                type="button"
-                onClick={() => handleDifficultyFilterChange("all")}
-                className={`rounded-md px-2.5 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
-                  difficultyFilter === "all"
-                    ? "bg-[var(--bg-card)] text-[var(--ink-primary)] shadow-xs"
-                    : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-                }`}
-              >
-                {messages.edition.allLevels}
-              </button>
-              {CEFR_LEVELS.map((level) => (
-                <button
-                  key={level}
-                  type="button"
-                  title={messages.edition.cefrTitles[level]}
-                  onClick={() => handleDifficultyFilterChange(level)}
-                  className={`rounded-md px-2.5 py-1.5 font-mono-code text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
-                    difficultyFilter === level
-                      ? "bg-[var(--bg-card)] text-[var(--ink-primary)] shadow-xs"
-                      : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-                  }`}
-                >
-                  {level}
-                </button>
-              ))}
-            </div>
           </div>
         </div>
       </div>
+
+      {showOnboarding && <OnboardingBanner onDismiss={onDismissOnboarding} />}
 
       {filteredItems.length === 0 ? (
         <div className="mt-10 rounded-lg border border-[var(--hairline)] bg-[var(--bg-card)] p-10 text-center text-sm text-[var(--ink-secondary)]">
@@ -256,7 +210,6 @@ export function EditionView({
           <div className="divide-y divide-[var(--hairline)]">
             {pagination.items.map((item, idx) => {
               const isCurrent = item.id === selectedArticleId;
-              const cefr = cefrById.get(item.id) ?? "B2";
               const storyNumber =
                 (pagination.currentPage - 1) * STORIES_PER_PAGE + idx + 1;
 
@@ -266,28 +219,21 @@ export function EditionView({
                     <span className="font-mono-code tabular-nums">
                       {String(storyNumber).padStart(2, "0")}
                     </span>
-                  <span aria-hidden="true">·</span>
-                  <span className="font-medium text-[var(--ink-secondary)]">
-                    {item.source}
-                  </span>
-                  <span aria-hidden="true">·</span>
-                  <span>{item.section}</span>
-                  <span aria-hidden="true">·</span>
-                  <span className="font-mono-code">
-                    {formatDate(item.publishedAt)}
-                  </span>
-                  <span aria-hidden="true">·</span>
-                  <span className="font-mono-code">
-                    {t(messages.edition.minRead, { minutes: item.readingMinutes })}
-                  </span>
-                  <span aria-hidden="true">·</span>
-                  <span
-                    className="font-mono-code font-medium text-[var(--ink-secondary)]"
-                    title={messages.edition.cefrTitles[cefr]}
-                  >
-                    {cefr}
-                  </span>
-                </div>
+                    <span aria-hidden="true">·</span>
+                    <span className="font-medium text-[var(--ink-secondary)]">
+                      {item.source}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span>{item.section}</span>
+                    <span aria-hidden="true">·</span>
+                    <span className="font-mono-code">
+                      {formatDate(item.publishedAt)}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span className="font-mono-code">
+                      {t(messages.edition.minRead, { minutes: item.readingMinutes })}
+                    </span>
+                  </div>
 
                 <h2 className="mt-2 font-serif-editorial text-2xl font-semibold leading-snug text-[var(--ink-primary)] [text-wrap:balance]">
                   <button

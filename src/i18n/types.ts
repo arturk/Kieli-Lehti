@@ -25,9 +25,11 @@ export interface TranslationMessages {
   meta: {
     pageTitle: string;
     uiLanguageLabel: string;
+    uiLanguageShortLabel: string;
     switchLanguageAria: string;
   };
   translationModes: Record<TranslationMode, string>;
+  translationModeLabel: string;
   translationModeGroupAria: string;
   grammarCategories: Record<
     GrammarCategory,
@@ -65,9 +67,6 @@ export interface TranslationMessages {
     updatedLabel: string;
     filterBySourceAria: string;
     allSources: string;
-    filterByDifficultyAria: string;
-    allLevels: string;
-    cefrTitles: Record<"B1" | "B2" | "C1", string>;
     searchPlaceholder: string;
     noMatchingArticles: string;
     minRead: string;
@@ -191,6 +190,19 @@ export interface TranslationMessages {
     next: string;
     pageAria: string;
     rangeSummary: string;
+  };
+  guide: {
+    helpButton: string;
+    helpButtonAria: string;
+    dialogAria: string;
+    kicker: string;
+    title: string;
+    closeAria: string;
+    dismissButton: string;
+    steps: ReadonlyArray<{
+      title: string;
+      body: string;
+    }>;
   };
   support: {
     sectionAria: string;

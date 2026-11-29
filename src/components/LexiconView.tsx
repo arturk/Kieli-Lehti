@@ -9,7 +9,6 @@ import {
   type TranslationMode,
   type VocabEntry,
 } from "../types/linguistics";
-import { getArticleCefrLevel } from "../utils/difficulty";
 import {
   savedItemToReviewCard,
   vocabEntryToReviewCard,
@@ -62,7 +61,6 @@ export function LexiconView({
   const [isFlipped, setIsFlipped] = useState(false);
 
   const visibleLangs = getVisibleLanguages(translationMode);
-  const activeCefr = getArticleCefrLevel(activeArticle);
 
   useEffect(() => {
     setReviewIndex(0);
@@ -102,9 +100,9 @@ export function LexiconView({
       );
     }
     return articleRows.map((entry) =>
-      vocabEntryToReviewCard(entry, activeArticle, activeCefr, messages.lexicon)
+      vocabEntryToReviewCard(entry, activeArticle, messages.lexicon)
     );
-  }, [scope, savedRows, articleRows, activeArticle, activeCefr, messages.lexicon]);
+  }, [scope, savedRows, articleRows, activeArticle, messages.lexicon]);
 
   const toggleRowReveal = (rowId: string) => {
     setRevealedRowIds((prev) => ({
@@ -124,7 +122,7 @@ export function LexiconView({
           <p className="text-xs font-medium text-[var(--ink-muted)]">
             {scope === "saved"
               ? messages.lexicon.savedDeckKicker
-              : `${messages.lexicon.kicker} · ${activeCefr}`}
+              : messages.lexicon.kicker}
           </p>
           <h1 className="mt-2 font-serif-editorial text-3xl font-semibold text-[var(--ink-primary)] [text-wrap:balance]">
             {scope === "saved"
