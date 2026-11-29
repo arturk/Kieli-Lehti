@@ -26,7 +26,7 @@ export function LinguisticMarginRail({
   );
 
   return (
-    <aside className="lg:sticky lg:top-24 space-y-6">
+    <aside className="space-y-6 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:pr-1">
       <div className="rounded-lg border border-[var(--hairline)] bg-[var(--bg-card)] p-6">
         <div className="flex items-center justify-between gap-3 border-b border-[var(--hairline)] pb-3">
           <h2 className="text-xs font-semibold tracking-wide text-[var(--ink-secondary)] uppercase">

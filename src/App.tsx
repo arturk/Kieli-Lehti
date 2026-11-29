@@ -335,7 +335,7 @@ export default function App() {
                         onOpenLexicon={() => setActiveView("lexicon")}
                       />
                     </div>
-                    <div className="lg:col-span-4">
+                    <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
                       <LinguisticMarginRail
                         article={activeArticle}
                         activeAnnotation={activeAnnotation}
