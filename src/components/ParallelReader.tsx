@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight, ExternalLink, List } from "lucide-react";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { useI18n } from "../i18n/I18nContext";
 import {
   getVisibleLanguages,
@@ -89,10 +89,47 @@ export function ParallelReader({
     return [];
   };
 
+  const renderWaveText = (text: string) => {
+    const tokens = text.split(/(\s+)/);
+    const totalChars = Array.from(text.replace(/\s+/g, "")).length;
+    const stepMs = totalChars <= 1 ? 0 : Math.min(28, 320 / (totalChars - 1));
+    let charIndex = 0;
+
+    return (
+      <span aria-hidden="true">
+        {tokens.map((token, tIdx) => {
+          if (!token) return null;
+          if (/^\s+$/.test(token)) {
+            return token;
+          }
+          const chars = Array.from(token);
+          return (
+            <span key={tIdx} className="grammar-wave-word">
+              {chars.map((ch, cIdx) => {
+                const delay = Math.round(charIndex * stepMs);
+                charIndex += 1;
+                return (
+                  <span
+                    key={cIdx}
+                    className="grammar-wave-char"
+                    style={{ "--char-delay": `${delay}ms` } as CSSProperties}
+                  >
+                    {ch}
+                  </span>
+                );
+              })}
+            </span>
+          );
+        })}
+      </span>
+    );
+  };
+
   const renderSegments = (
     sentence: AlignedSentence,
     segments: AlignedSentence["fiSegments"],
-    annotationsById: Map<string, GrammarAnnotation>
+    annotationsById: Map<string, GrammarAnnotation>,
+    role: "source" | "counterpart"
   ) =>
     segments.map((seg, idx) => {
       if (!seg.spanId) {
@@ -105,7 +142,9 @@ export function ParallelReader({
 
       const matchesFilter = activeFilter === "all" || ann.category === activeFilter;
       const key = makeSpanKey(sentence.id, seg.spanId);
-      const isHighlighted = activeSpanKey === key || lockedSpanKey === key;
+      const isHovered = activeSpanKey === key;
+      const isLocked = lockedSpanKey === key;
+      const shouldWave = role === "source" && isHovered && !isLocked;
 
       if (!matchesFilter) {
         return (
@@ -114,6 +153,9 @@ export function ParallelReader({
           </span>
         );
       }
+
+      const roleClass =
+        role === "source" ? "grammar-role-source" : "grammar-role-counterpart";
 
       return (
         <button
@@ -124,13 +166,14 @@ export function ParallelReader({
           onFocus={() => onHoverSpan(sentence.id, seg.spanId!)}
           onBlur={() => onHoverSpan(null, null)}
           onClick={() => onToggleLockSpan(sentence.id, seg.spanId!)}
-          aria-pressed={lockedSpanKey === key}
+          aria-pressed={isLocked}
+          aria-label={role === "source" ? seg.text : undefined}
           title={`${ann.label}: ${ann.finnishFeature}`}
-          className={`grammar-span grammar-span-${ann.category} inline text-left font-inherit leading-inherit ${
-            isHighlighted ? "is-active" : ""
-          }`}
+          className={`grammar-span grammar-span-${ann.category} ${roleClass} inline text-left font-inherit leading-inherit ${
+            isHovered ? "is-active" : ""
+          } ${isLocked ? "is-locked" : ""} ${shouldWave ? "is-waving" : ""}`}
         >
-          {seg.text}
+          {role === "source" ? renderWaveText(seg.text) : seg.text}
         </button>
       );
     });
@@ -324,7 +367,7 @@ export function ParallelReader({
 
                     <div className="min-w-0 flex-1 space-y-2.5">
                       <p className="font-serif-editorial text-[18px] leading-[1.78] text-[var(--ink-primary)]">
-                        {renderSegments(sent, sent.fiSegments, annotationsById)}
+                        {renderSegments(sent, sent.fiSegments, annotationsById, "source")}
                       </p>
 
                       {visibleLangs.map((lang) => (
@@ -339,7 +382,12 @@ export function ParallelReader({
                                 : "text-[15px] text-[var(--ink-secondary)]"
                             }`}
                           >
-                            {renderSegments(sent, sent.translations[lang], annotationsById)}
+                            {renderSegments(
+                              sent,
+                              sent.translations[lang],
+                              annotationsById,
+                              "counterpart"
+                            )}
                           </p>
                         </div>
                       ))}

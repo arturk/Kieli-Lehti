@@ -75,7 +75,7 @@ export function LinguisticMarginRail({
           <div className="mt-4 space-y-4">
             <div>
               <span
-                className={`grammar-span grammar-span-${activeAnnotation.category} inline-block text-xs font-medium`}
+                className={`grammar-span grammar-span-${activeAnnotation.category} grammar-swatch inline-block text-xs font-medium`}
               >
                 {activeAnnotation.label}
               </span>
@@ -172,7 +172,7 @@ export function LinguisticMarginRail({
             return (
               <li key={cat.id} className="space-y-0.5">
                 <div className="text-xs font-medium text-[var(--ink-primary)]">
-                  <span className={`grammar-span ${cat.swatchClass}`}>
+                  <span className={`grammar-span ${cat.swatchClass} grammar-swatch`}>
                     {localizedCat.title}
                   </span>
                 </div>
