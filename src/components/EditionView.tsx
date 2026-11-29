@@ -11,11 +11,17 @@ import {
   type TranslationMode,
 } from "../types/linguistics";
 import { getArticleCefrLevel } from "../utils/difficulty";
+import { paginateItems } from "../utils/pagination";
+import { PaginationBar } from "./common/PaginationBar";
 import { TranslationModeToggle } from "./common/TranslationModeToggle";
+
+const STORIES_PER_PAGE = 10;
 
 interface EditionViewProps {
   index: EditionIndex;
   selectedArticleId: string;
+  currentPage: number;
+  onChangePage: (page: number) => void;
   translationMode: TranslationMode;
   onChangeTranslationMode: (mode: TranslationMode) => void;
   onOpenArticle: (articleId: string) => void;
@@ -25,6 +31,8 @@ interface EditionViewProps {
 export function EditionView({
   index,
   selectedArticleId,
+  currentPage,
+  onChangePage,
   translationMode,
   onChangeTranslationMode,
   onOpenArticle,
@@ -35,6 +43,34 @@ export function EditionView({
   const [difficultyFilter, setDifficultyFilter] = useState<"all" | CefrLevel>("all");
   const [query, setQuery] = useState("");
   const visibleLangs = getVisibleLanguages(translationMode);
+
+  const handleSourceFilterChange = (next: "all" | NewsSource) => {
+    setSourceFilter(next);
+    onChangePage(1);
+  };
+
+  const handleDifficultyFilterChange = (next: "all" | CefrLevel) => {
+    setDifficultyFilter(next);
+    onChangePage(1);
+  };
+
+  const handleQueryChange = (next: string) => {
+    setQuery(next);
+    onChangePage(1);
+  };
+
+  const handlePageChange = (nextPage: number) => {
+    onChangePage(nextPage);
+    if (typeof window !== "undefined") {
+      const reducedMotion = window.matchMedia?.(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+      window.scrollTo({
+        top: 0,
+        behavior: reducedMotion ? "auto" : "smooth",
+      });
+    }
+  };
 
   const cefrById = useMemo(() => {
     const map = new Map<string, CefrLevel>();
@@ -62,6 +98,11 @@ export function EditionView({
       );
     });
   }, [index.items, sourceFilter, difficultyFilter, cefrById, query]);
+
+  const pagination = useMemo(
+    () => paginateItems(filteredItems, currentPage, STORIES_PER_PAGE),
+    [filteredItems, currentPage]
+  );
 
   const { yleCount, isCount } = useMemo(() => {
     let yle = 0;
@@ -116,7 +157,7 @@ export function EditionView({
             >
               <button
                 type="button"
-                onClick={() => setSourceFilter("all")}
+                onClick={() => handleSourceFilterChange("all")}
                 className={`rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   sourceFilter === "all"
                     ? "bg-[var(--bg-card)] text-[var(--ink-primary)] shadow-xs"
@@ -127,7 +168,7 @@ export function EditionView({
               </button>
               <button
                 type="button"
-                onClick={() => setSourceFilter("Yle Uutiset")}
+                onClick={() => handleSourceFilterChange("Yle Uutiset")}
                 className={`rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   sourceFilter === "Yle Uutiset"
                     ? "bg-[var(--bg-card)] text-[var(--ink-primary)] shadow-xs"
@@ -138,7 +179,7 @@ export function EditionView({
               </button>
               <button
                 type="button"
-                onClick={() => setSourceFilter("Ilta-Sanomat")}
+                onClick={() => handleSourceFilterChange("Ilta-Sanomat")}
                 className={`rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   sourceFilter === "Ilta-Sanomat"
                     ? "bg-[var(--bg-card)] text-[var(--ink-primary)] shadow-xs"
@@ -157,7 +198,7 @@ export function EditionView({
               <input
                 type="search"
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={(e) => handleQueryChange(e.target.value)}
                 placeholder={messages.edition.searchPlaceholder}
                 className="w-full rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] py-1.5 pr-3 pl-9 text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus-visible:outline-2 focus-visible:outline-[var(--accent-lapis)]"
               />
@@ -177,7 +218,7 @@ export function EditionView({
             >
               <button
                 type="button"
-                onClick={() => setDifficultyFilter("all")}
+                onClick={() => handleDifficultyFilterChange("all")}
                 className={`rounded-md px-2.5 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
                   difficultyFilter === "all"
                     ? "bg-[var(--bg-card)] text-[var(--ink-primary)] shadow-xs"
@@ -191,7 +232,7 @@ export function EditionView({
                   key={level}
                   type="button"
                   title={messages.edition.cefrTitles[level]}
-                  onClick={() => setDifficultyFilter(level)}
+                  onClick={() => handleDifficultyFilterChange(level)}
                   className={`rounded-md px-2.5 py-1.5 font-mono-code text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
                     difficultyFilter === level
                       ? "bg-[var(--bg-card)] text-[var(--ink-primary)] shadow-xs"
@@ -211,17 +252,20 @@ export function EditionView({
           {messages.edition.noMatchingArticles}
         </div>
       ) : (
-        <div className="divide-y divide-[var(--hairline)]">
-          {filteredItems.map((item, idx) => {
-            const isCurrent = item.id === selectedArticleId;
-            const cefr = cefrById.get(item.id) ?? "B2";
+        <>
+          <div className="divide-y divide-[var(--hairline)]">
+            {pagination.items.map((item, idx) => {
+              const isCurrent = item.id === selectedArticleId;
+              const cefr = cefrById.get(item.id) ?? "B2";
+              const storyNumber =
+                (pagination.currentPage - 1) * STORIES_PER_PAGE + idx + 1;
 
-            return (
-              <article key={item.id} className="py-7">
-                <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--ink-muted)]">
-                  <span className="font-mono-code">
-                    {String(idx + 1).padStart(2, "0")}
-                  </span>
+              return (
+                <article key={item.id} className="py-7">
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--ink-muted)]">
+                    <span className="font-mono-code tabular-nums">
+                      {String(storyNumber).padStart(2, "0")}
+                    </span>
                   <span aria-hidden="true">·</span>
                   <span className="font-medium text-[var(--ink-secondary)]">
                     {item.source}
@@ -349,7 +393,17 @@ export function EditionView({
               </article>
             );
           })}
-        </div>
+          </div>
+
+          <PaginationBar
+            currentPage={pagination.currentPage}
+            totalPages={pagination.totalPages}
+            totalItems={pagination.totalItems}
+            startItem={pagination.startItem}
+            endItem={pagination.endItem}
+            onPageChange={handlePageChange}
+          />
+        </>
       )}
     </div>
   );

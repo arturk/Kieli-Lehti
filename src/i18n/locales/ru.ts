@@ -195,6 +195,13 @@ export const ruMessages: TranslationMessages = {
     clearDeck: "Очистить всё",
     keyboardHint: "Клавиши: ←/→ листать · Пробел перевернуть · Esc закрыть",
   },
+  pagination: {
+    navAria: "Страницы статей",
+    previous: "Назад",
+    next: "Вперёд",
+    pageAria: "Страница {{page}}",
+    rangeSummary: "{{start}}–{{end}} из {{total}}",
+  },
   support: {
     sectionAria: "Поддержать Kieli & Lehti",
     dockTitle: "Нравится Kieli & Lehti?",

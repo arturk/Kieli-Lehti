@@ -195,6 +195,13 @@ export const enMessages: TranslationMessages = {
     clearDeck: "Clear all",
     keyboardHint: "Shortcuts: ←/→ step · Space flip · Esc close",
   },
+  pagination: {
+    navAria: "Article pages",
+    previous: "Previous",
+    next: "Next",
+    pageAria: "Page {{page}}",
+    rangeSummary: "{{start}}–{{end}} of {{total}}",
+  },
   support: {
     sectionAria: "Support Kieli & Lehti",
     dockTitle: "Enjoying Kieli & Lehti?",

@@ -20,6 +20,7 @@ export default function App() {
     GrammarCategory | "all"
   >("all");
   const [translationMode, setTranslationMode] = useState<TranslationMode>("all");
+  const [editionPage, setEditionPage] = useState(1);
   const [isSavedModalOpen, setIsSavedModalOpen] = useState(false);
 
   const resetGrammarSelectionRef = useRef<() => void>(() => {});
@@ -128,6 +129,8 @@ export default function App() {
               <EditionView
                 index={archive.index}
                 selectedArticleId={route.selectedArticleId}
+                currentPage={editionPage}
+                onChangePage={setEditionPage}
                 translationMode={translationMode}
                 onChangeTranslationMode={setTranslationMode}
                 onOpenArticle={(id) => route.navigateTo("reader", id)}

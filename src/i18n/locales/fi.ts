@@ -195,6 +195,13 @@ export const fiMessages: TranslationMessages = {
     clearDeck: "Tyhjennä kaikki",
     keyboardHint: "Pikanäppäimet: ←/→ selaa · Välilyönti käännä · Esc sulje",
   },
+  pagination: {
+    navAria: "Artikkelisivut",
+    previous: "Edellinen",
+    next: "Seuraava",
+    pageAria: "Sivu {{page}}",
+    rangeSummary: "{{start}}–{{end}} / {{total}}",
+  },
   support: {
     sectionAria: "Tue Kieli & Lehti -palvelua",
     dockTitle: "Pidätkö Kieli & Lehdestä?",

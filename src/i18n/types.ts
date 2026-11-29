@@ -185,6 +185,13 @@ export interface TranslationMessages {
     clearDeck: string;
     keyboardHint: string;
   };
+  pagination: {
+    navAria: string;
+    previous: string;
+    next: string;
+    pageAria: string;
+    rangeSummary: string;
+  };
   support: {
     sectionAria: string;
     dockTitle: string;
