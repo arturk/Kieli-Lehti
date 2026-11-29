@@ -6,13 +6,6 @@ export const fiMessages: TranslationMessages = {
     uiLanguageLabel: "Käyttöliittymän kieli",
     switchLanguageAria: "Valitse käyttöliittymän kieli",
   },
-  nav: {
-    primarySectionsAria: "Pääosiot",
-    readingList: "Lukemisto",
-    reader: "Lukutila",
-    lexicon: "Sanasto",
-    readLatest: "Lue uusin",
-  },
   translationModes: {
     all: "EN + RU",
     en: "Vain EN",
@@ -47,7 +40,6 @@ export const fiMessages: TranslationMessages = {
     broadsheetTitle: "Haetaan artikkeleita, käännöksiä ja kielioppihuomioita...",
     broadsheetSubtitle: "Avataan kolmikielinen suomenkielinen uutisarkisto.",
     articleAnalysis: "Ladataan artikkelianalyysia...",
-    allVocabulary: "Ladataan sanastoa muista valmistelluista artikkeleista...",
   },
   errors: {
     archiveTitle: "Lukuarkiston lataaminen epäonnistui",
@@ -56,7 +48,6 @@ export const fiMessages: TranslationMessages = {
     loadIndexFallback: "Valmisteltuja artikkeleita ei voitu ladata.",
     loadArticleHttp: "Artikkelitiedostoa ei voitu ladata (HTTP {{status}}).",
     loadArticleFallback: "Artikkelitiedostoa ei voitu ladata.",
-    loadAllFallback: "Kaikkia artikkelitiedostoja ei voitu ladata.",
     unsafeArticleFile: "Turvaton artikkeliviittaus estetty: {{file}}",
   },
   empty: {
@@ -128,11 +119,7 @@ export const fiMessages: TranslationMessages = {
   },
   lexicon: {
     kicker: "Kontekstisanasto · Keskeinen ja vertaileva sanasto",
-    fullArchiveTitle: "Koko arkiston sanasto",
     backToReader: "Takaisin lukutilaan",
-    scopeAria: "Sanaston laajuus",
-    thisArticle: "Tämä artikkeli ({{count}})",
-    allArticles: "Kaikki artikkelit ({{count}})",
     selectArticleAria: "Valitse artikkeli",
     searchPlaceholder: "Suodata hakusanaa tai vastinetta...",
     noMatches: "Hakusanalla “{{query}}” ei löytynyt sanastokohtia.",

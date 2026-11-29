@@ -27,13 +27,6 @@ export interface TranslationMessages {
     uiLanguageLabel: string;
     switchLanguageAria: string;
   };
-  nav: {
-    primarySectionsAria: string;
-    readingList: string;
-    reader: string;
-    lexicon: string;
-    readLatest: string;
-  };
   translationModes: Record<TranslationMode, string>;
   translationModeGroupAria: string;
   grammarCategories: Record<
@@ -48,7 +41,6 @@ export interface TranslationMessages {
     broadsheetTitle: string;
     broadsheetSubtitle: string;
     articleAnalysis: string;
-    allVocabulary: string;
   };
   errors: {
     archiveTitle: string;
@@ -57,7 +49,6 @@ export interface TranslationMessages {
     loadIndexFallback: string;
     loadArticleHttp: string;
     loadArticleFallback: string;
-    loadAllFallback: string;
     unsafeArticleFile: string;
   };
   empty: {
@@ -124,11 +115,7 @@ export interface TranslationMessages {
   };
   lexicon: {
     kicker: string;
-    fullArchiveTitle: string;
     backToReader: string;
-    scopeAria: string;
-    thisArticle: string;
-    allArticles: string;
     selectArticleAria: string;
     searchPlaceholder: string;
     noMatches: string;

@@ -6,13 +6,6 @@ export const enMessages: TranslationMessages = {
     uiLanguageLabel: "Interface language",
     switchLanguageAria: "Select website interface language",
   },
-  nav: {
-    primarySectionsAria: "Primary sections",
-    readingList: "Reading List",
-    reader: "Reader",
-    lexicon: "Lexicon",
-    readLatest: "Read Latest",
-  },
   translationModes: {
     all: "EN + RU",
     en: "EN Only",
@@ -47,7 +40,6 @@ export const enMessages: TranslationMessages = {
     broadsheetTitle: "Loading Finnish articles, translations, and linguistic notes...",
     broadsheetSubtitle: "Reading prepared trilingual Finnish news archive.",
     articleAnalysis: "Loading article analysis...",
-    allVocabulary: "Loading vocabulary across remaining prepared article files...",
   },
   errors: {
     archiveTitle: "Unable to load reading archive",
@@ -56,7 +48,6 @@ export const enMessages: TranslationMessages = {
     loadIndexFallback: "Unable to load prepared Finnish articles.",
     loadArticleHttp: "Could not load article file (HTTP {{status}}).",
     loadArticleFallback: "Unable to load article file.",
-    loadAllFallback: "Unable to load all article files.",
     unsafeArticleFile: "Unsafe article file reference blocked: {{file}}",
   },
   empty: {
@@ -128,11 +119,7 @@ export const enMessages: TranslationMessages = {
   },
   lexicon: {
     kicker: "Contextual Glossary · B1–B2 Vocabulary",
-    fullArchiveTitle: "Full Archive Lexicon",
     backToReader: "Back to Reader",
-    scopeAria: "Lexicon scope",
-    thisArticle: "This Article ({{count}})",
-    allArticles: "All Articles ({{count}})",
     selectArticleAria: "Select article",
     searchPlaceholder: "Filter lemma or gloss...",
     noMatches: "No vocabulary entries match “{{query}}”.",

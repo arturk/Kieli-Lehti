@@ -6,13 +6,6 @@ export const ruMessages: TranslationMessages = {
     uiLanguageLabel: "Язык интерфейса",
     switchLanguageAria: "Выбрать язык интерфейса сайта",
   },
-  nav: {
-    primarySectionsAria: "Основные разделы",
-    readingList: "Лента статей",
-    reader: "Читалка",
-    lexicon: "Словарь",
-    readLatest: "Читать свежую",
-  },
   translationModes: {
     all: "EN + RU",
     en: "Только EN",
@@ -47,7 +40,6 @@ export const ruMessages: TranslationMessages = {
     broadsheetTitle: "Загружаем финские статьи, переводы и грамматические заметки...",
     broadsheetSubtitle: "Открываем подготовленный трёхъязычный новостной архив.",
     articleAnalysis: "Загрузка разбора статьи...",
-    allVocabulary: "Загрузка лексики из остальных подготовленных статей...",
   },
   errors: {
     archiveTitle: "Не удалось загрузить архив для чтения",
@@ -56,7 +48,6 @@ export const ruMessages: TranslationMessages = {
     loadIndexFallback: "Не удалось загрузить подготовленные финские статьи.",
     loadArticleHttp: "Не удалось загрузить файл статьи (HTTP {{status}}).",
     loadArticleFallback: "Не удалось загрузить файл статьи.",
-    loadAllFallback: "Не удалось загрузить все файлы статей.",
     unsafeArticleFile: "Небезопасная ссылка на файл статьи заблокирована: {{file}}",
   },
   empty: {
@@ -128,11 +119,7 @@ export const ruMessages: TranslationMessages = {
   },
   lexicon: {
     kicker: "Контекстный глоссарий · Лексика B1–B2",
-    fullArchiveTitle: "Словарь всего архива",
     backToReader: "Вернуться в читалку",
-    scopeAria: "Охват словаря",
-    thisArticle: "Эта статья ({{count}})",
-    allArticles: "Все статьи ({{count}})",
     selectArticleAria: "Выбрать статью",
     searchPlaceholder: "Поиск по лемме или переводу...",
     noMatches: "По запросу «{{query}}» словарные статьи не найдены.",

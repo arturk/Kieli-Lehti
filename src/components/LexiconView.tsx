@@ -1,4 +1,4 @@
-import { BookOpen, Search } from "lucide-react";
+import { BookOpen, List, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useI18n } from "../i18n/I18nContext";
 import {
@@ -14,53 +14,32 @@ import { LocaleSwitcher } from "./LocaleSwitcher";
 interface LexiconViewProps {
   items: ArticleSummary[];
   activeArticle: AnalyzedArticle;
-  loadedArticles: AnalyzedArticle[];
-  isLoadingAll: boolean;
   translationMode: TranslationMode;
   onChangeTranslationMode: (mode: TranslationMode) => void;
   onSelectArticle: (id: string) => void;
-  onRequestLoadAll: () => void;
+  onBackToList: () => void;
   onOpenReader: () => void;
-}
-
-interface ScopedVocabRow extends VocabEntry {
-  sourceLabel: string;
 }
 
 export function LexiconView({
   items,
   activeArticle,
-  loadedArticles,
-  isLoadingAll,
   translationMode,
   onChangeTranslationMode,
   onSelectArticle,
-  onRequestLoadAll,
+  onBackToList,
   onOpenReader,
 }: LexiconViewProps) {
-  const { messages, t } = useI18n();
-  const [scope, setScope] = useState<"article" | "edition">("article");
+  const { messages, t, plural } = useI18n();
   const [query, setQuery] = useState("");
   const [revealedRowIds, setRevealedRowIds] = useState<Record<string, boolean>>({});
 
   const visibleLangs = getVisibleLanguages(translationMode);
-  const totalVocabCount = items.reduce((s, i) => s + i.vocabularyCount, 0);
 
-  const rows: ScopedVocabRow[] = useMemo(() => {
-    const sourceList = scope === "article" ? [activeArticle] : loadedArticles;
-    const allRows: ScopedVocabRow[] = [];
-    for (const art of sourceList) {
-      for (const entry of art.vocabulary) {
-        allRows.push({
-          ...entry,
-          sourceLabel: art.source === "Yle Uutiset" ? "Yle" : "IS",
-        });
-      }
-    }
-
+  const rows: VocabEntry[] = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return allRows;
-    return allRows.filter(
+    if (!q) return activeArticle.vocabulary;
+    return activeArticle.vocabulary.filter(
       (r) =>
         r.lemma.toLowerCase().includes(q) ||
         r.formInArticle.toLowerCase().includes(q) ||
@@ -68,14 +47,7 @@ export function LexiconView({
         r.glosses.ru.toLowerCase().includes(q) ||
         r.partOfSpeech.toLowerCase().includes(q)
     );
-  }, [scope, activeArticle, loadedArticles, query]);
-
-  const handleScopeChange = (nextScope: "article" | "edition") => {
-    setScope(nextScope);
-    if (nextScope === "edition") {
-      onRequestLoadAll();
-    }
-  };
+  }, [activeArticle, query]);
 
   const toggleRowReveal = (rowId: string) => {
     setRevealedRowIds((prev) => ({
@@ -96,11 +68,9 @@ export function LexiconView({
             {messages.lexicon.kicker}
           </p>
           <h1 className="mt-2 font-serif-editorial text-3xl font-semibold text-[var(--ink-primary)] [text-wrap:balance]">
-            {scope === "article"
-              ? activeArticle.titleFi
-              : messages.lexicon.fullArchiveTitle}
+            {activeArticle.titleFi}
           </h1>
-          {scope === "article" && activeSubtitle && (
+          {activeSubtitle && (
             <p className="mt-1 font-serif-editorial text-sm text-[var(--ink-secondary)]">
               {activeSubtitle}
             </p>
@@ -109,6 +79,14 @@ export function LexiconView({
 
         <div className="flex flex-wrap items-center gap-3">
           <LocaleSwitcher compact />
+          <button
+            type="button"
+            onClick={onBackToList}
+            className="inline-flex items-center gap-1.5 rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-3.5 py-2 text-xs font-medium text-[var(--ink-primary)] whitespace-nowrap shrink-0 hover:bg-[var(--bg-surface)] transition-colors duration-150 cursor-pointer"
+          >
+            <List className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{messages.reader.allArticles}</span>
+          </button>
           <button
             type="button"
             onClick={onOpenReader}
@@ -122,51 +100,27 @@ export function LexiconView({
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-3">
-          <div
-            role="group"
-            aria-label={messages.lexicon.scopeAria}
-            className="flex items-center gap-1 rounded-lg bg-[var(--bg-surface)] p-1"
+          <select
+            aria-label={messages.lexicon.selectArticleAria}
+            value={activeArticle.id}
+            onChange={(e) => onSelectArticle(e.target.value)}
+            className="max-w-[360px] rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-3 py-1.5 text-xs text-[var(--ink-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent-lapis)]"
           >
-            <button
-              type="button"
-              onClick={() => handleScopeChange("article")}
-              className={`rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                scope === "article"
-                  ? "bg-[var(--bg-card)] text-[var(--ink-primary)] shadow-xs"
-                  : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-              }`}
-            >
-              {t(messages.lexicon.thisArticle, {
-                count: activeArticle.vocabulary.length,
-              })}
-            </button>
-            <button
-              type="button"
-              onClick={() => handleScopeChange("edition")}
-              className={`rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                scope === "edition"
-                  ? "bg-[var(--bg-card)] text-[var(--ink-primary)] shadow-xs"
-                  : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-              }`}
-            >
-              {t(messages.lexicon.allArticles, { count: totalVocabCount })}
-            </button>
-          </div>
-
-          {scope === "article" && (
-            <select
-              aria-label={messages.lexicon.selectArticleAria}
-              value={activeArticle.id}
-              onChange={(e) => onSelectArticle(e.target.value)}
-              className="max-w-[320px] rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-3 py-1.5 text-xs text-[var(--ink-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent-lapis)]"
-            >
-              {items.map((a, idx) => (
-                <option key={a.id} value={a.id}>
-                  {String(idx + 1).padStart(2, "0")}. {a.source} — {a.titleFi}
-                </option>
-              ))}
-            </select>
-          )}
+            {items.map((a, idx) => (
+              <option key={a.id} value={a.id}>
+                {String(idx + 1).padStart(2, "0")}. {a.source} — {a.titleFi}
+              </option>
+            ))}
+          </select>
+          <span className="font-mono-code text-xs text-[var(--ink-muted)]">
+            {t(messages.edition.lexiconItemsCount, {
+              count: activeArticle.vocabulary.length,
+              unit: plural(
+                activeArticle.vocabulary.length,
+                messages.edition.plurals.lexiconItem
+              ),
+            })}
+          </span>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
@@ -206,12 +160,6 @@ export function LexiconView({
           </label>
         </div>
       </div>
-
-      {isLoadingAll && scope === "edition" && (
-        <p className="mt-4 text-xs text-[var(--ink-muted)]">
-          {messages.loading.allVocabulary}
-        </p>
-      )}
 
       {rows.length === 0 ? (
         <div className="mt-10 rounded-lg border border-[var(--hairline)] bg-[var(--bg-card)] p-10 text-center text-sm text-[var(--ink-secondary)]">
@@ -263,7 +211,6 @@ export function LexiconView({
                       )}
                       <div className="mt-1 text-xs text-[var(--ink-muted)]">
                         {row.partOfSpeech}
-                        {scope === "edition" ? ` · ${row.sourceLabel}` : ""}
                       </div>
                     </td>
                     <td className="px-4 py-4 min-w-[175px] text-xs leading-relaxed text-[var(--ink-secondary)]">

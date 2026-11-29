@@ -60,7 +60,6 @@ export default function App() {
   const [articlesById, setArticlesById] = useState<Record<string, AnalyzedArticle>>({});
   const [isLoadingIndex, setIsLoadingIndex] = useState(true);
   const [isLoadingArticle, setIsLoadingArticle] = useState(false);
-  const [isLoadingAll, setIsLoadingAll] = useState(false);
   const [error, setError] = useState<ErrorDescriptor | null>(null);
 
   const [activeView, setActiveView] = useState<AppView>("edition");
@@ -186,44 +185,7 @@ export default function App() {
     };
   }, [index, selectedArticleId, articlesById, fetchArticleFile]);
 
-  const handleLoadAllArticles = useCallback(async () => {
-    if (!index) return;
-    const missing = index.items.filter((item) => !articlesById[item.id]);
-    if (missing.length === 0) return;
-
-    setIsLoadingAll(true);
-    try {
-      const fetched = await Promise.all(missing.map((s) => fetchArticleFile(s)));
-      setArticlesById((prev) => {
-        const next = { ...prev };
-        for (const art of fetched) {
-          next[art.id] = art;
-        }
-        return next;
-      });
-    } catch (err) {
-      if (err && typeof err === "object" && "key" in err) {
-        setError(err as ErrorDescriptor);
-      } else {
-        setError(
-          err instanceof Error
-            ? { raw: err.message }
-            : { key: "loadAllFallback" }
-        );
-      }
-    } finally {
-      setIsLoadingAll(false);
-    }
-  }, [index, articlesById, fetchArticleFile]);
-
   const activeArticle = selectedArticleId ? articlesById[selectedArticleId] ?? null : null;
-
-  const loadedArticlesList = useMemo(() => {
-    if (!index) return [];
-    return index.items
-      .map((item) => articlesById[item.id])
-      .filter((art): art is AnalyzedArticle => Boolean(art));
-  }, [index, articlesById]);
 
   const activeAnnotation: GrammarAnnotation | null = useMemo(() => {
     if (!activeArticle) return null;
@@ -254,20 +216,9 @@ export default function App() {
     setLockedSpanKey((prev) => (prev === key ? null : key));
   };
 
-  const handleReadLatest = () => {
-    if (!index || index.items.length === 0) return;
-    handleSelectArticle(index.items[0].id);
-    setActiveView("reader");
-  };
-
   return (
     <div className="flex min-h-screen flex-col bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
-      <TopBar
-        activeView={activeView}
-        onSelectView={setActiveView}
-        onReadLatest={handleReadLatest}
-        hasArticles={Boolean(index && index.items.length > 0)}
-      />
+      <TopBar onGoHome={() => setActiveView("edition")} />
 
       <main className="flex-1">
         {isLoadingIndex && !index && (
@@ -409,12 +360,10 @@ export default function App() {
                 <LexiconView
                   items={index.items}
                   activeArticle={activeArticle}
-                  loadedArticles={loadedArticlesList}
-                  isLoadingAll={isLoadingAll}
                   translationMode={translationMode}
                   onChangeTranslationMode={setTranslationMode}
                   onSelectArticle={handleSelectArticle}
-                  onRequestLoadAll={() => void handleLoadAllArticles()}
+                  onBackToList={() => setActiveView("edition")}
                   onOpenReader={() => setActiveView("reader")}
                 />
               ) : (
