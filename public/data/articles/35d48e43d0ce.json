@@ -1,0 +1,495 @@
+{
+  "id": "35d48e43d0ce",
+  "guid": "is-2000012418913",
+  "contentHash": "c5dbfd6fcd5ca15f",
+  "languageSignature": "en,ru",
+  "source": "Ilta-Sanomat",
+  "section": "Viihde",
+  "titleFi": "Seppo Hovi löysi uuden rakkaan ja sai tarpeekseen Helsingistä – kolme asiaa pääkaupungissa risoo valtavasti",
+  "titleTranslations": {
+    "en": "Seppo Hovi found a new love and had enough of Helsinki – three things in the capital irritate him tremendously",
+    "ru": "Сеппо Хови нашел новую любовь и устал от Хельсинки – три вещи в столице его ужасно раздражают"
+  },
+  "url": "https://www.is.fi/viihde/art-2000012418913.html",
+  "publishedAt": "2026-11-29T04:40:00.000Z",
+  "analyzedAt": "2026-11-29T05:15:29.327Z",
+  "leadFi": "– Kannustan kaikkia ottamaan vastaan, mitä elämässä tulee, uuden rakkauden 79-vuotiaana löytänyt Seppo Hovi sanoo.",
+  "leadTranslations": {
+    "en": "– I encourage everyone to accept what comes in life, says Seppo Hovi, who found a new love at the age of 79.",
+    "ru": "– Я призываю всех принимать то, что приходит в жизни, – говорит Сеппо Хови, нашедший новую любовь в 79 лет."
+  },
+  "readingMinutes": 2,
+  "sentences": [
+    {
+      "id": "35d48e43d0ce-sent-0",
+      "paragraphIndex": 0,
+      "fiSegments": [
+        {
+          "text": "– Kannustan kaikkia "
+        },
+        {
+          "text": "ottamaan vastaan",
+          "spanId": "s1"
+        },
+        {
+          "text": ", mitä elämässä tulee, "
+        },
+        {
+          "text": "uuden rakkauden 79-vuotiaana löytänyt",
+          "spanId": "s2"
+        },
+        {
+          "text": " Seppo Hovi sanoo."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "– I encourage everyone "
+          },
+          {
+            "text": "to accept",
+            "spanId": "s1"
+          },
+          {
+            "text": " what comes in life, says Seppo Hovi, "
+          },
+          {
+            "text": "who found a new love at the age of 79",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "– Я призываю всех "
+          },
+          {
+            "text": "принимать",
+            "spanId": "s1"
+          },
+          {
+            "text": " то, что приходит в жизни, – говорит Сеппо Хови, "
+          },
+          {
+            "text": "нашедший новую любовь в 79 лет",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "rection",
+          "label": "MA-infinitiivin illatiivi",
+          "lemma": "kannustaa, ottaa vastaan",
+          "finnishFeature": "kannustan + ottamaan (MA-infinitiivin illatiivi)",
+          "mappings": {
+            "en": "to accept",
+            "ru": "принимать"
+          },
+          "explanations": {
+            "en": "The verb 'kannustaa' ('to encourage') governs the MA-infinitive illative ('ottamaan').",
+            "ru": "Глагол 'kannustaa' ('побуждать / призывать') управляет иллативом МА-инфинитива ('ottamaan')."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "clause",
+          "label": "NUT-partisiippi (prepositioattribuutti)",
+          "lemma": "löytää",
+          "finnishFeature": "löytänyt (NUT-partisiippi)",
+          "mappings": {
+            "en": "who found a new love at the age of 79",
+            "ru": "нашедший новую любовь в 79 лет"
+          },
+          "explanations": {
+            "en": "The active past participle 'löytänyt' precedes the name 'Seppo Hovi' as a pre-nominal modifier.",
+            "ru": "Активное причастие прошедшего времени 'löytänyt' стоит перед именем собственным в роли определения."
+          }
+        }
+      ]
+    },
+    {
+      "id": "35d48e43d0ce-sent-1",
+      "paragraphIndex": 1,
+      "fiSegments": [
+        {
+          "text": "Nuorena",
+          "spanId": "s1"
+        },
+        {
+          "text": " muusikko Seppo Hovi ei osannut "
+        },
+        {
+          "text": "nauttia tavallisesta elämästä",
+          "spanId": "s2"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "When he was young",
+            "spanId": "s1"
+          },
+          {
+            "text": ", musician Seppo Hovi did not know how "
+          },
+          {
+            "text": "to enjoy ordinary life",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "В молодости",
+            "spanId": "s1"
+          },
+          {
+            "text": " музыкант Сеппо Хови не умел "
+          },
+          {
+            "text": "наслаждаться обычной жизнью",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Essiivi",
+          "lemma": "nuori",
+          "finnishFeature": "nuorena (essiivi)",
+          "mappings": {
+            "en": "When he was young",
+            "ru": "В молодости"
+          },
+          "explanations": {
+            "en": "The essive 'nuorena' expresses a life stage ('as a young man').",
+            "ru": "Эссив 'nuorena' обозначает возрастной период ('будучи молодым')."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "rection",
+          "label": "Verbirektio (nauttia + elatiivi)",
+          "lemma": "nauttia, tavallinen, elämä",
+          "finnishFeature": "nauttia + tavallisesta elämästä (elatiivi)",
+          "mappings": {
+            "en": "to enjoy ordinary life",
+            "ru": "наслаждаться обычной жизнью"
+          },
+          "explanations": {
+            "en": "The verb 'nauttia' ('to enjoy') requires the elative case ('-sta') on its complement.",
+            "ru": "Глагол 'nauttia' ('наслаждаться') требует постановки дополнения в элатив ('-sta')."
+          }
+        }
+      ]
+    },
+    {
+      "id": "35d48e43d0ce-sent-2",
+      "paragraphIndex": 2,
+      "fiSegments": [
+        {
+          "text": "Oli niin paljon "
+        },
+        {
+          "text": "kokematta",
+          "spanId": "s1"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "There was so much "
+          },
+          {
+            "text": "left unexperienced",
+            "spanId": "s1"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Столько всего было еще "
+          },
+          {
+            "text": "не испытано",
+            "spanId": "s1"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "MA-infinitiivin abessiivi",
+          "lemma": "kokea",
+          "finnishFeature": "kokematta (MA-infinitiivin abessiivi)",
+          "mappings": {
+            "en": "left unexperienced",
+            "ru": "не испытано"
+          },
+          "explanations": {
+            "en": "The MA-infinitive abessive ('-matta') expresses an action that has not yet been experienced.",
+            "ru": "Абессив МА-инфинитива ('-matta') обозначает действие, которое еще не совершено."
+          }
+        }
+      ]
+    },
+    {
+      "id": "35d48e43d0ce-sent-3",
+      "paragraphIndex": 3,
+      "fiSegments": [
+        {
+          "text": "Kun kaveri sanoi, että oli käynyt New Orleansin tai New Yorkin jazzklubeilla, hän olisi halunnut olla siellä itsekin."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "When a friend said that he had been to jazz clubs in New Orleans or New York, he would have wanted to be there himself too."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Когда друг говорил, что побывал в джаз-клубах Нового Орлеана или Нью-Йорка, ему самому тоже хотелось там оказаться."
+          }
+        ]
+      },
+      "grammarAnnotations": []
+    },
+    {
+      "id": "35d48e43d0ce-sent-4",
+      "paragraphIndex": 4,
+      "fiSegments": [
+        {
+          "text": "– Nuorena ei tunne aamulla "
+        },
+        {
+          "text": "takan sytyttämisestä",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "riemua",
+          "spanId": "s2"
+        },
+        {
+          "text": ", Seppo Hovi sanoo."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "– When you're young, you don't feel "
+          },
+          {
+            "text": "joy",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "from lighting the fireplace",
+            "spanId": "s1"
+          },
+          {
+            "text": " in the morning, Seppo Hovi says."
+          }
+        ],
+        "ru": [
+          {
+            "text": "– В молодости не испытываешь "
+          },
+          {
+            "text": "радости",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "от растопки камина",
+            "spanId": "s1"
+          },
+          {
+            "text": " по утрам, – говорит Сеппо Хови."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Elatiivi (syyn ilmaus)",
+          "lemma": "takka, sytyttäminen",
+          "finnishFeature": "takan sytyttämisestä (elatiivi)",
+          "mappings": {
+            "en": "from lighting the fireplace",
+            "ru": "от растопки камина"
+          },
+          "explanations": {
+            "en": "The elative case ('sytyttämisestä') marks the source of the emotion.",
+            "ru": "Элатив ('sytyttämisestä') обозначает источник чувства."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "case",
+          "label": "Partitiiviobjekti (kieltolause)",
+          "lemma": "riemu",
+          "finnishFeature": "riemua (partitiivi)",
+          "mappings": {
+            "en": "joy",
+            "ru": "радости"
+          },
+          "explanations": {
+            "en": "In a negative clause ('ei tunne'), the object must appear in the partitive ('riemua').",
+            "ru": "В отрицательном предложении ('ei tunne') прямое дополнение ставится в партитив ('riemua')."
+          }
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "35d48e43d0ce-vocab-0",
+      "lemma": "kannustaa",
+      "formInArticle": "Kannustan",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "prees. yks. 1. p. -n",
+      "glosses": {
+        "en": "to encourage",
+        "ru": "побуждать, призывать"
+      },
+      "contextFi": "– Kannustan kaikkia ottamaan vastaan, mitä elämässä tulee, uuden rakkauden 79-vuotiaana löytänyt Seppo Hovi sanoo.",
+      "contextTranslations": {
+        "en": "– I encourage everyone to accept what comes in life, says Seppo Hovi, who found a new love at the age of 79.",
+        "ru": "– Я призываю всех принимать то, что приходит в жизни, – говорит Сеппо Хови, нашедший новую любовь в 79 лет."
+      }
+    },
+    {
+      "id": "35d48e43d0ce-vocab-1",
+      "lemma": "ottaa vastaan",
+      "formInArticle": "ottamaan vastaan",
+      "partOfSpeech": "ilmaus",
+      "morphologyNote": "MA-inf. illat.",
+      "glosses": {
+        "en": "to accept, receive",
+        "ru": "принимать"
+      },
+      "contextFi": "– Kannustan kaikkia ottamaan vastaan, mitä elämässä tulee, uuden rakkauden 79-vuotiaana löytänyt Seppo Hovi sanoo.",
+      "contextTranslations": {
+        "en": "– I encourage everyone to accept what comes in life, says Seppo Hovi, who found a new love at the age of 79.",
+        "ru": "– Я призываю всех принимать то, что приходит в жизни, – говорит Сеппо Хови, нашедший новую любовь в 79 лет."
+      }
+    },
+    {
+      "id": "35d48e43d0ce-vocab-2",
+      "lemma": "nauttia",
+      "formInArticle": "nauttia",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "1. inf.; rection + elatiivi",
+      "glosses": {
+        "en": "to enjoy",
+        "ru": "наслаждаться"
+      },
+      "contextFi": "Nuorena muusikko Seppo Hovi ei osannut nauttia tavallisesta elämästä.",
+      "contextTranslations": {
+        "en": "When he was young, musician Seppo Hovi did not know how to enjoy ordinary life.",
+        "ru": "В молодости музыкант Сеппо Хови не умел наслаждаться обычной жизнью."
+      }
+    },
+    {
+      "id": "35d48e43d0ce-vocab-3",
+      "lemma": "kokea",
+      "formInArticle": "kokematta",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "MA-inf. abess. -matta",
+      "glosses": {
+        "en": "to experience",
+        "ru": "испытывать, переживать"
+      },
+      "contextFi": "Oli niin paljon kokematta.",
+      "contextTranslations": {
+        "en": "There was so much left unexperienced.",
+        "ru": "Столько всего было еще не испытано."
+      }
+    },
+    {
+      "id": "35d48e43d0ce-vocab-4",
+      "lemma": "takka",
+      "formInArticle": "takan",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. takan, part. takkaa",
+      "glosses": {
+        "en": "fireplace",
+        "ru": "камин"
+      },
+      "contextFi": "– Nuorena ei tunne aamulla takan sytyttämisestä riemua, Seppo Hovi sanoo.",
+      "contextTranslations": {
+        "en": "– When you're young, you don't feel joy from lighting the fireplace in the morning, Seppo Hovi says.",
+        "ru": "– В молодости не испытываешь радости от растопки камина по утрам, – говорит Сеппо Хови."
+      }
+    },
+    {
+      "id": "35d48e43d0ce-vocab-5",
+      "lemma": "sytyttäminen",
+      "formInArticle": "sytyttämisestä",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -sen, elat. -sestä",
+      "glosses": {
+        "en": "lighting (a fire)",
+        "ru": "разжигание, растопка"
+      },
+      "contextFi": "– Nuorena ei tunne aamulla takan sytyttämisestä riemua, Seppo Hovi sanoo.",
+      "contextTranslations": {
+        "en": "– When you're young, you don't feel joy from lighting the fireplace in the morning, Seppo Hovi says.",
+        "ru": "– В молодости не испытываешь радости от растопки камина по утрам, – говорит Сеппо Хови."
+      }
+    },
+    {
+      "id": "35d48e43d0ce-vocab-6",
+      "lemma": "riemu",
+      "formInArticle": "riemua",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -n, part. -a",
+      "glosses": {
+        "en": "joy, delight",
+        "ru": "радость, восторг"
+      },
+      "contextFi": "– Nuorena ei tunne aamulla takan sytyttämisestä riemua, Seppo Hovi sanoo.",
+      "contextTranslations": {
+        "en": "– When you're young, you don't feel joy from lighting the fireplace in the morning, Seppo Hovi says.",
+        "ru": "– В молодости не испытываешь радости от растопки камина по утрам, – говорит Сеппо Хови."
+      }
+    }
+  ]
+}

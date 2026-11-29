@@ -1,0 +1,618 @@
+{
+  "id": "06eac0a791a1",
+  "guid": "https://yle.fi/a/74-20259393",
+  "contentHash": "5115dce8e58eb63f",
+  "languageSignature": "en,ru",
+  "source": "Yle Uutiset",
+  "section": "Ympäristö",
+  "titleFi": "Kuvat paljastavat mönkijän ajourat – näin energiayhtiö tuhosi tunturia, jonne se haluaa rakentaa",
+  "titleTranslations": {
+    "en": "Photos reveal ATV tracks – this is how an energy company destroyed a fell where it wants to build",
+    "ru": "Фотографии раскрывают следы квадроцикла: так энергетическая компания разрушила сопку, где хочет вести строительство"
+  },
+  "url": "https://yle.fi/a/74-20259393",
+  "publishedAt": "2026-11-29T03:30:35.000Z",
+  "analyzedAt": "2026-11-29T05:15:29.327Z",
+  "leadFi": "Kemijoki oy hakee lupaa perustaa voimala lähteistä huolimatta. Enemmistö paikallisista vastustaa hanketta.",
+  "leadTranslations": {
+    "en": "Kemijoki Oy is applying for a permit to establish a power plant despite the springs. The majority of locals oppose the project.",
+    "ru": "Компания Kemijoki Oy подает заявку на разрешение построить электростанцию вопреки наличию родников. Большинство местных жителей выступают против проекта."
+  },
+  "readingMinutes": 2,
+  "sentences": [
+    {
+      "id": "06eac0a791a1-sent-0",
+      "paragraphIndex": 0,
+      "fiSegments": [
+        {
+          "text": "Kemijoki oy hakee lupaa perustaa voimala "
+        },
+        {
+          "text": "lähteistä huolimatta",
+          "spanId": "s1"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Kemijoki Oy is applying for a permit to establish a power plant "
+          },
+          {
+            "text": "despite the springs",
+            "spanId": "s1"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Компания Kemijoki Oy подает заявку на разрешение построить электростанцию "
+          },
+          {
+            "text": "вопреки наличию родников",
+            "spanId": "s1"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "connector",
+          "label": "Postpositiorakenne (huolimatta)",
+          "lemma": "lähde, huolimatta",
+          "finnishFeature": "lähteistä (mon. elat.) + huolimatta",
+          "mappings": {
+            "en": "despite the springs",
+            "ru": "вопреки наличию родников"
+          },
+          "explanations": {
+            "en": "The postposition 'huolimatta' ('despite') always governs the elative case ('lähteistä').",
+            "ru": "Послелог 'huolimatta' ('несмотря на / вопреки') всегда требует элатива ('lähteistä')."
+          }
+        }
+      ]
+    },
+    {
+      "id": "06eac0a791a1-sent-1",
+      "paragraphIndex": 0,
+      "fiSegments": [
+        {
+          "text": "Enemmistö paikallisista",
+          "spanId": "s1"
+        },
+        {
+          "text": " vastustaa "
+        },
+        {
+          "text": "hanketta",
+          "spanId": "s2"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The majority of locals",
+            "spanId": "s1"
+          },
+          {
+            "text": " oppose "
+          },
+          {
+            "text": "the project",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Большинство местных жителей",
+            "spanId": "s1"
+          },
+          {
+            "text": " выступают против "
+          },
+          {
+            "text": "проекта",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "subject",
+          "label": "Subjekti + monikon elatiivi",
+          "lemma": "enemmistö, paikallinen",
+          "finnishFeature": "enemmistö + paikallisista (mon. elat.)",
+          "mappings": {
+            "en": "The majority of locals",
+            "ru": "Большинство местных жителей"
+          },
+          "explanations": {
+            "en": "The collective noun 'enemmistö' takes an elative plural complement ('paikallisista') and a singular verb ('vastustaa').",
+            "ru": "Собирательное существительное 'enemmistö' управляет элативом мн. ч. ('paikallisista') и согласуется с глаголом в единственном числе."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "rection",
+          "label": "Partitiiviobjekti",
+          "lemma": "vastustaa, hanke",
+          "finnishFeature": "vastustaa + hanketta (partitiivi)",
+          "mappings": {
+            "en": "the project (direct object)",
+            "ru": "проекта (родительный падеж с предлогом 'против')"
+          },
+          "explanations": {
+            "en": "The verb 'vastustaa' ('to oppose') always takes a partitive object ('hanketta').",
+            "ru": "Глагол 'vastustaa' ('выступать против') всегда требует партитивного дополнения ('hanketta')."
+          }
+        }
+      ]
+    },
+    {
+      "id": "06eac0a791a1-sent-2",
+      "paragraphIndex": 1,
+      "fiSegments": [
+        {
+          "text": "Vesivoimalaksi kaavaillulla tunturilla",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "on tehty",
+          "spanId": "s2"
+        },
+        {
+          "text": " ympäristörikos, epäilee Lupa- ja valvontavirasto (LVV)."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "An environmental crime "
+          },
+          {
+            "text": "has been committed",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "on the fell planned for a hydropower plant",
+            "spanId": "s1"
+          },
+          {
+            "text": ", suspects the Finnish Supervisory Authority (LVV)."
+          }
+        ],
+        "ru": [
+          {
+            "text": "На сопке, планируемой под гидроэлектростанцию",
+            "spanId": "s1"
+          },
+          {
+            "text": ", "
+          },
+          {
+            "text": "совершено",
+            "spanId": "s2"
+          },
+          {
+            "text": " экологическое преступление, подозревает Агентство по лицензированию и надзору (LVV)."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "TU-partisiippi + translatiivi",
+          "lemma": "vesivoimala, kaavailla, tunturi",
+          "finnishFeature": "vesivoimalaksi (transl.) + kaavaillulla (TU-part.) + tunturilla (adess.)",
+          "mappings": {
+            "en": "on the fell planned for a hydropower plant",
+            "ru": "на сопке, планируемой под гидроэлектростанцию"
+          },
+          "explanations": {
+            "en": "The passive past participle 'kaavaillulla' agrees in adessive case with 'tunturilla' and governs the translative 'vesivoimalaksi'.",
+            "ru": "Пассивное причастие 'kaavaillulla' согласуется в адессиве с 'tunturilla' и управляет транслативом 'vesivoimalaksi'."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "clause",
+          "label": "Passiivin perfekti",
+          "lemma": "tehdä",
+          "finnishFeature": "on tehty (passiivin perfekti)",
+          "mappings": {
+            "en": "has been committed (present perfect passive)",
+            "ru": "совершено (краткое страдательное причастие)"
+          },
+          "explanations": {
+            "en": "The passive perfect ('on tehty') reports an unspecified agent's action whose result is under investigation.",
+            "ru": "Перфект пассива ('on tehty') обозначает действие неуказанного лица, результат которого актуален в настоящем."
+          }
+        }
+      ]
+    },
+    {
+      "id": "06eac0a791a1-sent-3",
+      "paragraphIndex": 2,
+      "fiSegments": [
+        {
+          "text": "Energiayhtiö Kemijoki oy havittelee "
+        },
+        {
+          "text": "Kemijärvellä sijaitsevaa",
+          "spanId": "s1"
+        },
+        {
+          "text": " Ailangantunturia "
+        },
+        {
+          "text": "uuden vesivoimalan paikaksi",
+          "spanId": "s2"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The energy company Kemijoki Oy is eyeing Ailangantunturi, "
+          },
+          {
+            "text": "located in Kemijärvi",
+            "spanId": "s1"
+          },
+          {
+            "text": ", "
+          },
+          {
+            "text": "as the site for a new hydropower plant",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Энергетическая компания Kemijoki Oy присматривается к сопке Айлангантунтури, "
+          },
+          {
+            "text": "расположенной в Кемиярви",
+            "spanId": "s1"
+          },
+          {
+            "text": ", "
+          },
+          {
+            "text": "в качестве места для новой гидроэлектростанции",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "VA-partisiippi (prepositioattribuutti)",
+          "lemma": "sijaita",
+          "finnishFeature": "sijaitsevaa (VA-partisiippi, partitiivi)",
+          "mappings": {
+            "en": "located in Kemijärvi (participial clause)",
+            "ru": "расположенной в Кемиярви (причастный оборот)"
+          },
+          "explanations": {
+            "en": "The active present participle 'sijaitsevaa' agrees in partitive case with 'Ailangantunturia'.",
+            "ru": "Активное причастие настоящего времени 'sijaitsevaa' согласуется в партитиве с определяемым словом 'Ailangantunturia'."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "case",
+          "label": "Translatiivi",
+          "lemma": "uusi, vesivoimala, paikka",
+          "finnishFeature": "uuden vesivoimalan paikaksi (translatiivi)",
+          "mappings": {
+            "en": "as the site for a new hydropower plant",
+            "ru": "в качестве места для новой гидроэлектростанции"
+          },
+          "explanations": {
+            "en": "The translative case ('paikaksi') expresses the intended role or purpose of the fell.",
+            "ru": "Транслатив ('paikaksi') обозначает предполагаемое назначение или роль объекта."
+          }
+        }
+      ]
+    },
+    {
+      "id": "06eac0a791a1-sent-4",
+      "paragraphIndex": 3,
+      "fiSegments": [
+        {
+          "text": "Viraston mukaan alueella "
+        },
+        {
+          "text": "on ajettu",
+          "spanId": "s1"
+        },
+        {
+          "text": " luonnontilaisten lähteiden yli, "
+        },
+        {
+          "text": "vaikka",
+          "spanId": "s2"
+        },
+        {
+          "text": " ne ovat lailla suojeltuja."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "According to the authority, vehicles "
+          },
+          {
+            "text": "have been driven",
+            "spanId": "s1"
+          },
+          {
+            "text": " over natural springs in the area, "
+          },
+          {
+            "text": "even though",
+            "spanId": "s2"
+          },
+          {
+            "text": " they are protected by law."
+          }
+        ],
+        "ru": [
+          {
+            "text": "По данным ведомства, в этом районе "
+          },
+          {
+            "text": "проехали",
+            "spanId": "s1"
+          },
+          {
+            "text": " по природным родникам, "
+          },
+          {
+            "text": "хотя",
+            "spanId": "s2"
+          },
+          {
+            "text": " они охраняются законом."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "Passiivin perfekti",
+          "lemma": "ajaa",
+          "finnishFeature": "on ajettu (passiivin perfekti)",
+          "mappings": {
+            "en": "have been driven (passive)",
+            "ru": "проехали (неопределенно-личное)"
+          },
+          "explanations": {
+            "en": "Finnish uses the impersonal passive ('on ajettu') when the driver is unknown or irrelevant.",
+            "ru": "Финский пассив ('on ajettu') используется, когда субъект действия неизвестен или неважен."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "connector",
+          "label": "Konsessiivikonjunktio",
+          "lemma": "vaikka",
+          "finnishFeature": "vaikka (alistuskonjunktio)",
+          "mappings": {
+            "en": "even though",
+            "ru": "хотя"
+          },
+          "explanations": {
+            "en": "The concessive conjunction 'vaikka' introduces a contrasting fact.",
+            "ru": "Уступительный союз 'vaikka' вводит противопоставленный факт."
+          }
+        }
+      ]
+    },
+    {
+      "id": "06eac0a791a1-sent-5",
+      "paragraphIndex": 4,
+      "fiSegments": [
+        {
+          "text": "Vesilakia valvova",
+          "spanId": "s1"
+        },
+        {
+          "text": " LVV teki asiasta rikosilmoituksen poliisille alkuviikosta."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "LVV, "
+          },
+          {
+            "text": "which oversees the Water Act",
+            "spanId": "s1"
+          },
+          {
+            "text": ", filed a police report on the matter earlier this week."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Агентство LVV, "
+          },
+          {
+            "text": "осуществляющее надзор за Водным законом",
+            "spanId": "s1"
+          },
+          {
+            "text": ", в начале недели подало заявление в полицию по этому делу."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "VA-partisiippi (prepositioattribuutti)",
+          "lemma": "vesilaki, valvoa",
+          "finnishFeature": "vesilakia (part.) + valvova (VA-partisiippi)",
+          "mappings": {
+            "en": "which oversees the Water Act (relative clause)",
+            "ru": "осуществляющее надзор за Водным законом (причастный оборот)"
+          },
+          "explanations": {
+            "en": "The active present participle 'valvova' precedes the noun 'LVV' and takes a partitive object 'vesilakia'.",
+            "ru": "Активное причастие настоящего времени 'valvova' стоит перед определяемым словом 'LVV' и управляет партитивом 'vesilakia'."
+          }
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "06eac0a791a1-vocab-0",
+      "lemma": "lähde",
+      "formInArticle": "lähteistä",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. lähteen, mon. elat. lähteistä",
+      "glosses": {
+        "en": "spring (water), source",
+        "ru": "родник, источник"
+      },
+      "contextFi": "Kemijoki oy hakee lupaa perustaa voimala lähteistä huolimatta.",
+      "contextTranslations": {
+        "en": "Kemijoki Oy is applying for a permit to establish a power plant despite the springs.",
+        "ru": "Компания Kemijoki Oy подает заявку на разрешение построить электростанцию вопреки наличию родников."
+      }
+    },
+    {
+      "id": "06eac0a791a1-vocab-1",
+      "lemma": "hanke",
+      "formInArticle": "hanketta",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. hankkeen, part. hanketta",
+      "glosses": {
+        "en": "project, undertaking",
+        "ru": "проект"
+      },
+      "contextFi": "Enemmistö paikallisista vastustaa hanketta.",
+      "contextTranslations": {
+        "en": "The majority of locals oppose the project.",
+        "ru": "Большинство местных жителей выступают против проекта."
+      }
+    },
+    {
+      "id": "06eac0a791a1-vocab-2",
+      "lemma": "kaavailla",
+      "formInArticle": "kaavaillulla",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "TU-partisiippi, adess. -lla",
+      "glosses": {
+        "en": "to plan, envision",
+        "ru": "планировать, намечать"
+      },
+      "contextFi": "Vesivoimalaksi kaavaillulla tunturilla on tehty ympäristörikos, epäilee Lupa- ja valvontavirasto (LVV).",
+      "contextTranslations": {
+        "en": "An environmental crime has been committed on the fell planned for a hydropower plant, suspects the Finnish Supervisory Authority (LVV).",
+        "ru": "На сопке, планируемой под гидроэлектростанцию, совершено экологическое преступление, подозревает Агентство по лицензированию и надзору (LVV)."
+      }
+    },
+    {
+      "id": "06eac0a791a1-vocab-3",
+      "lemma": "havitella",
+      "formInArticle": "havittelee",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "prees. yks. 3. p. -elee",
+      "glosses": {
+        "en": "to eye, covet, seek",
+        "ru": "присматриваться, претендовать"
+      },
+      "contextFi": "Energiayhtiö Kemijoki oy havittelee Kemijärvellä sijaitsevaa Ailangantunturia uuden vesivoimalan paikaksi.",
+      "contextTranslations": {
+        "en": "The energy company Kemijoki Oy is eyeing Ailangantunturi, located in Kemijärvi, as the site for a new hydropower plant.",
+        "ru": "Энергетическая компания Kemijoki Oy присматривается к сопке Айлангантунтури, расположенной в Кемиярви, в качестве места для новой гидроэлектростанции."
+      }
+    },
+    {
+      "id": "06eac0a791a1-vocab-4",
+      "lemma": "luonnontilainen",
+      "formInArticle": "luonnontilaisten",
+      "partOfSpeech": "adjektiivi",
+      "morphologyNote": "gen. -sen, mon. gen. -sten",
+      "glosses": {
+        "en": "natural, untouched",
+        "ru": "природный, нетронутый"
+      },
+      "contextFi": "Viraston mukaan alueella on ajettu luonnontilaisten lähteiden yli, vaikka ne ovat lailla suojeltuja.",
+      "contextTranslations": {
+        "en": "According to the authority, vehicles have been driven over natural springs in the area, even though they are protected by law.",
+        "ru": "По данным ведомства, в этом районе проехали по природным родникам, хотя они охраняются законом."
+      }
+    },
+    {
+      "id": "06eac0a791a1-vocab-5",
+      "lemma": "suojeltu",
+      "formInArticle": "suojeltuja",
+      "partOfSpeech": "adjektiivi",
+      "morphologyNote": "TU-partisiippi, mon. part. -ja",
+      "glosses": {
+        "en": "protected",
+        "ru": "охраняемый"
+      },
+      "contextFi": "Viraston mukaan alueella on ajettu luonnontilaisten lähteiden yli, vaikka ne ovat lailla suojeltuja.",
+      "contextTranslations": {
+        "en": "According to the authority, vehicles have been driven over natural springs in the area, even though they are protected by law.",
+        "ru": "По данным ведомства, в этом районе проехали по природным родникам, хотя они охраняются законом."
+      }
+    },
+    {
+      "id": "06eac0a791a1-vocab-6",
+      "lemma": "rikosilmoitus",
+      "formInArticle": "rikosilmoituksen",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -ksen, part. -sta",
+      "glosses": {
+        "en": "police report, criminal complaint",
+        "ru": "заявление о преступлении"
+      },
+      "contextFi": "Vesilakia valvova LVV teki asiasta rikosilmoituksen poliisille alkuviikosta.",
+      "contextTranslations": {
+        "en": "LVV, which oversees the Water Act, filed a police report on the matter earlier this week.",
+        "ru": "Агентство LVV, осуществляющее надзор за Водным законом, в начале недели подало заявление в полицию по этому делу."
+      }
+    }
+  ]
+}

@@ -1,0 +1,703 @@
+{
+  "id": "c23804a098f5",
+  "guid": "https://yle.fi/a/74-20259577",
+  "contentHash": "d27061a031eeb2c6",
+  "languageSignature": "en,ru",
+  "source": "Yle Uutiset",
+  "section": "Ulkomaat",
+  "titleFi": "Beach Boysin Mike Love on kuollut",
+  "titleTranslations": {
+    "en": "The Beach Boys' Mike Love has died",
+    "ru": "Умер Майк Лав из группы The Beach Boys"
+  },
+  "url": "https://yle.fi/a/74-20259577",
+  "publishedAt": "2026-11-29T05:01:33.000Z",
+  "analyzedAt": "2026-11-29T05:15:29.326Z",
+  "leadFi": "The Beach Boys -yhtyeen laulaja ja sanoittaja Mike Love on kuollut. Hän oli kuollessaan 85-vuotias.",
+  "leadTranslations": {
+    "en": "The Beach Boys singer and lyricist Mike Love has died. He was 85 years old at the time of his death.",
+    "ru": "Вокалист и автор песен группы The Beach Boys Майк Лав скончался. На момент смерти ему было 85 лет."
+  },
+  "readingMinutes": 2,
+  "sentences": [
+    {
+      "id": "c23804a098f5-sent-0",
+      "paragraphIndex": 0,
+      "fiSegments": [
+        {
+          "text": "The Beach Boys -yhtyeen laulaja ja sanoittaja Mike Love "
+        },
+        {
+          "text": "on kuollut",
+          "spanId": "s1"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The Beach Boys singer and lyricist Mike Love "
+          },
+          {
+            "text": "has died",
+            "spanId": "s1"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Вокалист и автор песен группы The Beach Boys Майк Лав "
+          },
+          {
+            "text": "скончался",
+            "spanId": "s1"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "Perfekti",
+          "lemma": "kuolla",
+          "finnishFeature": "on kuollut (perfekti, yks. 3. p.)",
+          "mappings": {
+            "en": "has died (present perfect)",
+            "ru": "скончался (прошедшее время, совершенный вид)"
+          },
+          "explanations": {
+            "en": "Finnish uses the perfect tense ('on kuollut') to announce a recent event whose result is relevant to the present, matching English 'has died'.",
+            "ru": "Финский перфект ('on kuollut') используется для сообщения о недавнем событии, актуальном в настоящем, что соответствует русскому глаголу совершенного вида в прошедшем времени."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c23804a098f5-sent-1",
+      "paragraphIndex": 0,
+      "fiSegments": [
+        {
+          "text": "Hän oli "
+        },
+        {
+          "text": "kuollessaan",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "85-vuotias",
+          "spanId": "s2"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "He was "
+          },
+          {
+            "text": "85 years old",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "when he died",
+            "spanId": "s1"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "На момент смерти",
+            "spanId": "s1"
+          },
+          {
+            "text": " ему было "
+          },
+          {
+            "text": "85 лет",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "Temporaalirakenne (E-infinitiivi)",
+          "lemma": "kuolla",
+          "finnishFeature": "kuollessaan (E-infinitiivin inessiivi + omistusliite -an)",
+          "mappings": {
+            "en": "when he died (finite temporal clause)",
+            "ru": "на момент смерти (предложно-падежная конструкция)"
+          },
+          "explanations": {
+            "en": "The E-infinitive inessive with a possessive suffix ('kuollessaan') condenses a temporal 'when'-clause into a single non-finite word.",
+            "ru": "Инессив Е-инфинитива с притяжательным суффиксом ('kuollessaan') заменяет придаточное времени, обозначая действие, одновременное с главным."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "case",
+          "label": "Predikatiivi (nominatiivi)",
+          "lemma": "85-vuotias",
+          "finnishFeature": "85-vuotias (nominatiivi)",
+          "mappings": {
+            "en": "85 years old (adjective phrase)",
+            "ru": "85 лет (количественно-именное сочетание)"
+          },
+          "explanations": {
+            "en": "Age is expressed as a compound adjective in the nominative ('85-vuotias') functioning as a predicative complement.",
+            "ru": "Возраст в финском языке выражается сложным прилагательным в номинативе ('85-vuotias') в роли именной части сказуемого."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c23804a098f5-sent-2",
+      "paragraphIndex": 1,
+      "fiSegments": [
+        {
+          "text": "Love oli "
+        },
+        {
+          "text": "päälaulajana",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "monella yhtyeen hiteistä",
+          "spanId": "s2"
+        },
+        {
+          "text": " ja usein pääosassa lavaesiintymisissä."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Love was "
+          },
+          {
+            "text": "the lead singer",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "on many of the band's hits",
+            "spanId": "s2"
+          },
+          {
+            "text": " and often the centerpiece of live performances."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Лав был "
+          },
+          {
+            "text": "ведущим вокалистом",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "во многих хитах группы",
+            "spanId": "s2"
+          },
+          {
+            "text": " и часто играл главную роль в сценических выступлениях."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Essiivi",
+          "lemma": "päälaulaja",
+          "finnishFeature": "päälaulajana (essiivi -na)",
+          "mappings": {
+            "en": "the lead singer (predicate nominal)",
+            "ru": "ведущим вокалистом (творительный падеж)"
+          },
+          "explanations": {
+            "en": "The essive case ('-na') expresses a temporary or role-based state, functioning like Russian instrumental predicate.",
+            "ru": "Эссив ('-na') обозначает роль или функцию субъекта и точно соответствует русскому творительному падежу при глаголе-связке 'быть'."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "case",
+          "label": "Adessiivi + mon. elatiivi",
+          "lemma": "moni, hitti",
+          "finnishFeature": "monella (adess.) + hiteistä (mon. elat.)",
+          "mappings": {
+            "en": "on many of the band's hits (prepositional phrase)",
+            "ru": "во многих хитах группы (предложный падеж)"
+          },
+          "explanations": {
+            "en": "Finnish pairs adessive 'monella' with plural elative 'hiteistä' to express 'on many of the hits'.",
+            "ru": "Финское сочетание адессива 'monella' и элатива множественного числа 'hiteistä' передает значение 'во многих из хитов'."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c23804a098f5-sent-3",
+      "paragraphIndex": 2,
+      "fiSegments": [
+        {
+          "text": "Lisäksi",
+          "spanId": "s1"
+        },
+        {
+          "text": " Love julkaisi "
+        },
+        {
+          "text": "neljä sooloalbumia",
+          "spanId": "s2"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "In addition",
+            "spanId": "s1"
+          },
+          {
+            "text": ", Love released "
+          },
+          {
+            "text": "four solo albums",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Кроме того",
+            "spanId": "s1"
+          },
+          {
+            "text": ", Лав выпустил "
+          },
+          {
+            "text": "четыре сольных альбома",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "connector",
+          "label": "Adverbi (translatiivi)",
+          "lemma": "lisäksi",
+          "finnishFeature": "lisäksi (translatiivi)",
+          "mappings": {
+            "en": "In addition (discourse adverb)",
+            "ru": "Кроме того (вводное слово)"
+          },
+          "explanations": {
+            "en": "The translative form 'lisäksi' acts as a standard additive discourse connector.",
+            "ru": "Форма транслатива 'lisäksi' функционирует как стандартный соединительный коннектор со значением добавления."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "case",
+          "label": "Lukusana + yksikön partitiivi",
+          "lemma": "neljä, sooloalbumi",
+          "finnishFeature": "neljä + sooloalbumia (yks. partitiivi)",
+          "mappings": {
+            "en": "four solo albums (plural noun)",
+            "ru": "четыре сольных альбома (родительный падеж ед. ч.)"
+          },
+          "explanations": {
+            "en": "Cardinal numbers greater than one require the noun to be in the singular partitive in Finnish.",
+            "ru": "Числительные больше единицы в финском языке требуют постановки существительного в партитив единственного числа."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c23804a098f5-sent-4",
+      "paragraphIndex": 2,
+      "fiSegments": [
+        {
+          "text": "Niiden lisäksi",
+          "spanId": "s1"
+        },
+        {
+          "text": " hän levytti 1970-luvulla kolme albumia "
+        },
+        {
+          "text": "Celebration-yhtyeen kanssa",
+          "spanId": "s2"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "In addition to those",
+            "spanId": "s1"
+          },
+          {
+            "text": ", he recorded three albums in the 1970s "
+          },
+          {
+            "text": "with the band Celebration",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Помимо них",
+            "spanId": "s1"
+          },
+          {
+            "text": ", в 1970-х годах он записал три альбома "
+          },
+          {
+            "text": "с группой Celebration",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "connector",
+          "label": "Postpositiorakenne",
+          "lemma": "ne, lisäksi",
+          "finnishFeature": "niiden (mon. gen.) + lisäksi (postpositio)",
+          "mappings": {
+            "en": "In addition to those (prepositional phrase)",
+            "ru": "Помимо них (предложно-падежная форма)"
+          },
+          "explanations": {
+            "en": "The postposition 'lisäksi' governs the genitive plural 'niiden' to link back to the previously mentioned albums.",
+            "ru": "Послелог 'lisäksi' требует генитива множественного числа 'niiden', отсылая к ранее упомянутым альбомам."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "case",
+          "label": "Postpositiorakenne (kanssa)",
+          "lemma": "yhtye, kanssa",
+          "finnishFeature": "Celebration-yhtyeen (gen.) + kanssa",
+          "mappings": {
+            "en": "with the band Celebration",
+            "ru": "с группой Celebration (творительный падеж)"
+          },
+          "explanations": {
+            "en": "The postposition 'kanssa' ('with') requires the preceding noun phrase to be in the genitive case.",
+            "ru": "Послелог 'kanssa' ('с') управляет генитивом предшествующего существительного."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c23804a098f5-sent-5",
+      "paragraphIndex": 3,
+      "fiSegments": [
+        {
+          "text": "Love jatkoi "
+        },
+        {
+          "text": "The Beach Boysin vaihtuvien kokoonpanojen mukana",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "konsertointia",
+          "spanId": "s2"
+        },
+        {
+          "text": " 2010-luvun lopulle asti "
+        },
+        {
+          "text": "yhtyeen ainoana alkuperäisjäsenenä",
+          "spanId": "s3"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Love continued "
+          },
+          {
+            "text": "performing concerts",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "with changing lineups of The Beach Boys",
+            "spanId": "s1"
+          },
+          {
+            "text": " until the end of the 2010s "
+          },
+          {
+            "text": "as the band's only original member",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Лав продолжал "
+          },
+          {
+            "text": "гастролировать",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "в меняющихся составах The Beach Boys",
+            "spanId": "s1"
+          },
+          {
+            "text": " вплоть до конца 2010-х годов "
+          },
+          {
+            "text": "в качестве единственного оригинального участника группы",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Postpositiorakenne (mukana)",
+          "lemma": "vaihtuva, kokoonpano, mukana",
+          "finnishFeature": "vaihtuvien kokoonpanojen (mon. gen.) + mukana",
+          "mappings": {
+            "en": "with changing lineups of The Beach Boys",
+            "ru": "в меняющихся составах The Beach Boys"
+          },
+          "explanations": {
+            "en": "The postposition 'mukana' ('along with') takes a genitive plural modifier ('vaihtuvien kokoonpanojen').",
+            "ru": "Послелог 'mukana' ('вместе с / в составе') управляет генитивом множественного числа."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "rection",
+          "label": "Partitiiviobjekti",
+          "lemma": "jatkaa, konsertointi",
+          "finnishFeature": "jatkoi + konsertointia (partitiivi)",
+          "mappings": {
+            "en": "continued performing concerts (gerund)",
+            "ru": "продолжал гастролировать (инфинитив несов. вида)"
+          },
+          "explanations": {
+            "en": "The verb 'jatkaa' ('to continue') takes a partitive object ('konsertointia') for an ongoing, unbounded activity.",
+            "ru": "Глагол 'jatkaa' ('продолжать') требует партитивного дополнения ('konsertointia') для обозначения длительного процесса."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "case",
+          "label": "Essiivi",
+          "lemma": "ainoa, alkuperäisjäsen",
+          "finnishFeature": "yhtyeen ainoana alkuperäisjäsenenä (essiivi)",
+          "mappings": {
+            "en": "as the band's only original member",
+            "ru": "в качестве единственного оригинального участника группы"
+          },
+          "explanations": {
+            "en": "The essive case ('ainoana alkuperäisjäsenenä') denotes the capacity or role in which Love continued performing.",
+            "ru": "Эссив ('ainoana alkuperäisjäsenenä') обозначает статус или роль, в которой субъект совершает действие."
+          }
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "c23804a098f5-vocab-0",
+      "lemma": "sanoittaja",
+      "formInArticle": "sanoittaja",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -n, part. -a",
+      "glosses": {
+        "en": "lyricist",
+        "ru": "автор текстов песен"
+      },
+      "contextFi": "The Beach Boys -yhtyeen laulaja ja sanoittaja Mike Love on kuollut.",
+      "contextTranslations": {
+        "en": "The Beach Boys singer and lyricist Mike Love has died.",
+        "ru": "Вокалист и автор песен группы The Beach Boys Майк Лав скончался."
+      }
+    },
+    {
+      "id": "c23804a098f5-vocab-1",
+      "lemma": "päälaulaja",
+      "formInArticle": "päälaulajana",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -n, ess. -na",
+      "glosses": {
+        "en": "lead singer",
+        "ru": "ведущий вокалист"
+      },
+      "contextFi": "Love oli päälaulajana monella yhtyeen hiteistä ja usein pääosassa lavaesiintymisissä.",
+      "contextTranslations": {
+        "en": "Love was the lead singer on many of the band's hits and often the centerpiece of live performances.",
+        "ru": "Лав был ведущим вокалистом во многих хитах группы и часто играл главную роль в сценических выступлениях."
+      }
+    },
+    {
+      "id": "c23804a098f5-vocab-2",
+      "lemma": "lavaesiintyminen",
+      "formInArticle": "lavaesiintymisissä",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -sen, mon. iness. -issä",
+      "glosses": {
+        "en": "stage performance",
+        "ru": "сценическое выступление"
+      },
+      "contextFi": "Love oli päälaulajana monella yhtyeen hiteistä ja usein pääosassa lavaesiintymisissä.",
+      "contextTranslations": {
+        "en": "Love was the lead singer on many of the band's hits and often the centerpiece of live performances.",
+        "ru": "Лав был ведущим вокалистом во многих хитах группы и часто играл главную роль в сценических выступлениях."
+      }
+    },
+    {
+      "id": "c23804a098f5-vocab-3",
+      "lemma": "levyttää",
+      "formInArticle": "levytti",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "impf. -i, part. -änyt",
+      "glosses": {
+        "en": "to record (an album)",
+        "ru": "записывать (альбом)"
+      },
+      "contextFi": "Niiden lisäksi hän levytti 1970-luvulla kolme albumia Celebration-yhtyeen kanssa.",
+      "contextTranslations": {
+        "en": "In addition to those, he recorded three albums in the 1970s with the band Celebration.",
+        "ru": "Помимо них, в 1970-х годах он записал три альбома с группой Celebration."
+      }
+    },
+    {
+      "id": "c23804a098f5-vocab-4",
+      "lemma": "vaihtuva",
+      "formInArticle": "vaihtuvien",
+      "partOfSpeech": "adjektiivi",
+      "morphologyNote": "VA-partisiippi, mon. gen. -ien",
+      "glosses": {
+        "en": "changing, rotating",
+        "ru": "меняющийся"
+      },
+      "contextFi": "Love jatkoi The Beach Boysin vaihtuvien kokoonpanojen mukana konsertointia 2010-luvun lopulle asti yhtyeen ainoana alkuperäisjäsenenä.",
+      "contextTranslations": {
+        "en": "Love continued performing concerts with changing lineups of The Beach Boys until the end of the 2010s as the band's only original member.",
+        "ru": "Лав продолжал гастролировать в меняющихся составах The Beach Boys вплоть до конца 2010-х годов в качестве единственного оригинального участника группы."
+      }
+    },
+    {
+      "id": "c23804a098f5-vocab-5",
+      "lemma": "kokoonpano",
+      "formInArticle": "kokoonpanojen",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -n, mon. gen. -jen",
+      "glosses": {
+        "en": "lineup, composition",
+        "ru": "состав (группы)"
+      },
+      "contextFi": "Love jatkoi The Beach Boysin vaihtuvien kokoonpanojen mukana konsertointia 2010-luvun lopulle asti yhtyeen ainoana alkuperäisjäsenenä.",
+      "contextTranslations": {
+        "en": "Love continued performing concerts with changing lineups of The Beach Boys until the end of the 2010s as the band's only original member.",
+        "ru": "Лав продолжал гастролировать в меняющихся составах The Beach Boys вплоть до конца 2010-х годов в качестве единственного оригинального участника группы."
+      }
+    },
+    {
+      "id": "c23804a098f5-vocab-6",
+      "lemma": "konsertointi",
+      "formInArticle": "konsertointia",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -nnin, part. -tia",
+      "glosses": {
+        "en": "concertizing, touring",
+        "ru": "концертная деятельность, гастроли"
+      },
+      "contextFi": "Love jatkoi The Beach Boysin vaihtuvien kokoonpanojen mukana konsertointia 2010-luvun lopulle asti yhtyeen ainoana alkuperäisjäsenenä.",
+      "contextTranslations": {
+        "en": "Love continued performing concerts with changing lineups of The Beach Boys until the end of the 2010s as the band's only original member.",
+        "ru": "Лав продолжал гастролировать в меняющихся составах The Beach Boys вплоть до конца 2010-х годов в качестве единственного оригинального участника группы."
+      }
+    },
+    {
+      "id": "c23804a098f5-vocab-7",
+      "lemma": "alkuperäisjäsen",
+      "formInArticle": "alkuperäisjäsenenä",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -en, ess. -enä",
+      "glosses": {
+        "en": "original member",
+        "ru": "оригинальный участник"
+      },
+      "contextFi": "Love jatkoi The Beach Boysin vaihtuvien kokoonpanojen mukana konsertointia 2010-luvun lopulle asti yhtyeen ainoana alkuperäisjäsenenä.",
+      "contextTranslations": {
+        "en": "Love continued performing concerts with changing lineups of The Beach Boys until the end of the 2010s as the band's only original member.",
+        "ru": "Лав продолжал гастролировать в меняющихся составах The Beach Boys вплоть до конца 2010-х годов в качестве единственного оригинального участника группы."
+      }
+    }
+  ]
+}

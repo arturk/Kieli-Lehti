@@ -1,8 +1,218 @@
 {
-  "updatedAt": "2026-11-28T09:21:58.942Z",
+  "updatedAt": "2026-11-29T05:17:39.048Z",
   "retentionDays": 0,
   "languageSignature": "en,ru",
   "items": [
+    {
+      "id": "c23804a098f5",
+      "guid": "https://yle.fi/a/74-20259577",
+      "file": "c23804a098f5.json",
+      "languageSignature": "en,ru",
+      "source": "Yle Uutiset",
+      "section": "Ulkomaat",
+      "titleFi": "Beach Boysin Mike Love on kuollut",
+      "titleTranslations": {
+        "en": "The Beach Boys' Mike Love has died",
+        "ru": "Умер Майк Лав из группы The Beach Boys"
+      },
+      "url": "https://yle.fi/a/74-20259577",
+      "publishedAt": "2026-11-29T05:01:33.000Z",
+      "analyzedAt": "2026-11-29T05:15:29.326Z",
+      "leadFi": "The Beach Boys -yhtyeen laulaja ja sanoittaja Mike Love on kuollut. Hän oli kuollessaan 85-vuotias.",
+      "readingMinutes": 2,
+      "sentenceCount": 6,
+      "annotationCount": 12,
+      "vocabularyCount": 8
+    },
+    {
+      "id": "4954d354913e",
+      "guid": "is-2000012333255",
+      "file": "4954d354913e.json",
+      "languageSignature": "en,ru",
+      "source": "Ilta-Sanomat",
+      "section": "Ihmiset & suhteet",
+      "titleFi": "Lulu Sariola joutui lopettamaan sukunsa 138 vuotta toimineen tivolin – ”Olen kärsinyt jäätävästä ahdistuksesta kaksi vuotta”",
+      "titleTranslations": {
+        "en": "Lulu Sariola had to close her family's 138-year-old amusement park – 'I have suffered from freezing anxiety for two years'",
+        "ru": "Лулу Сариола была вынуждена закрыть семейный луна-парк, проработавший 138 лет: «Я два года страдала от леденящей тревоги»"
+      },
+      "url": "https://www.is.fi/menaiset/ihmiset-ja-suhteet/art-2000012333255.html",
+      "publishedAt": "2026-11-29T05:00:00.000Z",
+      "analyzedAt": "2026-11-29T05:15:29.327Z",
+      "leadFi": "Tivolielämään ja kovaan työntekoon kasvanut Lulu Sariola on kärsinyt viime vuodet kovasta ahdistuksesta. Tänä syksynä oli aika lopettaa tappiollinen perheyritys. – Nyt ensisijainen tehtäväni on voida hyvin, olen voinut niin pitkään huonosti.",
+      "readingMinutes": 2,
+      "sentenceCount": 10,
+      "annotationCount": 14,
+      "vocabularyCount": 7
+    },
+    {
+      "id": "12c8de3bde2b",
+      "guid": "is-2000012444744",
+      "file": "12c8de3bde2b.json",
+      "languageSignature": "en,ru",
+      "source": "Ilta-Sanomat",
+      "section": "NHL",
+      "titleFi": "Miro Heiskanen takoi ennätyspisteet! Mikko Rantanen irrotteli harvinaisella tavalla",
+      "titleTranslations": {
+        "en": "Miro Heiskanen racked up record points! Mikko Rantanen cut loose in a rare way",
+        "ru": "Миро Хейсканен набрал рекордное количество очков! Микко Рантанен отличился редким образом"
+      },
+      "url": "https://www.is.fi/nhl/art-2000012444744.html",
+      "publishedAt": "2026-11-29T04:51:00.000Z",
+      "analyzedAt": "2026-11-29T05:15:29.327Z",
+      "leadFi": "Dallas takoi maaleja. Suomalaistähdet tehoilivat.",
+      "readingMinutes": 2,
+      "sentenceCount": 13,
+      "annotationCount": 9,
+      "vocabularyCount": 7
+    },
+    {
+      "id": "559c3a2a3c1b",
+      "guid": "is-2000012439033",
+      "file": "559c3a2a3c1b.json",
+      "languageSignature": "en,ru",
+      "source": "Ilta-Sanomat",
+      "section": "Terveys",
+      "titleFi": "Nämä syövät ovat niin salakavalia, että ne havaitaan usein liian myöhään – tunnista vaivihkaiset oireet",
+      "titleTranslations": {
+        "en": "These cancers are so insidious that they are often detected too late – recognize the subtle symptoms",
+        "ru": "Эти виды рака настолько коварны, что их часто выявляют слишком поздно – распознайте скрытые симптомы"
+      },
+      "url": "https://www.is.fi/terveys/art-2000012439033.html",
+      "publishedAt": "2026-11-29T04:45:00.000Z",
+      "analyzedAt": "2026-11-29T05:15:29.327Z",
+      "leadFi": "Syöpä voi usein löytyä vasta siinä vaiheessa, kun se on jo levinnyt.",
+      "readingMinutes": 2,
+      "sentenceCount": 5,
+      "annotationCount": 6,
+      "vocabularyCount": 7
+    },
+    {
+      "id": "35d48e43d0ce",
+      "guid": "is-2000012418913",
+      "file": "35d48e43d0ce.json",
+      "languageSignature": "en,ru",
+      "source": "Ilta-Sanomat",
+      "section": "Viihde",
+      "titleFi": "Seppo Hovi löysi uuden rakkaan ja sai tarpeekseen Helsingistä – kolme asiaa pääkaupungissa risoo valtavasti",
+      "titleTranslations": {
+        "en": "Seppo Hovi found a new love and had enough of Helsinki – three things in the capital irritate him tremendously",
+        "ru": "Сеппо Хови нашел новую любовь и устал от Хельсинки – три вещи в столице его ужасно раздражают"
+      },
+      "url": "https://www.is.fi/viihde/art-2000012418913.html",
+      "publishedAt": "2026-11-29T04:40:00.000Z",
+      "analyzedAt": "2026-11-29T05:15:29.327Z",
+      "leadFi": "– Kannustan kaikkia ottamaan vastaan, mitä elämässä tulee, uuden rakkauden 79-vuotiaana löytänyt Seppo Hovi sanoo.",
+      "readingMinutes": 2,
+      "sentenceCount": 5,
+      "annotationCount": 7,
+      "vocabularyCount": 7
+    },
+    {
+      "id": "06eac0a791a1",
+      "guid": "https://yle.fi/a/74-20259393",
+      "file": "06eac0a791a1.json",
+      "languageSignature": "en,ru",
+      "source": "Yle Uutiset",
+      "section": "Ympäristö",
+      "titleFi": "Kuvat paljastavat mönkijän ajourat – näin energiayhtiö tuhosi tunturia, jonne se haluaa rakentaa",
+      "titleTranslations": {
+        "en": "Photos reveal ATV tracks – this is how an energy company destroyed a fell where it wants to build",
+        "ru": "Фотографии раскрывают следы квадроцикла: так энергетическая компания разрушила сопку, где хочет вести строительство"
+      },
+      "url": "https://yle.fi/a/74-20259393",
+      "publishedAt": "2026-11-29T03:30:35.000Z",
+      "analyzedAt": "2026-11-29T05:15:29.327Z",
+      "leadFi": "Kemijoki oy hakee lupaa perustaa voimala lähteistä huolimatta. Enemmistö paikallisista vastustaa hanketta.",
+      "readingMinutes": 2,
+      "sentenceCount": 6,
+      "annotationCount": 10,
+      "vocabularyCount": 7
+    },
+    {
+      "id": "bfca69fcb9c2",
+      "guid": "is-2000012444745",
+      "file": "bfca69fcb9c2.json",
+      "languageSignature": "en,ru",
+      "source": "Ilta-Sanomat",
+      "section": "Kotimaa",
+      "titleFi": "15-vuotias tyttö kateissa Espoossa",
+      "titleTranslations": {
+        "en": "15-year-old girl missing in Espoo",
+        "ru": "В Эспоо пропала 15-летняя девочка"
+      },
+      "url": "https://www.is.fi/kotimaa/art-2000012444745.html",
+      "publishedAt": "2026-11-29T03:27:00.000Z",
+      "analyzedAt": "2026-11-29T05:15:29.327Z",
+      "leadFi": "Poliisi etsii kadonnutta Espoon Leppävaarassa.",
+      "readingMinutes": 2,
+      "sentenceCount": 7,
+      "annotationCount": 4,
+      "vocabularyCount": 7
+    },
+    {
+      "id": "31cd0cfc46e1",
+      "guid": "https://yle.fi/a/74-20258649",
+      "file": "31cd0cfc46e1.json",
+      "languageSignature": "en,ru",
+      "source": "Yle Uutiset",
+      "section": "Kansainvälinen politiikka",
+      "titleFi": "Espanja äänestää historiallisissa vaaleissa – tämä niistä pitää tietää",
+      "titleTranslations": {
+        "en": "Spain votes in historic elections – here is what you need to know about them",
+        "ru": "Испания голосует на исторических выборах – вот что о них нужно знать"
+      },
+      "url": "https://yle.fi/a/74-20258649",
+      "publishedAt": "2026-11-29T03:00:36.000Z",
+      "analyzedAt": "2026-11-29T05:15:29.327Z",
+      "leadFi": "Äärioikeisto voi nousta hallitukseen ensimmäistä kertaa sitten Francon diktatuurin.",
+      "readingMinutes": 2,
+      "sentenceCount": 8,
+      "annotationCount": 8,
+      "vocabularyCount": 7
+    },
+    {
+      "id": "0aeedcd97e61",
+      "guid": "https://yle.fi/a/74-20259572",
+      "file": "0aeedcd97e61.json",
+      "languageSignature": "en,ru",
+      "source": "Yle Uutiset",
+      "section": "Hyökkäys Iraniin",
+      "titleFi": "WP: Iran hyödynsi luvatta Starlinkiä iskuissa Yhdysvaltoja vastaan",
+      "titleTranslations": {
+        "en": "WP: Iran used Starlink without permission in strikes against the United States",
+        "ru": "WP: Иран без разрешения использовал Starlink в ударах против США"
+      },
+      "url": "https://yle.fi/a/74-20259572",
+      "publishedAt": "2026-11-28T23:58:39.000Z",
+      "analyzedAt": "2026-11-29T05:15:29.327Z",
+      "leadFi": "Starlinkillä ei ole lupaa toimia Iranissa, mutta palvelua käytetään siitä huolimatta.",
+      "readingMinutes": 2,
+      "sentenceCount": 6,
+      "annotationCount": 7,
+      "vocabularyCount": 7
+    },
+    {
+      "id": "04166cdca646",
+      "guid": "https://yle.fi/a/74-20259570",
+      "file": "04166cdca646.json",
+      "languageSignature": "en,ru",
+      "source": "Yle Uutiset",
+      "section": "Kansainvälinen politiikka",
+      "titleFi": "Georgiassa kymmenettuhannet osoittivat mieltään EU-jäsenyysneuvottelujen kariutumisen vuosipäivänä",
+      "titleTranslations": {
+        "en": "In Georgia, tens of thousands protested on the anniversary of the collapse of EU membership talks",
+        "ru": "В Грузии десятки тысяч человек вышли на протест в годовщину срыва переговоров о членстве в ЕС"
+      },
+      "url": "https://yle.fi/a/74-20259570",
+      "publishedAt": "2026-11-28T21:43:19.000Z",
+      "analyzedAt": "2026-11-29T05:15:29.327Z",
+      "leadFi": "Mielenosoituksen olivat kutsuneet koolle EU-myönteiset aktivistit ja useat oppositiopuolueet.",
+      "readingMinutes": 2,
+      "sentenceCount": 8,
+      "annotationCount": 6,
+      "vocabularyCount": 7
+    },
     {
       "id": "0f16514b545a",
       "guid": "https://yle.fi/a/74-20257769",
@@ -22,27 +232,6 @@
       "readingMinutes": 2,
       "sentenceCount": 8,
       "annotationCount": 22,
-      "vocabularyCount": 12
-    },
-    {
-      "id": "0249b884a6e1",
-      "guid": "https://yle.fi/a/74-20258401",
-      "file": "0249b884a6e1.json",
-      "languageSignature": "en,ru",
-      "source": "Yle Uutiset",
-      "section": "Elinkeinoelämä",
-      "titleFi": "Kuopio kaavoittaa metsää teollisuusalueeksi – datakeskus tulisi alle sadan metrin päähän lähimmästä kodista",
-      "titleTranslations": {
-        "en": "Kuopio is zoning forest into an industrial area – a data center would come within less than a hundred meters of the nearest home",
-        "ru": "Куопио отводит лес под промышленную зону — дата-центр может появиться менее чем в ста метрах от ближайшего дома"
-      },
-      "url": "https://yle.fi/a/74-20258401",
-      "publishedAt": "2026-11-28T08:30:15.000Z",
-      "analyzedAt": "2026-11-28T09:21:58.942Z",
-      "leadFi": "Datakeskusyhtiö on varannut osan teollisuusalueesta. Asukkaat eivät halua datakeskusta naapuriinsa. Kaupungin viranomaiset pitävät yva-ohjelmaa puutteellisena.",
-      "readingMinutes": 2,
-      "sentenceCount": 18,
-      "annotationCount": 45,
       "vocabularyCount": 12
     },
     {
@@ -85,6 +274,27 @@
       "readingMinutes": 2,
       "sentenceCount": 12,
       "annotationCount": 32,
+      "vocabularyCount": 12
+    },
+    {
+      "id": "0249b884a6e1",
+      "guid": "https://yle.fi/a/74-20258401",
+      "file": "0249b884a6e1.json",
+      "languageSignature": "en,ru",
+      "source": "Yle Uutiset",
+      "section": "Elinkeinoelämä",
+      "titleFi": "Kuopio kaavoittaa metsää teollisuusalueeksi – datakeskus tulisi alle sadan metrin päähän lähimmästä kodista",
+      "titleTranslations": {
+        "en": "Kuopio is zoning forest into an industrial area – a data center would come within less than a hundred meters of the nearest home",
+        "ru": "Куопио отводит лес под промышленную зону — дата-центр может появиться менее чем в ста метрах от ближайшего дома"
+      },
+      "url": "https://yle.fi/a/74-20258401",
+      "publishedAt": "2026-11-28T08:30:15.000Z",
+      "analyzedAt": "2026-11-28T09:21:58.942Z",
+      "leadFi": "Datakeskusyhtiö on varannut osan teollisuusalueesta. Asukkaat eivät halua datakeskusta naapuriinsa. Kaupungin viranomaiset pitävät yva-ohjelmaa puutteellisena.",
+      "readingMinutes": 2,
+      "sentenceCount": 18,
+      "annotationCount": 45,
       "vocabularyCount": 12
     }
   ]

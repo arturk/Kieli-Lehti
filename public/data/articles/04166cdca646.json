@@ -1,0 +1,524 @@
+{
+  "id": "04166cdca646",
+  "guid": "https://yle.fi/a/74-20259570",
+  "contentHash": "20f0c81930b2d0bf",
+  "languageSignature": "en,ru",
+  "source": "Yle Uutiset",
+  "section": "Kansainvälinen politiikka",
+  "titleFi": "Georgiassa kymmenettuhannet osoittivat mieltään EU-jäsenyysneuvottelujen kariutumisen vuosipäivänä",
+  "titleTranslations": {
+    "en": "In Georgia, tens of thousands protested on the anniversary of the collapse of EU membership talks",
+    "ru": "В Грузии десятки тысяч человек вышли на протест в годовщину срыва переговоров о членстве в ЕС"
+  },
+  "url": "https://yle.fi/a/74-20259570",
+  "publishedAt": "2026-11-28T21:43:19.000Z",
+  "analyzedAt": "2026-11-29T05:15:29.327Z",
+  "leadFi": "Mielenosoituksen olivat kutsuneet koolle EU-myönteiset aktivistit ja useat oppositiopuolueet.",
+  "leadTranslations": {
+    "en": "The demonstration was called by pro-EU activists and several opposition parties.",
+    "ru": "Акцию протеста созвали проевропейские активисты и несколько оппозиционных партий."
+  },
+  "readingMinutes": 2,
+  "sentences": [
+    {
+      "id": "04166cdca646-sent-0",
+      "paragraphIndex": 0,
+      "fiSegments": [
+        {
+          "text": "Mielenosoituksen",
+          "spanId": "s1"
+        },
+        {
+          "text": " olivat kutsuneet koolle EU-myönteiset aktivistit ja useat oppositiopuolueet."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The demonstration",
+            "spanId": "s1"
+          },
+          {
+            "text": " had been called by pro-EU activists and several opposition parties."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Акцию протеста",
+            "spanId": "s1"
+          },
+          {
+            "text": " созвали проевропейские активисты и несколько оппозиционных партий."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Genetiiviobjekti",
+          "lemma": "mielenosoitus",
+          "finnishFeature": "mielenosoituksen (genetiiviobjekti)",
+          "mappings": {
+            "en": "The demonstration (fronted object)",
+            "ru": "Акцию протеста (винительный падеж)"
+          },
+          "explanations": {
+            "en": "The total object 'mielenosoituksen' is fronted to the topic position in the genitive-accusative.",
+            "ru": "Тотальный объект 'mielenosoituksen' вынесен в начало предложения в форме генитива-аккузатива."
+          }
+        }
+      ]
+    },
+    {
+      "id": "04166cdca646-sent-1",
+      "paragraphIndex": 1,
+      "fiSegments": [
+        {
+          "text": "Georgiassa kymmenettuhannet ihmiset osoittivat lauantaina mieltään "
+        },
+        {
+          "text": "EU-lähentymisen puolesta",
+          "spanId": "s1"
+        },
+        {
+          "text": ", kertoo uutistoimisto AFP."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "In Georgia, tens of thousands of people demonstrated on Saturday "
+          },
+          {
+            "text": "in favor of EU rapprochement",
+            "spanId": "s1"
+          },
+          {
+            "text": ", reports the news agency AFP."
+          }
+        ],
+        "ru": [
+          {
+            "text": "В Грузии десятки тысяч человек в субботу вышли на митинг "
+          },
+          {
+            "text": "за сближение с ЕС",
+            "spanId": "s1"
+          },
+          {
+            "text": ", сообщает информагентство AFP."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Postpositiorakenne (puolesta)",
+          "lemma": "EU-lähentyminen, puolesta",
+          "finnishFeature": "EU-lähentymisen (gen.) + puolesta",
+          "mappings": {
+            "en": "in favor of EU rapprochement",
+            "ru": "за сближение с ЕС"
+          },
+          "explanations": {
+            "en": "The postposition 'puolesta' ('in favor of') governs the genitive case ('EU-lähentymisen').",
+            "ru": "Послелог 'puolesta' ('за / в поддержку') требует генитива ('EU-lähentymisen')."
+          }
+        }
+      ]
+    },
+    {
+      "id": "04166cdca646-sent-2",
+      "paragraphIndex": 2,
+      "fiSegments": [
+        {
+          "text": "EU-lippuja heiluttaneet",
+          "spanId": "s1"
+        },
+        {
+          "text": " mielenosoittajat kokoontuivat pääkaupunki Tbilisin pääaukiolle."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Protesters "
+          },
+          {
+            "text": "waving EU flags",
+            "spanId": "s1"
+          },
+          {
+            "text": " gathered at the main square of the capital Tbilisi."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Протестующие, "
+          },
+          {
+            "text": "размахивавшие флагами ЕС",
+            "spanId": "s1"
+          },
+          {
+            "text": ", собрались на главной площади столицы Тбилиси."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "NUT-partisiippi (prepositioattribuutti)",
+          "lemma": "EU-lippu, heiluttaa",
+          "finnishFeature": "EU-lippuja (mon. part.) + heiluttaneet (NUT-partisiippi)",
+          "mappings": {
+            "en": "waving EU flags",
+            "ru": "размахивавшие флагами ЕС"
+          },
+          "explanations": {
+            "en": "The active past participle 'heiluttaneet' agrees in plural nominative with 'mielenosoittajat'.",
+            "ru": "Активное причастие прошедшего времени 'heiluttaneet' согласуется во множественном числе с 'mielenosoittajat'."
+          }
+        }
+      ]
+    },
+    {
+      "id": "04166cdca646-sent-3",
+      "paragraphIndex": 2,
+      "fiSegments": [
+        {
+          "text": "Tapahtuman olivat kutsuneet koolle EU-myönteiset aktivistit ja useat oppositiopuolueet, "
+        },
+        {
+          "text": "jotka",
+          "spanId": "s1"
+        },
+        {
+          "text": " maan hallitus pyrkii kieltämään perustuslakituomioistuimen kautta."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The event had been called by pro-EU activists and several opposition parties, "
+          },
+          {
+            "text": "which",
+            "spanId": "s1"
+          },
+          {
+            "text": " the country's government is seeking to ban through the Constitutional Court."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Мероприятие созвали проевропейские активисты и несколько оппозиционных партий, "
+          },
+          {
+            "text": "которые",
+            "spanId": "s1"
+          },
+          {
+            "text": " правительство страны стремится запретить через Конституционный суд."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "connector",
+          "label": "Relatiivipronomini (mon. nominatiivi)",
+          "lemma": "joka",
+          "finnishFeature": "jotka (mon. nominatiiviobjekti)",
+          "mappings": {
+            "en": "which",
+            "ru": "которые"
+          },
+          "explanations": {
+            "en": "The relative pronoun 'jotka' functions as the plural object of 'kieltämään'.",
+            "ru": "Относительное местоимение 'jotka' выступает в роли объекта при инфинитиве 'kieltämään'."
+          }
+        }
+      ]
+    },
+    {
+      "id": "04166cdca646-sent-4",
+      "paragraphIndex": 3,
+      "fiSegments": [
+        {
+          "text": "Mielenosoitus järjestettiin maan EU-jäsenyysneuvottelujen jäädyttämisen vuosipäivänä."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The demonstration was held on the anniversary of the freezing of the country's EU membership negotiations."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Акция протеста была проведена в годовщину заморозки переговоров о членстве страны в ЕС."
+          }
+        ]
+      },
+      "grammarAnnotations": []
+    },
+    {
+      "id": "04166cdca646-sent-5",
+      "paragraphIndex": 3,
+      "fiSegments": [
+        {
+          "text": "Maan hallitus ilmoitti marraskuussa 2024 "
+        },
+        {
+          "text": "keskeyttävänsä",
+          "spanId": "s1"
+        },
+        {
+          "text": " EU-jäsenyysneuvottelut vuoteen 2028 asti."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The country's government announced in November 2024 "
+          },
+          {
+            "text": "that it was suspending",
+            "spanId": "s1"
+          },
+          {
+            "text": " EU membership negotiations until 2028."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Правительство страны объявило в ноябре 2024 года "
+          },
+          {
+            "text": "о приостановке",
+            "spanId": "s1"
+          },
+          {
+            "text": " переговоров о членстве в ЕС до 2028 года."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "Referatiivirakenne (VA-partisiippi + omistusliite)",
+          "lemma": "keskeyttää",
+          "finnishFeature": "keskeyttävänsä (VA-partisiippi + omistusliite -nsä)",
+          "mappings": {
+            "en": "that it was suspending",
+            "ru": "о приостановке"
+          },
+          "explanations": {
+            "en": "The VA-participle with a possessive suffix ('keskeyttävänsä') condenses an 'että'-clause after 'ilmoitti'.",
+            "ru": "Причастие на -VA с притяжательным суффиксом ('keskeyttävänsä') заменяет придаточное с 'että' после глагола сообщения."
+          }
+        }
+      ]
+    },
+    {
+      "id": "04166cdca646-sent-6",
+      "paragraphIndex": 4,
+      "fiSegments": [
+        {
+          "text": "Jäsenyysneuvottelujen jäädyttäminen johti tuolloin laajoihin maanlaajuisiin mielenosoituksiin, "
+        },
+        {
+          "text": "joiden tukahduttamiseksi",
+          "spanId": "s1"
+        },
+        {
+          "text": " viranomaiset turvautuivat koviin keinoihin."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The freezing of membership talks led at the time to widespread nationwide protests, "
+          },
+          {
+            "text": "to suppress which",
+            "spanId": "s1"
+          },
+          {
+            "text": " the authorities resorted to harsh measures."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Заморозка переговоров о членстве привела тогда к масштабным общенациональным протестам, "
+          },
+          {
+            "text": "для подавления которых",
+            "spanId": "s1"
+          },
+          {
+            "text": " власти прибегли к жестким мерам."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Translatiivi (tarkoituksen ilmaus)",
+          "lemma": "joka, tukahduttaminen",
+          "finnishFeature": "joiden (mon. gen.) + tukahduttamiseksi (translatiivi)",
+          "mappings": {
+            "en": "to suppress which",
+            "ru": "для подавления которых"
+          },
+          "explanations": {
+            "en": "The translative of the verbal noun ('tukahduttamiseksi') expresses purpose ('in order to suppress').",
+            "ru": "Транслатив отглагольного существительного ('tukahduttamiseksi') выражает цель действия."
+          }
+        }
+      ]
+    },
+    {
+      "id": "04166cdca646-sent-7",
+      "paragraphIndex": 4,
+      "fiSegments": [
+        {
+          "text": "Pienempiä mielenosoituksia on järjestetty tämän jälkeen pääkaupungissa päivittäin."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Smaller demonstrations have been held daily in the capital since then."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Более мелкие акции протеста проводятся после этого в столице ежедневно."
+          }
+        ]
+      },
+      "grammarAnnotations": []
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "04166cdca646-vocab-0",
+      "lemma": "osoittaa mieltä",
+      "formInArticle": "osoittivat mieltään",
+      "partOfSpeech": "ilmaus",
+      "morphologyNote": "impf. mon. 3. p. + part. + omistusliite",
+      "glosses": {
+        "en": "to demonstrate, protest",
+        "ru": "протестовать, выходить на митинг"
+      },
+      "contextFi": "Georgiassa kymmenettuhannet ihmiset osoittivat lauantaina mieltään EU-lähentymisen puolesta, kertoo uutistoimisto AFP.",
+      "contextTranslations": {
+        "en": "In Georgia, tens of thousands of people demonstrated on Saturday in favor of EU rapprochement, reports the news agency AFP.",
+        "ru": "В Грузии десятки тысяч человек в субботу вышли на митинг за сближение с ЕС, сообщает информагентство AFP."
+      }
+    },
+    {
+      "id": "04166cdca646-vocab-1",
+      "lemma": "oppositiopuolue",
+      "formInArticle": "oppositiopuolueet",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -n, mon. nom. -t",
+      "glosses": {
+        "en": "opposition party",
+        "ru": "оппозиционная партия"
+      },
+      "contextFi": "Mielenosoituksen olivat kutsuneet koolle EU-myönteiset aktivistit ja useat oppositiopuolueet.",
+      "contextTranslations": {
+        "en": "The demonstration was called by pro-EU activists and several opposition parties.",
+        "ru": "Акцию протеста созвали проевропейские активисты и несколько оппозиционных партий."
+      }
+    },
+    {
+      "id": "04166cdca646-vocab-2",
+      "lemma": "perustuslakituomioistuin",
+      "formInArticle": "perustuslakituomioistuimen",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -istuimen, part. -inta",
+      "glosses": {
+        "en": "Constitutional Court",
+        "ru": "Конституционный суд"
+      },
+      "contextFi": "Tapahtuman olivat kutsuneet koolle EU-myönteiset aktivistit ja useat oppositiopuolueet, jotka maan hallitus pyrkii kieltämään perustuslakituomioistuimen kautta.",
+      "contextTranslations": {
+        "en": "The event had been called by pro-EU activists and several opposition parties, which the country's government is seeking to ban through the Constitutional Court.",
+        "ru": "Мероприятие созвали проевропейские активисты и несколько оппозиционных партий, которые правительство страны стремится запретить через Конституционный суд."
+      }
+    },
+    {
+      "id": "04166cdca646-vocab-3",
+      "lemma": "jäädyttäminen",
+      "formInArticle": "jäädyttämisen",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -sen, part. -stä",
+      "glosses": {
+        "en": "freezing (of talks)",
+        "ru": "заморозка"
+      },
+      "contextFi": "Mielenosoitus järjestettiin maan EU-jäsenyysneuvottelujen jäädyttämisen vuosipäivänä.",
+      "contextTranslations": {
+        "en": "The demonstration was held on the anniversary of the freezing of the country's EU membership negotiations.",
+        "ru": "Акция протеста была проведена в годовщину заморозки переговоров о членстве страны в ЕС."
+      }
+    },
+    {
+      "id": "04166cdca646-vocab-4",
+      "lemma": "keskeyttää",
+      "formInArticle": "keskeyttävänsä",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "VA-part. + omistusliite -nsä",
+      "glosses": {
+        "en": "to suspend, interrupt",
+        "ru": "приостановить, прервать"
+      },
+      "contextFi": "Maan hallitus ilmoitti marraskuussa 2024 keskeyttävänsä EU-jäsenyysneuvottelut vuoteen 2028 asti.",
+      "contextTranslations": {
+        "en": "The country's government announced in November 2024 that it was suspending EU membership negotiations until 2028.",
+        "ru": "Правительство страны объявило в ноябре 2024 года о приостановке переговоров о членстве в ЕС до 2028 года."
+      }
+    },
+    {
+      "id": "04166cdca646-vocab-5",
+      "lemma": "tukahduttaminen",
+      "formInArticle": "tukahduttamiseksi",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -sen, transl. -seksi",
+      "glosses": {
+        "en": "suppression",
+        "ru": "подавление"
+      },
+      "contextFi": "Jäsenyysneuvottelujen jäädyttäminen johti tuolloin laajoihin maanlaajuisiin mielenosoituksiin, joiden tukahduttamiseksi viranomaiset turvautuivat koviin keinoihin.",
+      "contextTranslations": {
+        "en": "The freezing of membership talks led at the time to widespread nationwide protests, to suppress which the authorities resorted to harsh measures.",
+        "ru": "Заморозка переговоров о членстве привела тогда к масштабным общенациональным протестам, для подавления которых власти прибегли к жестким мерам."
+      }
+    },
+    {
+      "id": "04166cdca646-vocab-6",
+      "lemma": "turvautua",
+      "formInArticle": "turvautuivat",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "impf. mon. 3. p. -uivat; rection + illatiivi",
+      "glosses": {
+        "en": "to resort to",
+        "ru": "прибегнуть к"
+      },
+      "contextFi": "Jäsenyysneuvottelujen jäädyttäminen johti tuolloin laajoihin maanlaajuisiin mielenosoituksiin, joiden tukahduttamiseksi viranomaiset turvautuivat koviin keinoihin.",
+      "contextTranslations": {
+        "en": "The freezing of membership talks led at the time to widespread nationwide protests, to suppress which the authorities resorted to harsh measures.",
+        "ru": "Заморозка переговоров о членстве привела тогда к масштабным общенациональным протестам, для подавления которых власти прибегли к жестким мерам."
+      }
+    }
+  ]
+}

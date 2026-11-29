@@ -1,0 +1,593 @@
+{
+  "id": "31cd0cfc46e1",
+  "guid": "https://yle.fi/a/74-20258649",
+  "contentHash": "8d785d20aa5ebaf0",
+  "languageSignature": "en,ru",
+  "source": "Yle Uutiset",
+  "section": "Kansainvälinen politiikka",
+  "titleFi": "Espanja äänestää historiallisissa vaaleissa – tämä niistä pitää tietää",
+  "titleTranslations": {
+    "en": "Spain votes in historic elections – here is what you need to know about them",
+    "ru": "Испания голосует на исторических выборах – вот что о них нужно знать"
+  },
+  "url": "https://yle.fi/a/74-20258649",
+  "publishedAt": "2026-11-29T03:00:36.000Z",
+  "analyzedAt": "2026-11-29T05:15:29.327Z",
+  "leadFi": "Äärioikeisto voi nousta hallitukseen ensimmäistä kertaa sitten Francon diktatuurin.",
+  "leadTranslations": {
+    "en": "The far right could rise to government for the first time since Franco's dictatorship.",
+    "ru": "Крайне правые могут прийти в правительство впервые со времен диктатуры Франко."
+  },
+  "readingMinutes": 2,
+  "sentences": [
+    {
+      "id": "31cd0cfc46e1-sent-0",
+      "paragraphIndex": 0,
+      "fiSegments": [
+        {
+          "text": "Äärioikeisto voi nousta "
+        },
+        {
+          "text": "hallitukseen",
+          "spanId": "s1"
+        },
+        {
+          "text": " ensimmäistä kertaa "
+        },
+        {
+          "text": "sitten Francon diktatuurin",
+          "spanId": "s2"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The far right could rise "
+          },
+          {
+            "text": "to government",
+            "spanId": "s1"
+          },
+          {
+            "text": " for the first time "
+          },
+          {
+            "text": "since Franco's dictatorship",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Крайне правые могут войти "
+          },
+          {
+            "text": "в правительство",
+            "spanId": "s1"
+          },
+          {
+            "text": " впервые "
+          },
+          {
+            "text": "со времен диктатуры Франко",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Illatiivi",
+          "lemma": "hallitus",
+          "finnishFeature": "hallitukseen (illatiivi)",
+          "mappings": {
+            "en": "to government",
+            "ru": "в правительство"
+          },
+          "explanations": {
+            "en": "The illative case ('hallitukseen') indicates entering into the governing coalition.",
+            "ru": "Иллатив ('hallitukseen') обозначает вхождение в состав правительства."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "connector",
+          "label": "Prepositiorakenne (sitten)",
+          "lemma": "sitten, diktatuuri",
+          "finnishFeature": "sitten + Francon diktatuurin (genetiivi)",
+          "mappings": {
+            "en": "since Franco's dictatorship",
+            "ru": "со времен диктатуры Франко"
+          },
+          "explanations": {
+            "en": "The preposition 'sitten' ('since') governs the genitive case ('diktatuurin').",
+            "ru": "Предлог 'sitten' ('со времен') управляет генитивом ('diktatuurin')."
+          }
+        }
+      ]
+    },
+    {
+      "id": "31cd0cfc46e1-sent-1",
+      "paragraphIndex": 1,
+      "fiSegments": [
+        {
+          "text": "MADRID."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "MADRID."
+          }
+        ],
+        "ru": [
+          {
+            "text": "МАДРИД."
+          }
+        ]
+      },
+      "grammarAnnotations": []
+    },
+    {
+      "id": "31cd0cfc46e1-sent-2",
+      "paragraphIndex": 1,
+      "fiSegments": [
+        {
+          "text": "Espanjalaiset äänestävät sunnuntaina ennenaikaisissa parlamenttivaaleissa."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Spaniards are voting on Sunday in snap parliamentary elections."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Испанцы голосуют в воскресенье на досрочных парламентских выборах."
+          }
+        ]
+      },
+      "grammarAnnotations": []
+    },
+    {
+      "id": "31cd0cfc46e1-sent-3",
+      "paragraphIndex": 1,
+      "fiSegments": [
+        {
+          "text": "Hallitukseen voi nousta äärioikeisto ensimmäistä kertaa sitten "
+        },
+        {
+          "text": "1970-luvun lopussa päättyneen",
+          "spanId": "s1"
+        },
+        {
+          "text": " Francisco Francon diktatuurin."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The far right could rise to government for the first time since Francisco Franco's dictatorship, "
+          },
+          {
+            "text": "which ended in the late 1970s",
+            "spanId": "s1"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Крайне правые могут прийти в правительство впервые со времен диктатуры Франсиско Франко, "
+          },
+          {
+            "text": "завершившейся в конце 1970-х годов",
+            "spanId": "s1"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "NUT-partisiippi (prepositioattribuutti)",
+          "lemma": "päättyä",
+          "finnishFeature": "päättyneen (NUT-partisiippi, genetiivi)",
+          "mappings": {
+            "en": "which ended in the late 1970s (relative clause)",
+            "ru": "завершившейся в конце 1970-х годов (причастный оборот)"
+          },
+          "explanations": {
+            "en": "The active past participle 'päättyneen' agrees in genitive with 'diktatuurin' to form a pre-nominal modifier.",
+            "ru": "Активное причастие прошедшего времени 'päättyneen' согласуется в генитиве с 'diktatuurin'."
+          }
+        }
+      ]
+    },
+    {
+      "id": "31cd0cfc46e1-sent-4",
+      "paragraphIndex": 2,
+      "fiSegments": [
+        {
+          "text": "Gallupien perusteella",
+          "spanId": "s1"
+        },
+        {
+          "text": " konservatiivinen kansanpuolue Partido Popular (PP) johtaa pääministeri Pedro Sánchezin sosialistipuoluetta (PSOE) "
+        },
+        {
+          "text": "muutamalla prosenttiyksiköllä",
+          "spanId": "s2"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Based on polls",
+            "spanId": "s1"
+          },
+          {
+            "text": ", the conservative People's Party Partido Popular (PP) leads Prime Minister Pedro Sánchez's Socialist Party (PSOE) "
+          },
+          {
+            "text": "by a few percentage points",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Согласно опросам",
+            "spanId": "s1"
+          },
+          {
+            "text": ", консервативная Народная партия Partido Popular (PP) опережает Социалистическую партию (PSOE) премьер-министра Педро Санчеса "
+          },
+          {
+            "text": "на несколько процентных пунктов",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "connector",
+          "label": "Postpositiorakenne (perusteella)",
+          "lemma": "gallup, perusteella",
+          "finnishFeature": "gallupien (mon. gen.) + perusteella",
+          "mappings": {
+            "en": "Based on polls",
+            "ru": "Согласно опросам"
+          },
+          "explanations": {
+            "en": "The postposition 'perusteella' ('based on') governs the genitive plural 'gallupien'.",
+            "ru": "Послелог 'perusteella' ('на основании') требует генитива множественного числа 'gallupien'."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "case",
+          "label": "Adessiivi (määrän ilmaus)",
+          "lemma": "muutama, prosenttiyksikkö",
+          "finnishFeature": "muutamalla prosenttiyksiköllä (adessiivi)",
+          "mappings": {
+            "en": "by a few percentage points",
+            "ru": "на несколько процентных пунктов"
+          },
+          "explanations": {
+            "en": "The adessive case ('-lla') expresses the margin of difference in a lead or comparison.",
+            "ru": "Адессив ('-lla') обозначает величину отрыва при сравнении."
+          }
+        }
+      ]
+    },
+    {
+      "id": "31cd0cfc46e1-sent-5",
+      "paragraphIndex": 3,
+      "fiSegments": [
+        {
+          "text": "Kumpikaan ei kuitenkaan näytä "
+        },
+        {
+          "text": "saavan",
+          "spanId": "s1"
+        },
+        {
+          "text": " yksin vaadittavaa 176 paikan enemmistöä maan 350-paikkaiseen parlamenttiin."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Neither, however, seems "
+          },
+          {
+            "text": "to be winning",
+            "spanId": "s1"
+          },
+          {
+            "text": " on its own the required 176-seat majority in the country's 350-seat parliament."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Однако ни одна из них, похоже, не "
+          },
+          {
+            "text": "получит",
+            "spanId": "s1"
+          },
+          {
+            "text": " в одиночку необходимого большинства в 176 мест в 350-местном парламенте страны."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "Referatiivirakenne (VA-partisiippi)",
+          "lemma": "saada",
+          "finnishFeature": "näytä + saavan (VA-partisiippi, genetiivi)",
+          "mappings": {
+            "en": "seems to be winning",
+            "ru": "похоже, не получит"
+          },
+          "explanations": {
+            "en": "The perception verb 'näyttää' ('to seem') takes a VA-participle in the genitive ('saavan') to form a participial complement.",
+            "ru": "Глагол 'näytä' ('казаться') управляет генитивом причастия на -VA ('saavan')."
+          }
+        }
+      ]
+    },
+    {
+      "id": "31cd0cfc46e1-sent-6",
+      "paragraphIndex": 4,
+      "fiSegments": [
+        {
+          "text": "Kuninkaantekijäksi",
+          "spanId": "s1"
+        },
+        {
+          "text": " on nousemassa äärioikeistolainen Vox-puolue."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The far-right Vox party is emerging "
+          },
+          {
+            "text": "as the kingmaker",
+            "spanId": "s1"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "В роли «делателя королей»",
+            "spanId": "s1"
+          },
+          {
+            "text": " выступает ультраправая партия Vox."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Translatiivi",
+          "lemma": "kuninkaantekijä",
+          "finnishFeature": "kuninkaantekijäksi (translatiivi)",
+          "mappings": {
+            "en": "as the kingmaker",
+            "ru": "в роли «делателя королей»"
+          },
+          "explanations": {
+            "en": "The translative case ('-ksi') marks the political role into which the party is rising.",
+            "ru": "Транслатив ('-ksi') обозначает роль, в которую переходит субъект."
+          }
+        }
+      ]
+    },
+    {
+      "id": "31cd0cfc46e1-sent-7",
+      "paragraphIndex": 4,
+      "fiSegments": [
+        {
+          "text": "Gallupit ennakoivat, "
+        },
+        {
+          "text": "että",
+          "spanId": "s1"
+        },
+        {
+          "text": " PP ja Vox voisivat yhdessä saada parlamenttiin enemmistön."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Polls predict "
+          },
+          {
+            "text": "that",
+            "spanId": "s1"
+          },
+          {
+            "text": " PP and Vox could together win a majority in parliament."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Опросы прогнозируют, "
+          },
+          {
+            "text": "что",
+            "spanId": "s1"
+          },
+          {
+            "text": " PP и Vox вместе могли бы получить большинство в парламенте."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "connector",
+          "label": "Alistuskonjunktio",
+          "lemma": "että",
+          "finnishFeature": "että (alistuskonjunktio)",
+          "mappings": {
+            "en": "that",
+            "ru": "что"
+          },
+          "explanations": {
+            "en": "The subordinating conjunction 'että' introduces the reported prediction.",
+            "ru": "Подчинительный союз 'että' вводит изъяснительное придаточное."
+          }
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "31cd0cfc46e1-vocab-0",
+      "lemma": "äärioikeisto",
+      "formInArticle": "Äärioikeisto",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -n, part. -a",
+      "glosses": {
+        "en": "far right",
+        "ru": "крайне правые"
+      },
+      "contextFi": "Äärioikeisto voi nousta hallitukseen ensimmäistä kertaa sitten Francon diktatuurin.",
+      "contextTranslations": {
+        "en": "The far right could rise to government for the first time since Franco's dictatorship.",
+        "ru": "Крайне правые могут войти в правительство впервые со времен диктатуры Франко."
+      }
+    },
+    {
+      "id": "31cd0cfc46e1-vocab-1",
+      "lemma": "ennenaikainen",
+      "formInArticle": "ennenaikaisissa",
+      "partOfSpeech": "adjektiivi",
+      "morphologyNote": "gen. -sen, mon. iness. -issa",
+      "glosses": {
+        "en": "early, snap (elections)",
+        "ru": "досрочный"
+      },
+      "contextFi": "Espanjalaiset äänestävät sunnuntaina ennenaikaisissa parlamenttivaaleissa.",
+      "contextTranslations": {
+        "en": "Spaniards are voting on Sunday in snap parliamentary elections.",
+        "ru": "Испанцы голосуют в воскресенье на досрочных парламентских выборах."
+      }
+    },
+    {
+      "id": "31cd0cfc46e1-vocab-2",
+      "lemma": "gallup",
+      "formInArticle": "Gallupien",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -in, mon. gen. -ien",
+      "glosses": {
+        "en": "opinion poll",
+        "ru": "опрос общественного мнения"
+      },
+      "contextFi": "Gallupien perusteella konservatiivinen kansanpuolue Partido Popular (PP) johtaa pääministeri Pedro Sánchezin sosialistipuoluetta (PSOE) muutamalla prosenttiyksiköllä.",
+      "contextTranslations": {
+        "en": "Based on polls, the conservative People's Party Partido Popular (PP) leads Prime Minister Pedro Sánchez's Socialist Party (PSOE) by a few percentage points.",
+        "ru": "Согласно опросам, консервативная Народная партия Partido Popular (PP) опережает Социалистическую партию (PSOE) премьер-министра Педро Санчеса на несколько процентных пунктов."
+      }
+    },
+    {
+      "id": "31cd0cfc46e1-vocab-3",
+      "lemma": "prosenttiyksikkö",
+      "formInArticle": "prosenttiyksiköllä",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -yksikön, adess. -llä",
+      "glosses": {
+        "en": "percentage point",
+        "ru": "процентный пункт"
+      },
+      "contextFi": "Gallupien perusteella konservatiivinen kansanpuolue Partido Popular (PP) johtaa pääministeri Pedro Sánchezin sosialistipuoluetta (PSOE) muutamalla prosenttiyksiköllä.",
+      "contextTranslations": {
+        "en": "Based on polls, the conservative People's Party Partido Popular (PP) leads Prime Minister Pedro Sánchez's Socialist Party (PSOE) by a few percentage points.",
+        "ru": "Согласно опросам, консервативная Народная партия Partido Popular (PP) опережает Социалистическую партию (PSOE) премьер-министра Педро Санчеса на несколько процентных пунктов."
+      }
+    },
+    {
+      "id": "31cd0cfc46e1-vocab-4",
+      "lemma": "enemmistö",
+      "formInArticle": "enemmistöä",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -n, part. -ä",
+      "glosses": {
+        "en": "majority",
+        "ru": "большинство"
+      },
+      "contextFi": "Kumpikaan ei kuitenkaan näytä saavan yksin vaadittavaa 176 paikan enemmistöä maan 350-paikkaiseen parlamenttiin.",
+      "contextTranslations": {
+        "en": "Neither, however, seems to be winning on its own the required 176-seat majority in the country's 350-seat parliament.",
+        "ru": "Однако ни одна из них, похоже, не получит в одиночку необходимого большинства в 176 мест в 350-местном парламенте страны."
+      }
+    },
+    {
+      "id": "31cd0cfc46e1-vocab-5",
+      "lemma": "kuninkaantekijä",
+      "formInArticle": "Kuninkaantekijäksi",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -n, transl. -ksi",
+      "glosses": {
+        "en": "kingmaker",
+        "ru": "«делатель королей»"
+      },
+      "contextFi": "Kuninkaantekijäksi on nousemassa äärioikeistolainen Vox-puolue.",
+      "contextTranslations": {
+        "en": "The far-right Vox party is emerging as the kingmaker.",
+        "ru": "В роли «делателя королей» выступает ультраправая партия Vox."
+      }
+    },
+    {
+      "id": "31cd0cfc46e1-vocab-6",
+      "lemma": "ennakoida",
+      "formInArticle": "ennakoivat",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "prees. mon. 3. p. -vat",
+      "glosses": {
+        "en": "to predict, forecast",
+        "ru": "прогнозировать, предвещать"
+      },
+      "contextFi": "Gallupit ennakoivat, että PP ja Vox voisivat yhdessä saada parlamenttiin enemmistön.",
+      "contextTranslations": {
+        "en": "Polls predict that PP and Vox could together win a majority in parliament.",
+        "ru": "Опросы прогнозируют, что PP и Vox вместе могли бы получить большинство в парламенте."
+      }
+    }
+  ]
+}

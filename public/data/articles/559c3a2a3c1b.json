@@ -1,0 +1,459 @@
+{
+  "id": "559c3a2a3c1b",
+  "guid": "is-2000012439033",
+  "contentHash": "f0fc2571a7e2f3eb",
+  "languageSignature": "en,ru",
+  "source": "Ilta-Sanomat",
+  "section": "Terveys",
+  "titleFi": "Nämä syövät ovat niin salakavalia, että ne havaitaan usein liian myöhään – tunnista vaivihkaiset oireet",
+  "titleTranslations": {
+    "en": "These cancers are so insidious that they are often detected too late – recognize the subtle symptoms",
+    "ru": "Эти виды рака настолько коварны, что их часто выявляют слишком поздно – распознайте скрытые симптомы"
+  },
+  "url": "https://www.is.fi/terveys/art-2000012439033.html",
+  "publishedAt": "2026-11-29T04:45:00.000Z",
+  "analyzedAt": "2026-11-29T05:15:29.327Z",
+  "leadFi": "Syöpä voi usein löytyä vasta siinä vaiheessa, kun se on jo levinnyt.",
+  "leadTranslations": {
+    "en": "Cancer can often only be found at the stage when it has already spread.",
+    "ru": "Рак часто можно обнаружить лишь на той стадии, когда он уже распространился."
+  },
+  "readingMinutes": 2,
+  "sentences": [
+    {
+      "id": "559c3a2a3c1b-sent-0",
+      "paragraphIndex": 0,
+      "fiSegments": [
+        {
+          "text": "Syöpä voi usein löytyä vasta "
+        },
+        {
+          "text": "siinä vaiheessa, kun",
+          "spanId": "s1"
+        },
+        {
+          "text": " se on jo levinnyt."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Cancer can often only be found "
+          },
+          {
+            "text": "at the stage when",
+            "spanId": "s1"
+          },
+          {
+            "text": " it has already spread."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Рак часто можно обнаружить лишь "
+          },
+          {
+            "text": "на той стадии, когда",
+            "spanId": "s1"
+          },
+          {
+            "text": " он уже распространился."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "connector",
+          "label": "Inessiivi + temporaalikonjunktio",
+          "lemma": "se, vaihe, kun",
+          "finnishFeature": "siinä vaiheessa (iness.) + kun",
+          "mappings": {
+            "en": "at the stage when",
+            "ru": "на той стадии, когда"
+          },
+          "explanations": {
+            "en": "The inessive phrase 'siinä vaiheessa' paired with 'kun' anchors the temporal clause to a specific stage.",
+            "ru": "Инессив 'siinä vaiheessa' в сочетании с 'kun' вводит придаточное времени, указывающее на конкретный этап."
+          }
+        }
+      ]
+    },
+    {
+      "id": "559c3a2a3c1b-sent-1",
+      "paragraphIndex": 1,
+      "fiSegments": [
+        {
+          "text": "Moni "
+        },
+        {
+          "text": "huonon ennusteen omaava",
+          "spanId": "s1"
+        },
+        {
+          "text": " syöpä voi olla salakavalasti alkuvaiheessa oireeton."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Many a cancer "
+          },
+          {
+            "text": "with a poor prognosis",
+            "spanId": "s1"
+          },
+          {
+            "text": " can insidiously be asymptomatic in the early stage."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Многие виды рака "
+          },
+          {
+            "text": "с плохим прогнозом",
+            "spanId": "s1"
+          },
+          {
+            "text": " на начальной стадии могут коварно протекать бессимптомно."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "VA-partisiippi (prepositioattribuutti)",
+          "lemma": "huono, ennuste, omata",
+          "finnishFeature": "huonon ennusteen (gen.) + omaava (VA-partisiippi)",
+          "mappings": {
+            "en": "with a poor prognosis",
+            "ru": "с плохим прогнозом"
+          },
+          "explanations": {
+            "en": "The active present participle 'omaava' ('having') forms a compact pre-nominal modifier with a genitive object.",
+            "ru": "Активное причастие 'omaava' ('имеющий') образует компактное препозитивное определение с генитивным объектом."
+          }
+        }
+      ]
+    },
+    {
+      "id": "559c3a2a3c1b-sent-2",
+      "paragraphIndex": 2,
+      "fiSegments": [
+        {
+          "text": "Haimasyöpä on yksi "
+        },
+        {
+          "text": "vaikeimmin hoidettavista",
+          "spanId": "s1"
+        },
+        {
+          "text": " ja tappavimmista syövistä."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Pancreatic cancer is one of the "
+          },
+          {
+            "text": "hardest to treat",
+            "spanId": "s1"
+          },
+          {
+            "text": " and deadliest cancers."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Рак поджелудочной железы – один из "
+          },
+          {
+            "text": "наиболее трудно поддающихся лечению",
+            "spanId": "s1"
+          },
+          {
+            "text": " и самых смертоносных видов рака."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "VA-passiivipartisiippi (mon. elatiivi)",
+          "lemma": "vaikeasti, hoitaa",
+          "finnishFeature": "vaikeimmin + hoidettavista (pass. VA-part., mon. elat.)",
+          "mappings": {
+            "en": "hardest to treat",
+            "ru": "наиболее трудно поддающихся лечению"
+          },
+          "explanations": {
+            "en": "The passive present participle 'hoidettavista' in the elative plural expresses 'among those that can be treated'.",
+            "ru": "Пассивное причастие настоящего времени 'hoidettavista' в элативе мн. ч. означает 'среди тех, которые поддаются лечению'."
+          }
+        }
+      ]
+    },
+    {
+      "id": "559c3a2a3c1b-sent-3",
+      "paragraphIndex": 3,
+      "fiSegments": [
+        {
+          "text": "Haimasyövän huonoa ennustetta",
+          "spanId": "s1"
+        },
+        {
+          "text": " selittää osaltaan se, että sairaus havaitaan usein vasta "
+        },
+        {
+          "text": "sen levittyä",
+          "spanId": "s2"
+        },
+        {
+          "text": " muualle elimistöön, "
+        },
+        {
+          "text": "eikä",
+          "spanId": "s3"
+        },
+        {
+          "text": " leikkaushoito ole enää mahdollista."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The poor prognosis of pancreatic cancer",
+            "spanId": "s1"
+          },
+          {
+            "text": " is partly explained by the fact that the disease is often detected only "
+          },
+          {
+            "text": "after it has spread",
+            "spanId": "s2"
+          },
+          {
+            "text": " elsewhere in the body, "
+          },
+          {
+            "text": "and",
+            "spanId": "s3"
+          },
+          {
+            "text": " surgical treatment is no longer possible."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Плохой прогноз рака поджелудочной железы",
+            "spanId": "s1"
+          },
+          {
+            "text": " отчасти объясняется тем, что болезнь часто выявляют лишь "
+          },
+          {
+            "text": "после ее распространения",
+            "spanId": "s2"
+          },
+          {
+            "text": " в другие части организма, "
+          },
+          {
+            "text": "и",
+            "spanId": "s3"
+          },
+          {
+            "text": " хирургическое лечение уже невозможно."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Partitiiviobjekti",
+          "lemma": "haimasyöpä, huono, ennuste",
+          "finnishFeature": "huonoa ennustetta (partitiivi)",
+          "mappings": {
+            "en": "The poor prognosis of pancreatic cancer (passive subject)",
+            "ru": "Плохой прогноз рака поджелудочной железы"
+          },
+          "explanations": {
+            "en": "The object of 'selittää' ('explains') is fronted in the partitive ('huonoa ennustetta') because explaining is an ongoing, non-resultative process.",
+            "ru": "Дополнение при глаголе 'selittää' ('объяснять') вынесено в начало предложения в партитиве."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "clause",
+          "label": "Temporaalirakenne (TU-partisiippi)",
+          "lemma": "levitä",
+          "finnishFeature": "sen (gen.) + levittyä (TU-partisiipin partitiivi)",
+          "mappings": {
+            "en": "after it has spread (temporal clause)",
+            "ru": "после ее распространения"
+          },
+          "explanations": {
+            "en": "The passive past participle in the partitive ('levittyä') with a genitive subject ('sen') condenses an 'after'-clause.",
+            "ru": "Пассивное причастие прошедшего времени в партитиве ('levittyä') с субъектом в генитиве ('sen') заменяет придаточное времени."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "connector",
+          "label": "Kielteinen rinnastuskonjunktio",
+          "lemma": "eikä",
+          "finnishFeature": "ei + -kä (kieltoverbi + liitepartikkeli)",
+          "mappings": {
+            "en": "and (with negation)",
+            "ru": "и (с отрицанием)"
+          },
+          "explanations": {
+            "en": "Finnish fuses 'ja' + 'ei' into 'eikä' to coordinate a negated clause.",
+            "ru": "Финский союз 'eikä' объединяет соединительный союз 'и' с отрицательным глаголом."
+          }
+        }
+      ]
+    },
+    {
+      "id": "559c3a2a3c1b-sent-4",
+      "paragraphIndex": 4,
+      "fiSegments": [
+        {
+          "text": "Sairauden alkuvaihe on usein vähäoireinen tai oireeton."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The early stage of the disease is often mildly symptomatic or asymptomatic."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Начальная стадия заболевания часто протекает со слабыми симптомами или бессимптомно."
+          }
+        ]
+      },
+      "grammarAnnotations": []
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "559c3a2a3c1b-vocab-0",
+      "lemma": "salakavala",
+      "formInArticle": "salakavalasti",
+      "partOfSpeech": "adjektiivi",
+      "morphologyNote": "adverbi -sti",
+      "glosses": {
+        "en": "insidious, sneaky",
+        "ru": "коварный"
+      },
+      "contextFi": "Moni huonon ennusteen omaava syöpä voi olla salakavalasti alkuvaiheessa oireeton.",
+      "contextTranslations": {
+        "en": "Many a cancer with a poor prognosis can insidiously be asymptomatic in the early stage.",
+        "ru": "Многие виды рака с плохим прогнозом на начальной стадии могут коварно протекать бессимптомно."
+      }
+    },
+    {
+      "id": "559c3a2a3c1b-vocab-1",
+      "lemma": "oireeton",
+      "formInArticle": "oireeton",
+      "partOfSpeech": "adjektiivi",
+      "morphologyNote": "gen. oireettoman, part. -ta",
+      "glosses": {
+        "en": "asymptomatic",
+        "ru": "бессимптомный"
+      },
+      "contextFi": "Moni huonon ennusteen omaava syöpä voi olla salakavalasti alkuvaiheessa oireeton.",
+      "contextTranslations": {
+        "en": "Many a cancer with a poor prognosis can insidiously be asymptomatic in the early stage.",
+        "ru": "Многие виды рака с плохим прогнозом на начальной стадии могут коварно протекать бессимптомно."
+      }
+    },
+    {
+      "id": "559c3a2a3c1b-vocab-2",
+      "lemma": "ennuste",
+      "formInArticle": "ennusteen",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -een, part. -etta",
+      "glosses": {
+        "en": "prognosis, forecast",
+        "ru": "прогноз"
+      },
+      "contextFi": "Moni huonon ennusteen omaava syöpä voi olla salakavalasti alkuvaiheessa oireeton.",
+      "contextTranslations": {
+        "en": "Many a cancer with a poor prognosis can insidiously be asymptomatic in the early stage.",
+        "ru": "Многие виды рака с плохим прогнозом на начальной стадии могут коварно протекать бессимптомно."
+      }
+    },
+    {
+      "id": "559c3a2a3c1b-vocab-3",
+      "lemma": "haimasyöpä",
+      "formInArticle": "Haimasyöpä",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -syövän, part. -syöpää",
+      "glosses": {
+        "en": "pancreatic cancer",
+        "ru": "рак поджелудочной железы"
+      },
+      "contextFi": "Haimasyöpä on yksi vaikeimmin hoidettavista ja tappavimmista syövistä.",
+      "contextTranslations": {
+        "en": "Pancreatic cancer is one of the hardest to treat and deadliest cancers.",
+        "ru": "Рак поджелудочной железы – один из наиболее трудно поддающихся лечению и самых смертоносных видов рака."
+      }
+    },
+    {
+      "id": "559c3a2a3c1b-vocab-4",
+      "lemma": "elimistö",
+      "formInArticle": "elimistöön",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -n, illat. -ön",
+      "glosses": {
+        "en": "body, organism",
+        "ru": "организм"
+      },
+      "contextFi": "Haimasyövän huonoa ennustetta selittää osaltaan se, että sairaus havaitaan usein vasta sen levittyä muualle elimistöön, eikä leikkaushoito ole enää mahdollista.",
+      "contextTranslations": {
+        "en": "The poor prognosis of pancreatic cancer is partly explained by the fact that the disease is often detected only after it has spread elsewhere in the body, and surgical treatment is no longer possible.",
+        "ru": "Плохой прогноз рака поджелудочной железы отчасти объясняется тем, что болезнь часто выявляют лишь после ее распространения в другие части организма, и хирургическое лечение уже невозможно."
+      }
+    },
+    {
+      "id": "559c3a2a3c1b-vocab-5",
+      "lemma": "leikkaushoito",
+      "formInArticle": "leikkaushoito",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -hoidon, part. -a",
+      "glosses": {
+        "en": "surgical treatment",
+        "ru": "хирургическое лечение"
+      },
+      "contextFi": "Haimasyövän huonoa ennustetta selittää osaltaan se, että sairaus havaitaan usein vasta sen levittyä muualle elimistöön, eikä leikkaushoito ole enää mahdollista.",
+      "contextTranslations": {
+        "en": "The poor prognosis of pancreatic cancer is partly explained by the fact that the disease is often detected only after it has spread elsewhere in the body, and surgical treatment is no longer possible.",
+        "ru": "Плохой прогноз рака поджелудочной железы отчасти объясняется тем, что болезнь часто выявляют лишь после ее распространения в другие части организма, и хирургическое лечение уже невозможно."
+      }
+    },
+    {
+      "id": "559c3a2a3c1b-vocab-6",
+      "lemma": "vähäoireinen",
+      "formInArticle": "vähäoireinen",
+      "partOfSpeech": "adjektiivi",
+      "morphologyNote": "gen. -sen, part. -sta",
+      "glosses": {
+        "en": "mildly symptomatic",
+        "ru": "малосимптомный"
+      },
+      "contextFi": "Sairauden alkuvaihe on usein vähäoireinen tai oireeton.",
+      "contextTranslations": {
+        "en": "The early stage of the disease is often mildly symptomatic or asymptomatic.",
+        "ru": "Начальная стадия заболевания часто протекает со слабыми симптомами или бессимптомно."
+      }
+    }
+  ]
+}

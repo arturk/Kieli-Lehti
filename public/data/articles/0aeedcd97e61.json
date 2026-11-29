@@ -1,0 +1,517 @@
+{
+  "id": "0aeedcd97e61",
+  "guid": "https://yle.fi/a/74-20259572",
+  "contentHash": "3bcc3c22b49a8303",
+  "languageSignature": "en,ru",
+  "source": "Yle Uutiset",
+  "section": "Hyökkäys Iraniin",
+  "titleFi": "WP: Iran hyödynsi luvatta Starlinkiä iskuissa Yhdysvaltoja vastaan",
+  "titleTranslations": {
+    "en": "WP: Iran used Starlink without permission in strikes against the United States",
+    "ru": "WP: Иран без разрешения использовал Starlink в ударах против США"
+  },
+  "url": "https://yle.fi/a/74-20259572",
+  "publishedAt": "2026-11-28T23:58:39.000Z",
+  "analyzedAt": "2026-11-29T05:15:29.327Z",
+  "leadFi": "Starlinkillä ei ole lupaa toimia Iranissa, mutta palvelua käytetään siitä huolimatta.",
+  "leadTranslations": {
+    "en": "Starlink does not have permission to operate in Iran, but the service is used regardless.",
+    "ru": "У Starlink нет разрешения на работу в Иране, но сервис все равно используется."
+  },
+  "readingMinutes": 2,
+  "sentences": [
+    {
+      "id": "0aeedcd97e61-sent-0",
+      "paragraphIndex": 0,
+      "fiSegments": [
+        {
+          "text": "Starlinkillä ei ole",
+          "spanId": "s1"
+        },
+        {
+          "text": " lupaa toimia Iranissa, mutta palvelua käytetään "
+        },
+        {
+          "text": "siitä huolimatta",
+          "spanId": "s2"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Starlink does not have",
+            "spanId": "s1"
+          },
+          {
+            "text": " permission to operate in Iran, but the service is used "
+          },
+          {
+            "text": "regardless",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "У Starlink нет",
+            "spanId": "s1"
+          },
+          {
+            "text": " разрешения на работу в Иране, но сервис используется "
+          },
+          {
+            "text": "несмотря на это",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Kielteinen omistusrakenne (adessiivi)",
+          "lemma": "Starlink, olla",
+          "finnishFeature": "Starlinkillä (adess.) + ei ole",
+          "mappings": {
+            "en": "Starlink does not have",
+            "ru": "У Starlink нет"
+          },
+          "explanations": {
+            "en": "Negative possession uses the adessive case ('Starlinkillä') with 'ei ole'.",
+            "ru": "Отрицательная посессивная конструкция строится с помощью адессива ('Starlinkillä') и глагола 'ei ole'."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "connector",
+          "label": "Postpositiorakenne (huolimatta)",
+          "lemma": "se, huolimatta",
+          "finnishFeature": "siitä (elat.) + huolimatta",
+          "mappings": {
+            "en": "regardless / despite that",
+            "ru": "несмотря на это"
+          },
+          "explanations": {
+            "en": "The elative pronoun 'siitä' with 'huolimatta' forms a concessive discourse connector.",
+            "ru": "Местоимение в элативе 'siitä' с послелогом 'huolimatta' образует уступительный коннектор."
+          }
+        }
+      ]
+    },
+    {
+      "id": "0aeedcd97e61-sent-1",
+      "paragraphIndex": 1,
+      "fiSegments": [
+        {
+          "text": "Iran käytti luvatta Spacex-yhtiön satelliittijärjestelmä Starlinkiä iskuissa "
+        },
+        {
+          "text": "Yhdysvaltoja vastaan",
+          "spanId": "s1"
+        },
+        {
+          "text": ", kertoo Washington Post "
+        },
+        {
+          "text": "lähteisiinsä pohjaten",
+          "spanId": "s2"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Iran used SpaceX's Starlink satellite system without permission in strikes "
+          },
+          {
+            "text": "against the United States",
+            "spanId": "s1"
+          },
+          {
+            "text": ", the Washington Post reports, "
+          },
+          {
+            "text": "citing its sources",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Иран без разрешения использовал спутниковую систему Starlink компании SpaceX в ударах "
+          },
+          {
+            "text": "против США",
+            "spanId": "s1"
+          },
+          {
+            "text": ", сообщает Washington Post "
+          },
+          {
+            "text": "со ссылкой на свои источники",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Postpositiorakenne (vastaan)",
+          "lemma": "Yhdysvallat, vastaan",
+          "finnishFeature": "Yhdysvaltoja (mon. part.) + vastaan",
+          "mappings": {
+            "en": "against the United States",
+            "ru": "против США"
+          },
+          "explanations": {
+            "en": "The postposition 'vastaan' ('against') governs the partitive case ('Yhdysvaltoja').",
+            "ru": "Послелог 'vastaan' ('против') управляет партитивом ('Yhdysvaltoja')."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "clause",
+          "label": "E-infinitiivin instruktiivi",
+          "lemma": "lähde, pohjata",
+          "finnishFeature": "lähteisiinsä (mon. illat.) + pohjaten (E-inf. instr.)",
+          "mappings": {
+            "en": "citing its sources (participial phrase)",
+            "ru": "со ссылкой на свои источники"
+          },
+          "explanations": {
+            "en": "The E-infinitive instructive ('pohjaten') expresses the manner or basis of the report.",
+            "ru": "Инструктив Е-инфинитива ('pohjaten') обозначает способ или основание сообщения."
+          }
+        }
+      ]
+    },
+    {
+      "id": "0aeedcd97e61-sent-2",
+      "paragraphIndex": 2,
+      "fiSegments": [
+        {
+          "text": "Lehden lähteiden mukaan yhtiön toimitusjohtaja Elon Musk raivostui "
+        },
+        {
+          "text": "kuultuaan",
+          "spanId": "s1"
+        },
+        {
+          "text": " Iranin sodan alussa kahdesta tapauksesta, "
+        },
+        {
+          "text": "joissa",
+          "spanId": "s2"
+        },
+        {
+          "text": " SpaceX:n työntekijät päättelivät, että satelliittijärjestelmää oli käytetty luvatta."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "According to the newspaper's sources, the company's CEO Elon Musk was furious "
+          },
+          {
+            "text": "after hearing",
+            "spanId": "s1"
+          },
+          {
+            "text": " at the beginning of the Iran war about two cases "
+          },
+          {
+            "text": "in which",
+            "spanId": "s2"
+          },
+          {
+            "text": " SpaceX employees concluded that the satellite system had been used without permission."
+          }
+        ],
+        "ru": [
+          {
+            "text": "По данным источников газеты, генеральный директор компании Илон Маск пришел в ярость, "
+          },
+          {
+            "text": "услышав",
+            "spanId": "s1"
+          },
+          {
+            "text": " в начале иранской войны о двух случаях, "
+          },
+          {
+            "text": "в которых",
+            "spanId": "s2"
+          },
+          {
+            "text": " сотрудники SpaceX пришли к выводу, что спутниковая система использовалась без разрешения."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "Temporaalirakenne (TU-partisiippi)",
+          "lemma": "kuulla",
+          "finnishFeature": "kuultuaan (TU-partisiippi + omistusliite -an)",
+          "mappings": {
+            "en": "after hearing",
+            "ru": "услышав (деепричастие сов. вида)"
+          },
+          "explanations": {
+            "en": "The passive past participle in the partitive with a possessive suffix ('kuultuaan') expresses an action completed just before the main verb.",
+            "ru": "Пассивное причастие прошедшего времени в партитиве с притяжательным суффиксом ('kuultuaan') соответствует русскому деепричастию совершенного вида."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "connector",
+          "label": "Relatiivipronomini (mon. inessiivi)",
+          "lemma": "joka",
+          "finnishFeature": "joissa (mon. inessiivi)",
+          "mappings": {
+            "en": "in which",
+            "ru": "в которых"
+          },
+          "explanations": {
+            "en": "The relative pronoun 'joissa' agrees in plural inessive with 'tapauksesta' ('cases').",
+            "ru": "Относительное местоимение 'joissa' согласуется в инессиве множественного числа со словом 'tapauksesta'."
+          }
+        }
+      ]
+    },
+    {
+      "id": "0aeedcd97e61-sent-3",
+      "paragraphIndex": 3,
+      "fiSegments": [
+        {
+          "text": "Lisäksi Muskille kerrottiin, että Yhdysvaltain asevoimat oli lennättänyt yksisuuntaisia drooneja Starshieldin halvemmalla sopimuksella, jota käytetään maaoperaatioissa."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "In addition, Musk was told that the US armed forces had flown one-way drones under a cheaper Starshield contract used in ground operations."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Кроме того, Маску сообщили, что вооруженные силы США запускали односторонние дроны по более дешевому контракту Starshield, который используется в наземных операциях."
+          }
+        ]
+      },
+      "grammarAnnotations": []
+    },
+    {
+      "id": "0aeedcd97e61-sent-4",
+      "paragraphIndex": 3,
+      "fiSegments": [
+        {
+          "text": "Starshield on Starlink-järjestelmän "
+        },
+        {
+          "text": "sotilaskäyttöön tarkoitettu",
+          "spanId": "s1"
+        },
+        {
+          "text": " versio."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Starshield is a version of the Starlink system "
+          },
+          {
+            "text": "intended for military use",
+            "spanId": "s1"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Starshield – это версия системы Starlink, "
+          },
+          {
+            "text": "предназначенная для военного использования",
+            "spanId": "s1"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "TU-partisiippi + illatiivi",
+          "lemma": "sotilaskäyttö, tarkoittaa",
+          "finnishFeature": "sotilaskäyttöön (illat.) + tarkoitettu (TU-partisiippi)",
+          "mappings": {
+            "en": "intended for military use",
+            "ru": "предназначенная для военного использования"
+          },
+          "explanations": {
+            "en": "The passive past participle 'tarkoitettu' governs the illative 'sotilaskäyttöön'.",
+            "ru": "Пассивное причастие 'tarkoitettu' управляет иллативом 'sotilaskäyttöön'."
+          }
+        }
+      ]
+    },
+    {
+      "id": "0aeedcd97e61-sent-5",
+      "paragraphIndex": 4,
+      "fiSegments": [
+        {
+          "text": "Lehden mukaan salainen asiakirja kuvasi Yhdysvaltain puolustusministeri Pete Hegsethille Iranin armeijan Starlinkin käyttöä."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "According to the newspaper, a secret document described the Iranian military's use of Starlink to US Secretary of Defense Pete Hegseth."
+          }
+        ],
+        "ru": [
+          {
+            "text": "По данным газеты, секретный документ описывал министру обороны США Питу Хегсету использование Starlink иранской армией."
+          }
+        ]
+      },
+      "grammarAnnotations": []
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "0aeedcd97e61-vocab-0",
+      "lemma": "hyödyntää",
+      "formInArticle": "hyödynsi",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "impf. -nsi, part. -tänyt",
+      "glosses": {
+        "en": "to utilize, exploit",
+        "ru": "использовать, извлекать пользу"
+      },
+      "contextFi": "WP: Iran hyödynsi luvatta Starlinkiä iskuissa Yhdysvaltoja vastaan",
+      "contextTranslations": {
+        "en": "WP: Iran used Starlink without permission in strikes against the United States",
+        "ru": "WP: Иран без разрешения использовал Starlink в ударах против США"
+      }
+    },
+    {
+      "id": "0aeedcd97e61-vocab-1",
+      "lemma": "luvatta",
+      "formInArticle": "luvatta",
+      "partOfSpeech": "adverbi",
+      "morphologyNote": "abessiivi sanasta lupa",
+      "glosses": {
+        "en": "without permission",
+        "ru": "без разрешения"
+      },
+      "contextFi": "Iran käytti luvatta Spacex-yhtiön satelliittijärjestelmä Starlinkiä iskuissa Yhdysvaltoja vastaan, kertoo Washington Post lähteisiinsä pohjaten.",
+      "contextTranslations": {
+        "en": "Iran used SpaceX's Starlink satellite system without permission in strikes against the United States, the Washington Post reports, citing its sources.",
+        "ru": "Иран без разрешения использовал спутниковую систему Starlink компании SpaceX в ударах против США, сообщает Washington Post со ссылкой на свои источники."
+      }
+    },
+    {
+      "id": "0aeedcd97e61-vocab-2",
+      "lemma": "pohjata",
+      "formInArticle": "pohjaten",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "E-inf. instr. -ten",
+      "glosses": {
+        "en": "to base on, cite",
+        "ru": "опираться на, ссылаться"
+      },
+      "contextFi": "Iran käytti luvatta Spacex-yhtiön satelliittijärjestelmä Starlinkiä iskuissa Yhdysvaltoja vastaan, kertoo Washington Post lähteisiinsä pohjaten.",
+      "contextTranslations": {
+        "en": "Iran used SpaceX's Starlink satellite system without permission in strikes against the United States, the Washington Post reports, citing its sources.",
+        "ru": "Иран без разрешения использовал спутниковую систему Starlink компании SpaceX в ударах против США, сообщает Washington Post со ссылкой на свои источники."
+      }
+    },
+    {
+      "id": "0aeedcd97e61-vocab-3",
+      "lemma": "raivostua",
+      "formInArticle": "raivostui",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "impf. -ui, part. -nut",
+      "glosses": {
+        "en": "to become furious",
+        "ru": "прийти в ярость"
+      },
+      "contextFi": "Lehden lähteiden mukaan yhtiön toimitusjohtaja Elon Musk raivostui kuultuaan Iranin sodan alussa kahdesta tapauksesta, joissa SpaceX:n työntekijät päättelivät, että satelliittijärjestelmää oli käytetty luvatta.",
+      "contextTranslations": {
+        "en": "According to the newspaper's sources, the company's CEO Elon Musk was furious after hearing at the beginning of the Iran war about two cases in which SpaceX employees concluded that the satellite system had been used without permission.",
+        "ru": "По данным источников газеты, генеральный директор компании Илон Маск пришел в ярость, услышав в начале иранской войны о двух случаях, в которых сотрудники SpaceX пришли к выводу, что спутниковая система использовалась без разрешения."
+      }
+    },
+    {
+      "id": "0aeedcd97e61-vocab-4",
+      "lemma": "päätellä",
+      "formInArticle": "päättelivät",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "impf. mon. 3. p. -ivät",
+      "glosses": {
+        "en": "to conclude, deduce",
+        "ru": "прийти к выводу, заключить"
+      },
+      "contextFi": "Lehden lähteiden mukaan yhtiön toimitusjohtaja Elon Musk raivostui kuultuaan Iranin sodan alussa kahdesta tapauksesta, joissa SpaceX:n työntekijät päättelivät, että satelliittijärjestelmää oli käytetty luvatta.",
+      "contextTranslations": {
+        "en": "According to the newspaper's sources, the company's CEO Elon Musk was furious after hearing at the beginning of the Iran war about two cases in which SpaceX employees concluded that the satellite system had been used without permission.",
+        "ru": "По данным источников газеты, генеральный директор компании Илон Маск пришел в ярость, услышав в начале иранской войны о двух случаях, в которых сотрудники SpaceX пришли к выводу, что спутниковая система использовалась без разрешения."
+      }
+    },
+    {
+      "id": "0aeedcd97e61-vocab-5",
+      "lemma": "asevoimat",
+      "formInArticle": "asevoimat",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "mon. nom., gen. -voimien",
+      "glosses": {
+        "en": "armed forces",
+        "ru": "вооруженные силы"
+      },
+      "contextFi": "Lisäksi Muskille kerrottiin, että Yhdysvaltain asevoimat oli lennättänyt yksisuuntaisia drooneja Starshieldin halvemmalla sopimuksella, jota käytetään maaoperaatioissa.",
+      "contextTranslations": {
+        "en": "In addition, Musk was told that the US armed forces had flown one-way drones under a cheaper Starshield contract used in ground operations.",
+        "ru": "Кроме того, Маску сообщили, что вооруженные силы США запускали односторонние дроны по более дешевому контракту Starshield, который используется в наземных операциях."
+      }
+    },
+    {
+      "id": "0aeedcd97e61-vocab-6",
+      "lemma": "asiakirja",
+      "formInArticle": "asiakirja",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -n, part. -a",
+      "glosses": {
+        "en": "document",
+        "ru": "документ"
+      },
+      "contextFi": "Lehden mukaan salainen asiakirja kuvasi Yhdysvaltain puolustusministeri Pete Hegsethille Iranin armeijan Starlinkin käyttöä.",
+      "contextTranslations": {
+        "en": "According to the newspaper, a secret document described the Iranian military's use of Starlink to US Secretary of Defense Pete Hegseth.",
+        "ru": "По данным газеты, секретный документ описывал министру обороны США Питу Хегсету использование Starlink иранской армией."
+      }
+    }
+  ]
+}
