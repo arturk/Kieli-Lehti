@@ -15,14 +15,11 @@ export function getVisibleLanguages(mode: TranslationMode): TargetLanguage[] {
   return [];
 }
 
-export const TRANSLATION_MODE_OPTIONS: ReadonlyArray<{
-  id: TranslationMode;
-  label: string;
-}> = [
-  { id: "all", label: "FI + EN + RU" },
-  { id: "en", label: "FI + EN" },
-  { id: "ru", label: "FI + RU" },
-  { id: "none", label: "FI Only" },
+export const TRANSLATION_MODES: ReadonlyArray<TranslationMode> = [
+  "all",
+  "en",
+  "ru",
+  "none",
 ];
 
 export const LANGUAGE_SIGNATURE = TARGET_LANGUAGES.join(",");
@@ -41,6 +38,10 @@ export type GrammarCategory =
   | "clause"
   | "subject"
   | "connector";
+
+export type CefrLevel = "B1" | "B2" | "C1";
+
+export const CEFR_LEVELS: ReadonlyArray<CefrLevel> = ["B1", "B2", "C1"];
 
 export interface TextSegment {
   text: string;
@@ -83,6 +84,7 @@ export interface AnalyzedArticle {
   languageSignature: string;
   source: NewsSource;
   section: string;
+  cefrLevel?: CefrLevel;
   titleFi: string;
   titleTranslations: Record<TargetLanguage, string>;
   url: string;
@@ -102,6 +104,7 @@ export interface ArticleSummary {
   languageSignature: string;
   source: NewsSource;
   section: string;
+  cefrLevel?: CefrLevel;
   titleFi: string;
   titleTranslations: Record<TargetLanguage, string>;
   url: string;
@@ -123,40 +126,13 @@ export interface EditionIndex {
 
 export const GRAMMAR_CATEGORIES: ReadonlyArray<{
   id: GrammarCategory;
-  title: string;
-  subtitle: string;
   swatchClass: string;
 }> = [
-  {
-    id: "case",
-    title: "Noun Cases",
-    subtitle: "Partitiivi, paikallissijat & omistus",
-    swatchClass: "grammar-span-case",
-  },
-  {
-    id: "rection",
-    title: "Verb Rections",
-    subtitle: "Rektio, infinitiivit & ketjut",
-    swatchClass: "grammar-span-rection",
-  },
-  {
-    id: "clause",
-    title: "Clauses & Participles",
-    subtitle: "Partisiipit, lauseenvastikkeet & relatiivilauseet",
-    swatchClass: "grammar-span-clause",
-  },
-  {
-    id: "subject",
-    title: "Subjects & Passive",
-    subtitle: "Passiivi, nesessiivi & subjekti",
-    swatchClass: "grammar-span-subject",
-  },
-  {
-    id: "connector",
-    title: "Discourse & Particles",
-    subtitle: "Konjunktiot, liitepartikkelit & sidossanat",
-    swatchClass: "grammar-span-connector",
-  },
+  { id: "case", swatchClass: "grammar-span-case" },
+  { id: "rection", swatchClass: "grammar-span-rection" },
+  { id: "clause", swatchClass: "grammar-span-clause" },
+  { id: "subject", swatchClass: "grammar-span-subject" },
+  { id: "connector", swatchClass: "grammar-span-connector" },
 ];
 
 export function toSafeExternalUrl(rawUrl: string): string | null {

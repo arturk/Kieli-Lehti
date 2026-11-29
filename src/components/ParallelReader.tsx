@@ -1,13 +1,14 @@
 import { ChevronLeft, ChevronRight, ExternalLink, List } from "lucide-react";
-import { useState, type CSSProperties } from "react";
+import { useState } from "react";
 import { useI18n } from "../i18n/I18nContext";
+import { getArticleCefrLevel } from "../utils/difficulty";
+import { buildUrlForRoute } from "../utils/urlSync";
 import {
   getVisibleLanguages,
   GRAMMAR_CATEGORIES,
   LANGUAGE_LABELS,
   TARGET_LANGUAGES,
   toSafeExternalUrl,
-  TRANSLATION_MODE_OPTIONS,
   type AlignedSentence,
   type AnalyzedArticle,
   type ArticleSummary,
@@ -16,6 +17,9 @@ import {
   type TargetLanguage,
   type TranslationMode,
 } from "../types/linguistics";
+import { CopyLinkButton } from "./common/CopyLinkButton";
+import { TranslationModeToggle } from "./common/TranslationModeToggle";
+import { AnnotatedSegments } from "./reader/SegmentRenderer";
 
 interface ParallelReaderProps {
   items: ArticleSummary[];
@@ -31,10 +35,6 @@ interface ParallelReaderProps {
   onHoverSpan: (sentenceId: string | null, spanId: string | null) => void;
   onToggleLockSpan: (sentenceId: string, spanId: string) => void;
   onOpenLexicon: () => void;
-}
-
-function makeSpanKey(sentenceId: string, spanId: string): string {
-  return `${sentenceId}::${spanId}`;
 }
 
 export function ParallelReader({
@@ -55,6 +55,7 @@ export function ParallelReader({
   const { messages, t } = useI18n();
   const [revealedSentenceIds, setRevealedSentenceIds] = useState<Record<string, boolean>>({});
   const headerLangs = getVisibleLanguages(translationMode);
+  const cefrLevel = getArticleCefrLevel(article);
 
   const currentIndex = items.findIndex((a) => a.id === article.id);
   const prevItem = currentIndex > 0 ? items[currentIndex - 1] : null;
@@ -88,95 +89,6 @@ export function ParallelReader({
     if (translationMode === "ru") return ["ru"];
     return [];
   };
-
-  const renderWaveText = (text: string) => {
-    const tokens = text.split(/(\s+)/);
-    const totalChars = Array.from(text.replace(/\s+/g, "")).length;
-    const stepMs = totalChars <= 1 ? 0 : Math.min(28, 320 / (totalChars - 1));
-    let charIndex = 0;
-
-    return (
-      <span aria-hidden="true">
-        {tokens.map((token, tIdx) => {
-          if (!token) return null;
-          if (/^\s+$/.test(token)) {
-            return token;
-          }
-          const chars = Array.from(token);
-          return (
-            <span key={tIdx} className="grammar-wave-word">
-              {chars.map((ch, cIdx) => {
-                const delay = Math.round(charIndex * stepMs);
-                charIndex += 1;
-                return (
-                  <span
-                    key={cIdx}
-                    className="grammar-wave-char"
-                    style={{ "--char-delay": `${delay}ms` } as CSSProperties}
-                  >
-                    {ch}
-                  </span>
-                );
-              })}
-            </span>
-          );
-        })}
-      </span>
-    );
-  };
-
-  const renderSegments = (
-    sentence: AlignedSentence,
-    segments: AlignedSentence["fiSegments"],
-    annotationsById: Map<string, GrammarAnnotation>,
-    role: "source" | "counterpart"
-  ) =>
-    segments.map((seg, idx) => {
-      if (!seg.spanId) {
-        return <span key={idx}>{seg.text}</span>;
-      }
-      const ann = annotationsById.get(seg.spanId);
-      if (!ann) {
-        return <span key={idx}>{seg.text}</span>;
-      }
-
-      const matchesFilter = activeFilter === "all" || ann.category === activeFilter;
-      const key = makeSpanKey(sentence.id, seg.spanId);
-      const isHovered = activeSpanKey === key;
-      const isLocked = lockedSpanKey === key;
-      const shouldWave = role === "source" && isHovered && !isLocked;
-
-      if (!matchesFilter) {
-        return (
-          <span key={idx} className="grammar-span is-dimmed">
-            {seg.text}
-          </span>
-        );
-      }
-
-      const roleClass =
-        role === "source" ? "grammar-role-source" : "grammar-role-counterpart";
-
-      return (
-        <button
-          key={idx}
-          type="button"
-          onMouseEnter={() => onHoverSpan(sentence.id, seg.spanId!)}
-          onMouseLeave={() => onHoverSpan(null, null)}
-          onFocus={() => onHoverSpan(sentence.id, seg.spanId!)}
-          onBlur={() => onHoverSpan(null, null)}
-          onClick={() => onToggleLockSpan(sentence.id, seg.spanId!)}
-          aria-pressed={isLocked}
-          aria-label={role === "source" ? seg.text : undefined}
-          title={`${ann.label}: ${ann.finnishFeature}`}
-          className={`grammar-span grammar-span-${ann.category} ${roleClass} inline text-left font-inherit leading-inherit ${
-            isHovered ? "is-active" : ""
-          } ${isLocked ? "is-locked" : ""} ${shouldWave ? "is-waving" : ""}`}
-        >
-          {role === "source" ? renderWaveText(seg.text) : seg.text}
-        </button>
-      );
-    });
 
   return (
     <div className="min-w-0">
@@ -240,6 +152,13 @@ export function ParallelReader({
           <span className="font-mono-code">
             {t(messages.reader.minRead, { minutes: article.readingMinutes })}
           </span>
+          <span aria-hidden="true">·</span>
+          <span
+            className="font-mono-code font-medium text-[var(--ink-secondary)]"
+            title={messages.edition.cefrTitles[cefrLevel]}
+          >
+            {cefrLevel}
+          </span>
           {(() => {
             const safeUrl = toSafeExternalUrl(article.url);
             if (!safeUrl) return null;
@@ -284,31 +203,23 @@ export function ParallelReader({
               count: article.vocabulary.length,
             })}
           </button>
+
+          <CopyLinkButton
+            url={buildUrlForRoute({ view: "reader", articleId: article.id })}
+            label={messages.reader.copyLink}
+            copiedLabel={messages.reader.copiedLink}
+            ariaLabel={messages.reader.copyLinkAria}
+            resetKey={article.id}
+          />
         </div>
       </header>
 
       <div className="mt-6 space-y-3 border-b border-[var(--hairline)] pb-4">
         <div>
-          <div
-            role="group"
-            aria-label={messages.translationModeGroupAria}
-            className="inline-flex flex-wrap items-center gap-1 rounded-lg bg-[var(--bg-surface)] p-1"
-          >
-            {TRANSLATION_MODE_OPTIONS.map((mode) => (
-              <button
-                key={mode.id}
-                type="button"
-                onClick={() => onChangeTranslationMode(mode.id)}
-                className={`rounded-md px-2.5 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
-                  translationMode === mode.id
-                    ? "bg-[var(--bg-card)] text-[var(--ink-primary)] shadow-xs"
-                    : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-                }`}
-              >
-                {messages.translationModes[mode.id]}
-              </button>
-            ))}
-          </div>
+          <TranslationModeToggle
+            value={translationMode}
+            onChange={onChangeTranslationMode}
+          />
         </div>
 
         <div>
@@ -367,7 +278,17 @@ export function ParallelReader({
 
                     <div className="min-w-0 flex-1 space-y-2.5">
                       <p className="font-serif-editorial text-[18px] leading-[1.78] text-[var(--ink-primary)]">
-                        {renderSegments(sent, sent.fiSegments, annotationsById, "source")}
+                        <AnnotatedSegments
+                          sentenceId={sent.id}
+                          segments={sent.fiSegments}
+                          annotationsById={annotationsById}
+                          role="source"
+                          activeFilter={activeFilter}
+                          activeSpanKey={activeSpanKey}
+                          lockedSpanKey={lockedSpanKey}
+                          onHoverSpan={onHoverSpan}
+                          onToggleLockSpan={onToggleLockSpan}
+                        />
                       </p>
 
                       {visibleLangs.map((lang) => (
@@ -382,12 +303,17 @@ export function ParallelReader({
                                 : "text-[15px] text-[var(--ink-secondary)]"
                             }`}
                           >
-                            {renderSegments(
-                              sent,
-                              sent.translations[lang],
-                              annotationsById,
-                              "counterpart"
-                            )}
+                            <AnnotatedSegments
+                              sentenceId={sent.id}
+                              segments={sent.translations[lang]}
+                              annotationsById={annotationsById}
+                              role="counterpart"
+                              activeFilter={activeFilter}
+                              activeSpanKey={activeSpanKey}
+                              lockedSpanKey={lockedSpanKey}
+                              onHoverSpan={onHoverSpan}
+                              onToggleLockSpan={onToggleLockSpan}
+                            />
                           </p>
                         </div>
                       ))}

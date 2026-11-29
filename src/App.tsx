@@ -1,227 +1,51 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { EditionView } from "./components/EditionView";
 import { LexiconView } from "./components/LexiconView";
 import { LinguisticMarginRail } from "./components/LinguisticMarginRail";
 import { ParallelReader } from "./components/ParallelReader";
+import { SavedDeckModal } from "./components/SavedDeckModal";
 import { SiteFooter, SupportFloatingCard } from "./components/SupportSection";
-import { TopBar, type AppView } from "./components/TopBar";
+import { TopBar } from "./components/TopBar";
+import { useAppRoute } from "./hooks/useAppRoute";
+import { useArticleArchive } from "./hooks/useArticleArchive";
+import { useGrammarSelection } from "./hooks/useGrammarSelection";
+import { useSavedDeck } from "./hooks/useSavedDeck";
 import { useI18n } from "./i18n/I18nContext";
-import type { TranslationMessages } from "./i18n/types";
-import {
-  LANGUAGE_SIGNATURE,
-  type AnalyzedArticle,
-  type ArticleSummary,
-  type EditionIndex,
-  type GrammarAnnotation,
-  type GrammarCategory,
-  type TranslationMode,
-} from "./types/linguistics";
-
-const MS_PER_DAY = 24 * 60 * 60 * 1000;
-const SAFE_ARTICLE_FILE_REGEX = /^[a-z0-9_-]{4,80}\.json$/;
-
-function getDataBaseUrl(): string {
-  const base = import.meta.env.BASE_URL || "./";
-  return base.endsWith("/") ? base : `${base}/`;
-}
-
-function filterActiveSummaries(
-  items: ArticleSummary[],
-  retentionDays: number
-): ArticleSummary[] {
-  const cutoffMs =
-    retentionDays > 0 ? Date.now() - retentionDays * MS_PER_DAY : null;
-  return items
-    .filter((item) => {
-      if (item.languageSignature !== LANGUAGE_SIGNATURE) return false;
-      if (!SAFE_ARTICLE_FILE_REGEX.test(item.file)) return false;
-      if (cutoffMs === null) return true;
-      const parsed = Date.parse(item.publishedAt || item.analyzedAt || "");
-      if (Number.isNaN(parsed)) return true;
-      return parsed >= cutoffMs;
-    })
-    .sort((a, b) => {
-      const tA = Date.parse(a.publishedAt || a.analyzedAt || "") || 0;
-      const tB = Date.parse(b.publishedAt || b.analyzedAt || "") || 0;
-      return tB - tA;
-    });
-}
-
-type ErrorDescriptor =
-  | {
-      key: keyof TranslationMessages["errors"];
-      vars?: Record<string, string | number>;
-    }
-  | { raw: string };
+import type { GrammarCategory, TranslationMode } from "./types/linguistics";
+import { makeGrammarDeckId } from "./utils/savedDeckStorage";
 
 export default function App() {
   const { messages, t } = useI18n();
-  const [index, setIndex] = useState<EditionIndex | null>(null);
-  const [articlesById, setArticlesById] = useState<Record<string, AnalyzedArticle>>({});
-  const [isLoadingIndex, setIsLoadingIndex] = useState(true);
-  const [isLoadingArticle, setIsLoadingArticle] = useState(false);
-  const [error, setError] = useState<ErrorDescriptor | null>(null);
-
-  const [activeView, setActiveView] = useState<AppView>("edition");
-  const [selectedArticleId, setSelectedArticleId] = useState<string>("");
-
   const [activeCategoryFilter, setActiveCategoryFilter] = useState<
     GrammarCategory | "all"
   >("all");
   const [translationMode, setTranslationMode] = useState<TranslationMode>("all");
-  const [hoveredSpanKey, setHoveredSpanKey] = useState<string | null>(null);
-  const [lockedSpanKey, setLockedSpanKey] = useState<string | null>(null);
+  const [isSavedModalOpen, setIsSavedModalOpen] = useState(false);
 
-  const fetchArticleFile = useCallback(
-    async (summary: ArticleSummary): Promise<AnalyzedArticle> => {
-      if (!SAFE_ARTICLE_FILE_REGEX.test(summary.file)) {
-        throw {
-          key: "unsafeArticleFile",
-          vars: { file: summary.file },
-        } satisfies ErrorDescriptor;
-      }
-      const res = await fetch(`${getDataBaseUrl()}data/articles/${summary.file}`, {
-        cache: "no-cache",
-      });
-      if (!res.ok) {
-        throw {
-          key: "loadArticleHttp",
-          vars: { status: res.status },
-        } satisfies ErrorDescriptor;
-      }
-      return (await res.json()) as AnalyzedArticle;
-    },
-    []
-  );
+  const resetGrammarSelectionRef = useRef<() => void>(() => {});
+  const route = useAppRoute(() => resetGrammarSelectionRef.current());
+  const archive = useArticleArchive(route.selectedArticleId);
+  const grammar = useGrammarSelection(archive.activeArticle);
+  resetGrammarSelectionRef.current = grammar.resetSelection;
 
-  const loadIndex = useCallback(async () => {
-    setIsLoadingIndex(true);
-    setError(null);
-
-    try {
-      const response = await fetch(`${getDataBaseUrl()}data/index.json`, {
-        cache: "no-cache",
-      });
-      if (!response.ok) {
-        throw {
-          key: "loadIndexHttp",
-          vars: { status: response.status },
-        } satisfies ErrorDescriptor;
-      }
-
-      const rawIndex = (await response.json()) as EditionIndex;
-      const retentionDays =
-        typeof rawIndex.retentionDays === "number" ? rawIndex.retentionDays : 0;
-      const activeItems = filterActiveSummaries(rawIndex.items ?? [], retentionDays);
-
-      const cleaned: EditionIndex = {
-        ...rawIndex,
-        retentionDays,
-        items: activeItems,
-      };
-
-      setIndex(cleaned);
-      setSelectedArticleId((prev) => {
-        if (prev && activeItems.some((a) => a.id === prev)) return prev;
-        return activeItems[0]?.id ?? "";
-      });
-    } catch (err) {
-      if (err && typeof err === "object" && "key" in err) {
-        setError(err as ErrorDescriptor);
-      } else {
-        setError(
-          err instanceof Error
-            ? { raw: err.message }
-            : { key: "loadIndexFallback" }
-        );
-      }
-    } finally {
-      setIsLoadingIndex(false);
-    }
-  }, []);
+  const savedDeck = useSavedDeck();
 
   useEffect(() => {
-    void loadIndex();
-  }, [loadIndex]);
-
-  // Lazy-load the selected article file from data/articles/<id>.json when needed
-  useEffect(() => {
-    if (!index || !selectedArticleId) return;
-    if (articlesById[selectedArticleId]) return;
-
-    const summary = index.items.find((i) => i.id === selectedArticleId);
-    if (!summary) return;
-
-    let cancelled = false;
-    setIsLoadingArticle(true);
-
-    fetchArticleFile(summary)
-      .then((loaded) => {
-        if (!cancelled) {
-          setArticlesById((prev) => ({ ...prev, [loaded.id]: loaded }));
-        }
-      })
-      .catch((err) => {
-        if (!cancelled) {
-          if (err && typeof err === "object" && "key" in err) {
-            setError(err as ErrorDescriptor);
-          } else {
-            setError(
-              err instanceof Error
-                ? { raw: err.message }
-                : { key: "loadArticleFallback" }
-            );
-          }
-        }
-      })
-      .finally(() => {
-        if (!cancelled) {
-          setIsLoadingArticle(false);
-        }
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [index, selectedArticleId, articlesById, fetchArticleFile]);
-
-  const activeArticle = selectedArticleId ? articlesById[selectedArticleId] ?? null : null;
-
-  const activeAnnotation: GrammarAnnotation | null = useMemo(() => {
-    if (!activeArticle) return null;
-    const targetKey = lockedSpanKey ?? hoveredSpanKey;
-    if (!targetKey) return null;
-    const [sentenceId, spanId] = targetKey.split("::");
-    const sentence = activeArticle.sentences.find((s) => s.id === sentenceId);
-    if (!sentence) return null;
-    return sentence.grammarAnnotations.find((a) => a.spanId === spanId) ?? null;
-  }, [activeArticle, hoveredSpanKey, lockedSpanKey]);
-
-  const handleSelectArticle = (articleId: string) => {
-    setSelectedArticleId(articleId);
-    setHoveredSpanKey(null);
-    setLockedSpanKey(null);
-  };
-
-  const handleHoverSpan = (sentenceId: string | null, spanId: string | null) => {
-    if (!sentenceId || !spanId) {
-      setHoveredSpanKey(null);
-      return;
+    if (archive.index) {
+      route.reconcileWithArchive(archive.index.items);
     }
-    setHoveredSpanKey(`${sentenceId}::${spanId}`);
-  };
-
-  const handleToggleLockSpan = (sentenceId: string, spanId: string) => {
-    const key = `${sentenceId}::${spanId}`;
-    setLockedSpanKey((prev) => (prev === key ? null : key));
-  };
+  }, [archive.index, route.reconcileWithArchive]);
 
   return (
     <div className="flex min-h-screen flex-col bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
-      <TopBar onGoHome={() => setActiveView("edition")} />
+      <TopBar
+        onGoHome={() => route.navigateTo("edition", route.selectedArticleId)}
+        savedCount={savedDeck.items.length}
+        onOpenSavedModal={() => setIsSavedModalOpen(true)}
+      />
 
       <main className="flex-1">
-        {isLoadingIndex && !index && (
+        {archive.isLoadingIndex && !archive.index && (
           <div className="mx-auto max-w-[1040px] px-6 py-16">
             <div className="max-w-2xl space-y-4">
               <p className="text-xs font-medium text-[var(--ink-muted)]">
@@ -250,7 +74,7 @@ export default function App() {
           </div>
         )}
 
-        {error && (
+        {archive.error && (
           <div className="mx-auto max-w-[1040px] px-6 pt-8">
             <div
               role="alert"
@@ -259,12 +83,14 @@ export default function App() {
               <div>
                 <p className="font-medium">{messages.errors.archiveTitle}</p>
                 <p className="mt-0.5 text-xs">
-                  {"raw" in error ? error.raw : t(messages.errors[error.key], error.vars)}
+                  {"raw" in archive.error
+                    ? archive.error.raw
+                    : t(messages.errors[archive.error.key], archive.error.vars)}
                 </p>
               </div>
               <button
                 type="button"
-                onClick={() => void loadIndex()}
+                onClick={() => void archive.reloadIndex()}
                 className="rounded-md bg-[#7C2D12] px-3.5 py-1.5 text-xs font-medium text-white whitespace-nowrap shrink-0 hover:opacity-90 cursor-pointer"
               >
                 {messages.errors.tryAgain}
@@ -273,70 +99,99 @@ export default function App() {
           </div>
         )}
 
-        {index && index.items.length === 0 && !isLoadingIndex && (
-          <div className="mx-auto max-w-[1040px] px-6 py-16">
-            <div className="rounded-lg border border-[var(--hairline)] bg-[var(--bg-card)] p-10 text-center">
-              <h2 className="font-serif-editorial text-2xl font-semibold text-[var(--ink-primary)]">
-                {messages.empty.noArticlesTitle}
-              </h2>
-              <p className="mt-2 text-sm text-[var(--ink-secondary)]">
-                {messages.empty.noArticlesHintPrefix}{" "}
-                <code className="font-mono-code text-xs">npm run update-news</code>{" "}
-                {messages.empty.noArticlesHintMiddle}{" "}
-                <code className="font-mono-code text-xs">public/data/articles/</code>
-                {messages.empty.noArticlesHintSuffix}.
-              </p>
+        {archive.index &&
+          archive.index.items.length === 0 &&
+          !archive.isLoadingIndex && (
+            <div className="mx-auto max-w-[1040px] px-6 py-16">
+              <div className="rounded-lg border border-[var(--hairline)] bg-[var(--bg-card)] p-10 text-center">
+                <h2 className="font-serif-editorial text-2xl font-semibold text-[var(--ink-primary)]">
+                  {messages.empty.noArticlesTitle}
+                </h2>
+                <p className="mt-2 text-sm text-[var(--ink-secondary)]">
+                  {messages.empty.noArticlesHintPrefix}{" "}
+                  <code className="font-mono-code text-xs">
+                    npm run update-news
+                  </code>{" "}
+                  {messages.empty.noArticlesHintMiddle}{" "}
+                  <code className="font-mono-code text-xs">
+                    public/data/articles/
+                  </code>
+                  {messages.empty.noArticlesHintSuffix}.
+                </p>
+              </div>
             </div>
-          </div>
-        )}
+          )}
 
-        {index && index.items.length > 0 && (
+        {archive.index && archive.index.items.length > 0 && (
           <>
-            {activeView === "edition" && (
+            {route.activeView === "edition" && (
               <EditionView
-                index={index}
-                selectedArticleId={selectedArticleId}
+                index={archive.index}
+                selectedArticleId={route.selectedArticleId}
                 translationMode={translationMode}
                 onChangeTranslationMode={setTranslationMode}
-                onOpenArticle={(id) => {
-                  handleSelectArticle(id);
-                  setActiveView("reader");
-                }}
-                onOpenLexicon={(id) => {
-                  handleSelectArticle(id);
-                  setActiveView("lexicon");
-                }}
+                onOpenArticle={(id) => route.navigateTo("reader", id)}
+                onOpenLexicon={(id) => route.navigateTo("lexicon", id)}
               />
             )}
 
-            {activeView === "reader" && (
+            {route.activeView === "reader" && (
               <div className="mx-auto max-w-[1360px] px-6 py-10">
-                {activeArticle ? (
+                {archive.activeArticle ? (
                   <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
                     <div className="lg:col-span-8">
                       <ParallelReader
-                        items={index.items}
-                        article={activeArticle}
-                        onSelectArticle={handleSelectArticle}
-                        onBackToList={() => setActiveView("edition")}
+                        items={archive.index.items}
+                        article={archive.activeArticle}
+                        onSelectArticle={route.selectArticle}
+                        onBackToList={() =>
+                          route.navigateTo("edition", archive.activeArticle!.id)
+                        }
                         activeFilter={activeCategoryFilter}
                         onChangeFilter={setActiveCategoryFilter}
                         translationMode={translationMode}
                         onChangeTranslationMode={setTranslationMode}
-                        activeSpanKey={hoveredSpanKey}
-                        lockedSpanKey={lockedSpanKey}
-                        onHoverSpan={handleHoverSpan}
-                        onToggleLockSpan={handleToggleLockSpan}
-                        onOpenLexicon={() => setActiveView("lexicon")}
+                        activeSpanKey={grammar.hoveredSpanKey}
+                        lockedSpanKey={grammar.lockedSpanKey}
+                        onHoverSpan={grammar.handleHoverSpan}
+                        onToggleLockSpan={grammar.handleToggleLockSpan}
+                        onOpenLexicon={() =>
+                          route.navigateTo("lexicon", archive.activeArticle!.id)
+                        }
                       />
                     </div>
                     <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
                       <LinguisticMarginRail
-                        article={activeArticle}
-                        activeAnnotation={activeAnnotation}
+                        article={archive.activeArticle}
+                        activeAnnotation={
+                          grammar.activeGrammarContext?.annotation ?? null
+                        }
                         translationMode={translationMode}
-                        isLocked={Boolean(lockedSpanKey)}
-                        onClearLock={() => setLockedSpanKey(null)}
+                        isLocked={Boolean(grammar.lockedSpanKey)}
+                        onClearLock={grammar.clearLock}
+                        isActiveSaved={
+                          grammar.activeGrammarContext
+                            ? savedDeck.isSaved(
+                                makeGrammarDeckId(
+                                  grammar.activeGrammarContext.sentenceId,
+                                  grammar.activeGrammarContext.annotation.spanId
+                                )
+                              )
+                            : false
+                        }
+                        onToggleSaveActive={
+                          grammar.activeGrammarContext && archive.activeArticle
+                            ? () =>
+                                savedDeck.toggleGrammarAnnotation(
+                                  archive.activeArticle!,
+                                  grammar.activeGrammarContext!.sentenceId,
+                                  grammar.activeGrammarContext!.annotation,
+                                  grammar.activeGrammarContext!.contextFi,
+                                  grammar.activeGrammarContext!
+                                    .contextTranslations
+                                )
+                            : undefined
+                        }
                       />
                     </div>
                   </div>
@@ -345,7 +200,7 @@ export default function App() {
                     <div className="h-5 w-1/3 animate-pulse rounded bg-[var(--bg-surface)]" />
                     <div className="h-8 w-4/5 animate-pulse rounded bg-[var(--bg-surface)]" />
                     <div className="h-4 w-full animate-pulse rounded bg-[var(--bg-surface)]" />
-                    {isLoadingArticle && (
+                    {archive.isLoadingArticle && (
                       <p className="text-xs text-[var(--ink-muted)]">
                         {messages.loading.articleAnalysis}
                       </p>
@@ -355,16 +210,26 @@ export default function App() {
               </div>
             )}
 
-            {activeView === "lexicon" &&
-              (activeArticle ? (
+            {route.activeView === "lexicon" &&
+              (archive.activeArticle ? (
                 <LexiconView
-                  items={index.items}
-                  activeArticle={activeArticle}
+                  items={archive.index.items}
+                  activeArticle={archive.activeArticle}
                   translationMode={translationMode}
                   onChangeTranslationMode={setTranslationMode}
-                  onSelectArticle={handleSelectArticle}
-                  onBackToList={() => setActiveView("edition")}
-                  onOpenReader={() => setActiveView("reader")}
+                  onSelectArticle={route.selectArticle}
+                  onBackToList={() =>
+                    route.navigateTo("edition", archive.activeArticle!.id)
+                  }
+                  onOpenReader={() =>
+                    route.navigateTo("reader", archive.activeArticle!.id)
+                  }
+                  savedDeckItems={savedDeck.items}
+                  isItemSaved={savedDeck.isSaved}
+                  onToggleSaveVocab={savedDeck.toggleVocabEntry}
+                  onToggleMastered={savedDeck.toggleMastered}
+                  onRemoveSavedItem={savedDeck.removeItem}
+                  onClearSavedDeck={savedDeck.clearDeck}
                 />
               ) : (
                 <div className="mx-auto max-w-[1360px] px-6 py-10">
@@ -381,6 +246,19 @@ export default function App() {
 
       <SiteFooter />
       <SupportFloatingCard />
+      <SavedDeckModal
+        isOpen={isSavedModalOpen}
+        onClose={() => setIsSavedModalOpen(false)}
+        items={savedDeck.items}
+        translationMode={translationMode}
+        onToggleMastered={savedDeck.toggleMastered}
+        onRemoveItem={savedDeck.removeItem}
+        onClearDeck={savedDeck.clearDeck}
+        onOpenArticle={(articleId) => {
+          setIsSavedModalOpen(false);
+          route.navigateTo("reader", articleId);
+        }}
+      />
     </div>
   );
 }

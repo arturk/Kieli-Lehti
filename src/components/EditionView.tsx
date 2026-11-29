@@ -2,13 +2,16 @@ import { ArrowUpRight, BookOpen, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useI18n } from "../i18n/I18nContext";
 import {
+  CEFR_LEVELS,
   getVisibleLanguages,
-  TRANSLATION_MODE_OPTIONS,
   toSafeExternalUrl,
+  type CefrLevel,
   type EditionIndex,
   type NewsSource,
   type TranslationMode,
 } from "../types/linguistics";
+import { getArticleCefrLevel } from "../utils/difficulty";
+import { TranslationModeToggle } from "./common/TranslationModeToggle";
 
 interface EditionViewProps {
   index: EditionIndex;
@@ -29,13 +32,25 @@ export function EditionView({
 }: EditionViewProps) {
   const { messages, t, plural, formatDate } = useI18n();
   const [sourceFilter, setSourceFilter] = useState<"all" | NewsSource>("all");
+  const [difficultyFilter, setDifficultyFilter] = useState<"all" | CefrLevel>("all");
   const [query, setQuery] = useState("");
   const visibleLangs = getVisibleLanguages(translationMode);
+
+  const cefrById = useMemo(() => {
+    const map = new Map<string, CefrLevel>();
+    for (const item of index.items) {
+      map.set(item.id, getArticleCefrLevel(item));
+    }
+    return map;
+  }, [index.items]);
 
   const filteredItems = useMemo(() => {
     const q = query.trim().toLowerCase();
     return index.items.filter((item) => {
       if (sourceFilter !== "all" && item.source !== sourceFilter) {
+        return false;
+      }
+      if (difficultyFilter !== "all" && cefrById.get(item.id) !== difficultyFilter) {
         return false;
       }
       if (!q) return true;
@@ -46,10 +61,17 @@ export function EditionView({
         item.section.toLowerCase().includes(q)
       );
     });
-  }, [index.items, sourceFilter, query]);
+  }, [index.items, sourceFilter, difficultyFilter, cefrById, query]);
 
-  const yleCount = index.items.filter((a) => a.source === "Yle Uutiset").length;
-  const isCount = index.items.filter((a) => a.source === "Ilta-Sanomat").length;
+  const { yleCount, isCount } = useMemo(() => {
+    let yle = 0;
+    let is = 0;
+    for (const item of index.items) {
+      if (item.source === "Yle Uutiset") yle += 1;
+      else if (item.source === "Ilta-Sanomat") is += 1;
+    }
+    return { yleCount: yle, isCount: is };
+  }, [index.items]);
 
   const pastDaysSegment =
     index.retentionDays > 0
@@ -142,25 +164,44 @@ export function EditionView({
             </label>
           </div>
 
-          <div
-            role="group"
-            aria-label={messages.translationModeGroupAria}
-            className="inline-flex flex-wrap items-center gap-1 rounded-lg bg-[var(--bg-surface)] p-1"
-          >
-            {TRANSLATION_MODE_OPTIONS.map((mode) => (
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-[auto_auto] md:items-center md:justify-between">
+            <TranslationModeToggle
+              value={translationMode}
+              onChange={onChangeTranslationMode}
+            />
+
+            <div
+              role="group"
+              aria-label={messages.edition.filterByDifficultyAria}
+              className="inline-flex flex-wrap items-center gap-1 rounded-lg bg-[var(--bg-surface)] p-1 w-fit max-w-full"
+            >
               <button
-                key={mode.id}
                 type="button"
-                onClick={() => onChangeTranslationMode(mode.id)}
+                onClick={() => setDifficultyFilter("all")}
                 className={`rounded-md px-2.5 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
-                  translationMode === mode.id
+                  difficultyFilter === "all"
                     ? "bg-[var(--bg-card)] text-[var(--ink-primary)] shadow-xs"
                     : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
                 }`}
               >
-                {messages.translationModes[mode.id]}
+                {messages.edition.allLevels}
               </button>
-            ))}
+              {CEFR_LEVELS.map((level) => (
+                <button
+                  key={level}
+                  type="button"
+                  title={messages.edition.cefrTitles[level]}
+                  onClick={() => setDifficultyFilter(level)}
+                  className={`rounded-md px-2.5 py-1.5 font-mono-code text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
+                    difficultyFilter === level
+                      ? "bg-[var(--bg-card)] text-[var(--ink-primary)] shadow-xs"
+                      : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                  }`}
+                >
+                  {level}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </div>
@@ -173,6 +214,7 @@ export function EditionView({
         <div className="divide-y divide-[var(--hairline)]">
           {filteredItems.map((item, idx) => {
             const isCurrent = item.id === selectedArticleId;
+            const cefr = cefrById.get(item.id) ?? "B2";
 
             return (
               <article key={item.id} className="py-7">
@@ -193,6 +235,13 @@ export function EditionView({
                   <span aria-hidden="true">·</span>
                   <span className="font-mono-code">
                     {t(messages.edition.minRead, { minutes: item.readingMinutes })}
+                  </span>
+                  <span aria-hidden="true">·</span>
+                  <span
+                    className="font-mono-code font-medium text-[var(--ink-secondary)]"
+                    title={messages.edition.cefrTitles[cefr]}
+                  >
+                    {cefr}
                   </span>
                 </div>
 

@@ -1,14 +1,24 @@
-import { BookOpen, List, Search } from "lucide-react";
-import { useMemo, useState } from "react";
+import { BookOpen, Layers, List, Search, Trash2 } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
 import { useI18n } from "../i18n/I18nContext";
+import type { ReviewCardViewModel, SavedDeckItem } from "../types/flashcards";
 import {
   getVisibleLanguages,
-  TRANSLATION_MODE_OPTIONS,
   type AnalyzedArticle,
   type ArticleSummary,
   type TranslationMode,
   type VocabEntry,
 } from "../types/linguistics";
+import { getArticleCefrLevel } from "../utils/difficulty";
+import {
+  savedItemToReviewCard,
+  vocabEntryToReviewCard,
+} from "../utils/flashcardMappers";
+import { buildUrlForRoute } from "../utils/urlSync";
+import { CopyLinkButton } from "./common/CopyLinkButton";
+import { FlashcardReviewSurface } from "./common/FlashcardReviewSurface";
+import { TranslationModeToggle } from "./common/TranslationModeToggle";
+import { ArticleLexiconTable, SavedDeckTable } from "./lexicon/LexiconTables";
 
 interface LexiconViewProps {
   items: ArticleSummary[];
@@ -18,6 +28,12 @@ interface LexiconViewProps {
   onSelectArticle: (id: string) => void;
   onBackToList: () => void;
   onOpenReader: () => void;
+  savedDeckItems: SavedDeckItem[];
+  isItemSaved: (id: string) => boolean;
+  onToggleSaveVocab: (article: AnalyzedArticle, entry: VocabEntry) => void;
+  onToggleMastered: (id: string) => void;
+  onRemoveSavedItem: (id: string) => void;
+  onClearSavedDeck: () => void;
 }
 
 export function LexiconView({
@@ -28,14 +44,32 @@ export function LexiconView({
   onSelectArticle,
   onBackToList,
   onOpenReader,
+  savedDeckItems,
+  isItemSaved,
+  onToggleSaveVocab,
+  onToggleMastered,
+  onRemoveSavedItem,
+  onClearSavedDeck,
 }: LexiconViewProps) {
-  const { messages, t, plural } = useI18n();
+  const { messages, t } = useI18n();
+  const [scope, setScope] = useState<"article" | "saved">("article");
   const [query, setQuery] = useState("");
-  const [revealedRowIds, setRevealedRowIds] = useState<Record<string, boolean>>({});
+  const [revealedRowIds, setRevealedRowIds] = useState<Record<string, boolean>>(
+    {}
+  );
+  const [isReviewOpen, setIsReviewOpen] = useState(false);
+  const [reviewIndex, setReviewIndex] = useState(0);
+  const [isFlipped, setIsFlipped] = useState(false);
 
   const visibleLangs = getVisibleLanguages(translationMode);
+  const activeCefr = getArticleCefrLevel(activeArticle);
 
-  const rows: VocabEntry[] = useMemo(() => {
+  useEffect(() => {
+    setReviewIndex(0);
+    setIsFlipped(false);
+  }, [activeArticle.id, scope]);
+
+  const articleRows: VocabEntry[] = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return activeArticle.vocabulary;
     return activeArticle.vocabulary.filter(
@@ -47,6 +81,30 @@ export function LexiconView({
         r.partOfSpeech.toLowerCase().includes(q)
     );
   }, [activeArticle, query]);
+
+  const savedRows: SavedDeckItem[] = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return savedDeckItems;
+    return savedDeckItems.filter(
+      (r) =>
+        r.promptFi.toLowerCase().includes(q) ||
+        r.subtitleFi.toLowerCase().includes(q) ||
+        r.glosses.en.toLowerCase().includes(q) ||
+        r.glosses.ru.toLowerCase().includes(q) ||
+        r.articleTitleFi.toLowerCase().includes(q)
+    );
+  }, [savedDeckItems, query]);
+
+  const reviewCards: ReviewCardViewModel[] = useMemo(() => {
+    if (scope === "saved") {
+      return savedRows.map((item) =>
+        savedItemToReviewCard(item, messages.lexicon)
+      );
+    }
+    return articleRows.map((entry) =>
+      vocabEntryToReviewCard(entry, activeArticle, activeCefr, messages.lexicon)
+    );
+  }, [scope, savedRows, articleRows, activeArticle, activeCefr, messages.lexicon]);
 
   const toggleRowReveal = (rowId: string) => {
     setRevealedRowIds((prev) => ({
@@ -64,12 +122,16 @@ export function LexiconView({
       <div className="grid grid-cols-1 gap-6 border-b border-[var(--hairline)] pb-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
         <div className="min-w-0">
           <p className="text-xs font-medium text-[var(--ink-muted)]">
-            {messages.lexicon.kicker}
+            {scope === "saved"
+              ? messages.lexicon.savedDeckKicker
+              : `${messages.lexicon.kicker} · ${activeCefr}`}
           </p>
           <h1 className="mt-2 font-serif-editorial text-3xl font-semibold text-[var(--ink-primary)] [text-wrap:balance]">
-            {activeArticle.titleFi}
+            {scope === "saved"
+              ? messages.lexicon.savedDeckTitle
+              : activeArticle.titleFi}
           </h1>
-          {activeSubtitle && (
+          {scope === "article" && activeSubtitle && (
             <p className="mt-1 font-serif-editorial text-sm text-[var(--ink-secondary)]">
               {activeSubtitle}
             </p>
@@ -85,6 +147,15 @@ export function LexiconView({
             <List className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{messages.reader.allArticles}</span>
           </button>
+
+          <CopyLinkButton
+            url={buildUrlForRoute({ view: "lexicon", articleId: activeArticle.id })}
+            label={messages.lexicon.copyLink}
+            copiedLabel={messages.lexicon.copiedLink}
+            resetKey={activeArticle.id}
+            className="inline-flex items-center gap-1.5 rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-3.5 py-2 text-xs font-medium text-[var(--ink-secondary)] whitespace-nowrap shrink-0 hover:bg-[var(--bg-surface)] hover:text-[var(--ink-primary)] transition-colors duration-150 cursor-pointer"
+          />
+
           <button
             type="button"
             onClick={onOpenReader}
@@ -99,27 +170,53 @@ export function LexiconView({
       <div className="mt-6 space-y-3">
         <div className="grid grid-cols-1 gap-3 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
           <div className="flex flex-wrap items-center gap-3 min-w-0">
-            <select
-              aria-label={messages.lexicon.selectArticleAria}
-              value={activeArticle.id}
-              onChange={(e) => onSelectArticle(e.target.value)}
-              className="min-w-0 max-w-[360px] w-full sm:w-auto rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-3 py-1.5 text-xs text-[var(--ink-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent-lapis)]"
+            <div
+              role="group"
+              aria-label={messages.lexicon.scopeGroupAria}
+              className="inline-flex items-center gap-1 rounded-lg bg-[var(--bg-surface)] p-1 shrink-0"
             >
-              {items.map((a, idx) => (
-                <option key={a.id} value={a.id}>
-                  {String(idx + 1).padStart(2, "0")}. {a.source} — {a.titleFi}
-                </option>
-              ))}
-            </select>
-            <span className="font-mono-code text-xs text-[var(--ink-muted)] whitespace-nowrap shrink-0">
-              {t(messages.edition.lexiconItemsCount, {
-                count: activeArticle.vocabulary.length,
-                unit: plural(
-                  activeArticle.vocabulary.length,
-                  messages.edition.plurals.lexiconItem
-                ),
-              })}
-            </span>
+              <button
+                type="button"
+                onClick={() => setScope("article")}
+                className={`rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
+                  scope === "article"
+                    ? "bg-[var(--bg-card)] text-[var(--ink-primary)] shadow-xs"
+                    : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                }`}
+              >
+                {t(messages.lexicon.scopeArticle, {
+                  count: activeArticle.vocabulary.length,
+                })}
+              </button>
+              <button
+                type="button"
+                onClick={() => setScope("saved")}
+                className={`rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
+                  scope === "saved"
+                    ? "bg-[var(--bg-card)] text-[var(--ink-primary)] shadow-xs"
+                    : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                }`}
+              >
+                {t(messages.lexicon.scopeSavedDeck, {
+                  count: savedDeckItems.length,
+                })}
+              </button>
+            </div>
+
+            {scope === "article" && (
+              <select
+                aria-label={messages.lexicon.selectArticleAria}
+                value={activeArticle.id}
+                onChange={(e) => onSelectArticle(e.target.value)}
+                className="min-w-0 max-w-[340px] w-full sm:w-auto rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-3 py-1.5 text-xs text-[var(--ink-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent-lapis)]"
+              >
+                {items.map((a, idx) => (
+                  <option key={a.id} value={a.id}>
+                    {String(idx + 1).padStart(2, "0")}. {a.source} — {a.titleFi}
+                  </option>
+                ))}
+              </select>
+            )}
           </div>
 
           <label className="relative block w-full md:w-72 shrink-0">
@@ -137,143 +234,114 @@ export function LexiconView({
           </label>
         </div>
 
-        <div
-          role="group"
-          aria-label={messages.translationModeGroupAria}
-          className="inline-flex flex-wrap items-center gap-1 rounded-lg bg-[var(--bg-surface)] p-1"
-        >
-          {TRANSLATION_MODE_OPTIONS.map((mode) => (
+        <div className="grid grid-cols-1 gap-3 lg:grid-cols-[auto_auto] lg:items-center lg:justify-between">
+          <TranslationModeToggle
+            value={translationMode}
+            onChange={onChangeTranslationMode}
+          />
+
+          <div className="flex flex-wrap items-center gap-2.5">
             <button
-              key={mode.id}
               type="button"
-              onClick={() => onChangeTranslationMode(mode.id)}
-              className={`rounded-md px-2.5 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
-                translationMode === mode.id
-                  ? "bg-[var(--bg-card)] text-[var(--ink-primary)] shadow-xs"
-                  : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+              disabled={reviewCards.length === 0}
+              onClick={() => {
+                setIsReviewOpen((prev) => !prev);
+                setIsFlipped(false);
+              }}
+              className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer disabled:opacity-40 ${
+                isReviewOpen
+                  ? "border-[var(--accent-lapis)] bg-[var(--accent-lapis)] text-white"
+                  : "border-[var(--hairline)] bg-[var(--bg-card)] text-[var(--ink-primary)] hover:bg-[var(--bg-surface)]"
               }`}
             >
-              {messages.translationModes[mode.id]}
+              <Layers className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>
+                {isReviewOpen
+                  ? messages.lexicon.closeReview
+                  : messages.lexicon.quickReview}
+              </span>
             </button>
-          ))}
+
+            {scope === "saved" && savedDeckItems.length > 0 && (
+              <button
+                type="button"
+                onClick={onClearSavedDeck}
+                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-3 py-1.5 text-xs font-medium text-[var(--ink-secondary)] whitespace-nowrap shrink-0 hover:bg-[var(--bg-surface)] hover:text-[#9a3412] transition-colors duration-150 cursor-pointer"
+              >
+                <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{messages.lexicon.clearSavedDeck}</span>
+              </button>
+            )}
+          </div>
         </div>
       </div>
 
-      {rows.length === 0 ? (
+      {isReviewOpen && reviewCards.length > 0 && (
+        <section className="mt-6 rounded-lg border border-[var(--hairline)] bg-[var(--bg-card)] p-6">
+          <FlashcardReviewSurface
+            cards={reviewCards}
+            currentIndex={reviewIndex}
+            isFlipped={isFlipped}
+            translationMode={translationMode}
+            onChangeIndex={(nextIndex) => {
+              setReviewIndex(nextIndex);
+              setIsFlipped(false);
+            }}
+            onToggleFlip={() => setIsFlipped((prev) => !prev)}
+            onToggleMastered={scope === "saved" ? onToggleMastered : undefined}
+            minCardHeightClass="min-h-[156px]"
+          />
+        </section>
+      )}
+
+      {scope === "saved" ? (
+        savedDeckItems.length === 0 ? (
+          <div className="mt-10 rounded-lg border border-[var(--hairline)] bg-[var(--bg-card)] p-10 text-center space-y-3">
+            <h2 className="font-serif-editorial text-xl font-semibold text-[var(--ink-primary)]">
+              {messages.lexicon.savedDeckEmptyTitle}
+            </h2>
+            <p className="mx-auto max-w-lg text-sm leading-relaxed text-[var(--ink-secondary)]">
+              {messages.lexicon.savedDeckEmptyHint}
+            </p>
+            <div className="pt-2">
+              <button
+                type="button"
+                onClick={() => setScope("article")}
+                className="rounded-md bg-[var(--ink-primary)] px-4 py-2 text-xs font-medium text-white hover:opacity-90 transition-opacity cursor-pointer"
+              >
+                {messages.lexicon.backToArticleLexicon}
+              </button>
+            </div>
+          </div>
+        ) : savedRows.length === 0 ? (
+          <div className="mt-10 rounded-lg border border-[var(--hairline)] bg-[var(--bg-card)] p-10 text-center text-sm text-[var(--ink-secondary)]">
+            {t(messages.lexicon.noMatches, { query })}
+          </div>
+        ) : (
+          <SavedDeckTable
+            rows={savedRows}
+            translationMode={translationMode}
+            visibleLangs={visibleLangs}
+            revealedRowIds={revealedRowIds}
+            onToggleReveal={toggleRowReveal}
+            onToggleMastered={onToggleMastered}
+            onRemoveItem={onRemoveSavedItem}
+          />
+        )
+      ) : articleRows.length === 0 ? (
         <div className="mt-10 rounded-lg border border-[var(--hairline)] bg-[var(--bg-card)] p-10 text-center text-sm text-[var(--ink-secondary)]">
           {t(messages.lexicon.noMatches, { query })}
         </div>
       ) : (
-        <div className="mt-6 overflow-x-auto rounded-lg border border-[var(--hairline)] bg-[var(--bg-card)]">
-          <table className="w-full border-collapse text-left">
-            <thead>
-              <tr className="border-b border-[var(--hairline)] bg-[var(--bg-surface)]/70 text-[11px] font-semibold tracking-wide text-[var(--ink-secondary)] uppercase">
-                <th className="px-4 py-3 font-mono-code w-12">
-                  {messages.lexicon.colNumber}
-                </th>
-                <th className="px-4 py-3">{messages.lexicon.colLemmaForm}</th>
-                <th className="px-4 py-3">{messages.lexicon.colMorphology}</th>
-                <th className="px-4 py-3">
-                  {translationMode === "en"
-                    ? messages.lexicon.colGlossEn
-                    : translationMode === "ru"
-                      ? messages.lexicon.colGlossRu
-                      : messages.lexicon.colGlossBoth}
-                </th>
-                <th className="px-4 py-3">{messages.lexicon.colContext}</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[var(--hairline)] text-sm">
-              {rows.map((row, idx) => {
-                const rowLangs =
-                  translationMode === "none" && revealedRowIds[row.id]
-                    ? (["en", "ru"] as const)
-                    : visibleLangs;
-
-                return (
-                  <tr key={row.id} className="align-top hover:bg-[var(--bg-canvas)]/70">
-                    <td className="px-4 py-4 font-mono-code text-xs text-[var(--ink-muted)]">
-                      {String(idx + 1).padStart(2, "0")}
-                    </td>
-                    <td className="px-4 py-4 min-w-[175px]">
-                      <div className="font-serif-editorial text-base font-semibold text-[var(--ink-primary)]">
-                        {row.lemma}
-                      </div>
-                      {row.formInArticle !== row.lemma && (
-                        <div className="mt-0.5 text-xs text-[var(--ink-secondary)]">
-                          {messages.lexicon.inTextLabel}{" "}
-                          <span className="font-medium text-[var(--ink-primary)]">
-                            {row.formInArticle}
-                          </span>
-                        </div>
-                      )}
-                      <div className="mt-1 text-xs text-[var(--ink-muted)]">
-                        {row.partOfSpeech}
-                      </div>
-                    </td>
-                    <td className="px-4 py-4 min-w-[175px] text-xs leading-relaxed text-[var(--ink-secondary)]">
-                      {row.morphologyNote}
-                    </td>
-                    <td className="px-4 py-4 min-w-[200px] space-y-1">
-                      {rowLangs.length > 0 ? (
-                        <>
-                          {rowLangs.includes("en") && (
-                            <div className="font-serif-editorial text-base font-medium text-[var(--ink-primary)]">
-                              {row.glosses.en}
-                            </div>
-                          )}
-                          {rowLangs.includes("ru") && (
-                            <div className="font-serif-editorial text-sm text-[var(--ink-secondary)]">
-                              {row.glosses.ru}
-                            </div>
-                          )}
-                        </>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => toggleRowReveal(row.id)}
-                          className="text-xs font-medium text-[var(--accent-lapis)] hover:underline cursor-pointer"
-                        >
-                          {messages.lexicon.revealGlossAndTranslation}
-                        </button>
-                      )}
-                    </td>
-                    <td className="px-4 py-4 min-w-[290px] space-y-1.5">
-                      <p className="font-serif-editorial text-sm leading-relaxed text-[var(--ink-primary)]">
-                        {row.contextFi}
-                      </p>
-                      {rowLangs.includes("en") && (
-                        <p className="text-xs leading-relaxed text-[var(--ink-primary)]/80">
-                          <span className="font-mono-code text-[10px] text-[var(--ink-muted)] mr-1.5">
-                            EN
-                          </span>
-                          {row.contextTranslations.en}
-                        </p>
-                      )}
-                      {rowLangs.includes("ru") && (
-                        <p className="text-xs leading-relaxed text-[var(--ink-secondary)]">
-                          <span className="font-mono-code text-[10px] text-[var(--ink-muted)] mr-1.5">
-                            RU
-                          </span>
-                          {row.contextTranslations.ru}
-                        </p>
-                      )}
-                      {translationMode === "none" && revealedRowIds[row.id] && (
-                        <button
-                          type="button"
-                          onClick={() => toggleRowReveal(row.id)}
-                          className="text-xs font-medium text-[var(--accent-lapis)] hover:underline cursor-pointer"
-                        >
-                          {messages.lexicon.hideTranslations}
-                        </button>
-                      )}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+        <ArticleLexiconTable
+          rows={articleRows}
+          translationMode={translationMode}
+          visibleLangs={visibleLangs}
+          revealedRowIds={revealedRowIds}
+          onToggleReveal={toggleRowReveal}
+          isItemSaved={isItemSaved}
+          onToggleSave={(entry) => onToggleSaveVocab(activeArticle, entry)}
+        />
       )}
     </div>
   );

@@ -65,6 +65,9 @@ export interface TranslationMessages {
     updatedLabel: string;
     filterBySourceAria: string;
     allSources: string;
+    filterByDifficultyAria: string;
+    allLevels: string;
+    cefrTitles: Record<"B1" | "B2" | "C1", string>;
     searchPlaceholder: string;
     noMatchingArticles: string;
     minRead: string;
@@ -91,6 +94,9 @@ export interface TranslationMessages {
     minRead: string;
     original: string;
     articleLexiconButton: string;
+    copyLink: string;
+    copiedLink: string;
+    copyLinkAria: string;
     filterGrammarAria: string;
     allStructures: string;
     revealTranslations: string;
@@ -99,6 +105,8 @@ export interface TranslationMessages {
   marginRail: {
     title: string;
     unlock: string;
+    saveToDeck: string;
+    savedToDeck: string;
     lemmaLabel: string;
     parallelCorrespondence: string;
     linguisticExplanation: string;
@@ -115,10 +123,23 @@ export interface TranslationMessages {
   };
   lexicon: {
     kicker: string;
+    savedDeckKicker: string;
+    savedDeckTitle: string;
     backToReader: string;
     selectArticleAria: string;
+    scopeGroupAria: string;
+    scopeArticle: string;
+    scopeSavedDeck: string;
+    quickReview: string;
+    closeReview: string;
+    copyLink: string;
+    copiedLink: string;
+    clearSavedDeck: string;
     searchPlaceholder: string;
     noMatches: string;
+    savedDeckEmptyTitle: string;
+    savedDeckEmptyHint: string;
+    backToArticleLexicon: string;
     colNumber: string;
     colLemmaForm: string;
     colMorphology: string;
@@ -126,9 +147,43 @@ export interface TranslationMessages {
     colGlossRu: string;
     colGlossBoth: string;
     colContext: string;
+    colDeck: string;
     inTextLabel: string;
+    sourceLabel: string;
+    kindVocabulary: string;
+    kindGrammar: string;
+    saveCard: string;
+    savedCard: string;
+    removeCard: string;
     revealGlossAndTranslation: string;
     hideTranslations: string;
+    reviewProgress: string;
+    reviewFlipToReveal: string;
+    reviewFlipToPrompt: string;
+    reviewPrev: string;
+    reviewNext: string;
+    reviewMarkMastered: string;
+    reviewMastered: string;
+  };
+  savedPopup: {
+    topBarButton: string;
+    topBarButtonAria: string;
+    dialogAria: string;
+    kicker: string;
+    title: string;
+    closeAria: string;
+    filterGroupAria: string;
+    filterAll: string;
+    filterUnmastered: string;
+    filterMastered: string;
+    emptyTitle: string;
+    emptyHint: string;
+    emptyFilterHint: string;
+    showAllCards: string;
+    openSourceArticle: string;
+    storageNote: string;
+    clearDeck: string;
+    keyboardHint: string;
   };
   support: {
     sectionAria: string;

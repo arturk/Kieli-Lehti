@@ -1,4 +1,4 @@
-import { Unlock } from "lucide-react";
+import { Bookmark, BookmarkCheck, Unlock } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useI18n } from "../i18n/I18nContext";
 import {
@@ -17,6 +17,8 @@ interface LinguisticMarginRailProps {
   translationMode: TranslationMode;
   isLocked: boolean;
   onClearLock: () => void;
+  isActiveSaved?: boolean;
+  onToggleSaveActive?: () => void;
 }
 
 export function LinguisticMarginRail({
@@ -25,6 +27,8 @@ export function LinguisticMarginRail({
   translationMode,
   isLocked,
   onClearLock,
+  isActiveSaved = false,
+  onToggleSaveActive,
 }: LinguisticMarginRailProps) {
   const { messages, t, plural } = useI18n();
   const [revealInFiMode, setRevealInFiMode] = useState(false);
@@ -74,11 +78,35 @@ export function LinguisticMarginRail({
         {activeAnnotation ? (
           <div className="mt-4 space-y-4">
             <div>
-              <span
-                className={`grammar-span grammar-span-${activeAnnotation.category} grammar-swatch inline-block text-xs font-medium`}
-              >
-                {activeAnnotation.label}
-              </span>
+              <div className="flex items-center justify-between gap-2">
+                <span
+                  className={`grammar-span grammar-span-${activeAnnotation.category} grammar-swatch inline-block text-xs font-medium`}
+                >
+                  {activeAnnotation.label}
+                </span>
+                {onToggleSaveActive && (
+                  <button
+                    type="button"
+                    onClick={onToggleSaveActive}
+                    className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                      isActiveSaved
+                        ? "border-[var(--accent-lapis)]/40 bg-[var(--bg-surface)] text-[var(--accent-lapis)]"
+                        : "border-[var(--hairline)] bg-[var(--bg-card)] text-[var(--ink-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--ink-primary)]"
+                    }`}
+                  >
+                    {isActiveSaved ? (
+                      <BookmarkCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                    ) : (
+                      <Bookmark className="h-3.5 w-3.5" aria-hidden="true" />
+                    )}
+                    <span>
+                      {isActiveSaved
+                        ? messages.marginRail.savedToDeck
+                        : messages.marginRail.saveToDeck}
+                    </span>
+                  </button>
+                )}
+              </div>
               <div className="mt-2.5 font-serif-editorial text-xl font-semibold text-[var(--ink-primary)]">
                 {activeAnnotation.finnishFeature}
               </div>
