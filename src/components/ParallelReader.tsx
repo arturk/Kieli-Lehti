@@ -1,20 +1,23 @@
 import { ChevronLeft, ChevronRight, ExternalLink, List } from "lucide-react";
 import { useState } from "react";
+import { useI18n } from "../i18n/I18nContext";
 import {
+  getVisibleLanguages,
   GRAMMAR_CATEGORIES,
   LANGUAGE_LABELS,
   TARGET_LANGUAGES,
   toSafeExternalUrl,
+  TRANSLATION_MODE_OPTIONS,
   type AlignedSentence,
   type AnalyzedArticle,
   type ArticleSummary,
   type GrammarAnnotation,
   type GrammarCategory,
   type TargetLanguage,
+  type TranslationMode,
 } from "../types/linguistics";
+import { LocaleSwitcher } from "./LocaleSwitcher";
 import { SupportSection } from "./SupportSection";
-
-type TranslationMode = "all" | "en" | "ru" | "none";
 
 interface ParallelReaderProps {
   items: ArticleSummary[];
@@ -23,6 +26,8 @@ interface ParallelReaderProps {
   onBackToList: () => void;
   activeFilter: GrammarCategory | "all";
   onChangeFilter: (cat: GrammarCategory | "all") => void;
+  translationMode: TranslationMode;
+  onChangeTranslationMode: (mode: TranslationMode) => void;
   activeSpanKey: string | null;
   lockedSpanKey: string | null;
   onHoverSpan: (sentenceId: string | null, spanId: string | null) => void;
@@ -41,14 +46,17 @@ export function ParallelReader({
   onBackToList,
   activeFilter,
   onChangeFilter,
+  translationMode,
+  onChangeTranslationMode,
   activeSpanKey,
   lockedSpanKey,
   onHoverSpan,
   onToggleLockSpan,
   onOpenLexicon,
 }: ParallelReaderProps) {
-  const [translationMode, setTranslationMode] = useState<TranslationMode>("all");
+  const { messages, t } = useI18n();
   const [revealedSentenceIds, setRevealedSentenceIds] = useState<Record<string, boolean>>({});
+  const headerLangs = getVisibleLanguages(translationMode);
 
   const currentIndex = items.findIndex((a) => a.id === article.id);
   const prevItem = currentIndex > 0 ? items[currentIndex - 1] : null;
@@ -139,14 +147,14 @@ export function ParallelReader({
             className="inline-flex items-center gap-1.5 rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-3 py-1.5 text-xs font-medium text-[var(--ink-primary)] whitespace-nowrap shrink-0 hover:bg-[var(--bg-surface)] transition-colors cursor-pointer"
           >
             <List className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>All Articles</span>
+            <span>{messages.reader.allArticles}</span>
           </button>
 
           <select
-            aria-label="Choose parsed article"
+            aria-label={messages.reader.chooseArticleAria}
             value={article.id}
             onChange={(e) => onSelectArticle(e.target.value)}
-            className="max-w-[360px] rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-3 py-1.5 text-xs text-[var(--ink-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent-lapis)]"
+            className="max-w-[340px] rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-3 py-1.5 text-xs text-[var(--ink-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent-lapis)]"
           >
             {items.map((item, idx) => (
               <option key={item.id} value={item.id}>
@@ -156,29 +164,33 @@ export function ParallelReader({
           </select>
         </div>
 
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            disabled={!prevItem}
-            onClick={() => prevItem && onSelectArticle(prevItem.id)}
-            className="inline-flex items-center gap-1 rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-2.5 py-1.5 text-xs text-[var(--ink-primary)] whitespace-nowrap shrink-0 hover:bg-[var(--bg-surface)] disabled:opacity-40 cursor-pointer"
-          >
-            <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Newer</span>
-          </button>
-          <span className="font-mono-code text-xs text-[var(--ink-muted)] px-1">
-            {String(currentIndex + 1).padStart(2, "0")} /{" "}
-            {String(items.length).padStart(2, "0")}
-          </span>
-          <button
-            type="button"
-            disabled={!nextItem}
-            onClick={() => nextItem && onSelectArticle(nextItem.id)}
-            className="inline-flex items-center gap-1 rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-2.5 py-1.5 text-xs text-[var(--ink-primary)] whitespace-nowrap shrink-0 hover:bg-[var(--bg-surface)] disabled:opacity-40 cursor-pointer"
-          >
-            <span>Older</span>
-            <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <LocaleSwitcher compact />
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              disabled={!prevItem}
+              onClick={() => prevItem && onSelectArticle(prevItem.id)}
+              className="inline-flex items-center gap-1 rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-2.5 py-1.5 text-xs text-[var(--ink-primary)] whitespace-nowrap shrink-0 hover:bg-[var(--bg-surface)] disabled:opacity-40 cursor-pointer"
+            >
+              <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{messages.reader.newer}</span>
+            </button>
+            <span className="font-mono-code text-xs text-[var(--ink-muted)] px-1">
+              {String(currentIndex + 1).padStart(2, "0")} /{" "}
+              {String(items.length).padStart(2, "0")}
+            </span>
+            <button
+              type="button"
+              disabled={!nextItem}
+              onClick={() => nextItem && onSelectArticle(nextItem.id)}
+              className="inline-flex items-center gap-1 rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-2.5 py-1.5 text-xs text-[var(--ink-primary)] whitespace-nowrap shrink-0 hover:bg-[var(--bg-surface)] disabled:opacity-40 cursor-pointer"
+            >
+              <span>{messages.reader.older}</span>
+              <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </div>
 
@@ -188,7 +200,9 @@ export function ParallelReader({
           <span aria-hidden="true">·</span>
           <span>{article.section}</span>
           <span aria-hidden="true">·</span>
-          <span className="font-mono-code">{article.readingMinutes} min read</span>
+          <span className="font-mono-code">
+            {t(messages.reader.minRead, { minutes: article.readingMinutes })}
+          </span>
           {(() => {
             const safeUrl = toSafeExternalUrl(article.url);
             if (!safeUrl) return null;
@@ -201,7 +215,7 @@ export function ParallelReader({
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 hover:text-[var(--ink-primary)] underline decoration-[var(--hairline)] underline-offset-4"
                 >
-                  <span>Original</span>
+                  <span>{messages.reader.original}</span>
                   <ExternalLink className="h-3 w-3" aria-hidden="true" />
                 </a>
               </>
@@ -212,12 +226,16 @@ export function ParallelReader({
         <h1 className="mt-3 font-serif-editorial text-3xl sm:text-[2.25rem] font-semibold leading-[1.2] tracking-tight text-[var(--ink-primary)] [text-wrap:balance]">
           {article.titleFi}
         </h1>
-        <p className="mt-2 font-serif-editorial text-base text-[var(--ink-primary)]/85 leading-relaxed">
-          {article.titleTranslations.en}
-        </p>
-        <p className="mt-1 font-serif-editorial text-[15px] text-[var(--ink-secondary)] leading-relaxed">
-          {article.titleTranslations.ru}
-        </p>
+        {headerLangs.includes("en") && (
+          <p className="mt-2 font-serif-editorial text-base text-[var(--ink-primary)]/85 leading-relaxed">
+            {article.titleTranslations.en}
+          </p>
+        )}
+        {headerLangs.includes("ru") && (
+          <p className="mt-1 font-serif-editorial text-[15px] text-[var(--ink-secondary)] leading-relaxed">
+            {article.titleTranslations.ru}
+          </p>
+        )}
 
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <button
@@ -225,7 +243,9 @@ export function ParallelReader({
             onClick={onOpenLexicon}
             className="rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-3.5 py-1.5 text-xs font-medium text-[var(--ink-primary)] whitespace-nowrap shrink-0 hover:bg-[var(--bg-surface)] transition-colors duration-150 cursor-pointer"
           >
-            Article Lexicon ({article.vocabulary.length})
+            {t(messages.reader.articleLexiconButton, {
+              count: article.vocabulary.length,
+            })}
           </button>
         </div>
       </header>
@@ -233,7 +253,7 @@ export function ParallelReader({
       <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--hairline)] pb-4">
         <div
           role="group"
-          aria-label="Filter highlighted grammar categories"
+          aria-label={messages.reader.filterGrammarAria}
           className="flex flex-wrap items-center gap-1 rounded-lg bg-[var(--bg-surface)] p-1"
         >
           <button
@@ -245,7 +265,7 @@ export function ParallelReader({
                 : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
             }`}
           >
-            All Structures
+            {messages.reader.allStructures}
           </button>
           {GRAMMAR_CATEGORIES.map((cat) => (
             <button
@@ -258,35 +278,28 @@ export function ParallelReader({
                   : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
               }`}
             >
-              {cat.title}
+              {messages.grammarCategories[cat.id].title}
             </button>
           ))}
         </div>
 
         <div
           role="group"
-          aria-label="Translation display mode"
+          aria-label={messages.translationModeGroupAria}
           className="flex items-center gap-1 rounded-lg bg-[var(--bg-surface)] p-1"
         >
-          {(
-            [
-              { id: "all", label: "EN + RU" },
-              { id: "en", label: "EN Only" },
-              { id: "ru", label: "RU Only" },
-              { id: "none", label: "FI Only" },
-            ] as const
-          ).map((mode) => (
+          {TRANSLATION_MODE_OPTIONS.map((mode) => (
             <button
               key={mode.id}
               type="button"
-              onClick={() => setTranslationMode(mode.id)}
+              onClick={() => onChangeTranslationMode(mode.id)}
               className={`rounded-md px-2.5 py-1 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
                 translationMode === mode.id
                   ? "bg-[var(--bg-card)] text-[var(--ink-primary)] shadow-xs"
                   : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
               }`}
             >
-              {mode.label}
+              {messages.translationModes[mode.id]}
             </button>
           ))}
         </div>
@@ -341,8 +354,8 @@ export function ParallelReader({
                             className="text-xs font-medium text-[var(--accent-lapis)] hover:underline cursor-pointer"
                           >
                             {revealedSentenceIds[sent.id]
-                              ? "Hide translations"
-                              : "Reveal English & Russian"}
+                              ? messages.reader.hideTranslations
+                              : messages.reader.revealTranslations}
                           </button>
                         </div>
                       )}

@@ -5,6 +5,8 @@ import { LinguisticMarginRail } from "./components/LinguisticMarginRail";
 import { ParallelReader } from "./components/ParallelReader";
 import { SiteFooter } from "./components/SupportSection";
 import { TopBar, type AppView } from "./components/TopBar";
+import { useI18n } from "./i18n/I18nContext";
+import type { TranslationMessages } from "./i18n/types";
 import {
   LANGUAGE_SIGNATURE,
   type AnalyzedArticle,
@@ -12,6 +14,7 @@ import {
   type EditionIndex,
   type GrammarAnnotation,
   type GrammarCategory,
+  type TranslationMode,
 } from "./types/linguistics";
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
@@ -44,13 +47,21 @@ function filterActiveSummaries(
     });
 }
 
+type ErrorDescriptor =
+  | {
+      key: keyof TranslationMessages["errors"];
+      vars?: Record<string, string | number>;
+    }
+  | { raw: string };
+
 export default function App() {
+  const { messages, t } = useI18n();
   const [index, setIndex] = useState<EditionIndex | null>(null);
   const [articlesById, setArticlesById] = useState<Record<string, AnalyzedArticle>>({});
   const [isLoadingIndex, setIsLoadingIndex] = useState(true);
   const [isLoadingArticle, setIsLoadingArticle] = useState(false);
   const [isLoadingAll, setIsLoadingAll] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<ErrorDescriptor | null>(null);
 
   const [activeView, setActiveView] = useState<AppView>("edition");
   const [selectedArticleId, setSelectedArticleId] = useState<string>("");
@@ -58,19 +69,26 @@ export default function App() {
   const [activeCategoryFilter, setActiveCategoryFilter] = useState<
     GrammarCategory | "all"
   >("all");
+  const [translationMode, setTranslationMode] = useState<TranslationMode>("all");
   const [hoveredSpanKey, setHoveredSpanKey] = useState<string | null>(null);
   const [lockedSpanKey, setLockedSpanKey] = useState<string | null>(null);
 
   const fetchArticleFile = useCallback(
     async (summary: ArticleSummary): Promise<AnalyzedArticle> => {
       if (!SAFE_ARTICLE_FILE_REGEX.test(summary.file)) {
-        throw new Error(`Unsafe article file reference blocked: ${summary.file}`);
+        throw {
+          key: "unsafeArticleFile",
+          vars: { file: summary.file },
+        } satisfies ErrorDescriptor;
       }
       const res = await fetch(`${getDataBaseUrl()}data/articles/${summary.file}`, {
         cache: "no-cache",
       });
       if (!res.ok) {
-        throw new Error(`Could not load article file (HTTP ${res.status}).`);
+        throw {
+          key: "loadArticleHttp",
+          vars: { status: res.status },
+        } satisfies ErrorDescriptor;
       }
       return (await res.json()) as AnalyzedArticle;
     },
@@ -86,7 +104,10 @@ export default function App() {
         cache: "no-cache",
       });
       if (!response.ok) {
-        throw new Error(`Could not load article index (HTTP ${response.status}).`);
+        throw {
+          key: "loadIndexHttp",
+          vars: { status: response.status },
+        } satisfies ErrorDescriptor;
       }
 
       const rawIndex = (await response.json()) as EditionIndex;
@@ -106,11 +127,15 @@ export default function App() {
         return activeItems[0]?.id ?? "";
       });
     } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Unable to load prepared Finnish articles."
-      );
+      if (err && typeof err === "object" && "key" in err) {
+        setError(err as ErrorDescriptor);
+      } else {
+        setError(
+          err instanceof Error
+            ? { raw: err.message }
+            : { key: "loadIndexFallback" }
+        );
+      }
     } finally {
       setIsLoadingIndex(false);
     }
@@ -139,9 +164,15 @@ export default function App() {
       })
       .catch((err) => {
         if (!cancelled) {
-          setError(
-            err instanceof Error ? err.message : "Unable to load article file."
-          );
+          if (err && typeof err === "object" && "key" in err) {
+            setError(err as ErrorDescriptor);
+          } else {
+            setError(
+              err instanceof Error
+                ? { raw: err.message }
+                : { key: "loadArticleFallback" }
+            );
+          }
         }
       })
       .finally(() => {
@@ -171,9 +202,15 @@ export default function App() {
         return next;
       });
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Unable to load all article files."
-      );
+      if (err && typeof err === "object" && "key" in err) {
+        setError(err as ErrorDescriptor);
+      } else {
+        setError(
+          err instanceof Error
+            ? { raw: err.message }
+            : { key: "loadAllFallback" }
+        );
+      }
     } finally {
       setIsLoadingAll(false);
     }
@@ -237,13 +274,13 @@ export default function App() {
           <div className="mx-auto max-w-[1040px] px-6 py-16">
             <div className="max-w-2xl space-y-4">
               <p className="text-xs font-medium text-[var(--ink-muted)]">
-                Loading Prepared Broadsheet
+                {messages.loading.broadsheetKicker}
               </p>
               <h1 className="font-serif-editorial text-3xl font-semibold text-[var(--ink-primary)]">
-                Loading Finnish articles, translations, and linguistic notes...
+                {messages.loading.broadsheetTitle}
               </h1>
               <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
-                Reading prepared trilingual Finnish news archive.
+                {messages.loading.broadsheetSubtitle}
               </p>
             </div>
 
@@ -269,15 +306,17 @@ export default function App() {
               className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-[#9A3412]/30 bg-[#FFEDD5]/60 px-5 py-4 text-sm text-[#7C2D12]"
             >
               <div>
-                <p className="font-medium">Unable to load reading archive</p>
-                <p className="mt-0.5 text-xs">{error}</p>
+                <p className="font-medium">{messages.errors.archiveTitle}</p>
+                <p className="mt-0.5 text-xs">
+                  {"raw" in error ? error.raw : t(messages.errors[error.key], error.vars)}
+                </p>
               </div>
               <button
                 type="button"
                 onClick={() => void loadIndex()}
                 className="rounded-md bg-[#7C2D12] px-3.5 py-1.5 text-xs font-medium text-white whitespace-nowrap shrink-0 hover:opacity-90 cursor-pointer"
               >
-                Try Again
+                {messages.errors.tryAgain}
               </button>
             </div>
           </div>
@@ -287,13 +326,14 @@ export default function App() {
           <div className="mx-auto max-w-[1040px] px-6 py-16">
             <div className="rounded-lg border border-[var(--hairline)] bg-[var(--bg-card)] p-10 text-center">
               <h2 className="font-serif-editorial text-2xl font-semibold text-[var(--ink-primary)]">
-                No prepared articles available
+                {messages.empty.noArticlesTitle}
               </h2>
               <p className="mt-2 text-sm text-[var(--ink-secondary)]">
-                Run the scheduled GitHub Action or{" "}
-                <code className="font-mono-code text-xs">npm run update-news</code> to
-                populate{" "}
-                <code className="font-mono-code text-xs">public/data/articles/</code>.
+                {messages.empty.noArticlesHintPrefix}{" "}
+                <code className="font-mono-code text-xs">npm run update-news</code>{" "}
+                {messages.empty.noArticlesHintMiddle}{" "}
+                <code className="font-mono-code text-xs">public/data/articles/</code>
+                {messages.empty.noArticlesHintSuffix}.
               </p>
             </div>
           </div>
@@ -305,6 +345,8 @@ export default function App() {
               <EditionView
                 index={index}
                 selectedArticleId={selectedArticleId}
+                translationMode={translationMode}
+                onChangeTranslationMode={setTranslationMode}
                 onOpenArticle={(id) => {
                   handleSelectArticle(id);
                   setActiveView("reader");
@@ -328,6 +370,8 @@ export default function App() {
                         onBackToList={() => setActiveView("edition")}
                         activeFilter={activeCategoryFilter}
                         onChangeFilter={setActiveCategoryFilter}
+                        translationMode={translationMode}
+                        onChangeTranslationMode={setTranslationMode}
                         activeSpanKey={hoveredSpanKey}
                         lockedSpanKey={lockedSpanKey}
                         onHoverSpan={handleHoverSpan}
@@ -339,6 +383,7 @@ export default function App() {
                       <LinguisticMarginRail
                         article={activeArticle}
                         activeAnnotation={activeAnnotation}
+                        translationMode={translationMode}
                         isLocked={Boolean(lockedSpanKey)}
                         onClearLock={() => setLockedSpanKey(null)}
                       />
@@ -351,7 +396,7 @@ export default function App() {
                     <div className="h-4 w-full animate-pulse rounded bg-[var(--bg-surface)]" />
                     {isLoadingArticle && (
                       <p className="text-xs text-[var(--ink-muted)]">
-                        Loading article analysis...
+                        {messages.loading.articleAnalysis}
                       </p>
                     )}
                   </div>
@@ -366,6 +411,8 @@ export default function App() {
                   activeArticle={activeArticle}
                   loadedArticles={loadedArticlesList}
                   isLoadingAll={isLoadingAll}
+                  translationMode={translationMode}
+                  onChangeTranslationMode={setTranslationMode}
                   onSelectArticle={handleSelectArticle}
                   onRequestLoadAll={() => void handleLoadAllArticles()}
                   onOpenReader={() => setActiveView("reader")}

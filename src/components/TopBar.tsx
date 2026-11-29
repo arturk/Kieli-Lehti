@@ -1,3 +1,5 @@
+import { useI18n } from "../i18n/I18nContext";
+
 export type AppView = "edition" | "reader" | "lexicon";
 
 interface TopBarProps {
@@ -7,18 +9,20 @@ interface TopBarProps {
   hasArticles: boolean;
 }
 
-const NAV_ITEMS: ReadonlyArray<{ id: AppView; label: string }> = [
-  { id: "edition", label: "Reading List" },
-  { id: "reader", label: "Reader" },
-  { id: "lexicon", label: "Lexicon" },
-];
-
 export function TopBar({
   activeView,
   onSelectView,
   onReadLatest,
   hasArticles,
 }: TopBarProps) {
+  const { messages } = useI18n();
+
+  const navItems: ReadonlyArray<{ id: AppView; label: string }> = [
+    { id: "edition", label: messages.nav.readingList },
+    { id: "reader", label: messages.nav.reader },
+    { id: "lexicon", label: messages.nav.lexicon },
+  ];
+
   return (
     <header className="sticky top-0 z-30 border-b border-[var(--hairline)] bg-[var(--bg-canvas)]/95 backdrop-blur-sm">
       <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-8 px-6 py-4">
@@ -31,10 +35,10 @@ export function TopBar({
         </button>
 
         <nav
-          aria-label="Primary sections"
+          aria-label={messages.nav.primarySectionsAria}
           className="flex items-center gap-6 overflow-x-auto"
         >
-          {NAV_ITEMS.map((item) => {
+          {navItems.map((item) => {
             const isActive = activeView === item.id;
             return (
               <button
@@ -60,7 +64,7 @@ export function TopBar({
             disabled={!hasArticles}
             className="rounded-md bg-[var(--accent-lapis)] px-4 py-2 text-xs font-medium text-white whitespace-nowrap shrink-0 transition-opacity duration-150 hover:opacity-90 disabled:opacity-40 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-lapis)]"
           >
-            Read Latest
+            {messages.nav.readLatest}
           </button>
         </div>
       </div>

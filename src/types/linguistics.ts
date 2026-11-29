@@ -4,7 +4,26 @@ export type NewsSourceId = "yle" | "iltasanomat";
 
 export type TargetLanguage = "en" | "ru";
 
+export type TranslationMode = "all" | "en" | "ru" | "none";
+
 export const TARGET_LANGUAGES: ReadonlyArray<TargetLanguage> = ["en", "ru"];
+
+export function getVisibleLanguages(mode: TranslationMode): TargetLanguage[] {
+  if (mode === "all") return [...TARGET_LANGUAGES];
+  if (mode === "en") return ["en"];
+  if (mode === "ru") return ["ru"];
+  return [];
+}
+
+export const TRANSLATION_MODE_OPTIONS: ReadonlyArray<{
+  id: TranslationMode;
+  label: string;
+}> = [
+  { id: "all", label: "EN + RU" },
+  { id: "en", label: "EN Only" },
+  { id: "ru", label: "RU Only" },
+  { id: "none", label: "FI Only" },
+];
 
 export const LANGUAGE_SIGNATURE = TARGET_LANGUAGES.join(",");
 
