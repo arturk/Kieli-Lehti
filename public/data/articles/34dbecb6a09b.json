@@ -1,0 +1,809 @@
+{
+  "id": "34dbecb6a09b",
+  "guid": "https://yle.fi/a/74-20257814",
+  "contentHash": "1962085f5d386d95",
+  "languageSignature": "en,ru",
+  "source": "Yle Uutiset",
+  "section": "Kulttuuri",
+  "titleFi": "Kukkis Svan, 20, valmistuu pian taiteilijaksi ja on ylpeä saarijärveläisistä kulttuurijuuristaan",
+  "titleTranslations": {
+    "en": "Kukkis Svan, 20, will soon graduate as an artist and is proud of her cultural roots in Saarijärvi",
+    "ru": "Куккис Сван, 20 лет, скоро получит диплом художника и гордится своими культурными корнями в Саариярви"
+  },
+  "url": "https://yle.fi/a/74-20257814",
+  "publishedAt": "2026-11-29T14:34:12.000Z",
+  "analyzedAt": "2026-11-29T15:04:57.421Z",
+  "leadFi": "Saarijärvi on kokoaan suurempi kulttuurikaupunki, joka kannustaa nuoria taiteeseen.",
+  "leadTranslations": {
+    "en": "Saarijärvi is a cultural city larger than its size, encouraging young people toward art.",
+    "ru": "Саариярви — культурный город, значение которого больше его размеров, поощряющий молодёжь к искусству."
+  },
+  "readingMinutes": 2,
+  "sentences": [
+    {
+      "id": "34dbecb6a09b-sent-0",
+      "paragraphIndex": 0,
+      "fiSegments": [
+        {
+          "text": "Saarijärvi on "
+        },
+        {
+          "text": "kokoaan suurempi",
+          "spanId": "s1"
+        },
+        {
+          "text": " kulttuurikaupunki, joka "
+        },
+        {
+          "text": "kannustaa nuoria taiteeseen",
+          "spanId": "s2"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Saarijärvi is a cultural city "
+          },
+          {
+            "text": "larger than its size",
+            "spanId": "s1"
+          },
+          {
+            "text": ", which "
+          },
+          {
+            "text": "encourages young people toward art",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Саариярви — культурный город, "
+          },
+          {
+            "text": "значение которого больше его размеров",
+            "spanId": "s1"
+          },
+          {
+            "text": ", который "
+          },
+          {
+            "text": "поощряет молодёжь к искусству",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Partitiivi (vertailu)",
+          "lemma": "koko + suurempi",
+          "finnishFeature": "kokoaan suurempi (partitive of comparison)",
+          "mappings": {
+            "en": "larger than its size",
+            "ru": "больше его размеров (genitive of comparison)"
+          },
+          "explanations": {
+            "en": "Finnish places the standard of comparison in the partitive case (kokoaan) before a comparative adjective instead of using 'kuin'.",
+            "ru": "В финском языке объект сравнения перед сравнительной степенью прилагательного ставится в партитив (kokoaan) вместо союза 'kuin'."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "rection",
+          "label": "Verbirektio (illatiivi)",
+          "lemma": "kannustaa + illatiivi",
+          "finnishFeature": "kannustaa nuoria taiteeseen",
+          "mappings": {
+            "en": "encourages young people toward art",
+            "ru": "поощряет молодёжь к искусству"
+          },
+          "explanations": {
+            "en": "The verb 'kannustaa' governs a partitive object (nuoria) and an illative complement (taiteeseen) indicating the direction of encouragement.",
+            "ru": "Глагол 'kannustaa' требует прямого дополнения в партитиве (nuoria) и цели действия в иллативе (taiteeseen)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "34dbecb6a09b-sent-1",
+      "paragraphIndex": 1,
+      "fiSegments": [
+        {
+          "text": "Avajaisten aattona 20-vuotias Kukkis Svan "
+        },
+        {
+          "text": "ripustaa näyttelyä",
+          "spanId": "s1"
+        },
+        {
+          "text": " galleria Ahkussa."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "On the eve of the opening, 20-year-old Kukkis Svan "
+          },
+          {
+            "text": "is hanging an exhibition",
+            "spanId": "s1"
+          },
+          {
+            "text": " at Gallery Ahku."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Накануне открытия 20-летняя Куккис Сван "
+          },
+          {
+            "text": "развешивает выставку",
+            "spanId": "s1"
+          },
+          {
+            "text": " в галерее Ahku."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Partitiivi (keskeneräinen toiminta)",
+          "lemma": "ripustaa + näyttely",
+          "finnishFeature": "ripustaa näyttelyä (progressive partitive object)",
+          "mappings": {
+            "en": "is hanging an exhibition (progressive)",
+            "ru": "развешивает выставку (imperfective)"
+          },
+          "explanations": {
+            "en": "The partitive object 'näyttelyä' expresses an ongoing, incomplete action, corresponding to the English progressive or Russian imperfective aspect.",
+            "ru": "Дополнение в партитиве 'näyttelyä' выражает незавершённое, продолжающееся действие, что соответствует несовершенному виду в русском языке."
+          }
+        }
+      ]
+    },
+    {
+      "id": "34dbecb6a09b-sent-2",
+      "paragraphIndex": 1,
+      "fiSegments": [
+        {
+          "text": "Svan opiskelee "
+        },
+        {
+          "text": "kolmatta vuotta",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "kuvataidetta",
+          "spanId": "s2"
+        },
+        {
+          "text": " Lahden muotoiluinsituutissa."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Svan is studying "
+          },
+          {
+            "text": "visual arts",
+            "spanId": "s2"
+          },
+          {
+            "text": " in her "
+          },
+          {
+            "text": "third year",
+            "spanId": "s1"
+          },
+          {
+            "text": " at the Lahti Institute of Design."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Сван учится "
+          },
+          {
+            "text": "третий год",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "изобразительному искусству",
+            "spanId": "s2"
+          },
+          {
+            "text": " в Институте дизайна в Лахти."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Partitiivi (ajan kesto)",
+          "lemma": "kolmas vuosi",
+          "finnishFeature": "kolmatta vuotta (partitive of duration)",
+          "mappings": {
+            "en": "in her third year",
+            "ru": "третий год"
+          },
+          "explanations": {
+            "en": "Ordinal durations of ongoing study or residence take the partitive singular in Finnish.",
+            "ru": "Порядковые числительные с существительными времени при обозначении длительности продолжающегося действия стоят в партитиве единственного числа."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "case",
+          "label": "Partitiivi (objekti)",
+          "lemma": "kuvataide",
+          "finnishFeature": "opiskelee kuvataidetta",
+          "mappings": {
+            "en": "is studying visual arts",
+            "ru": "учится изобразительному искусству"
+          },
+          "explanations": {
+            "en": "The verb 'opiskella' is inherently atelic and regularly takes its object in the partitive case.",
+            "ru": "Глагол 'opiskella' обозначает длительный процесс и регулярно требует дополнения в партитиве."
+          }
+        }
+      ]
+    },
+    {
+      "id": "34dbecb6a09b-sent-3",
+      "paragraphIndex": 2,
+      "fiSegments": [
+        {
+          "text": "Svanin "
+        },
+        {
+          "text": "tavoitteena",
+          "spanId": "s1"
+        },
+        {
+          "text": " on kuvataiteilijan ammatti."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Svan's "
+          },
+          {
+            "text": "goal",
+            "spanId": "s1"
+          },
+          {
+            "text": " is the profession of a visual artist."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Целью",
+            "spanId": "s1"
+          },
+          {
+            "text": " Сван является профессия художника."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Essiivi",
+          "lemma": "tavoite",
+          "finnishFeature": "tavoitteena (essive predicative)",
+          "mappings": {
+            "en": "goal (subject complement)",
+            "ru": "целью (instrumental predicative)"
+          },
+          "explanations": {
+            "en": "The essive case '-na' marks a role or capacity ('as a goal'), functioning like the Russian predicative instrumental.",
+            "ru": "Эссив на '-na' обозначает роль или функцию ('в качестве цели'), аналогично творительному предикативному в русском языке."
+          }
+        }
+      ]
+    },
+    {
+      "id": "34dbecb6a09b-sent-4",
+      "paragraphIndex": 2,
+      "fiSegments": [
+        {
+          "text": "Hän aikoo "
+        },
+        {
+          "text": "valmistuttuaan",
+          "spanId": "s1"
+        },
+        {
+          "text": " palata "
+        },
+        {
+          "text": "kotikaupunkiinsa Saarijärvelle",
+          "spanId": "s2"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "She intends to return "
+          },
+          {
+            "text": "to her hometown of Saarijärvi",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "after graduating",
+            "spanId": "s1"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Она намерена вернуться "
+          },
+          {
+            "text": "в свой родной город Саариярви",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "после окончания учёбы",
+            "spanId": "s1"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "Temporaalirakenne (TU-partisiippi)",
+          "lemma": "valmistua",
+          "finnishFeature": "valmistuttuaan (past passive participle + partitive + possessive suffix)",
+          "mappings": {
+            "en": "after graduating",
+            "ru": "после окончания учёбы"
+          },
+          "explanations": {
+            "en": "The temporal construction '-ttuaan' condenses 'kun hän on valmistunut' into a single non-finite verb form.",
+            "ru": "Темпоральная конструкция на '-ttuaan' заменяет придаточное времени ('kun hän on valmistunut') одним причастным оборотом."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "case",
+          "label": "Illatiivi ja allatiivi",
+          "lemma": "kotikaupunki + Saarijärvi",
+          "finnishFeature": "kotikaupunkiinsa (illative) Saarijärvelle (allative)",
+          "mappings": {
+            "en": "to her hometown of Saarijärvi",
+            "ru": "в свой родной город Саариярви"
+          },
+          "explanations": {
+            "en": "Common nouns like 'kotikaupunki' take the internal directional case (illative), whereas 'Saarijärvi' lexically requires the external directional case (allative).",
+            "ru": "Нарицательное существительное 'kotikaupunki' требует внутреннего падежа (иллатива), тогда как топоним 'Saarijärvi' исторически сочетается с внешним падежом (аллативом)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "34dbecb6a09b-sent-5",
+      "paragraphIndex": 2,
+      "fiSegments": [
+        {
+          "text": "Svan arvostaa paikkakunnan vahvaa taiteilijaperintöä."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Svan appreciates the locality's strong artistic heritage."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Сван ценит богатые художественные традиции этого места."
+          }
+        ]
+      },
+      "grammarAnnotations": []
+    },
+    {
+      "id": "34dbecb6a09b-sent-6",
+      "paragraphIndex": 3,
+      "fiSegments": [
+        {
+          "text": "– "
+        },
+        {
+          "text": "Tunnen olevani",
+          "spanId": "s1"
+        },
+        {
+          "text": " osa ihanaa taidepiiriä, "
+        },
+        {
+          "text": "jonka juuret ovat",
+          "spanId": "s2"
+        },
+        {
+          "text": " jossain kaukana."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "– "
+          },
+          {
+            "text": "I feel I am",
+            "spanId": "s1"
+          },
+          {
+            "text": " part of a wonderful art circle "
+          },
+          {
+            "text": "whose roots are",
+            "spanId": "s2"
+          },
+          {
+            "text": " somewhere far away."
+          }
+        ],
+        "ru": [
+          {
+            "text": "– "
+          },
+          {
+            "text": "Я чувствую себя",
+            "spanId": "s1"
+          },
+          {
+            "text": " частью прекрасного художественного круга, "
+          },
+          {
+            "text": "корни которого уходят",
+            "spanId": "s2"
+          },
+          {
+            "text": " куда-то далеко."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "Referatiivirakenne (VA-partisiippi)",
+          "lemma": "tuntea + olla",
+          "finnishFeature": "Tunnen olevani (VA-participle + possessive suffix)",
+          "mappings": {
+            "en": "I feel I am",
+            "ru": "Я чувствую себя"
+          },
+          "explanations": {
+            "en": "When the subject of the main verb and the embedded clause is the same, Finnish uses the VA-participle with a possessive suffix instead of a 'että'-clause.",
+            "ru": "При совпадении субъектов главного и придаточного предложений финский язык использует VA-причастие с притяжательным суффиксом вместо союза 'että'."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "connector",
+          "label": "Relatiivipronomini (genetiivi)",
+          "lemma": "joka",
+          "finnishFeature": "jonka juuret",
+          "mappings": {
+            "en": "whose roots",
+            "ru": "корни которого"
+          },
+          "explanations": {
+            "en": "The genitive relative pronoun 'jonka' precedes the possessed noun, whereas in Russian 'которого' follows it.",
+            "ru": "Относительное местоимение в генитиве 'jonka' стоит перед определяемым словом, тогда как в русском 'которого' следует за ним."
+          }
+        }
+      ]
+    },
+    {
+      "id": "34dbecb6a09b-sent-7",
+      "paragraphIndex": 4,
+      "fiSegments": [
+        {
+          "text": "Omien töiden esittely galleria Ahkussa on "
+        },
+        {
+          "text": "tuttua Kukkis Svanille",
+          "spanId": "s1"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Presenting her own works at Gallery Ahku is "
+          },
+          {
+            "text": "familiar to Kukkis Svan",
+            "spanId": "s1"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Представлять свои работы в галерее Ahku "
+          },
+          {
+            "text": "привычно для Куккис Сван",
+            "spanId": "s1"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Partitiivi + allatiivi",
+          "lemma": "tuttu + allatiivi",
+          "finnishFeature": "tuttua (partitive predicative) Kukkis Svanille (allative)",
+          "mappings": {
+            "en": "familiar to Kukkis Svan",
+            "ru": "привычно для Куккис Сван"
+          },
+          "explanations": {
+            "en": "An abstract or action subject ('esittely') triggers a partitive predicative ('tuttua'), and the experiencer takes the allative ('-lle').",
+            "ru": "Абстрактное подлежащее ('esittely') требует предикатива в партитиве ('tuttua'), а лицо, испытывающее состояние, стоит в аллативе ('-lle')."
+          }
+        }
+      ]
+    },
+    {
+      "id": "34dbecb6a09b-sent-8",
+      "paragraphIndex": 4,
+      "fiSegments": [
+        {
+          "text": "Hänen teoksiaan "
+        },
+        {
+          "text": "on nähty",
+          "spanId": "s1"
+        },
+        {
+          "text": " ryhmänäyttelyissä "
+        },
+        {
+          "text": "yläkouluikäisestä saakka",
+          "spanId": "s2"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Her works "
+          },
+          {
+            "text": "have been seen",
+            "spanId": "s1"
+          },
+          {
+            "text": " in group exhibitions "
+          },
+          {
+            "text": "since middle school age",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Её работы "
+          },
+          {
+            "text": "можно было увидеть",
+            "spanId": "s1"
+          },
+          {
+            "text": " на групповых выставках "
+          },
+          {
+            "text": "ещё со школьного возраста",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "subject",
+          "label": "Passiivin perfekti",
+          "lemma": "nähdä",
+          "finnishFeature": "on nähty (passive present perfect)",
+          "mappings": {
+            "en": "have been seen",
+            "ru": "можно было увидеть / выставлялись"
+          },
+          "explanations": {
+            "en": "The Finnish passive perfect 'on nähty' denotes an action by unspecified people continuing up to the present.",
+            "ru": "Перфект пассива 'on nähty' обозначает действие неопределённых лиц, актуальное вплоть до настоящего момента."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "case",
+          "label": "Elatiivi + saakka",
+          "lemma": "yläkouluikäinen + saakka",
+          "finnishFeature": "yläkouluikäisestä saakka",
+          "mappings": {
+            "en": "since middle school age",
+            "ru": "ещё со школьного возраста"
+          },
+          "explanations": {
+            "en": "The postposition 'saakka' (or 'asti') combined with the elative case marks the starting point in time.",
+            "ru": "Послелог 'saakka' в сочетании с элативом обозначает начальную точку во времени ('с какого-либо времени')."
+          }
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "34dbecb6a09b-vocab-0",
+      "lemma": "kannustaa",
+      "formInArticle": "kannustaa",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "inf. -a, pres. -n; rection + part. + illat.",
+      "glosses": {
+        "en": "to encourage",
+        "ru": "поощрять, вдохновлять"
+      },
+      "contextFi": "Saarijärvi on kokoaan suurempi kulttuurikaupunki, joka kannustaa nuoria taiteeseen.",
+      "contextTranslations": {
+        "en": "Saarijärvi is a cultural city larger than its size, encouraging young people toward art.",
+        "ru": "Саариярви — культурный город, значение которого больше его размеров, поощряющий молодёжь к искусству."
+      }
+    },
+    {
+      "id": "34dbecb6a09b-vocab-1",
+      "lemma": "aatto",
+      "formInArticle": "aattona",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. aaton, part. aattoa, ess. aattona",
+      "glosses": {
+        "en": "eve (day before)",
+        "ru": "канун"
+      },
+      "contextFi": "Avajaisten aattona 20-vuotias Kukkis Svan ripustaa näyttelyä galleria Ahkussa.",
+      "contextTranslations": {
+        "en": "On the eve of the opening, 20-year-old Kukkis Svan is hanging an exhibition at Gallery Ahku.",
+        "ru": "Накануне открытия 20-летняя Куккис Сван развешивает выставку в галерее Ahku."
+      }
+    },
+    {
+      "id": "34dbecb6a09b-vocab-2",
+      "lemma": "ripustaa",
+      "formInArticle": "ripustaa",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "inf. -a, imperf. ripusti",
+      "glosses": {
+        "en": "to hang (up)",
+        "ru": "вешать, развешивать"
+      },
+      "contextFi": "Avajaisten aattona 20-vuotias Kukkis Svan ripustaa näyttelyä galleria Ahkussa.",
+      "contextTranslations": {
+        "en": "On the eve of the opening, 20-year-old Kukkis Svan is hanging an exhibition at Gallery Ahku.",
+        "ru": "Накануне открытия 20-летняя Куккис Сван развешивает выставку в галерее Ahku."
+      }
+    },
+    {
+      "id": "34dbecb6a09b-vocab-3",
+      "lemma": "tavoite",
+      "formInArticle": "tavoitteena",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. tavoitteen, part. tavoitetta",
+      "glosses": {
+        "en": "goal, objective",
+        "ru": "цель, задача"
+      },
+      "contextFi": "Svanin tavoitteena on kuvataiteilijan ammatti.",
+      "contextTranslations": {
+        "en": "Svan's goal is the profession of a visual artist.",
+        "ru": "Целью Сван является профессия художника."
+      }
+    },
+    {
+      "id": "34dbecb6a09b-vocab-4",
+      "lemma": "valmistua",
+      "formInArticle": "valmistuttuaan",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "inf. -a, part. pass. valmistuttua",
+      "glosses": {
+        "en": "to graduate; to be completed",
+        "ru": "окончить учёбу; быть готовым"
+      },
+      "contextFi": "Hän aikoo valmistuttuaan palata kotikaupunkiinsa Saarijärvelle.",
+      "contextTranslations": {
+        "en": "She intends to return to her hometown of Saarijärvi after graduating.",
+        "ru": "Она намерена вернуться в свой родной город Саариярви после окончания учёбы."
+      }
+    },
+    {
+      "id": "34dbecb6a09b-vocab-5",
+      "lemma": "arvostaa",
+      "formInArticle": "arvostaa",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "inf. -a; rection + partitiivi",
+      "glosses": {
+        "en": "to appreciate, value",
+        "ru": "ценить, уважать"
+      },
+      "contextFi": "Svan arvostaa paikkakunnan vahvaa taiteilijaperintöä.",
+      "contextTranslations": {
+        "en": "Svan appreciates the locality's strong artistic heritage.",
+        "ru": "Сван ценит богатые художественные традиции этого места."
+      }
+    },
+    {
+      "id": "34dbecb6a09b-vocab-6",
+      "lemma": "taidepiiri",
+      "formInArticle": "taidepiiriä",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -n, part. -ä",
+      "glosses": {
+        "en": "art circle / community",
+        "ru": "художественный круг, арт-среда"
+      },
+      "contextFi": "– Tunnen olevani osa ihanaa taidepiiriä, jonka juuret ovat jossain kaukana.",
+      "contextTranslations": {
+        "en": "– I feel I am part of a wonderful art circle whose roots are somewhere far away.",
+        "ru": "– Я чувствую себя частью прекрасного художественного круга, корни которого уходят куда-то далеко."
+      }
+    }
+  ]
+}

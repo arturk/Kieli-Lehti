@@ -1,0 +1,418 @@
+{
+  "id": "2962b146fa3b",
+  "guid": "is-2000012440660",
+  "contentHash": "67f78ef5f826eec6",
+  "languageSignature": "en,ru",
+  "source": "Ilta-Sanomat",
+  "section": "Ruokala",
+  "titleFi": "8 hotellia, joiden aamiaiselle kannattaa mennä, vaikka yöpyisi kotona – ”Paras”",
+  "titleTranslations": {
+    "en": "8 hotels whose breakfast is worth going to even if you stay at home – 'The best'",
+    "ru": "8 отелей, на завтрак в которые стоит сходить, даже если ночуешь дома — «Лучший»"
+  },
+  "url": "https://www.is.fi/ruokala/art-2000012440660.html",
+  "publishedAt": "2026-11-29T14:30:00.000Z",
+  "analyzedAt": "2026-11-29T15:04:57.422Z",
+  "leadFi": "Listasimme lukijoiden suosituksista 8 hotellia, joissa kannattaa vierailla erityisen hyvällä aamiaisella tai brunssilla.",
+  "leadTranslations": {
+    "en": "From readers' recommendations, we listed 8 hotels worth visiting for an especially good breakfast or brunch.",
+    "ru": "По рекомендациям читателей мы составили список из 8 отелей, которые стоит посетить ради особенно вкусного завтрака или бранча."
+  },
+  "readingMinutes": 2,
+  "sentences": [
+    {
+      "id": "2962b146fa3b-sent-0",
+      "paragraphIndex": 0,
+      "fiSegments": [
+        {
+          "text": "Listasimme lukijoiden suosituksista 8 hotellia, joissa "
+        },
+        {
+          "text": "kannattaa vierailla",
+          "spanId": "s1"
+        },
+        {
+          "text": " erityisen hyvällä aamiaisella tai brunssilla."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "From readers' recommendations, we listed 8 hotels where "
+          },
+          {
+            "text": "it is worth visiting",
+            "spanId": "s1"
+          },
+          {
+            "text": " for an especially good breakfast or brunch."
+          }
+        ],
+        "ru": [
+          {
+            "text": "По рекомендациям читателей мы составили список из 8 отелей, которые "
+          },
+          {
+            "text": "стоит посетить",
+            "spanId": "s1"
+          },
+          {
+            "text": " ради особенно вкусного завтрака или бранча."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "subject",
+          "label": "Yksipersoonainen verbi (kannattaa)",
+          "lemma": "kannattaa + 1. infinitiivi",
+          "finnishFeature": "kannattaa vierailla (impersonal verb)",
+          "mappings": {
+            "en": "it is worth visiting",
+            "ru": "стоит посетить"
+          },
+          "explanations": {
+            "en": "The impersonal verb 'kannattaa' takes the 1st infinitive ('vierailla') without a grammatical subject.",
+            "ru": "Безличный глагол 'kannattaa' сочетается с 1-м инфинитивом ('vierailla') без подлежащего."
+          }
+        }
+      ]
+    },
+    {
+      "id": "2962b146fa3b-sent-1",
+      "paragraphIndex": 1,
+      "fiSegments": [
+        {
+          "text": "Yön yli haudutettua puuroa, itse leivottuja leipiä, munakkaita, vohveleita, kotimaisia kaloja, marjoja, smoothieta ja tuorepuristettuja mehuja."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Overnight-simmered porridge, homemade breads, omelets, waffles, domestic fish, berries, smoothies, and freshly squeezed juices."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Каша, томлённая всю ночь, домашний хлеб, омлеты, вафли, местная рыба, ягоды, смузи и свежевыжатые соки."
+          }
+        ]
+      },
+      "grammarAnnotations": []
+    },
+    {
+      "id": "2962b146fa3b-sent-2",
+      "paragraphIndex": 2,
+      "fiSegments": [
+        {
+          "text": "Muun muassa tällaisia herkkuja voi löytää Suomen parhailta hotelliaamiaisilta."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Among other things, such delicacies can be found at Finland's best hotel breakfasts."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Среди прочего, такие деликатесы можно найти на лучших отельных завтраках Финляндии."
+          }
+        ]
+      },
+      "grammarAnnotations": []
+    },
+    {
+      "id": "2962b146fa3b-sent-3",
+      "paragraphIndex": 3,
+      "fiSegments": [
+        {
+          "text": "Kysyimme hiljattain lukijoilta, missä "
+        },
+        {
+          "text": "Suomessa sijaitsevissa hotelleissa",
+          "spanId": "s1"
+        },
+        {
+          "text": " he ovat nauttineet parhaat aamiaiset."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "We recently asked readers in which "
+          },
+          {
+            "text": "hotels located in Finland",
+            "spanId": "s1"
+          },
+          {
+            "text": " they have enjoyed the best breakfasts."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Недавно мы спросили читателей, в каких "
+          },
+          {
+            "text": "отелях, расположенных в Финляндии",
+            "spanId": "s1"
+          },
+          {
+            "text": ", они пробовали лучшие завтраки."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "VA-partisiippi (attribuutti)",
+          "lemma": "sijaita",
+          "finnishFeature": "sijaitsevissa hotelleissa (VA-participle in plural inessive)",
+          "mappings": {
+            "en": "hotels located in Finland",
+            "ru": "отелях, расположенных в Финляндии"
+          },
+          "explanations": {
+            "en": "The active present participle 'sijaitseva' agrees in case and number (plural inessive) with 'hotelleissa'.",
+            "ru": "Действительное причастие настоящего времени 'sijaitseva' согласуется с 'hotelleissa' в падеже и числе (инессив множественного числа)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "2962b146fa3b-sent-4",
+      "paragraphIndex": 4,
+      "fiSegments": [
+        {
+          "text": "Vastausten perusteella suomalaiset arvostavat "
+        },
+        {
+          "text": "paitsi runsasta ja maukasta valikoimaa, mutta myös",
+          "spanId": "s1"
+        },
+        {
+          "text": " kotimaisia raaka-aineita ja paikallisia erikoisuuksia."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Based on the answers, Finns appreciate "
+          },
+          {
+            "text": "not only a generous and tasty selection, but also",
+            "spanId": "s1"
+          },
+          {
+            "text": " domestic ingredients and local specialties."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Судя по ответам, финны ценят "
+          },
+          {
+            "text": "не только богатый и вкусный выбор, но и",
+            "spanId": "s1"
+          },
+          {
+            "text": " местные продукты и региональные деликатесы."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "connector",
+          "label": "Parikonjunktio (paitsi ... myös)",
+          "lemma": "paitsi ... mutta myös",
+          "finnishFeature": "paitsi ... mutta myös",
+          "mappings": {
+            "en": "not only ... but also",
+            "ru": "не только ... но и"
+          },
+          "explanations": {
+            "en": "The correlative conjunction 'paitsi ... (mutta) myös' links two parallel partitive objects.",
+            "ru": "Парный союз 'paitsi ... (mutta) myös' соединяет однородные дополнения в партитиве."
+          }
+        }
+      ]
+    },
+    {
+      "id": "2962b146fa3b-sent-5",
+      "paragraphIndex": 4,
+      "fiSegments": [
+        {
+          "text": "Lisäpisteitä "
+        },
+        {
+          "text": "kertyy",
+          "spanId": "s1"
+        },
+        {
+          "text": " tietysti viihtyisästä miljööstä ja lämpimästä palvelusta."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Extra points "
+          },
+          {
+            "text": "accumulate",
+            "spanId": "s1"
+          },
+          {
+            "text": ", of course, from a cozy setting and warm service."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Дополнительные баллы "
+          },
+          {
+            "text": "начисляются",
+            "spanId": "s1"
+          },
+          {
+            "text": ", конечно, за уютную обстановку и тёплое обслуживание."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "subject",
+          "label": "Eksistentiaalinen subjekti (partitiivi)",
+          "lemma": "kertyä",
+          "finnishFeature": "Lisäpisteitä kertyy (partitive subject + 3sg verb)",
+          "mappings": {
+            "en": "Extra points accumulate",
+            "ru": "Дополнительные баллы начисляются"
+          },
+          "explanations": {
+            "en": "An indefinite plural partitive subject ('Lisäpisteitä') always takes a 3rd person singular verb ('kertyy').",
+            "ru": "Неопределённое подлежащее в партитиве множественного числа ('Lisäpisteitä') всегда требует глагола в 3-м лице единственного числа ('kertyy')."
+          }
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "2962b146fa3b-vocab-0",
+      "lemma": "suositus",
+      "formInArticle": "suosituksista",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -ksen, part. -sta",
+      "glosses": {
+        "en": "recommendation",
+        "ru": "рекомендация"
+      },
+      "contextFi": "Listasimme lukijoiden suosituksista 8 hotellia, joissa kannattaa vierailla erityisen hyvällä aamiaisella tai brunssilla.",
+      "contextTranslations": {
+        "en": "From readers' recommendations, we listed 8 hotels worth visiting for an especially good breakfast or brunch.",
+        "ru": "По рекомендациям читателей мы составили список из 8 отелей, которые стоит посетить ради особенно вкусного завтрака или бранча."
+      }
+    },
+    {
+      "id": "2962b146fa3b-vocab-1",
+      "lemma": "hauduttaa",
+      "formInArticle": "haudutettua",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "inf. -aa, part. pass. haudutettu",
+      "glosses": {
+        "en": "to simmer, stew",
+        "ru": "томить, тушить"
+      },
+      "contextFi": "Yön yli haudutettua puuroa, itse leivottuja leipiä, munakkaita, vohveleita, kotimaisia kaloja, marjoja, smoothieta ja tuorepuristettuja mehuja.",
+      "contextTranslations": {
+        "en": "Overnight-simmered porridge, homemade breads, omelets, waffles, domestic fish, berries, smoothies, and freshly squeezed juices.",
+        "ru": "Каша, томлённая всю ночь, домашний хлеб, омлеты, вафли, местная рыба, ягоды, смузи и свежевыжатые соки."
+      }
+    },
+    {
+      "id": "2962b146fa3b-vocab-2",
+      "lemma": "herkku",
+      "formInArticle": "herkkuja",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. herkun, part. herkkua",
+      "glosses": {
+        "en": "delicacy, treat",
+        "ru": "деликатес, лакомство"
+      },
+      "contextFi": "Muun muassa tällaisia herkkuja voi löytää Suomen parhailta hotelliaamiaisilta.",
+      "contextTranslations": {
+        "en": "Among other things, such delicacies can be found at Finland's best hotel breakfasts.",
+        "ru": "Среди прочего, такие деликатесы можно найти на лучших отельных завтраках Финляндии."
+      }
+    },
+    {
+      "id": "2962b146fa3b-vocab-3",
+      "lemma": "hiljattain",
+      "formInArticle": "hiljattain",
+      "partOfSpeech": "adverbi",
+      "morphologyNote": "taipumaton",
+      "glosses": {
+        "en": "recently",
+        "ru": "недавно"
+      },
+      "contextFi": "Kysyimme hiljattain lukijoilta, missä Suomessa sijaitsevissa hotelleissa he ovat nauttineet parhaat aamiaiset.",
+      "contextTranslations": {
+        "en": "We recently asked readers in which hotels located in Finland they have enjoyed the best breakfasts.",
+        "ru": "Недавно мы спросили читателей, в каких отелях, расположенных в Финляндии, они пробовали лучшие завтраки."
+      }
+    },
+    {
+      "id": "2962b146fa3b-vocab-4",
+      "lemma": "valikoima",
+      "formInArticle": "valikoimaa",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -n, part. -a",
+      "glosses": {
+        "en": "selection, assortment",
+        "ru": "ассортимент, выбор"
+      },
+      "contextFi": "Vastausten perusteella suomalaiset arvostavat paitsi runsasta ja maukasta valikoimaa, mutta myös kotimaisia raaka-aineita ja paikallisia erikoisuuksia.",
+      "contextTranslations": {
+        "en": "Based on the answers, Finns appreciate not only a generous and tasty selection, but also domestic ingredients and local specialties.",
+        "ru": "Судя по ответам, финны ценят не только богатый и вкусный выбор, но и местные продукты и региональные деликатесы."
+      }
+    },
+    {
+      "id": "2962b146fa3b-vocab-5",
+      "lemma": "raaka-aine",
+      "formInArticle": "raaka-aineita",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -aineen, part. -ainetta",
+      "glosses": {
+        "en": "raw material, ingredient",
+        "ru": "сырьё, ингредиент"
+      },
+      "contextFi": "Vastausten perusteella suomalaiset arvostavat paitsi runsasta ja maukasta valikoimaa, mutta myös kotimaisia raaka-aineita ja paikallisia erikoisuuksia.",
+      "contextTranslations": {
+        "en": "Based on the answers, Finns appreciate not only a generous and tasty selection, but also domestic ingredients and local specialties.",
+        "ru": "Судя по ответам, финны ценят не только богатый и вкусный выбор, но и местные продукты и региональные деликатесы."
+      }
+    },
+    {
+      "id": "2962b146fa3b-vocab-6",
+      "lemma": "viihtyisä",
+      "formInArticle": "viihtyisästä",
+      "partOfSpeech": "adjektiivi",
+      "morphologyNote": "gen. -n, part. -ä",
+      "glosses": {
+        "en": "cozy, pleasant",
+        "ru": "уютный, приятный"
+      },
+      "contextFi": "Lisäpisteitä kertyy tietysti viihtyisästä miljööstä ja lämpimästä palvelusta.",
+      "contextTranslations": {
+        "en": "Extra points accumulate, of course, from a cozy setting and warm service.",
+        "ru": "Дополнительные баллы начисляются, конечно, за уютную обстановку и тёплое обслуживание."
+      }
+    }
+  ]
+}

@@ -1,8 +1,218 @@
 {
-  "updatedAt": "2026-11-29T05:17:39.048Z",
+  "updatedAt": "2026-11-29T15:13:06.970Z",
   "retentionDays": 0,
   "languageSignature": "en,ru",
   "items": [
+    {
+      "id": "3c5ad3e33867",
+      "guid": "is-2000012445177",
+      "file": "3c5ad3e33867.json",
+      "languageSignature": "en,ru",
+      "source": "Ilta-Sanomat",
+      "section": "Hiihtolajit",
+      "titleFi": "Kalervo Kummola katseli suoraa lähetystä Rukalta – näky suomalaisista oli yksinkertaisesti liikaa",
+      "titleTranslations": {
+        "en": "Kalervo Kummola watched the live broadcast from Ruka – the sight of the Finns was simply too much",
+        "ru": "Калерво Куммола смотрел прямой эфир из Руки — вид финнов стал для него последней каплей"
+      },
+      "url": "https://www.is.fi/hiihtolajit/art-2000012445177.html",
+      "publishedAt": "2026-11-29T14:51:00.000Z",
+      "analyzedAt": "2026-11-29T15:04:57.421Z",
+      "leadFi": "Kalervo Kummola ottaa voimakkaasti kantaa maastohiihdon asioihin.",
+      "readingMinutes": 2,
+      "sentenceCount": 6,
+      "annotationCount": 7,
+      "vocabularyCount": 7
+    },
+    {
+      "id": "32f7ce3baf55",
+      "guid": "is-2000012438339",
+      "file": "32f7ce3baf55.json",
+      "languageSignature": "en,ru",
+      "source": "Ilta-Sanomat",
+      "section": "Valioliiga",
+      "titleFi": "Kommentti: Erling Haalandin on paettava välittömästi",
+      "titleTranslations": {
+        "en": "Comment: Erling Haaland must flee immediately",
+        "ru": "Комментарий: Эрлинг Холанн должен бежать немедленно"
+      },
+      "url": "https://www.is.fi/valioliiga/art-2000012438339.html",
+      "publishedAt": "2026-11-29T14:36:00.000Z",
+      "analyzedAt": "2026-11-29T15:04:57.422Z",
+      "leadFi": "Manchester Cityn sinetöity kohtalo on alkanut näkyä luovuttamisena kentällä. Erling Haalandilla ei ole aikaa jäädä roikkumaan uppoavan laivan kannelle, kirjoittaa Tuukka Kotimäki.",
+      "readingMinutes": 2,
+      "sentenceCount": 10,
+      "annotationCount": 9,
+      "vocabularyCount": 7
+    },
+    {
+      "id": "34dbecb6a09b",
+      "guid": "https://yle.fi/a/74-20257814",
+      "file": "34dbecb6a09b.json",
+      "languageSignature": "en,ru",
+      "source": "Yle Uutiset",
+      "section": "Kulttuuri",
+      "titleFi": "Kukkis Svan, 20, valmistuu pian taiteilijaksi ja on ylpeä saarijärveläisistä kulttuurijuuristaan",
+      "titleTranslations": {
+        "en": "Kukkis Svan, 20, will soon graduate as an artist and is proud of her cultural roots in Saarijärvi",
+        "ru": "Куккис Сван, 20 лет, скоро получит диплом художника и гордится своими культурными корнями в Саариярви"
+      },
+      "url": "https://yle.fi/a/74-20257814",
+      "publishedAt": "2026-11-29T14:34:12.000Z",
+      "analyzedAt": "2026-11-29T15:04:57.421Z",
+      "leadFi": "Saarijärvi on kokoaan suurempi kulttuurikaupunki, joka kannustaa nuoria taiteeseen.",
+      "readingMinutes": 2,
+      "sentenceCount": 9,
+      "annotationCount": 13,
+      "vocabularyCount": 7
+    },
+    {
+      "id": "2962b146fa3b",
+      "guid": "is-2000012440660",
+      "file": "2962b146fa3b.json",
+      "languageSignature": "en,ru",
+      "source": "Ilta-Sanomat",
+      "section": "Ruokala",
+      "titleFi": "8 hotellia, joiden aamiaiselle kannattaa mennä, vaikka yöpyisi kotona – ”Paras”",
+      "titleTranslations": {
+        "en": "8 hotels whose breakfast is worth going to even if you stay at home – 'The best'",
+        "ru": "8 отелей, на завтрак в которые стоит сходить, даже если ночуешь дома — «Лучший»"
+      },
+      "url": "https://www.is.fi/ruokala/art-2000012440660.html",
+      "publishedAt": "2026-11-29T14:30:00.000Z",
+      "analyzedAt": "2026-11-29T15:04:57.422Z",
+      "leadFi": "Listasimme lukijoiden suosituksista 8 hotellia, joissa kannattaa vierailla erityisen hyvällä aamiaisella tai brunssilla.",
+      "readingMinutes": 2,
+      "sentenceCount": 6,
+      "annotationCount": 4,
+      "vocabularyCount": 7
+    },
+    {
+      "id": "03004469b729",
+      "guid": "is-2000012445186",
+      "file": "03004469b729.json",
+      "languageSignature": "en,ru",
+      "source": "Ilta-Sanomat",
+      "section": "Maastohiihto",
+      "titleFi": "Hiihtotuomio: Raju ryöpytys Rukan kulisseissa – suomalainen hiihtolegenda menetti täysin malttinsa",
+      "titleTranslations": {
+        "en": "Ski Verdict: Fierce outburst behind the scenes in Ruka – Finnish skiing legend completely lost his temper",
+        "ru": "Лыжный вердикт: бурная сцена за кулисами в Руке — финская легенда лыжного спорта полностью потерял самообладание"
+      },
+      "url": "https://www.is.fi/maastohiihto/art-2000012445186.html",
+      "publishedAt": "2026-11-29T14:14:00.000Z",
+      "analyzedAt": "2026-11-29T15:04:57.422Z",
+      "leadFi": "Rukan tapahtumia puidaan tuomiossa.",
+      "readingMinutes": 2,
+      "sentenceCount": 7,
+      "annotationCount": 4,
+      "vocabularyCount": 7
+    },
+    {
+      "id": "3e2d6047480b",
+      "guid": "is-2000012445101",
+      "file": "3e2d6047480b.json",
+      "languageSignature": "en,ru",
+      "source": "Ilta-Sanomat",
+      "section": "Kotimaa",
+      "titleFi": "Tällainen on Auri Kanasen sairaus",
+      "titleTranslations": {
+        "en": "This is what Auri Kananen's illness is like",
+        "ru": "Вот что представляет собой болезнь Аури Кананен"
+      },
+      "url": "https://www.is.fi/kotimaa/art-2000012445101.html",
+      "publishedAt": "2026-11-29T14:12:00.000Z",
+      "analyzedAt": "2026-11-29T15:04:57.422Z",
+      "leadFi": "Suuri aivolisäkekasvain voi johtaa myös näön heikkenemiseen.",
+      "readingMinutes": 2,
+      "sentenceCount": 7,
+      "annotationCount": 5,
+      "vocabularyCount": 7
+    },
+    {
+      "id": "3cd52f1d7341",
+      "guid": "https://yle.fi/a/74-20254728",
+      "file": "3cd52f1d7341.json",
+      "languageSignature": "en,ru",
+      "source": "Yle Uutiset",
+      "section": "Ikääntyminen",
+      "titleFi": "Iäkkäiden perhehoito yleistyy Suomessa – voisi ratkaista jopa hoivakriisin",
+      "titleTranslations": {
+        "en": "Family care for the elderly is becoming more common in Finland – could even solve the care crisis",
+        "ru": "Семейный уход за пожилыми становится всё более распространённым в Финляндии — он мог бы даже решить кризис ухода"
+      },
+      "url": "https://yle.fi/a/74-20254728",
+      "publishedAt": "2026-11-29T14:03:21.000Z",
+      "analyzedAt": "2026-11-29T15:04:57.422Z",
+      "leadFi": "Perhehoito olisi nopea apu hoivakriisiin, kunhan toiminnan edellytykset saadaan kuntoon, uskoo Perhehoitoliiton kehittämispäällikkö Sanna Kosonen.",
+      "readingMinutes": 2,
+      "sentenceCount": 7,
+      "annotationCount": 7,
+      "vocabularyCount": 7
+    },
+    {
+      "id": "388c6d74cc60",
+      "guid": "https://yle.fi/a/74-20258712",
+      "file": "388c6d74cc60.json",
+      "languageSignature": "en,ru",
+      "source": "Yle Uutiset",
+      "section": "Teollisuus",
+      "titleFi": "Valtionyhtiö puskee turbovaihteella kaivosta Sokliin, vaikka lupa puuttuu ja moni vastustaa",
+      "titleTranslations": {
+        "en": "State-owned company pushes a mine into Sokli in turbo gear, even though the permit is missing and many oppose it",
+        "ru": "Государственная компания форсирует строительство рудника в Сокли, несмотря на отсутствие разрешения и протесты"
+      },
+      "url": "https://yle.fi/a/74-20258712",
+      "publishedAt": "2026-11-29T13:03:30.000Z",
+      "analyzedAt": "2026-11-29T15:04:57.422Z",
+      "leadFi": "Valtion omistama Sokli oy vie Savukoskella vauhdilla eteenpäin kokeilevaa kaivosta, jolle ei ole vielä saatu ympäristölupia. Kunnan ennakkokanta on kielteinen.",
+      "readingMinutes": 2,
+      "sentenceCount": 10,
+      "annotationCount": 7,
+      "vocabularyCount": 7
+    },
+    {
+      "id": "386913a5f6fd",
+      "guid": "https://yle.fi/a/74-20259589",
+      "file": "386913a5f6fd.json",
+      "languageSignature": "en,ru",
+      "source": "Yle Uutiset",
+      "section": "Onnettomuudet",
+      "titleFi": "Svenska Yle: Kalanviljelylaitoksella työskennellyt sukeltaja pitää ympäristöä melko turvallisena",
+      "titleTranslations": {
+        "en": "Svenska Yle: Diver who worked at a fish farm considers the environment fairly safe",
+        "ru": "Svenska Yle: Водолаз, работавший на рыбоводческом хозяйстве, считает среду довольно безопасной"
+      },
+      "url": "https://yle.fi/a/74-20259589",
+      "publishedAt": "2026-11-29T12:03:01.000Z",
+      "analyzedAt": "2026-11-29T15:04:57.422Z",
+      "leadFi": "Paraislainen Johnny Strömborg on sukeltanut myös kalankasvattamolla. Aiemmin tällä viikolla sukeltaja kuoli kalanviljelylaitoksella Ahvenanmaan Brändössä.",
+      "readingMinutes": 2,
+      "sentenceCount": 11,
+      "annotationCount": 4,
+      "vocabularyCount": 7
+    },
+    {
+      "id": "f4dc6c694d23",
+      "guid": "https://yle.fi/a/74-20259595",
+      "file": "f4dc6c694d23.json",
+      "languageSignature": "en,ru",
+      "source": "Yle Uutiset",
+      "section": "Kulttuuri",
+      "titleFi": "Näyttelijä, kirjailija ja muusikko Lauri Tanskanen on kuollut",
+      "titleTranslations": {
+        "en": "Actor, writer, and musician Lauri Tanskanen has died",
+        "ru": "Умер актёр, писатель и музыкант Лаури Тансканен"
+      },
+      "url": "https://yle.fi/a/74-20259595",
+      "publishedAt": "2026-11-29T12:01:00.000Z",
+      "analyzedAt": "2026-11-29T15:04:57.422Z",
+      "leadFi": "Tanskanen eli syövän kanssa vuodesta 2016. Hän kirjoitti sairastuttuaan kirjan, jossa kertoi haluavansa elää joka solullaan.",
+      "readingMinutes": 2,
+      "sentenceCount": 9,
+      "annotationCount": 5,
+      "vocabularyCount": 7
+    },
     {
       "id": "c23804a098f5",
       "guid": "https://yle.fi/a/74-20259577",

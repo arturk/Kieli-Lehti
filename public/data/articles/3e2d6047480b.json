@@ -1,0 +1,476 @@
+{
+  "id": "3e2d6047480b",
+  "guid": "is-2000012445101",
+  "contentHash": "5292028ae246ef15",
+  "languageSignature": "en,ru",
+  "source": "Ilta-Sanomat",
+  "section": "Kotimaa",
+  "titleFi": "Tällainen on Auri Kanasen sairaus",
+  "titleTranslations": {
+    "en": "This is what Auri Kananen's illness is like",
+    "ru": "Вот что представляет собой болезнь Аури Кананен"
+  },
+  "url": "https://www.is.fi/kotimaa/art-2000012445101.html",
+  "publishedAt": "2026-11-29T14:12:00.000Z",
+  "analyzedAt": "2026-11-29T15:04:57.422Z",
+  "leadFi": "Suuri aivolisäkekasvain voi johtaa myös näön heikkenemiseen.",
+  "leadTranslations": {
+    "en": "A large pituitary tumor can also lead to vision impairment.",
+    "ru": "Крупная опухоль гипофиза также может привести к ухудшению зрения."
+  },
+  "readingMinutes": 2,
+  "sentences": [
+    {
+      "id": "3e2d6047480b-sent-0",
+      "paragraphIndex": 0,
+      "fiSegments": [
+        {
+          "text": "Suuri aivolisäkekasvain "
+        },
+        {
+          "text": "voi johtaa myös näön heikkenemiseen",
+          "spanId": "s1"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "A large pituitary tumor "
+          },
+          {
+            "text": "can also lead to vision impairment",
+            "spanId": "s1"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Крупная опухоль гипофиза "
+          },
+          {
+            "text": "также может привести к ухудшению зрения",
+            "spanId": "s1"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "rection",
+          "label": "Verbirektio (illatiivi)",
+          "lemma": "johtaa + illatiivi",
+          "finnishFeature": "johtaa ... heikkenemiseen (illative)",
+          "mappings": {
+            "en": "lead to vision impairment",
+            "ru": "привести к ухудшению зрения"
+          },
+          "explanations": {
+            "en": "The verb 'johtaa' (to lead to) governs the illative case ('heikkenemiseen').",
+            "ru": "Глагол 'johtaa' (приводить к чему-либо) требует иллатива ('heikkenemiseen')."
+          }
+        }
+      ]
+    },
+    {
+      "id": "3e2d6047480b-sent-1",
+      "paragraphIndex": 1,
+      "fiSegments": [
+        {
+          "text": "Vaikuttaja Auri Kanasella "
+        },
+        {
+          "text": "on todettu",
+          "spanId": "s1"
+        },
+        {
+          "text": " aivolisäkkeen makroadenooma eli hyvänlaatuinen kasvain."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Influencer Auri Kananen "
+          },
+          {
+            "text": "has been diagnosed with",
+            "spanId": "s1"
+          },
+          {
+            "text": " a pituitary macroadenoma, i.e. a benign tumor."
+          }
+        ],
+        "ru": [
+          {
+            "text": "У инфлюенсера Аури Кананен "
+          },
+          {
+            "text": "диагностирована",
+            "spanId": "s1"
+          },
+          {
+            "text": " макроаденома гипофиза, то есть доброкачественная опухоль."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "subject",
+          "label": "Passiivin perfekti + adessiivi",
+          "lemma": "todeta",
+          "finnishFeature": "Kanasella on todettu",
+          "mappings": {
+            "en": "has been diagnosed with",
+            "ru": "диагностирована"
+          },
+          "explanations": {
+            "en": "In medical Finnish, the patient takes the adessive ('Kanasella') with the passive 'on todettu' ('has been found').",
+            "ru": "В финской медицинской речи пациент стоит в адессиве ('Kanasella') при пассивном сказуемом 'on todettu'."
+          }
+        }
+      ]
+    },
+    {
+      "id": "3e2d6047480b-sent-2",
+      "paragraphIndex": 1,
+      "fiSegments": [
+        {
+          "text": "Kananen kertoo asiasta Instagramissa."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Kananen shares about the matter on Instagram."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Кананен рассказывает об этом в Instagram."
+          }
+        ]
+      },
+      "grammarAnnotations": []
+    },
+    {
+      "id": "3e2d6047480b-sent-3",
+      "paragraphIndex": 2,
+      "fiSegments": [
+        {
+          "text": "Kanasella todettiin myös akromegalia eli harvinainen sairaus, jossa elimistö tuottaa liikaa kasvuhormonia."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Kananen was also diagnosed with acromegaly, a rare disease in which the body produces too much growth hormone."
+          }
+        ],
+        "ru": [
+          {
+            "text": "У Кананен также выявили акромегалию — редкое заболевание, при котором организм вырабатывает слишком много гормона роста."
+          }
+        ]
+      },
+      "grammarAnnotations": []
+    },
+    {
+      "id": "3e2d6047480b-sent-4",
+      "paragraphIndex": 2,
+      "fiSegments": [
+        {
+          "text": "Akromegalian aiheuttaa lähes aina "
+        },
+        {
+          "text": "kasvuhormonia erittävä",
+          "spanId": "s1"
+        },
+        {
+          "text": ", hyvänlaatuinen aivolisäkkeen kasvain."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Acromegaly is almost always caused by "
+          },
+          {
+            "text": "a growth-hormone-secreting",
+            "spanId": "s1"
+          },
+          {
+            "text": ", benign pituitary tumor."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Акромегалию почти всегда вызывает "
+          },
+          {
+            "text": "выделяющая гормон роста",
+            "spanId": "s1"
+          },
+          {
+            "text": " доброкачественная опухоль гипофиза."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "VA-partisiippi (attribuutti)",
+          "lemma": "erittää",
+          "finnishFeature": "kasvuhormonia erittävä",
+          "mappings": {
+            "en": "growth-hormone-secreting",
+            "ru": "выделяющая гормон роста"
+          },
+          "explanations": {
+            "en": "The active present participle 'erittävä' takes its own partitive object ('kasvuhormonia') before the head noun.",
+            "ru": "Действительное причастие настоящего времени 'erittävä' имеет при себе зависимое слово в партитиве ('kasvuhormonia') перед определяемым существительным."
+          }
+        }
+      ]
+    },
+    {
+      "id": "3e2d6047480b-sent-5",
+      "paragraphIndex": 3,
+      "fiSegments": [
+        {
+          "text": "Akromegalian oireita ovat esimerkiksi käsien ja jalkojen suureneminen, hikoilu, nivelvaivat ja päänsärky."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Symptoms of acromegaly include, for example, enlargement of the hands and feet, sweating, joint problems, and headaches."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Симптомами акромегалии являются, например, увеличение кистей рук и стоп, потливость, боли в суставах и головная боль."
+          }
+        ]
+      },
+      "grammarAnnotations": []
+    },
+    {
+      "id": "3e2d6047480b-sent-6",
+      "paragraphIndex": 4,
+      "fiSegments": [
+        {
+          "text": "Kananen pyytää "
+        },
+        {
+          "text": "muita akromegaliaa sairastavia",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "ottamaan häneen yhteyttä",
+          "spanId": "s2"
+        },
+        {
+          "text": " vertaistuen takia."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Kananen asks "
+          },
+          {
+            "text": "others suffering from acromegaly",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "to contact her",
+            "spanId": "s2"
+          },
+          {
+            "text": " for peer support."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Кананен просит "
+          },
+          {
+            "text": "других людей с акромегалией",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "связаться с ней",
+            "spanId": "s2"
+          },
+          {
+            "text": " ради взаимной поддержки."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "VA-partisiippi (substantiivistunut)",
+          "lemma": "sairastaa",
+          "finnishFeature": "muita akromegaliaa sairastavia (plural partitive)",
+          "mappings": {
+            "en": "others suffering from acromegaly",
+            "ru": "других людей с акромегалией"
+          },
+          "explanations": {
+            "en": "The nominalized VA-participle 'sairastavia' is in the partitive plural as the object of 'pyytää'.",
+            "ru": "Субстантивированное причастие 'sairastavia' стоит в партитиве множественного числа как дополнение при глаголе 'pyytää'."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "rection",
+          "label": "Idiomi + illatiivi",
+          "lemma": "ottaa yhteyttä + illatiivi",
+          "finnishFeature": "ottamaan häneen yhteyttä",
+          "mappings": {
+            "en": "to contact her",
+            "ru": "связаться с ней"
+          },
+          "explanations": {
+            "en": "The idiom 'ottaa yhteyttä' (to contact) governs the illative case ('häneen') for the person contacted.",
+            "ru": "Устойчивое выражение 'ottaa yhteyttä' (связаться) требует постановки адресата в иллатив ('häneen')."
+          }
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "3e2d6047480b-vocab-0",
+      "lemma": "aivolisäke",
+      "formInArticle": "aivolisäkkeen",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -lisäkkeen, part. -lisäkettä",
+      "glosses": {
+        "en": "pituitary gland",
+        "ru": "гипофиз"
+      },
+      "contextFi": "Vaikuttaja Auri Kanasella on todettu aivolisäkkeen makroadenooma eli hyvänlaatuinen kasvain.",
+      "contextTranslations": {
+        "en": "Influencer Auri Kananen has been diagnosed with a pituitary macroadenoma, i.e. a benign tumor.",
+        "ru": "У инфлюенсера Аури Кананен диагностирована макроаденома гипофиза, то есть доброкачественная опухоль."
+      }
+    },
+    {
+      "id": "3e2d6047480b-vocab-1",
+      "lemma": "hyvänlaatuinen",
+      "formInArticle": "hyvänlaatuinen",
+      "partOfSpeech": "adjektiivi",
+      "morphologyNote": "gen. -sen, part. -sta",
+      "glosses": {
+        "en": "benign",
+        "ru": "доброкачественный"
+      },
+      "contextFi": "Vaikuttaja Auri Kanasella on todettu aivolisäkkeen makroadenooma eli hyvänlaatuinen kasvain.",
+      "contextTranslations": {
+        "en": "Influencer Auri Kananen has been diagnosed with a pituitary macroadenoma, i.e. a benign tumor.",
+        "ru": "У инфлюенсера Аури Кананен диагностирована макроаденома гипофиза, то есть доброкачественная опухоль."
+      }
+    },
+    {
+      "id": "3e2d6047480b-vocab-2",
+      "lemma": "kasvain",
+      "formInArticle": "kasvain",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. kasvaimen, part. kasvainta",
+      "glosses": {
+        "en": "tumor",
+        "ru": "опухоль"
+      },
+      "contextFi": "Vaikuttaja Auri Kanasella on todettu aivolisäkkeen makroadenooma eli hyvänlaatuinen kasvain.",
+      "contextTranslations": {
+        "en": "Influencer Auri Kananen has been diagnosed with a pituitary macroadenoma, i.e. a benign tumor.",
+        "ru": "У инфлюенсера Аури Кананен диагностирована макроаденома гипофиза, то есть доброкачественная опухоль."
+      }
+    },
+    {
+      "id": "3e2d6047480b-vocab-3",
+      "lemma": "erittää",
+      "formInArticle": "erittävä",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "inf. -ää, part. pres. erittävä",
+      "glosses": {
+        "en": "to secrete",
+        "ru": "выделять, секретировать"
+      },
+      "contextFi": "Akromegalian aiheuttaa lähes aina kasvuhormonia erittävä, hyvänlaatuinen aivolisäkkeen kasvain.",
+      "contextTranslations": {
+        "en": "Acromegaly is almost always caused by a growth-hormone-secreting, benign pituitary tumor.",
+        "ru": "Акромегалию почти всегда вызывает выделяющая гормон роста доброкачественная опухоль гипофиза."
+      }
+    },
+    {
+      "id": "3e2d6047480b-vocab-4",
+      "lemma": "oire",
+      "formInArticle": "oireita",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. oireen, part. oiretta",
+      "glosses": {
+        "en": "symptom",
+        "ru": "симптом"
+      },
+      "contextFi": "Akromegalian oireita ovat esimerkiksi käsien ja jalkojen suureneminen, hikoilu, nivelvaivat ja päänsärky.",
+      "contextTranslations": {
+        "en": "Symptoms of acromegaly include, for example, enlargement of the hands and feet, sweating, joint problems, and headaches.",
+        "ru": "Симптомами акромегалии являются, например, увеличение кистей рук и стоп, потливость, боли в суставах и головная боль."
+      }
+    },
+    {
+      "id": "3e2d6047480b-vocab-5",
+      "lemma": "nivelvaiva",
+      "formInArticle": "nivelvaivat",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -n, part. -a",
+      "glosses": {
+        "en": "joint problem",
+        "ru": "боль в суставах"
+      },
+      "contextFi": "Akromegalian oireita ovat esimerkiksi käsien ja jalkojen suureneminen, hikoilu, nivelvaivat ja päänsärky.",
+      "contextTranslations": {
+        "en": "Symptoms of acromegaly include, for example, enlargement of the hands and feet, sweating, joint problems, and headaches.",
+        "ru": "Симптомами акромегалии являются, например, увеличение кистей рук и стоп, потливость, боли в суставах и головная боль."
+      }
+    },
+    {
+      "id": "3e2d6047480b-vocab-6",
+      "lemma": "vertaistuki",
+      "formInArticle": "vertaistuen",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -tuen, part. -tukea",
+      "glosses": {
+        "en": "peer support",
+        "ru": "взаимная поддержка"
+      },
+      "contextFi": "Kananen pyytää muita akromegaliaa sairastavia ottamaan häneen yhteyttä vertaistuen takia.",
+      "contextTranslations": {
+        "en": "Kananen asks others suffering from acromegaly to contact her for peer support.",
+        "ru": "Кананен просит других людей с акромегалией связаться с ней ради взаимной поддержки."
+      }
+    }
+  ]
+}

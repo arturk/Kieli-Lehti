@@ -1,0 +1,615 @@
+{
+  "id": "388c6d74cc60",
+  "guid": "https://yle.fi/a/74-20258712",
+  "contentHash": "ee451aa34d292b4a",
+  "languageSignature": "en,ru",
+  "source": "Yle Uutiset",
+  "section": "Teollisuus",
+  "titleFi": "Valtionyhtiö puskee turbovaihteella kaivosta Sokliin, vaikka lupa puuttuu ja moni vastustaa",
+  "titleTranslations": {
+    "en": "State-owned company pushes a mine into Sokli in turbo gear, even though the permit is missing and many oppose it",
+    "ru": "Государственная компания форсирует строительство рудника в Сокли, несмотря на отсутствие разрешения и протесты"
+  },
+  "url": "https://yle.fi/a/74-20258712",
+  "publishedAt": "2026-11-29T13:03:30.000Z",
+  "analyzedAt": "2026-11-29T15:04:57.422Z",
+  "leadFi": "Valtion omistama Sokli oy vie Savukoskella vauhdilla eteenpäin kokeilevaa kaivosta, jolle ei ole vielä saatu ympäristölupia. Kunnan ennakkokanta on kielteinen.",
+  "leadTranslations": {
+    "en": "State-owned Sokli Oy is rapidly advancing a trial mine in Savukoski, for which environmental permits have not yet been obtained. The municipality's preliminary stance is negative.",
+    "ru": "Государственная компания Sokli Oy быстрыми темпами продвигает проект опытного рудника в Савукоски, на который ещё не получены экологические разрешения. Предварительная позиция муниципалитета — отрицательная."
+  },
+  "readingMinutes": 2,
+  "sentences": [
+    {
+      "id": "388c6d74cc60-sent-0",
+      "paragraphIndex": 0,
+      "fiSegments": [
+        {
+          "text": "Valtion omistama Sokli oy vie Savukoskella vauhdilla eteenpäin kokeilevaa kaivosta, "
+        },
+        {
+          "text": "jolle ei ole vielä saatu ympäristölupia",
+          "spanId": "s1"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "State-owned Sokli Oy is rapidly advancing a trial mine in Savukoski, "
+          },
+          {
+            "text": "for which environmental permits have not yet been obtained",
+            "spanId": "s1"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Государственная компания Sokli Oy быстрыми темпами продвигает проект опытного рудника в Савукоски, "
+          },
+          {
+            "text": "на который ещё не получены экологические разрешения",
+            "spanId": "s1"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "subject",
+          "label": "Passiivin kielteinen perfekti",
+          "lemma": "saada",
+          "finnishFeature": "ei ole vielä saatu ympäristölupia",
+          "mappings": {
+            "en": "have not yet been obtained",
+            "ru": "ещё не получены"
+          },
+          "explanations": {
+            "en": "The negative passive perfect 'ei ole saatu' takes its object ('ympäristölupia') in the partitive plural.",
+            "ru": "Отрицательный перфект пассива 'ei ole saatu' требует постановки прямого дополнения ('ympäristölupia') в партитив множественного числа."
+          }
+        }
+      ]
+    },
+    {
+      "id": "388c6d74cc60-sent-1",
+      "paragraphIndex": 0,
+      "fiSegments": [
+        {
+          "text": "Kunnan ennakkokanta on kielteinen."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The municipality's preliminary stance is negative."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Предварительная позиция муниципалитета — отрицательная."
+          }
+        ]
+      },
+      "grammarAnnotations": []
+    },
+    {
+      "id": "388c6d74cc60-sent-2",
+      "paragraphIndex": 1,
+      "fiSegments": [
+        {
+          "text": "Savukosken Soklissa käy täystohina."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Full bustle is underway in Sokli, Savukoski."
+          }
+        ],
+        "ru": [
+          {
+            "text": "В Сокли в Савукоски кипит бурная деятельность."
+          }
+        ]
+      },
+      "grammarAnnotations": []
+    },
+    {
+      "id": "388c6d74cc60-sent-3",
+      "paragraphIndex": 1,
+      "fiSegments": [
+        {
+          "text": "Kaivoksen koetoimintaa "
+        },
+        {
+          "text": "valmistellaan täyttä vauhtia",
+          "spanId": "s1"
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "vaikka ympäristölupa sille on vasta haussa",
+          "spanId": "s2"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Trial operations for the mine "
+          },
+          {
+            "text": "are being prepared at full speed",
+            "spanId": "s1"
+          },
+          {
+            "text": ", "
+          },
+          {
+            "text": "even though the environmental permit for it is only being applied for",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Пробная эксплуатация рудника "
+          },
+          {
+            "text": "готовится полным ходом",
+            "spanId": "s1"
+          },
+          {
+            "text": ", "
+          },
+          {
+            "text": "хотя экологическое разрешение для него только находится на рассмотрении",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "subject",
+          "label": "Passiivin preesens",
+          "lemma": "valmistella",
+          "finnishFeature": "valmistellaan (passive present)",
+          "mappings": {
+            "en": "are being prepared",
+            "ru": "готовится"
+          },
+          "explanations": {
+            "en": "The passive present 'valmistellaan' describes an ongoing institutional action without naming the agent.",
+            "ru": "Пассив настоящего времени 'valmistellaan' описывает продолжающееся действие без указания конкретного исполнителя."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "connector",
+          "label": "Konsessiivinen konjunktio (vaikka)",
+          "lemma": "vaikka",
+          "finnishFeature": "vaikka ... on vasta haussa",
+          "mappings": {
+            "en": "even though ... is only being applied for",
+            "ru": "хотя ... только находится на рассмотрении"
+          },
+          "explanations": {
+            "en": "The conjunction 'vaikka' introduces a concessive clause contrasting with the rapid preparation.",
+            "ru": "Союз 'vaikka' вводит уступительное придаточное, контрастирующее с быстрой подготовкой."
+          }
+        }
+      ]
+    },
+    {
+      "id": "388c6d74cc60-sent-4",
+      "paragraphIndex": 2,
+      "fiSegments": [
+        {
+          "text": "Kaivosalueelle "
+        },
+        {
+          "text": "on rakennettu korkeita varastorakennuksia",
+          "spanId": "s1"
+        },
+        {
+          "text": " ja pian valmiina on majoitusrakennus parillekymmenelle työntekijälle."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Tall warehouse buildings "
+          },
+          {
+            "text": "have been built",
+            "spanId": "s1"
+          },
+          {
+            "text": " in the mining area, and soon an accommodation building for about twenty workers will be ready."
+          }
+        ],
+        "ru": [
+          {
+            "text": "На территории рудника "
+          },
+          {
+            "text": "построены высокие складские здания",
+            "spanId": "s1"
+          },
+          {
+            "text": ", и скоро будет готово жилое здание примерно для двадцати работников."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "subject",
+          "label": "Passiivin perfekti + partitiivi",
+          "lemma": "rakentaa",
+          "finnishFeature": "on rakennettu korkeita varastorakennuksia",
+          "mappings": {
+            "en": "Tall warehouse buildings have been built",
+            "ru": "построены высокие складские здания"
+          },
+          "explanations": {
+            "en": "With an indefinite plural object, the passive perfect 'on rakennettu' takes the partitive plural ('varastorakennuksia').",
+            "ru": "При неопределённом множественном объекте перфект пассива 'on rakennettu' требует партитива множественного числа ('varastorakennuksia')."
+          }
+        }
+      ]
+    },
+    {
+      "id": "388c6d74cc60-sent-5",
+      "paragraphIndex": 2,
+      "fiSegments": [
+        {
+          "text": "Lisäksi tietä kaivosalueelle levennetään ja rikastushiekan läjityskentältä on poistettu pintamaa."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "In addition, the road to the mining area is being widened and the topsoil has been removed from the tailings disposal site."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Кроме того, дорога к руднику расширяется, а с площадки складирования хвостов обогащения снят верхний слой почвы."
+          }
+        ]
+      },
+      "grammarAnnotations": []
+    },
+    {
+      "id": "388c6d74cc60-sent-6",
+      "paragraphIndex": 2,
+      "fiSegments": [
+        {
+          "text": "Valmisteleviin töihin on lupa Lupa- ja valvontavirastolta (LVV)."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "There is a permit for the preparatory work from the Finnish Supervisory Agency (LVV)."
+          }
+        ],
+        "ru": [
+          {
+            "text": "На подготовительные работы имеется разрешение от Агентства по лицензированию и надзору (LVV)."
+          }
+        ]
+      },
+      "grammarAnnotations": []
+    },
+    {
+      "id": "388c6d74cc60-sent-7",
+      "paragraphIndex": 3,
+      "fiSegments": [
+        {
+          "text": "Soklin varsinainen kaivoshanke on palautunut ympäristövaikutusten arviointimenettelyn valmisteluun "
+        },
+        {
+          "text": "sen jälkeen, kun",
+          "spanId": "s1"
+        },
+        {
+          "text": " korkein hallinto-oikeus hylkäsi kaivoksen ympäristöluvat."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Sokli's actual mining project has returned to the preparation of the environmental impact assessment procedure "
+          },
+          {
+            "text": "after",
+            "spanId": "s1"
+          },
+          {
+            "text": " the Supreme Administrative Court rejected the mine's environmental permits."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Основной проект рудника Сокли вернулся на этап подготовки процедуры оценки воздействия на окружающую среду "
+          },
+          {
+            "text": "после того, как",
+            "spanId": "s1"
+          },
+          {
+            "text": " Высший административный суд отклонил экологические разрешения рудника."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "connector",
+          "label": "Temporaalinen liittokonjunktio",
+          "lemma": "sen jälkeen, kun",
+          "finnishFeature": "sen jälkeen, kun (after)",
+          "mappings": {
+            "en": "after",
+            "ru": "после того, как"
+          },
+          "explanations": {
+            "en": "The compound conjunction 'sen jälkeen, kun' introduces a finite temporal clause denoting an event prior to the main clause.",
+            "ru": "Составной союз 'sen jälkeen, kun' вводит придаточное времени, обозначающее предшествующее событие."
+          }
+        }
+      ]
+    },
+    {
+      "id": "388c6d74cc60-sent-8",
+      "paragraphIndex": 4,
+      "fiSegments": [
+        {
+          "text": "Ennen isoa kaivosta Sokli oy pyrkiikin ensi vuonna aloittamaan koekaivoksen, jossa "
+        },
+        {
+          "text": "kaivettaisiin",
+          "spanId": "s1"
+        },
+        {
+          "text": " 170 000 tonnia malmia ja "
+        },
+        {
+          "text": "tehtäisiin",
+          "spanId": "s2"
+        },
+        {
+          "text": " sille rikastuskokeita."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Before the big mine, Sokli Oy aims to start a trial mine next year, where 170,000 tons of ore "
+          },
+          {
+            "text": "would be mined",
+            "spanId": "s1"
+          },
+          {
+            "text": " and enrichment tests "
+          },
+          {
+            "text": "would be conducted",
+            "spanId": "s2"
+          },
+          {
+            "text": " on it."
+          }
+        ],
+        "ru": [
+          {
+            "text": "До запуска крупного рудника Sokli Oy стремится начать в следующем году опытный рудник, где "
+          },
+          {
+            "text": "добывалось бы",
+            "spanId": "s1"
+          },
+          {
+            "text": " 170 000 тонн руды и "
+          },
+          {
+            "text": "проводились бы",
+            "spanId": "s2"
+          },
+          {
+            "text": " испытания по её обогащению."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "subject",
+          "label": "Passiivin konditionaali",
+          "lemma": "kaivaa",
+          "finnishFeature": "kaivettaisiin (passive conditional)",
+          "mappings": {
+            "en": "would be mined",
+            "ru": "добывалось бы"
+          },
+          "explanations": {
+            "en": "The passive conditional '-ttaisiin' marks planned, hypothetical operations in the proposed trial mine.",
+            "ru": "Условное наклонение пассива на '-ttaisiin' обозначает планируемые, гипотетические работы."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "subject",
+          "label": "Passiivin konditionaali",
+          "lemma": "tehdä",
+          "finnishFeature": "tehtäisiin (passive conditional)",
+          "mappings": {
+            "en": "would be conducted",
+            "ru": "проводились бы"
+          },
+          "explanations": {
+            "en": "Coordinated with 'kaivettaisiin', 'tehtäisiin' continues the hypothetical passive mood.",
+            "ru": "Согласованная с 'kaivettaisiin' форма 'tehtäisiin' продолжает условное наклонение пассива."
+          }
+        }
+      ]
+    },
+    {
+      "id": "388c6d74cc60-sent-9",
+      "paragraphIndex": 4,
+      "fiSegments": [
+        {
+          "text": "Tälle varataan aikaa kuusi vuotta."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Six years are reserved for this."
+          }
+        ],
+        "ru": [
+          {
+            "text": "На это отводится шесть лет."
+          }
+        ]
+      },
+      "grammarAnnotations": []
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "388c6d74cc60-vocab-0",
+      "lemma": "ennakkokanta",
+      "formInArticle": "ennakkokanta",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -kannan, part. -kantaa",
+      "glosses": {
+        "en": "preliminary stance",
+        "ru": "предварительная позиция"
+      },
+      "contextFi": "Kunnan ennakkokanta on kielteinen.",
+      "contextTranslations": {
+        "en": "The municipality's preliminary stance is negative.",
+        "ru": "Предварительная позиция муниципалитета — отрицательная."
+      }
+    },
+    {
+      "id": "388c6d74cc60-vocab-1",
+      "lemma": "kielteinen",
+      "formInArticle": "kielteinen",
+      "partOfSpeech": "adjektiivi",
+      "morphologyNote": "gen. -sen, part. -stä",
+      "glosses": {
+        "en": "negative",
+        "ru": "отрицательный"
+      },
+      "contextFi": "Kunnan ennakkokanta on kielteinen.",
+      "contextTranslations": {
+        "en": "The municipality's preliminary stance is negative.",
+        "ru": "Предварительная позиция муниципалитета — отрицательная."
+      }
+    },
+    {
+      "id": "388c6d74cc60-vocab-2",
+      "lemma": "koetoiminta",
+      "formInArticle": "koetoimintaa",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -toiminnan, part. -toimintaa",
+      "glosses": {
+        "en": "trial operations",
+        "ru": "опытная эксплуатация"
+      },
+      "contextFi": "Kaivoksen koetoimintaa valmistellaan täyttä vauhtia, vaikka ympäristölupa sille on vasta haussa.",
+      "contextTranslations": {
+        "en": "Trial operations for the mine are being prepared at full speed, even though the environmental permit for it is only being applied for.",
+        "ru": "Пробная эксплуатация рудника готовится полным ходом, хотя экологическое разрешение для него только находится на рассмотрении."
+      }
+    },
+    {
+      "id": "388c6d74cc60-vocab-3",
+      "lemma": "leventää",
+      "formInArticle": "levennetään",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "inf. -ää, pass. levennetään",
+      "glosses": {
+        "en": "to widen",
+        "ru": "расширять"
+      },
+      "contextFi": "Lisäksi tietä kaivosalueelle levennetään ja rikastushiekan läjityskentältä on poistettu pintamaa.",
+      "contextTranslations": {
+        "en": "In addition, the road to the mining area is being widened and the topsoil has been removed from the tailings disposal site.",
+        "ru": "Кроме того, дорога к руднику расширяется, а с площадки складирования хвостов обогащения снят верхний слой почвы."
+      }
+    },
+    {
+      "id": "388c6d74cc60-vocab-4",
+      "lemma": "hylätä",
+      "formInArticle": "hylkäsi",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "inf. -tä, imperf. hylkäsi",
+      "glosses": {
+        "en": "to reject, dismiss",
+        "ru": "отклонить, отвергнуть"
+      },
+      "contextFi": "Soklin varsinainen kaivoshanke on palautunut ympäristövaikutusten arviointimenettelyn valmisteluun sen jälkeen, kun korkein hallinto-oikeus hylkäsi kaivoksen ympäristöluvat.",
+      "contextTranslations": {
+        "en": "Sokli's actual mining project has returned to the preparation of the environmental impact assessment procedure after the Supreme Administrative Court rejected the mine's environmental permits.",
+        "ru": "Основной проект рудника Сокли вернулся на этап подготовки процедуры оценки воздействия на окружающую среду после того, как Высший административный суд отклонил экологические разрешения рудника."
+      }
+    },
+    {
+      "id": "388c6d74cc60-vocab-5",
+      "lemma": "malmi",
+      "formInArticle": "malmia",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -n, part. -a",
+      "glosses": {
+        "en": "ore",
+        "ru": "руда"
+      },
+      "contextFi": "Ennen isoa kaivosta Sokli oy pyrkiikin ensi vuonna aloittamaan koekaivoksen, jossa kaivettaisiin 170 000 tonnia malmia ja tehtäisiin sille rikastuskokeita.",
+      "contextTranslations": {
+        "en": "Before the big mine, Sokli Oy aims to start a trial mine next year, where 170,000 tons of ore would be mined and enrichment tests would be conducted on it.",
+        "ru": "До запуска крупного рудника Sokli Oy стремится начать в следующем году опытный рудник, где добывалось бы 170 000 тонн руды и проводились бы испытания по её обогащению."
+      }
+    },
+    {
+      "id": "388c6d74cc60-vocab-6",
+      "lemma": "varata",
+      "formInArticle": "varataan",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "inf. -ta, pass. varataan",
+      "glosses": {
+        "en": "to reserve, allocate",
+        "ru": "отводить, резервировать"
+      },
+      "contextFi": "Tälle varataan aikaa kuusi vuotta.",
+      "contextTranslations": {
+        "en": "Six years are reserved for this.",
+        "ru": "На это отводится шесть лет."
+      }
+    }
+  ]
+}

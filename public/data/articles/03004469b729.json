@@ -1,0 +1,440 @@
+{
+  "id": "03004469b729",
+  "guid": "is-2000012445186",
+  "contentHash": "5807bdd654880e41",
+  "languageSignature": "en,ru",
+  "source": "Ilta-Sanomat",
+  "section": "Maastohiihto",
+  "titleFi": "Hiihtotuomio: Raju ryöpytys Rukan kulisseissa – suomalainen hiihtolegenda menetti täysin malttinsa",
+  "titleTranslations": {
+    "en": "Ski Verdict: Fierce outburst behind the scenes in Ruka – Finnish skiing legend completely lost his temper",
+    "ru": "Лыжный вердикт: бурная сцена за кулисами в Руке — финская легенда лыжного спорта полностью потерял самообладание"
+  },
+  "url": "https://www.is.fi/maastohiihto/art-2000012445186.html",
+  "publishedAt": "2026-11-29T14:14:00.000Z",
+  "analyzedAt": "2026-11-29T15:04:57.422Z",
+  "leadFi": "Rukan tapahtumia puidaan tuomiossa.",
+  "leadTranslations": {
+    "en": "The events of Ruka are dissected in the verdict.",
+    "ru": "События в Руке разбираются в нашем вердикте."
+  },
+  "readingMinutes": 2,
+  "sentences": [
+    {
+      "id": "03004469b729-sent-0",
+      "paragraphIndex": 0,
+      "fiSegments": [
+        {
+          "text": "Rukan tapahtumia "
+        },
+        {
+          "text": "puidaan",
+          "spanId": "s1"
+        },
+        {
+          "text": " tuomiossa."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The events of Ruka "
+          },
+          {
+            "text": "are dissected",
+            "spanId": "s1"
+          },
+          {
+            "text": " in the verdict."
+          }
+        ],
+        "ru": [
+          {
+            "text": "События в Руке "
+          },
+          {
+            "text": "разбираются",
+            "spanId": "s1"
+          },
+          {
+            "text": " в нашем вердикте."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "subject",
+          "label": "Passiivin preesens",
+          "lemma": "puida",
+          "finnishFeature": "puidaan (passive present)",
+          "mappings": {
+            "en": "are dissected",
+            "ru": "разбираются"
+          },
+          "explanations": {
+            "en": "The passive present 'puidaan' takes the partitive plural object 'tapahtumia'.",
+            "ru": "Пассив настоящего времени 'puidaan' управляет прямым дополнением в партитиве множественного числа 'tapahtumia'."
+          }
+        }
+      ]
+    },
+    {
+      "id": "03004469b729-sent-1",
+      "paragraphIndex": 1,
+      "fiSegments": [
+        {
+          "text": "Maailmancupin avausviikonloppu huipentui Kuusamossa vapaan 20 kilometrin yhteislähtöihin."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The World Cup opening weekend culminated in Kuusamo with the 20-kilometer freestyle mass starts."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Стартовый уик-энд Кубка мира в Куусамо завершился масс-стартами на 20 км свободным стилем."
+          }
+        ]
+      },
+      "grammarAnnotations": []
+    },
+    {
+      "id": "03004469b729-sent-2",
+      "paragraphIndex": 2,
+      "fiSegments": [
+        {
+          "text": "Tuomioita jakavat "
+        },
+        {
+          "text": "paikan päällä Koillismaalla kisoja seuranneet toimittajat",
+          "spanId": "s1"
+        },
+        {
+          "text": " Ville Touru ja Tatu Myllykoski sekä asiantuntija Harri Kirvesniemi."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The verdicts are delivered by "
+          },
+          {
+            "text": "journalists who followed the races on site in Koillismaa",
+            "spanId": "s1"
+          },
+          {
+            "text": ", Ville Touru and Tatu Myllykoski, as well as expert Harri Kirvesniemi."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Вердикты выносят "
+          },
+          {
+            "text": "журналисты, следившие за гонками на месте в Койллисмаа",
+            "spanId": "s1"
+          },
+          {
+            "text": ", Вилле Тоуру и Тату Мюллюкоски, а также эксперт Харри Кирвесниеми."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "NUT-partisiippi (monikko)",
+          "lemma": "seurata",
+          "finnishFeature": "seuranneet toimittajat (plural active past participle)",
+          "mappings": {
+            "en": "journalists who followed",
+            "ru": "журналисты, следившие"
+          },
+          "explanations": {
+            "en": "The plural active past participle 'seuranneet' premodifies 'toimittajat', condensing a relative clause.",
+            "ru": "Действительное причастие прошедшего времени во множественном числе 'seuranneet' определяет слово 'toimittajat'."
+          }
+        }
+      ]
+    },
+    {
+      "id": "03004469b729-sent-3",
+      "paragraphIndex": 3,
+      "fiSegments": [
+        {
+          "text": "Ruotsista "
+        },
+        {
+          "text": "eivät tunnu naistähdet loppuvan",
+          "spanId": "s1"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Female stars "
+          },
+          {
+            "text": "don't seem to run out",
+            "spanId": "s1"
+          },
+          {
+            "text": " from Sweden."
+          }
+        ],
+        "ru": [
+          {
+            "text": "В Швеции, "
+          },
+          {
+            "text": "кажется, не кончаются звёзды-женщины",
+            "spanId": "s1"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "Tuntua + VA-partisiippi",
+          "lemma": "tuntua + loppua",
+          "finnishFeature": "eivät tunnu ... loppuvan (seem not to run out)",
+          "mappings": {
+            "en": "don't seem to run out",
+            "ru": "кажется, не кончаются"
+          },
+          "explanations": {
+            "en": "The verb 'tuntua' (to seem) takes a VA-participle in '-van' ('loppuvan') to express an apparent ongoing state.",
+            "ru": "Глагол 'tuntua' (казаться) сочетается с причастием на '-van' ('loppuvan') для выражения кажущегося состояния."
+          }
+        }
+      ]
+    },
+    {
+      "id": "03004469b729-sent-4",
+      "paragraphIndex": 3,
+      "fiSegments": [
+        {
+          "text": "Sunnuntaina palkintokorokkeelle – kahden muun maannaisensa – seuraksi nousi 23-vuotias Lisa Eriksson, "
+        },
+        {
+          "text": "jonka paras mc-sijoitus",
+          "spanId": "s1"
+        },
+        {
+          "text": " ennen tätä viikonloppua oli 28. sija."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "On Sunday, 23-year-old Lisa Eriksson climbed onto the podium – alongside two of her compatriots – "
+          },
+          {
+            "text": "whose best World Cup placement",
+            "spanId": "s1"
+          },
+          {
+            "text": " before this weekend was 28th place."
+          }
+        ],
+        "ru": [
+          {
+            "text": "В воскресенье на пьедестал почёта — в компании двух своих соотечественниц — поднялась 23-летняя Лиза Эрикссон, "
+          },
+          {
+            "text": "чьим лучшим результатом на Кубке мира",
+            "spanId": "s1"
+          },
+          {
+            "text": " до этого уик-энда было 28-е место."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "connector",
+          "label": "Relatiivipronomini (genetiivi)",
+          "lemma": "joka",
+          "finnishFeature": "jonka paras mc-sijoitus",
+          "mappings": {
+            "en": "whose best World Cup placement",
+            "ru": "чьим лучшим результатом на Кубке мира"
+          },
+          "explanations": {
+            "en": "The genitive relative pronoun 'jonka' introduces a non-restrictive relative clause.",
+            "ru": "Относительное местоимение в генитиве 'jonka' вводит определительное придаточное."
+          }
+        }
+      ]
+    },
+    {
+      "id": "03004469b729-sent-5",
+      "paragraphIndex": 4,
+      "fiSegments": [
+        {
+          "text": "Ruotsi otti naisista tänä viikonloppuna 9/9 palkintosijaa: Linn Svahn x3 ja kuusi muuta yhdet naiseen."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Sweden took 9/9 podium spots in the women's races this weekend: Linn Svahn x3 and six others one each."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Швеция взяла 9 из 9 призовых мест у женщин в этот уик-энд: Линн Сван — 3 и ещё шестеро по одному."
+          }
+        ]
+      },
+      "grammarAnnotations": []
+    },
+    {
+      "id": "03004469b729-sent-6",
+      "paragraphIndex": 4,
+      "fiSegments": [
+        {
+          "text": "Eikä Jonna Sundling ollut vielä edes paikalla."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "And Jonna Sundling wasn't even there yet."
+          }
+        ],
+        "ru": [
+          {
+            "text": "И Йонны Сундлинг даже ещё не было на месте."
+          }
+        ]
+      },
+      "grammarAnnotations": []
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "03004469b729-vocab-0",
+      "lemma": "puida",
+      "formInArticle": "puidaan",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "inf. -da, pass. puidaan",
+      "glosses": {
+        "en": "to dissect, thrash out",
+        "ru": "разбирать, обсуждать"
+      },
+      "contextFi": "Rukan tapahtumia puidaan tuomiossa.",
+      "contextTranslations": {
+        "en": "The events of Ruka are dissected in the verdict.",
+        "ru": "События в Руке разбираются в нашем вердикте."
+      }
+    },
+    {
+      "id": "03004469b729-vocab-1",
+      "lemma": "huipentua",
+      "formInArticle": "huipentui",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "inf. -a, imperf. huipentui",
+      "glosses": {
+        "en": "to culminate",
+        "ru": "завершиться, достичь кульминации"
+      },
+      "contextFi": "Maailmancupin avausviikonloppu huipentui Kuusamossa vapaan 20 kilometrin yhteislähtöihin.",
+      "contextTranslations": {
+        "en": "The World Cup opening weekend culminated in Kuusamo with the 20-kilometer freestyle mass starts.",
+        "ru": "Стартовый уик-энд Кубка мира в Куусамо завершился масс-стартами на 20 км свободным стилем."
+      }
+    },
+    {
+      "id": "03004469b729-vocab-2",
+      "lemma": "yhteislähtö",
+      "formInArticle": "yhteislähtöihin",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -lähdön, part. -lähtöä",
+      "glosses": {
+        "en": "mass start",
+        "ru": "масс-старт"
+      },
+      "contextFi": "Maailmancupin avausviikonloppu huipentui Kuusamossa vapaan 20 kilometrin yhteislähtöihin.",
+      "contextTranslations": {
+        "en": "The World Cup opening weekend culminated in Kuusamo with the 20-kilometer freestyle mass starts.",
+        "ru": "Стартовый уик-энд Кубка мира в Куусамо завершился масс-стартами на 20 км свободным стилем."
+      }
+    },
+    {
+      "id": "03004469b729-vocab-3",
+      "lemma": "palkintokoroke",
+      "formInArticle": "palkintokorokkeelle",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -korokkeen, part. -koroketta",
+      "glosses": {
+        "en": "podium",
+        "ru": "пьедестал почёта"
+      },
+      "contextFi": "Sunnuntaina palkintokorokkeelle – kahden muun maannaisensa – seuraksi nousi 23-vuotias Lisa Eriksson, jonka paras mc-sijoitus ennen tätä viikonloppua oli 28. sija.",
+      "contextTranslations": {
+        "en": "On Sunday, 23-year-old Lisa Eriksson climbed onto the podium – alongside two of her compatriots – whose best World Cup placement before this weekend was 28th place.",
+        "ru": "В воскресенье на пьедестал почёта — в компании двух своих соотечественниц — поднялась 23-летняя Лиза Эрикссон, чьим лучшим результатом на Кубке мира до этого уик-энда было 28-е место."
+      }
+    },
+    {
+      "id": "03004469b729-vocab-4",
+      "lemma": "maannainen",
+      "formInArticle": "maannaisensa",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -naisen, part. -naista",
+      "glosses": {
+        "en": "compatriot (female)",
+        "ru": "соотечественница"
+      },
+      "contextFi": "Sunnuntaina palkintokorokkeelle – kahden muun maannaisensa – seuraksi nousi 23-vuotias Lisa Eriksson, jonka paras mc-sijoitus ennen tätä viikonloppua oli 28. sija.",
+      "contextTranslations": {
+        "en": "On Sunday, 23-year-old Lisa Eriksson climbed onto the podium – alongside two of her compatriots – whose best World Cup placement before this weekend was 28th place.",
+        "ru": "В воскресенье на пьедестал почёта — в компании двух своих соотечественниц — поднялась 23-летняя Лиза Эрикссон, чьим лучшим результатом на Кубке мира до этого уик-энда было 28-е место."
+      }
+    },
+    {
+      "id": "03004469b729-vocab-5",
+      "lemma": "sijoitus",
+      "formInArticle": "sijoitus",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -ksen, part. -sta",
+      "glosses": {
+        "en": "placement, ranking",
+        "ru": "результат, место"
+      },
+      "contextFi": "Sunnuntaina palkintokorokkeelle – kahden muun maannaisensa – seuraksi nousi 23-vuotias Lisa Eriksson, jonka paras mc-sijoitus ennen tätä viikonloppua oli 28. sija.",
+      "contextTranslations": {
+        "en": "On Sunday, 23-year-old Lisa Eriksson climbed onto the podium – alongside two of her compatriots – whose best World Cup placement before this weekend was 28th place.",
+        "ru": "В воскресенье на пьедестал почёта — в компании двух своих соотечественниц — поднялась 23-летняя Лиза Эрикссон, чьим лучшим результатом на Кубке мира до этого уик-энда было 28-е место."
+      }
+    },
+    {
+      "id": "03004469b729-vocab-6",
+      "lemma": "palkintosija",
+      "formInArticle": "palkintosijaa",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -n, part. -a",
+      "glosses": {
+        "en": "podium spot",
+        "ru": "призовое место"
+      },
+      "contextFi": "Ruotsi otti naisista tänä viikonloppuna 9/9 palkintosijaa: Linn Svahn x3 ja kuusi muuta yhdet naiseen.",
+      "contextTranslations": {
+        "en": "Sweden took 9/9 podium spots in the women's races this weekend: Linn Svahn x3 and six others one each.",
+        "ru": "Швеция взяла 9 из 9 призовых мест у женщин в этот уик-энд: Линн Сван — 3 и ещё шестеро по одному."
+      }
+    }
+  ]
+}

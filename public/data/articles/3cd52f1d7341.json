@@ -1,0 +1,549 @@
+{
+  "id": "3cd52f1d7341",
+  "guid": "https://yle.fi/a/74-20254728",
+  "contentHash": "c4ed235de3f21f3d",
+  "languageSignature": "en,ru",
+  "source": "Yle Uutiset",
+  "section": "Ikääntyminen",
+  "titleFi": "Iäkkäiden perhehoito yleistyy Suomessa – voisi ratkaista jopa hoivakriisin",
+  "titleTranslations": {
+    "en": "Family care for the elderly is becoming more common in Finland – could even solve the care crisis",
+    "ru": "Семейный уход за пожилыми становится всё более распространённым в Финляндии — он мог бы даже решить кризис ухода"
+  },
+  "url": "https://yle.fi/a/74-20254728",
+  "publishedAt": "2026-11-29T14:03:21.000Z",
+  "analyzedAt": "2026-11-29T15:04:57.422Z",
+  "leadFi": "Perhehoito olisi nopea apu hoivakriisiin, kunhan toiminnan edellytykset saadaan kuntoon, uskoo Perhehoitoliiton kehittämispäällikkö Sanna Kosonen.",
+  "leadTranslations": {
+    "en": "Family care would be a quick help for the care crisis, as long as the preconditions for the operation are put in order, believes Sanna Kosonen, Development Manager at the Family Care Association.",
+    "ru": "Семейный уход стал бы быстрой помощью в преодолении кризиса ухода, если только будут созданы надлежащие условия для его работы, считает руководитель отдела развития Союза семейного ухода Санна Косонен."
+  },
+  "readingMinutes": 2,
+  "sentences": [
+    {
+      "id": "3cd52f1d7341-sent-0",
+      "paragraphIndex": 0,
+      "fiSegments": [
+        {
+          "text": "Perhehoito "
+        },
+        {
+          "text": "olisi",
+          "spanId": "s1"
+        },
+        {
+          "text": " nopea apu hoivakriisiin, "
+        },
+        {
+          "text": "kunhan toiminnan edellytykset saadaan kuntoon",
+          "spanId": "s2"
+        },
+        {
+          "text": ", uskoo Perhehoitoliiton kehittämispäällikkö Sanna Kosonen."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Family care "
+          },
+          {
+            "text": "would be",
+            "spanId": "s1"
+          },
+          {
+            "text": " a quick help for the care crisis, "
+          },
+          {
+            "text": "as long as the preconditions for the operation are put in order",
+            "spanId": "s2"
+          },
+          {
+            "text": ", believes Sanna Kosonen, Development Manager at the Family Care Association."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Семейный уход "
+          },
+          {
+            "text": "стал бы",
+            "spanId": "s1"
+          },
+          {
+            "text": " быстрой помощью в преодолении кризиса ухода, "
+          },
+          {
+            "text": "если только будут созданы надлежащие условия для его работы",
+            "spanId": "s2"
+          },
+          {
+            "text": ", считает руководитель отдела развития Союза семейного ухода Санна Косонен."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "Konditionaali",
+          "lemma": "olla",
+          "finnishFeature": "olisi (conditional mood)",
+          "mappings": {
+            "en": "would be",
+            "ru": "стал бы"
+          },
+          "explanations": {
+            "en": "The conditional '-isi' expresses a hypothetical outcome contingent on the following 'kunhan'-clause.",
+            "ru": "Условное наклонение на '-isi' выражает гипотетический результат, зависящий от условия в придаточном предложении с 'kunhan'."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "connector",
+          "label": "Konjunktio (kunhan) + passiivi",
+          "lemma": "kunhan + saada kuntoon",
+          "finnishFeature": "kunhan ... saadaan kuntoon",
+          "mappings": {
+            "en": "as long as ... are put in order",
+            "ru": "если только будут созданы надлежащие условия"
+          },
+          "explanations": {
+            "en": "The conjunction 'kunhan' introduces a necessary condition ('provided that'), paired here with the passive 'saadaan'.",
+            "ru": "Союз 'kunhan' вводит необходимое условие ('лишь бы, если только'), сочетаясь с пассивом 'saadaan'."
+          }
+        }
+      ]
+    },
+    {
+      "id": "3cd52f1d7341-sent-1",
+      "paragraphIndex": 1,
+      "fiSegments": [
+        {
+          "text": "Takkatuli loimuaa tunnelmallisesti Genelyn ja Reijo Nissin kodissa Kuusamossa."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The fireplace crackles atmospherically in Genely and Reijo Nissi's home in Kuusamo."
+          }
+        ],
+        "ru": [
+          {
+            "text": "В камине уютно потрескивает огонь в доме Генели и Рейо Нисси в Куусамо."
+          }
+        ]
+      },
+      "grammarAnnotations": []
+    },
+    {
+      "id": "3cd52f1d7341-sent-2",
+      "paragraphIndex": 2,
+      "fiSegments": [
+        {
+          "text": "Iäkäs rouva istuu olohuoneen sohvalla "
+        },
+        {
+          "text": "sukkia kutoen",
+          "spanId": "s1"
+        },
+        {
+          "text": " ja "
+        },
+        {
+          "text": "arjen touhuja ympärillään seuraten",
+          "spanId": "s2"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "An elderly lady sits on the living room sofa "
+          },
+          {
+            "text": "knitting a sock",
+            "spanId": "s1"
+          },
+          {
+            "text": " and "
+          },
+          {
+            "text": "watching the daily bustle around her",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Пожилая дама сидит на диване в гостиной, "
+          },
+          {
+            "text": "вяжет носок",
+            "spanId": "s1"
+          },
+          {
+            "text": " и "
+          },
+          {
+            "text": "наблюдает за повседневной суетой вокруг себя",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "Modaalirakenne (E-infinitiivin instruktiivi)",
+          "lemma": "kutoa",
+          "finnishFeature": "sukkia kutoen (2nd infinitive instructive)",
+          "mappings": {
+            "en": "knitting a sock",
+            "ru": "вяжет носок / вязая носок"
+          },
+          "explanations": {
+            "en": "The 2nd infinitive instructive '-en' expresses a simultaneous manner or accompanying action, equivalent to the English '-ing' participle.",
+            "ru": "Инструктив 2-го инфинитива на '-en' обозначает сопутствующее действие, соответствуя русскому деепричастию или однородному сказуемому."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "clause",
+          "label": "Modaalirakenne (E-infinitiivin instruktiivi)",
+          "lemma": "seurata",
+          "finnishFeature": "arjen touhuja ... seuraten",
+          "mappings": {
+            "en": "watching the daily bustle around her",
+            "ru": "наблюдает за повседневной суетой вокруг себя"
+          },
+          "explanations": {
+            "en": "Coordinated with 'kutoen', 'seuraten' also takes a partitive object ('touhuja') to describe an ongoing background activity.",
+            "ru": "Согласованное с 'kutoen' деепричастие 'seuraten' также управляет партитивом ('touhuja'), описывая длительное фоновое действие."
+          }
+        }
+      ]
+    },
+    {
+      "id": "3cd52f1d7341-sent-3",
+      "paragraphIndex": 2,
+      "fiSegments": [
+        {
+          "text": "Hän on kuin perheenjäsen, "
+        },
+        {
+          "text": "vaikka hän ei olekaan",
+          "spanId": "s1"
+        },
+        {
+          "text": " lähiomainen eikä vielä edes kovin pitkäaikainen tuttu."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "She is like a family member, "
+          },
+          {
+            "text": "even though she is not",
+            "spanId": "s1"
+          },
+          {
+            "text": " a close relative or even a very long-time acquaintance yet."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Она как член семьи, "
+          },
+          {
+            "text": "хотя и не является",
+            "spanId": "s1"
+          },
+          {
+            "text": " близкой родственницей или даже давней знакомой."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "connector",
+          "label": "Konsessiivinen konjunktio + liitepartikkeli",
+          "lemma": "vaikka + -kaan",
+          "finnishFeature": "vaikka hän ei olekaan",
+          "mappings": {
+            "en": "even though she is not",
+            "ru": "хотя и не является"
+          },
+          "explanations": {
+            "en": "The clitic '-kaan' on the negative verb reinforces the concessive contrast introduced by 'vaikka'.",
+            "ru": "Присоединительная частица '-kaan' при отрицательном глаголе усиливает уступительный контраст союза 'vaikka'."
+          }
+        }
+      ]
+    },
+    {
+      "id": "3cd52f1d7341-sent-4",
+      "paragraphIndex": 3,
+      "fiSegments": [
+        {
+          "text": "Nissit ovat perhehoitajia."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The Nissis are family caregivers."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Супруги Нисси — семейные опекуны."
+          }
+        ]
+      },
+      "grammarAnnotations": []
+    },
+    {
+      "id": "3cd52f1d7341-sent-5",
+      "paragraphIndex": 3,
+      "fiSegments": [
+        {
+          "text": "Se tarkoittaa, että he järjestävät "
+        },
+        {
+          "text": "ikääntyneiden hoivaa ja huolenpitoa",
+          "spanId": "s1"
+        },
+        {
+          "text": " omassa kodissaan."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "That means they arrange "
+          },
+          {
+            "text": "care and support for the elderly",
+            "spanId": "s1"
+          },
+          {
+            "text": " in their own home."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Это означает, что они организуют "
+          },
+          {
+            "text": "уход и заботу о пожилых людях",
+            "spanId": "s1"
+          },
+          {
+            "text": " у себя дома."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Partitiivi (abstrakti objekti)",
+          "lemma": "hoiva + huolenpito",
+          "finnishFeature": "hoivaa ja huolenpitoa (partitive objects)",
+          "mappings": {
+            "en": "care and support",
+            "ru": "уход и заботу"
+          },
+          "explanations": {
+            "en": "Uncountable abstract nouns ('hoiva', 'huolenpito') take the partitive case as objects of ongoing provision.",
+            "ru": "Неисчисляемые абстрактные существительные ('hoiva', 'huolenpito') в роли объекта постоянного действия стоят в партитиве."
+          }
+        }
+      ]
+    },
+    {
+      "id": "3cd52f1d7341-sent-6",
+      "paragraphIndex": 4,
+      "fiSegments": [
+        {
+          "text": "Hyvinvointialue "
+        },
+        {
+          "text": "sopii Nissien kanssa ikääntyneiden hoidosta",
+          "spanId": "s1"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The wellbeing services county "
+          },
+          {
+            "text": "agrees with the Nissis on the care of the elderly",
+            "spanId": "s1"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Регион благополучия "
+          },
+          {
+            "text": "договаривается с супругами Нисси об уходе за пожилыми",
+            "spanId": "s1"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "rection",
+          "label": "Verbirektio (elatiivi)",
+          "lemma": "sopia + kanssa + elatiivi",
+          "finnishFeature": "sopii ... hoidosta (elative)",
+          "mappings": {
+            "en": "agrees ... on the care",
+            "ru": "договаривается ... об уходе"
+          },
+          "explanations": {
+            "en": "The verb 'sopia' (to agree on) governs the elative case ('hoidosta') for the matter agreed upon.",
+            "ru": "Глагол 'sopia' (договариваться о чём-либо) требует элатива ('hoidosta') для предмета договорённости."
+          }
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "3cd52f1d7341-vocab-0",
+      "lemma": "perhehoito",
+      "formInArticle": "Perhehoito",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -hoidon, part. -hoitoa",
+      "glosses": {
+        "en": "family care",
+        "ru": "семейный уход"
+      },
+      "contextFi": "Perhehoito olisi nopea apu hoivakriisiin, kunhan toiminnan edellytykset saadaan kuntoon, uskoo Perhehoitoliiton kehittämispäällikkö Sanna Kosonen.",
+      "contextTranslations": {
+        "en": "Family care would be a quick help for the care crisis, as long as the preconditions for the operation are put in order, believes Sanna Kosonen, Development Manager at the Family Care Association.",
+        "ru": "Семейный уход стал бы быстрой помощью в преодолении кризиса ухода, если только будут созданы надлежащие условия для его работы, считает руководитель отдела развития Союза семейного ухода Санна Косонен."
+      }
+    },
+    {
+      "id": "3cd52f1d7341-vocab-1",
+      "lemma": "edellytys",
+      "formInArticle": "edellytykset",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -ksen, part. -stä",
+      "glosses": {
+        "en": "precondition, prerequisite",
+        "ru": "предпосылка, условие"
+      },
+      "contextFi": "Perhehoito olisi nopea apu hoivakriisiin, kunhan toiminnan edellytykset saadaan kuntoon, uskoo Perhehoitoliiton kehittämispäällikkö Sanna Kosonen.",
+      "contextTranslations": {
+        "en": "Family care would be a quick help for the care crisis, as long as the preconditions for the operation are put in order, believes Sanna Kosonen, Development Manager at the Family Care Association.",
+        "ru": "Семейный уход стал бы быстрой помощью в преодолении кризиса ухода, если только будут созданы надлежащие условия для его работы, считает руководитель отдела развития Союза семейного ухода Санна Косонен."
+      }
+    },
+    {
+      "id": "3cd52f1d7341-vocab-2",
+      "lemma": "loimuta",
+      "formInArticle": "loimuaa",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "inf. -ta, pres. loimuaa",
+      "glosses": {
+        "en": "to blaze, crackle (fire)",
+        "ru": "пылать, потрескивать"
+      },
+      "contextFi": "Takkatuli loimuaa tunnelmallisesti Genelyn ja Reijo Nissin kodissa Kuusamossa.",
+      "contextTranslations": {
+        "en": "The fireplace crackles atmospherically in Genely and Reijo Nissi's home in Kuusamo.",
+        "ru": "В камине уютно потрескивает огонь в доме Генели и Рейо Нисси в Куусамо."
+      }
+    },
+    {
+      "id": "3cd52f1d7341-vocab-3",
+      "lemma": "iäkäs",
+      "formInArticle": "Iäkäs",
+      "partOfSpeech": "adjektiivi",
+      "morphologyNote": "gen. iäkkään, part. iäkästä",
+      "glosses": {
+        "en": "elderly",
+        "ru": "пожилой"
+      },
+      "contextFi": "Iäkäs rouva istuu olohuoneen sohvalla sukkaa kutoen ja arjen touhuja ympärillään seuraten.",
+      "contextTranslations": {
+        "en": "An elderly lady sits on the living room sofa knitting a sock and watching the daily bustle around her.",
+        "ru": "Пожилая дама сидит на диване в гостиной, вяжет носок и наблюдает за повседневной суетой вокруг себя."
+      }
+    },
+    {
+      "id": "3cd52f1d7341-vocab-4",
+      "lemma": "lähiomainen",
+      "formInArticle": "lähiomainen",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -omaisen, part. -omaista",
+      "glosses": {
+        "en": "close relative, next of kin",
+        "ru": "близкий родственник"
+      },
+      "contextFi": "Hän on kuin perheenjäsen, vaikka hän ei olekaan lähiomainen eikä vielä edes kovin pitkäaikainen tuttu.",
+      "contextTranslations": {
+        "en": "She is like a family member, even though she is not a close relative or even a very long-time acquaintance yet.",
+        "ru": "Она как член семьи, хотя и не является близкой родственницей или даже давней знакомой."
+      }
+    },
+    {
+      "id": "3cd52f1d7341-vocab-5",
+      "lemma": "huolenpito",
+      "formInArticle": "huolenpitoa",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -pidon, part. -pitoa",
+      "glosses": {
+        "en": "care, looking after",
+        "ru": "забота, попечение"
+      },
+      "contextFi": "Se tarkoittaa, että he järjestävät ikääntyneiden hoivaa ja huolenpitoa omassa kodissaan.",
+      "contextTranslations": {
+        "en": "That means they arrange care and support for the elderly in their own home.",
+        "ru": "Это означает, что они организуют уход и заботу о пожилых людях у себя дома."
+      }
+    },
+    {
+      "id": "3cd52f1d7341-vocab-6",
+      "lemma": "hyvinvointialue",
+      "formInArticle": "Hyvinvointialue",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -een, part. -etta",
+      "glosses": {
+        "en": "wellbeing services county",
+        "ru": "регион благополучия"
+      },
+      "contextFi": "Hyvinvointialue sopii Nissien kanssa ikääntyneiden hoidosta.",
+      "contextTranslations": {
+        "en": "The wellbeing services county agrees with the Nissis on the care of the elderly.",
+        "ru": "Регион благополучия договаривается с супругами Нисси об уходе за пожилыми."
+      }
+    }
+  ]
+}

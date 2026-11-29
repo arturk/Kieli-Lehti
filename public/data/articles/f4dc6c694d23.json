@@ -1,0 +1,513 @@
+{
+  "id": "f4dc6c694d23",
+  "guid": "https://yle.fi/a/74-20259595",
+  "contentHash": "15dc98421999e565",
+  "languageSignature": "en,ru",
+  "source": "Yle Uutiset",
+  "section": "Kulttuuri",
+  "titleFi": "Näyttelijä, kirjailija ja muusikko Lauri Tanskanen on kuollut",
+  "titleTranslations": {
+    "en": "Actor, writer, and musician Lauri Tanskanen has died",
+    "ru": "Умер актёр, писатель и музыкант Лаури Тансканен"
+  },
+  "url": "https://yle.fi/a/74-20259595",
+  "publishedAt": "2026-11-29T12:01:00.000Z",
+  "analyzedAt": "2026-11-29T15:04:57.422Z",
+  "leadFi": "Tanskanen eli syövän kanssa vuodesta 2016. Hän kirjoitti sairastuttuaan kirjan, jossa kertoi haluavansa elää joka solullaan.",
+  "leadTranslations": {
+    "en": "Tanskanen lived with cancer since 2016. After falling ill, he wrote a book in which he said he wanted to live with every cell of his being.",
+    "ru": "Тансканен жил с раком с 2016 года. Заболев, он написал книгу, в которой рассказал, что хочет жить каждой своей клеткой."
+  },
+  "readingMinutes": 2,
+  "sentences": [
+    {
+      "id": "f4dc6c694d23-sent-0",
+      "paragraphIndex": 0,
+      "fiSegments": [
+        {
+          "text": "Tanskanen eli syövän kanssa vuodesta 2016."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Tanskanen lived with cancer since 2016."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Тансканен жил с раком с 2016 года."
+          }
+        ]
+      },
+      "grammarAnnotations": []
+    },
+    {
+      "id": "f4dc6c694d23-sent-1",
+      "paragraphIndex": 0,
+      "fiSegments": [
+        {
+          "text": "Hän kirjoitti "
+        },
+        {
+          "text": "sairastuttuaan",
+          "spanId": "s1"
+        },
+        {
+          "text": " kirjan, jossa kertoi "
+        },
+        {
+          "text": "haluavansa elää",
+          "spanId": "s2"
+        },
+        {
+          "text": " joka solullaan."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "After falling ill",
+            "spanId": "s1"
+          },
+          {
+            "text": ", he wrote a book in which he said "
+          },
+          {
+            "text": "he wanted to live",
+            "spanId": "s2"
+          },
+          {
+            "text": " with every cell of his being."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Заболев",
+            "spanId": "s1"
+          },
+          {
+            "text": ", он написал книгу, в которой рассказал, что "
+          },
+          {
+            "text": "хочет жить",
+            "spanId": "s2"
+          },
+          {
+            "text": " каждой своей клеткой."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "Temporaalirakenne (TU-partisiippi)",
+          "lemma": "sairastua",
+          "finnishFeature": "sairastuttuaan (after falling ill)",
+          "mappings": {
+            "en": "After falling ill",
+            "ru": "Заболев"
+          },
+          "explanations": {
+            "en": "The temporal construction '-ttuaan' expresses an action completed prior to the main verb ('kirjoitti').",
+            "ru": "Темпоральная конструкция на '-ttuaan' обозначает действие, предшествующее главному глаголу ('kirjoitti')."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "clause",
+          "label": "Referatiivirakenne (VA-partisiippi)",
+          "lemma": "haluta",
+          "finnishFeature": "haluavansa (VA-participle + possessive suffix)",
+          "mappings": {
+            "en": "he wanted to live",
+            "ru": "хочет жить"
+          },
+          "explanations": {
+            "en": "Because the subject of 'kertoi' and 'haluta' is the same, Finnish uses 'haluavansa' instead of 'että hän halusi'.",
+            "ru": "При совпадении субъектов глаголов 'kertoi' и 'haluta' финский язык использует 'haluavansa' вместо 'että hän halusi'."
+          }
+        }
+      ]
+    },
+    {
+      "id": "f4dc6c694d23-sent-2",
+      "paragraphIndex": 1,
+      "fiSegments": [
+        {
+          "text": "Näyttelijä, kirjailija ja muusikko Lauri Tanskanen, 46, kuoli perjantai-iltana "
+        },
+        {
+          "text": "läheistensä ympäröimänä",
+          "spanId": "s1"
+        },
+        {
+          "text": " saattohoidossa pitkän sairastamisen jälkeen."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Actor, writer, and musician Lauri Tanskanen, 46, died on Friday evening "
+          },
+          {
+            "text": "surrounded by his loved ones",
+            "spanId": "s1"
+          },
+          {
+            "text": " in hospice care after a long illness."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Актёр, писатель и музыкант Лаури Тансканен, 46 лет, умер в пятницу вечером "
+          },
+          {
+            "text": "в окружении близких",
+            "spanId": "s1"
+          },
+          {
+            "text": " в хосписе после продолжительной болезни."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "Agenttipartisiippi (essiivi)",
+          "lemma": "ympäröidä",
+          "finnishFeature": "läheistensä ympäröimänä (agent participle in essive)",
+          "mappings": {
+            "en": "surrounded by his loved ones",
+            "ru": "в окружении близких"
+          },
+          "explanations": {
+            "en": "The agent participle 'ympäröimä' in the essive '-nä' describes the state of the subject at the time of death.",
+            "ru": "Агентивное причастие 'ympäröimä' в эссиве '-nä' описывает состояние подлежащего в момент смерти."
+          }
+        }
+      ]
+    },
+    {
+      "id": "f4dc6c694d23-sent-3",
+      "paragraphIndex": 2,
+      "fiSegments": [
+        {
+          "text": "Tanskanen "
+        },
+        {
+          "text": "sairasti syöpää",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "vuodesta 2016 saakka",
+          "spanId": "s2"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Tanskanen "
+          },
+          {
+            "text": "suffered from cancer",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "since 2016",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Тансканен "
+          },
+          {
+            "text": "болел раком",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "с 2016 года",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Partitiivi (objekti)",
+          "lemma": "sairastaa + syöpä",
+          "finnishFeature": "sairasti syöpää",
+          "mappings": {
+            "en": "suffered from cancer",
+            "ru": "болел раком"
+          },
+          "explanations": {
+            "en": "The verb 'sairastaa' (to suffer from an illness) takes its object in the partitive case.",
+            "ru": "Глагол 'sairastaa' (болеть чем-либо) требует дополнения в партитиве."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "case",
+          "label": "Elatiivi + saakka",
+          "lemma": "vuosi + saakka",
+          "finnishFeature": "vuodesta 2016 saakka",
+          "mappings": {
+            "en": "since 2016",
+            "ru": "с 2016 года"
+          },
+          "explanations": {
+            "en": "The elative case + 'saakka' marks the starting point in time.",
+            "ru": "Элатив с послелогом 'saakka' обозначает начальную точку во времени."
+          }
+        }
+      ]
+    },
+    {
+      "id": "f4dc6c694d23-sent-4",
+      "paragraphIndex": 2,
+      "fiSegments": [
+        {
+          "text": "Hän puhui sairaudestaan avoimesti ja kirjoitti aiheesta myös kirjan."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "He spoke openly about his illness and also wrote a book on the subject."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Он открыто говорил о своей болезни и также написал об этом книгу."
+          }
+        ]
+      },
+      "grammarAnnotations": []
+    },
+    {
+      "id": "f4dc6c694d23-sent-5",
+      "paragraphIndex": 3,
+      "fiSegments": [
+        {
+          "text": "– Lauri halusi elää täysillä myös syövän kanssa."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "– Lauri wanted to live life to the fullest even with cancer."
+          }
+        ],
+        "ru": [
+          {
+            "text": "– Лаури хотел жить полной жизнью даже с раком."
+          }
+        ]
+      },
+      "grammarAnnotations": []
+    },
+    {
+      "id": "f4dc6c694d23-sent-6",
+      "paragraphIndex": 3,
+      "fiSegments": [
+        {
+          "text": "Elämällä täysillä hän koki, että hän päihitti syövän eikä syöpä häntä, vaimo Henna Tanskanen sanoo."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "By living to the fullest, he felt that he defeated cancer and not cancer him, says his wife Henna Tanskanen."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Живя полной жизнью, он чувствовал, что победил рак, а не рак его, — говорит жена Хенна Тансканен."
+          }
+        ]
+      },
+      "grammarAnnotations": []
+    },
+    {
+      "id": "f4dc6c694d23-sent-7",
+      "paragraphIndex": 4,
+      "fiSegments": [
+        {
+          "text": "Kirjassaan Minun sairaan kaunis elämäni Lauri Tanskanen kirjoitti, että haluaa elää joka solullaan."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "In his book My Sickly Beautiful Life, Lauri Tanskanen wrote that he wants to live with every cell of his being."
+          }
+        ],
+        "ru": [
+          {
+            "text": "В своей книге «Моя до боли прекрасная жизнь» Лаури Тансканен написал, что хочет жить каждой своей клеткой."
+          }
+        ]
+      },
+      "grammarAnnotations": []
+    },
+    {
+      "id": "f4dc6c694d23-sent-8",
+      "paragraphIndex": 4,
+      "fiSegments": [
+        {
+          "text": "”Jos minä en halua elää, kukaan muu ei voi elää puolestani”, Tanskanen kirjoitti."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "“If I don't want to live, no one else can live for me,” Tanskanen wrote."
+          }
+        ],
+        "ru": [
+          {
+            "text": "«Если я не хочу жить, никто другой не сможет жить за меня», — писал Тансканен."
+          }
+        ]
+      },
+      "grammarAnnotations": []
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "f4dc6c694d23-vocab-0",
+      "lemma": "sairastua",
+      "formInArticle": "sairastuttuaan",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "inf. -a; rection + illatiivi",
+      "glosses": {
+        "en": "to fall ill",
+        "ru": "заболеть"
+      },
+      "contextFi": "Hän kirjoitti sairastuttuaan kirjan, jossa kertoi haluavansa elää joka solullaan.",
+      "contextTranslations": {
+        "en": "After falling ill, he wrote a book in which he said he wanted to live with every cell of his being.",
+        "ru": "Заболев, он написал книгу, в которой рассказал, что хочет жить каждой своей клеткой."
+      }
+    },
+    {
+      "id": "f4dc6c694d23-vocab-1",
+      "lemma": "solu",
+      "formInArticle": "solullaan",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -n, part. -a",
+      "glosses": {
+        "en": "cell",
+        "ru": "клетка"
+      },
+      "contextFi": "Hän kirjoitti sairastuttuaan kirjan, jossa kertoi haluavansa elää joka solullaan.",
+      "contextTranslations": {
+        "en": "After falling ill, he wrote a book in which he said he wanted to live with every cell of his being.",
+        "ru": "Заболев, он написал книгу, в которой рассказал, что хочет жить каждой своей клеткой."
+      }
+    },
+    {
+      "id": "f4dc6c694d23-vocab-2",
+      "lemma": "ympäröidä",
+      "formInArticle": "ympäröimänä",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "inf. -dä, agenttipart. ympäröimä",
+      "glosses": {
+        "en": "to surround",
+        "ru": "окружать"
+      },
+      "contextFi": "Näyttelijä, kirjailija ja muusikko Lauri Tanskanen, 46, kuoli perjantai-iltana läheistensä ympäröimänä saattohoidossa pitkän sairastamisen jälkeen.",
+      "contextTranslations": {
+        "en": "Actor, writer, and musician Lauri Tanskanen, 46, died on Friday evening surrounded by his loved ones in hospice care after a long illness.",
+        "ru": "Актёр, писатель и музыкант Лаури Тансканен, 46 лет, умер в пятницу вечером в окружении близких в хосписе после продолжительной болезни."
+      }
+    },
+    {
+      "id": "f4dc6c694d23-vocab-3",
+      "lemma": "saattohoito",
+      "formInArticle": "saattohoidossa",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -hoidon, part. -hoitoa",
+      "glosses": {
+        "en": "hospice care, palliative care",
+        "ru": "хоспис, паллиативный уход"
+      },
+      "contextFi": "Näyttelijä, kirjailija ja muusikko Lauri Tanskanen, 46, kuoli perjantai-iltana läheistensä ympäröimänä saattohoidossa pitkän sairastamisen jälkeen.",
+      "contextTranslations": {
+        "en": "Actor, writer, and musician Lauri Tanskanen, 46, died on Friday evening surrounded by his loved ones in hospice care after a long illness.",
+        "ru": "Актёр, писатель и музыкант Лаури Тансканен, 46 лет, умер в пятницу вечером в окружении близких в хосписе после продолжительной болезни."
+      }
+    },
+    {
+      "id": "f4dc6c694d23-vocab-4",
+      "lemma": "sairastaa",
+      "formInArticle": "sairasti",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "inf. -aa; rection + partitiivi",
+      "glosses": {
+        "en": "to suffer from (an illness)",
+        "ru": "болеть (чем-л.)"
+      },
+      "contextFi": "Tanskanen sairasti syöpää vuodesta 2016 saakka.",
+      "contextTranslations": {
+        "en": "Tanskanen suffered from cancer since 2016.",
+        "ru": "Тансканен болел раком с 2016 года."
+      }
+    },
+    {
+      "id": "f4dc6c694d23-vocab-5",
+      "lemma": "avoimesti",
+      "formInArticle": "avoimesti",
+      "partOfSpeech": "adverbi",
+      "morphologyNote": "taipumaton",
+      "glosses": {
+        "en": "openly",
+        "ru": "открыто"
+      },
+      "contextFi": "Hän puhui sairaudestaan avoimesti ja kirjoitti aiheesta myös kirjan.",
+      "contextTranslations": {
+        "en": "He spoke openly about his illness and also wrote a book on the subject.",
+        "ru": "Он открыто говорил о своей болезни и также написал об этом книгу."
+      }
+    },
+    {
+      "id": "f4dc6c694d23-vocab-6",
+      "lemma": "päihittää",
+      "formInArticle": "päihitti",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "inf. -ää, imperf. päihitti",
+      "glosses": {
+        "en": "to defeat, overcome",
+        "ru": "победить, одолеть"
+      },
+      "contextFi": "Elämällä täysillä hän koki, että hän päihitti syövän eikä syöpä häntä, vaimo Henna Tanskanen sanoo.",
+      "contextTranslations": {
+        "en": "By living to the fullest, he felt that he defeated cancer and not cancer him, says his wife Henna Tanskanen.",
+        "ru": "Живя полной жизнью, он чувствовал, что победил рак, а не рак его, — говорит жена Хенна Тансканен."
+      }
+    }
+  ]
+}

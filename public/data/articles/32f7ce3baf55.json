@@ -1,0 +1,688 @@
+{
+  "id": "32f7ce3baf55",
+  "guid": "is-2000012438339",
+  "contentHash": "875206c42ebda787",
+  "languageSignature": "en,ru",
+  "source": "Ilta-Sanomat",
+  "section": "Valioliiga",
+  "titleFi": "Kommentti: Erling Haalandin on paettava välittömästi",
+  "titleTranslations": {
+    "en": "Comment: Erling Haaland must flee immediately",
+    "ru": "Комментарий: Эрлинг Холанн должен бежать немедленно"
+  },
+  "url": "https://www.is.fi/valioliiga/art-2000012438339.html",
+  "publishedAt": "2026-11-29T14:36:00.000Z",
+  "analyzedAt": "2026-11-29T15:04:57.422Z",
+  "leadFi": "Manchester Cityn sinetöity kohtalo on alkanut näkyä luovuttamisena kentällä. Erling Haalandilla ei ole aikaa jäädä roikkumaan uppoavan laivan kannelle, kirjoittaa Tuukka Kotimäki.",
+  "leadTranslations": {
+    "en": "Manchester City's sealed fate has begun to show as giving up on the pitch. Erling Haaland has no time to stay hanging on the deck of a sinking ship, writes Tuukka Kotimäki.",
+    "ru": "Предрешённая судьба «Манчестер Сити» начала проявляться в капитуляции на поле. У Эрлинга Холанна нет времени оставаться на палубе тонущего корабля, пишет Туукка Котимяки."
+  },
+  "readingMinutes": 2,
+  "sentences": [
+    {
+      "id": "32f7ce3baf55-sent-0",
+      "paragraphIndex": 0,
+      "fiSegments": [
+        {
+          "text": "Manchester Cityn sinetöity kohtalo "
+        },
+        {
+          "text": "on alkanut näkyä luovuttamisena",
+          "spanId": "s1"
+        },
+        {
+          "text": " kentällä."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Manchester City's sealed fate "
+          },
+          {
+            "text": "has begun to show as giving up",
+            "spanId": "s1"
+          },
+          {
+            "text": " on the pitch."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Предрешённая судьба «Манчестер Сити» "
+          },
+          {
+            "text": "начала проявляться в капитуляции",
+            "spanId": "s1"
+          },
+          {
+            "text": " на поле."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Essiivi",
+          "lemma": "näkyä + luovuttaminen",
+          "finnishFeature": "näkyä luovuttamisena (essive)",
+          "mappings": {
+            "en": "to show as giving up",
+            "ru": "проявляться в капитуляции"
+          },
+          "explanations": {
+            "en": "The essive case '-na' on the verbal noun 'luovuttaminen' expresses the manifestation or guise in which the fate appears.",
+            "ru": "Эссив на '-na' от отглагольного существительного 'luovuttaminen' обозначает форму, в которой проявляется ситуация."
+          }
+        }
+      ]
+    },
+    {
+      "id": "32f7ce3baf55-sent-1",
+      "paragraphIndex": 0,
+      "fiSegments": [
+        {
+          "text": "Erling Haalandilla "
+        },
+        {
+          "text": "ei ole aikaa jäädä roikkumaan",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "uppoavan laivan kannelle",
+          "spanId": "s2"
+        },
+        {
+          "text": ", kirjoittaa Tuukka Kotimäki."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Erling Haaland "
+          },
+          {
+            "text": "has no time to stay hanging",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "on the deck of a sinking ship",
+            "spanId": "s2"
+          },
+          {
+            "text": ", writes Tuukka Kotimäki."
+          }
+        ],
+        "ru": [
+          {
+            "text": "У Эрлинга Холанна "
+          },
+          {
+            "text": "нет времени оставаться",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "на палубе тонущего корабля",
+            "spanId": "s2"
+          },
+          {
+            "text": ", пишет Туукка Котимяки."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "MA-infinitiivin illatiivi",
+          "lemma": "jäädä + roikkua",
+          "finnishFeature": "jäädä roikkumaan (3rd infinitive illative)",
+          "mappings": {
+            "en": "to stay hanging",
+            "ru": "оставаться"
+          },
+          "explanations": {
+            "en": "The verb 'jäädä' (to stay) governs the 3rd infinitive illative ('-maan') to express remaining in an ongoing activity.",
+            "ru": "Глагол 'jäädä' (оставаться) управляет иллативом 3-го инфинитива ('-maan') для обозначения продолжения действия."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "case",
+          "label": "Allatiivi (jäädä-verbin rektio)",
+          "lemma": "kansi",
+          "finnishFeature": "kannelle (allative)",
+          "mappings": {
+            "en": "on the deck",
+            "ru": "на палубе"
+          },
+          "explanations": {
+            "en": "Unlike static location verbs, 'jäädä' requires a directional case (allative '-lle') for the place where one stays.",
+            "ru": "В отличие от статичных глаголов, 'jäädä' требует направительного падежа (аллатива '-lle') для места пребывания."
+          }
+        }
+      ]
+    },
+    {
+      "id": "32f7ce3baf55-sent-2",
+      "paragraphIndex": 1,
+      "fiSegments": [
+        {
+          "text": "Laiva on uponnut jo niin pahasti, että kohta sen jousiorkesterikin lopettaa."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The ship has already sunk so badly that soon even its string orchestra will stop playing."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Корабль уже настолько глубоко пошёл ко дну, что скоро даже его струнный оркестр перестанет играть."
+          }
+        ]
+      },
+      "grammarAnnotations": []
+    },
+    {
+      "id": "32f7ce3baf55-sent-3",
+      "paragraphIndex": 1,
+      "fiSegments": [
+        {
+          "text": "Katseet "
+        },
+        {
+          "text": "kiinnittyvät paatin arvokkaimpaan lastiin",
+          "spanId": "s1"
+        },
+        {
+          "text": ", Erling Haalandiin."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Eyes "
+          },
+          {
+            "text": "turn to the boat's most valuable cargo",
+            "spanId": "s1"
+          },
+          {
+            "text": ", Erling Haaland."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Взгляды "
+          },
+          {
+            "text": "прикованы к самому ценному грузу судна",
+            "spanId": "s1"
+          },
+          {
+            "text": " — Эрлингу Холанну."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "rection",
+          "label": "Verbirektio (illatiivi)",
+          "lemma": "kiinnittyä + illatiivi",
+          "finnishFeature": "kiinnittyvät ... lastiin (illative)",
+          "mappings": {
+            "en": "turn to ... cargo",
+            "ru": "прикованы к ... грузу"
+          },
+          "explanations": {
+            "en": "The reflexive-inchoative verb 'kiinnittyä' (to become fixed on) governs the illative case.",
+            "ru": "Возвратный глагол 'kiinnittyä' (приковываться, обращаться к) требует иллатива."
+          }
+        }
+      ]
+    },
+    {
+      "id": "32f7ce3baf55-sent-4",
+      "paragraphIndex": 2,
+      "fiSegments": [
+        {
+          "text": "Kello käy."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The clock is ticking."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Время идёт."
+          }
+        ]
+      },
+      "grammarAnnotations": []
+    },
+    {
+      "id": "32f7ce3baf55-sent-5",
+      "paragraphIndex": 2,
+      "fiSegments": [
+        {
+          "text": "Jotta Haalandin huima liito "
+        },
+        {
+          "text": "jatkuisi",
+          "spanId": "s1"
+        },
+        {
+          "text": ", hänen agenttinsa täytyy lyödä nyrkkiä pöytään: "
+        },
+        {
+          "text": "Haalandin on pelastauduttava",
+          "spanId": "s2"
+        },
+        {
+          "text": " Manchester Citystä välittömästi."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "In order for Haaland's dizzying flight "
+          },
+          {
+            "text": "to continue",
+            "spanId": "s1"
+          },
+          {
+            "text": ", his agent must bang his fist on the table: "
+          },
+          {
+            "text": "Haaland must escape",
+            "spanId": "s2"
+          },
+          {
+            "text": " from Manchester City immediately."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Чтобы головокружительный взлёт Холанна "
+          },
+          {
+            "text": "продолжился",
+            "spanId": "s1"
+          },
+          {
+            "text": ", его агент должен стукнуть кулаком по столу: "
+          },
+          {
+            "text": "Холанн должен немедленно спасаться",
+            "spanId": "s2"
+          },
+          {
+            "text": " из «Манчестер Сити»."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "Jotta + konditionaali",
+          "lemma": "jotta + jatkua",
+          "finnishFeature": "Jotta ... jatkuisi (conditional in purpose clause)",
+          "mappings": {
+            "en": "In order for ... to continue",
+            "ru": "Чтобы ... продолжился"
+          },
+          "explanations": {
+            "en": "Purpose clauses introduced by 'jotta' typically take the conditional mood '-isi' in standard Finnish.",
+            "ru": "Придаточные цели с союзом 'jotta' в литературном финском языке обычно требуют условного наклонения на '-isi'."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "subject",
+          "label": "Nesessiivirakenne (genetiivi + on -tava)",
+          "lemma": "pelastautua",
+          "finnishFeature": "Haalandin on pelastauduttava",
+          "mappings": {
+            "en": "Haaland must escape",
+            "ru": "Холанн должен спасаться"
+          },
+          "explanations": {
+            "en": "The necessive construction 'genitive + on + passive present participle (-tava)' expresses obligation ('must').",
+            "ru": "Конструкция долженствования «генетив + on + страдательное причастие настоящего времени (-tava)» выражает необходимость."
+          }
+        }
+      ]
+    },
+    {
+      "id": "32f7ce3baf55-sent-6",
+      "paragraphIndex": 3,
+      "fiSegments": [
+        {
+          "text": "Cityn nykymuotoinen taru päättyy hetkellä millä hyvänsä."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "City's current era is ending at any moment."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Нынешняя эпоха «Сити» может закончиться в любую минуту."
+          }
+        ]
+      },
+      "grammarAnnotations": []
+    },
+    {
+      "id": "32f7ce3baf55-sent-7",
+      "paragraphIndex": 3,
+      "fiSegments": [
+        {
+          "text": "Aiemmin tänä syksynä Valioliiga totesi "
+        },
+        {
+          "text": "seuran syyllistyneen",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "yhtä vaille jokaiseen tutkittuun 115 talousrikkomukseen",
+          "spanId": "s2"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Earlier this autumn, the Premier League found "
+          },
+          {
+            "text": "the club guilty of",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "all but one of the 115 investigated financial breaches",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Ранее этой осенью Премьер-лига признала, "
+          },
+          {
+            "text": "что клуб виновен",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "во всех, кроме одного, из 115 расследованных финансовых нарушений",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "Referatiivirakenne (NUT-partisiippi)",
+          "lemma": "todeta + syyllistyä",
+          "finnishFeature": "totesi seuran syyllistyneen (genitive + NUT-participle)",
+          "mappings": {
+            "en": "found the club guilty of",
+            "ru": "признала, что клуб виновен"
+          },
+          "explanations": {
+            "en": "After 'todeta', the genitive subject ('seuran') + '-neen' participle condenses an 'että'-clause referring to a past event.",
+            "ru": "После глагола 'todeta' конструкция «генетив ('seuran') + причастие на '-neen'» заменяет придаточное с 'että' о прошлом событии."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "rection",
+          "label": "Verbirektio (illatiivi)",
+          "lemma": "syyllistyä + illatiivi",
+          "finnishFeature": "syyllistyneen ... talousrikkomukseen",
+          "mappings": {
+            "en": "guilty of ... financial breaches",
+            "ru": "виновен в ... финансовых нарушениях"
+          },
+          "explanations": {
+            "en": "The verb 'syyllistyä' (to be guilty of) governs the illative case ('talousrikkomukseen').",
+            "ru": "Глагол 'syyllistyä' (быть виновным в чём-либо) требует иллатива ('talousrikkomukseen')."
+          }
+        }
+      ]
+    },
+    {
+      "id": "32f7ce3baf55-sent-8",
+      "paragraphIndex": 4,
+      "fiSegments": [
+        {
+          "text": "Vuosina 2009–2018 City kiersi häikäilemättömästi taloussäädöksiä muun muassa "
+        },
+        {
+          "text": "palkkamenoja pimittämällä",
+          "spanId": "s1"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "In 2009–2018, City ruthlessly circumvented financial regulations, among other things "
+          },
+          {
+            "text": "by concealing wage expenses",
+            "spanId": "s1"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "В 2009–2018 годах «Сити» бесцеремонно обходил финансовые правила, в том числе "
+          },
+          {
+            "text": "скрывая расходы на зарплаты",
+            "spanId": "s1"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "MA-infinitiivin adessiivi",
+          "lemma": "pimittää",
+          "finnishFeature": "pimittämällä (3rd infinitive adessive)",
+          "mappings": {
+            "en": "by concealing",
+            "ru": "скрывая"
+          },
+          "explanations": {
+            "en": "The 3rd infinitive adessive '-mällä' expresses the means or instrument ('by doing X').",
+            "ru": "Адессив 3-го инфинитива на '-mällä' выражает способ или средство совершения действия."
+          }
+        }
+      ]
+    },
+    {
+      "id": "32f7ce3baf55-sent-9",
+      "paragraphIndex": 4,
+      "fiSegments": [
+        {
+          "text": "Se sai huijaamalla noin miljardin euron edun kilpailijoihinsa ja voitti ajanjaksolla kolme kertaa Valioliigan."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "By cheating, it gained an advantage of about one billion euros over its rivals and won the Premier League three times during that period."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Путём обмана клуб получил преимущество примерно в миллиард евро перед соперниками и трижды выиграл Премьер-лигу за этот период."
+          }
+        ]
+      },
+      "grammarAnnotations": []
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "32f7ce3baf55-vocab-0",
+      "lemma": "sinetöidä",
+      "formInArticle": "sinetöity",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "inf. -dä, part. pass. sinetöity",
+      "glosses": {
+        "en": "to seal (fate)",
+        "ru": "предрешить, запечатать"
+      },
+      "contextFi": "Manchester Cityn sinetöity kohtalo on alkanut näkyä luovuttamisena kentällä.",
+      "contextTranslations": {
+        "en": "Manchester City's sealed fate has begun to show as giving up on the pitch.",
+        "ru": "Предрешённая судьба «Манчестер Сити» начала проявляться в капитуляции на поле."
+      }
+    },
+    {
+      "id": "32f7ce3baf55-vocab-1",
+      "lemma": "luovuttaa",
+      "formInArticle": "luovuttamisena",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "inf. -a, subst. luovuttaminen",
+      "glosses": {
+        "en": "to give up, surrender",
+        "ru": "сдаться, капитулировать"
+      },
+      "contextFi": "Manchester Cityn sinetöity kohtalo on alkanut näkyä luovuttamisena kentällä.",
+      "contextTranslations": {
+        "en": "Manchester City's sealed fate has begun to show as giving up on the pitch.",
+        "ru": "Предрешённая судьба «Манчестер Сити» начала проявляться в капитуляции на поле."
+      }
+    },
+    {
+      "id": "32f7ce3baf55-vocab-2",
+      "lemma": "pelastautua",
+      "formInArticle": "pelastauduttava",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "inf. -a; rection + elatiivi",
+      "glosses": {
+        "en": "to escape, save oneself",
+        "ru": "спастись, бежать"
+      },
+      "contextFi": "Jotta Haalandin huima liito jatkuisi, hänen agenttinsa täytyy lyödä nyrkkiä pöytään: Haalandin on pelastauduttava Manchester Citystä välittömästi.",
+      "contextTranslations": {
+        "en": "In order for Haaland's dizzying flight to continue, his agent must bang his fist on the table: Haaland must escape from Manchester City immediately.",
+        "ru": "Чтобы головокружительный взлёт Холанна продолжился, его агент должен стукнуть кулаком по столу: Холанн должен немедленно спасаться из «Манчестер Сити»."
+      }
+    },
+    {
+      "id": "32f7ce3baf55-vocab-3",
+      "lemma": "syyllistyä",
+      "formInArticle": "syyllistyneen",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "inf. -ä; rection + illatiivi",
+      "glosses": {
+        "en": "to be guilty of, commit",
+        "ru": "быть виновным, совершить"
+      },
+      "contextFi": "Aiemmin tänä syksynä Valioliiga totesi seuran syyllistyneen yhtä vaille jokaiseen tutkittuun 115 talousrikkomukseen.",
+      "contextTranslations": {
+        "en": "Earlier this autumn, the Premier League found the club guilty of all but one of the 115 investigated financial breaches.",
+        "ru": "Ранее этой осенью Премьер-лига признала, что клуб виновен во всех, кроме одного, из 115 расследованных финансовых нарушений."
+      }
+    },
+    {
+      "id": "32f7ce3baf55-vocab-4",
+      "lemma": "kiertää",
+      "formInArticle": "kiersi",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "inf. -ää, imperf. kiersi",
+      "glosses": {
+        "en": "to circumvent, bypass",
+        "ru": "обходить (правила)"
+      },
+      "contextFi": "Vuosina 2009–2018 City kiersi häikäilemättömästi taloussäädöksiä muun muassa palkkamenoja pimittämällä.",
+      "contextTranslations": {
+        "en": "In 2009–2018, City ruthlessly circumvented financial regulations, among other things by concealing wage expenses.",
+        "ru": "В 2009–2018 годах «Сити» бесцеремонно обходил финансовые правила, в том числе скрывая расходы на зарплаты."
+      }
+    },
+    {
+      "id": "32f7ce3baf55-vocab-5",
+      "lemma": "häikäilemätön",
+      "formInArticle": "häikäilemättömästi",
+      "partOfSpeech": "adjektiivi",
+      "morphologyNote": "gen. -ttömän, adv. -ttömästi",
+      "glosses": {
+        "en": "ruthless, unscrupulous",
+        "ru": "бесцеремонный, безжалостный"
+      },
+      "contextFi": "Vuosina 2009–2018 City kiersi häikäilemättömästi taloussäädöksiä muun muassa palkkamenoja pimittämällä.",
+      "contextTranslations": {
+        "en": "In 2009–2018, City ruthlessly circumvented financial regulations, among other things by concealing wage expenses.",
+        "ru": "В 2009–2018 годах «Сити» бесцеремонно обходил финансовые правила, в том числе скрывая расходы на зарплаты."
+      }
+    },
+    {
+      "id": "32f7ce3baf55-vocab-6",
+      "lemma": "pimittää",
+      "formInArticle": "pimittämällä",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "inf. -ää, imperf. pimitti",
+      "glosses": {
+        "en": "to conceal, withhold",
+        "ru": "утаивать, скрывать"
+      },
+      "contextFi": "Vuosina 2009–2018 City kiersi häikäilemättömästi taloussäädöksiä muun muassa palkkamenoja pimittämällä.",
+      "contextTranslations": {
+        "en": "In 2009–2018, City ruthlessly circumvented financial regulations, among other things by concealing wage expenses.",
+        "ru": "В 2009–2018 годах «Сити» бесцеремонно обходил финансовые правила, в том числе скрывая расходы на зарплаты."
+      }
+    }
+  ]
+}
