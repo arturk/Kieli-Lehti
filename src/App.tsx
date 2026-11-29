@@ -3,7 +3,7 @@ import { EditionView } from "./components/EditionView";
 import { LexiconView } from "./components/LexiconView";
 import { LinguisticMarginRail } from "./components/LinguisticMarginRail";
 import { ParallelReader } from "./components/ParallelReader";
-import { SiteFooter } from "./components/SupportSection";
+import { SiteFooter, SupportFloatingCard } from "./components/SupportSection";
 import { TopBar, type AppView } from "./components/TopBar";
 import { useI18n } from "./i18n/I18nContext";
 import type { TranslationMessages } from "./i18n/types";
@@ -379,7 +379,8 @@ export default function App() {
         )}
       </main>
 
-      <SiteFooter showFullSupport={activeView !== "reader"} />
+      <SiteFooter />
+      <SupportFloatingCard />
     </div>
   );
 }

@@ -136,18 +136,11 @@ export const fiMessages: TranslationMessages = {
   },
   support: {
     sectionAria: "Tue Kieli & Lehti -palvelua",
-    articleKicker: "Kiitos lukemisesta · Lukijoiden tukema hanke",
-    articleTitle: "Olivatko kielivertailut hyödyllisiä?",
-    articleBody:
-      "Kieli & Lehti on maksuton ja mainokseton. Jos rinnakkaiskäännökset ja kielioppihuomiot auttoivat sinua suomen, englannin tai venäjän opiskelussa, voit tukea uutisanalyysien ylläpitoa tarjoamalla kahvin.",
-    articleCta: "Tue PayPalin kautta",
-    articleSubtext: "Kortti tai PayPal · Ei vaadi tiliä",
-    footerKicker: "Tukea projektia · Itsenäinen kieltenopiskelutyökalu",
-    footerTitle: "Pidä Kieli & Lehti ilmaisena ja mainoksettomana",
-    footerBody:
-      "Kuuden tunnin välein tuoreet Yle Uutisten ja Ilta-Sanomien artikkelit jäsennetään suomeksi, englanniksi ja venäjäksi rinnakkaislukemista varten. Pienikin tuki auttaa kattamaan käännös- ja ylläpitokulut.",
-    footerCta: "Tarjoa kahvi PayPalilla",
-    footerSubtext: "Kerta- tai kuukausituki · Turvallinen PayPal-maksu",
+    dockTitle: "Pidätkö Kieli & Lehdestä?",
+    dockButton: "Tarjoa kahvi",
+    dockImageAlt: "Keraaminen kahvikuppi sanomalehden ja kynän vieressä",
+    dockMinimizeAria: "Pienennä tukikortti",
+    dockRestoreLabel: "Tue",
     donateAria: "Lahjoita PayPalin kautta Kieli & Lehti -hankkeelle",
     siteFooterTagline:
       "Kieli & Lehti · Yle Uutisten ja Ilta-Sanomien artikkelit rinnakkaisin englannin- ja venäjänkielisin kielioppihuomioin",

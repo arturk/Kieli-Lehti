@@ -136,18 +136,11 @@ export const ruMessages: TranslationMessages = {
   },
   support: {
     sectionAria: "Поддержать Kieli & Lehti",
-    articleKicker: "Kiitos lukemisesta · Проект при поддержке читателей",
-    articleTitle: "Грамматические разборы оказались полезными?",
-    articleBody:
-      "Kieli & Lehti полностью бесплатен и без рекламы. Если параллельные тексты и разборы помогают вам изучать финский, английский или русский язык, вы можете угостить проект чашкой кофе.",
-    articleCta: "Поддержать через PayPal",
-    articleSubtext: "Карта или PayPal · Регистрация не нужна",
-    footerKicker: "Tukea projektia · Независимый учебный инструмент",
-    footerTitle: "Помогите Kieli & Lehti оставаться бесплатным и без рекламы",
-    footerBody:
-      "Каждые шесть часов свежие статьи Yle Uutiset и Ilta-Sanomat разбираются на параллельные финскую, английскую и русскую версии. Даже небольшой вклад помогает оплачивать API перевода и поддерживать архив открытым.",
-    footerCta: "Угостить кофе через PayPal",
-    footerSubtext: "Разовый или регулярный взнос · Безопасная оплата PayPal",
+    dockTitle: "Нравится Kieli & Lehti?",
+    dockButton: "Угостить кофе",
+    dockImageAlt: "Керамическая чашка кофе рядом с газетой и ручкой",
+    dockMinimizeAria: "Свернуть карточку поддержки",
+    dockRestoreLabel: "Поддержать",
     donateAria: "Поддержать Kieli & Lehti через PayPal",
     siteFooterTagline:
       "Kieli & Lehti · Новости Yle Uutiset и Ilta-Sanomat с параллельным разбором на английском и русском",

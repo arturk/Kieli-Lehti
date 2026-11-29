@@ -132,16 +132,11 @@ export interface TranslationMessages {
   };
   support: {
     sectionAria: string;
-    articleKicker: string;
-    articleTitle: string;
-    articleBody: string;
-    articleCta: string;
-    articleSubtext: string;
-    footerKicker: string;
-    footerTitle: string;
-    footerBody: string;
-    footerCta: string;
-    footerSubtext: string;
+    dockTitle: string;
+    dockButton: string;
+    dockImageAlt: string;
+    dockMinimizeAria: string;
+    dockRestoreLabel: string;
     donateAria: string;
     siteFooterTagline: string;
     siteFooterSupportLink: string;

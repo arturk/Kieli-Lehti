@@ -1,103 +1,105 @@
-import { ArrowUpRight, Coffee } from "lucide-react";
+import { ArrowUpRight, Coffee, X } from "lucide-react";
+import { useState } from "react";
+import nordicCoffeeImage from "../assets/images/nordic_coffee_broadsheet_1795942834737.jpg";
 import { useI18n } from "../i18n/I18nContext";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 
 const PAYPAL_DONATE_URL =
   "https://www.paypal.com/donate/?hosted_button_id=6Y9MHRLTFJE2S";
 
-interface SupportSectionProps {
-  variant: "article-end" | "footer";
-}
-
-export function SupportSection({ variant }: SupportSectionProps) {
+function SupportCompactCard({
+  onMinimize,
+}: {
+  onMinimize?: () => void;
+}) {
   const { messages } = useI18n();
-
-  if (variant === "article-end") {
-    return (
-      <aside
-        aria-label={messages.support.sectionAria}
-        className="mt-10 rounded-lg border border-[var(--hairline)] bg-[var(--bg-surface)]/65 p-6 sm:p-7"
-      >
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="max-w-lg space-y-1.5">
-            <p className="text-xs font-medium text-[var(--ink-muted)]">
-              {messages.support.articleKicker}
-            </p>
-            <h3 className="font-serif-editorial text-xl font-semibold text-[var(--ink-primary)] [text-wrap:balance]">
-              {messages.support.articleTitle}
-            </h3>
-            <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
-              {messages.support.articleBody}
-            </p>
-          </div>
-
-          <div className="flex flex-col items-start gap-2 sm:items-end shrink-0">
-            <a
-              href={PAYPAL_DONATE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={messages.support.donateAria}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[var(--accent-lapis)] px-5 py-2.5 text-sm font-medium text-white whitespace-nowrap shrink-0 transition-opacity duration-150 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-lapis)]"
-            >
-              <Coffee className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>{messages.support.articleCta}</span>
-              <ArrowUpRight className="h-3.5 w-3.5 opacity-80 shrink-0" aria-hidden="true" />
-            </a>
-            <span className="text-xs text-[var(--ink-muted)]">
-              {messages.support.articleSubtext}
-            </span>
-          </div>
-        </div>
-      </aside>
-    );
-  }
+  const [imageFailed, setImageFailed] = useState(false);
 
   return (
-    <section
+    <aside
       aria-label={messages.support.sectionAria}
-      className="rounded-lg border border-[var(--hairline)] bg-[var(--bg-card)] p-6 sm:p-8"
+      className="relative flex items-center gap-3 rounded-lg border border-[var(--hairline)] bg-[var(--bg-card)]/95 p-3 shadow-sm backdrop-blur-sm"
     >
-      <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-        <div className="max-w-2xl space-y-2">
-          <p className="text-xs font-medium text-[var(--ink-muted)]">
-            {messages.support.footerKicker}
+      <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-md bg-[var(--bg-surface)]">
+        {imageFailed ? (
+          <Coffee className="h-5 w-5 text-[var(--accent-lapis)]" aria-hidden="true" />
+        ) : (
+          <img
+            src={nordicCoffeeImage}
+            alt={messages.support.dockImageAlt}
+            referrerPolicy="no-referrer"
+            onError={() => setImageFailed(true)}
+            className="h-full w-full object-cover"
+          />
+        )}
+      </div>
+
+      <div className="min-w-0 flex-1">
+        <div className="flex items-start justify-between gap-2">
+          <p className="font-serif-editorial text-xs font-semibold leading-snug text-[var(--ink-primary)] truncate">
+            {messages.support.dockTitle}
           </p>
-          <h2 className="font-serif-editorial text-2xl font-semibold text-[var(--ink-primary)] [text-wrap:balance]">
-            {messages.support.footerTitle}
-          </h2>
-          <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
-            {messages.support.footerBody}
-          </p>
+          {onMinimize && (
+            <button
+              type="button"
+              onClick={onMinimize}
+              aria-label={messages.support.dockMinimizeAria}
+              className="-mr-1 -mt-1 rounded p-1 text-[var(--ink-muted)] hover:bg-[var(--bg-surface)] hover:text-[var(--ink-primary)] transition-colors cursor-pointer shrink-0"
+            >
+              <X className="h-3 w-3" aria-hidden="true" />
+            </button>
+          )}
         </div>
 
-        <div className="flex flex-col items-start gap-2.5 md:items-end shrink-0">
-          <a
-            href={PAYPAL_DONATE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={messages.support.donateAria}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[var(--accent-lapis)] px-6 py-3 text-sm font-medium text-white whitespace-nowrap shrink-0 transition-opacity duration-150 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-lapis)]"
-          >
-            <Coffee className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>{messages.support.footerCta}</span>
-            <ArrowUpRight className="h-4 w-4 opacity-80 shrink-0" aria-hidden="true" />
-          </a>
-          <p className="text-xs text-[var(--ink-muted)]">
-            {messages.support.footerSubtext}
-          </p>
-        </div>
+        <a
+          href={PAYPAL_DONATE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={messages.support.donateAria}
+          className="mt-2 inline-flex items-center gap-1.5 rounded-md bg-[var(--accent-lapis)] px-3 py-1.5 text-xs font-medium text-white whitespace-nowrap shrink-0 transition-opacity duration-150 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-lapis)]"
+        >
+          <Coffee className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span>{messages.support.dockButton}</span>
+          <ArrowUpRight className="h-3 w-3 opacity-80 shrink-0" aria-hidden="true" />
+        </a>
       </div>
-    </section>
+    </aside>
   );
 }
 
-export function SiteFooter({ showFullSupport }: { showFullSupport: boolean }) {
+export function SupportFloatingCard() {
+  const { messages } = useI18n();
+  const [isMinimized, setIsMinimized] = useState(false);
+
+  return (
+    <div className="hidden md:block md:fixed md:bottom-5 md:right-5 md:z-20">
+      {isMinimized ? (
+        <button
+          type="button"
+          onClick={() => setIsMinimized(false)}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--hairline)] bg-[var(--bg-card)]/95 px-3 py-2 text-xs font-medium text-[var(--ink-primary)] shadow-sm backdrop-blur-sm whitespace-nowrap shrink-0 hover:bg-[var(--bg-surface)] transition-colors cursor-pointer"
+        >
+          <Coffee className="h-3.5 w-3.5 text-[var(--accent-lapis)]" aria-hidden="true" />
+          <span>{messages.support.dockRestoreLabel}</span>
+        </button>
+      ) : (
+        <div className="w-[264px]">
+          <SupportCompactCard onMinimize={() => setIsMinimized(true)} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function SiteFooter() {
   const { messages } = useI18n();
 
   return (
     <footer className="mt-16 border-t border-[var(--hairline)] bg-[var(--bg-surface)]/45">
-      <div className="mx-auto max-w-[1360px] px-6 py-10 space-y-8">
-        {showFullSupport && <SupportSection variant="footer" />}
+      <div className="mx-auto max-w-[1360px] px-6 py-8 space-y-6">
+        <div className="md:hidden max-w-xs">
+          <SupportCompactCard />
+        </div>
 
         <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-[var(--ink-muted)]">
           <p>{messages.support.siteFooterTagline}</p>

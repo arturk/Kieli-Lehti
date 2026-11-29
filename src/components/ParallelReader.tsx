@@ -17,7 +17,6 @@ import {
   type TranslationMode,
 } from "../types/linguistics";
 import { LocaleSwitcher } from "./LocaleSwitcher";
-import { SupportSection } from "./SupportSection";
 
 interface ParallelReaderProps {
   items: ArticleSummary[];
@@ -366,8 +365,6 @@ export function ParallelReader({
             })}
           </section>
         ))}
-
-        <SupportSection variant="article-end" />
       </div>
     </div>
   );

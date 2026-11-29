@@ -136,18 +136,11 @@ export const enMessages: TranslationMessages = {
   },
   support: {
     sectionAria: "Support Kieli & Lehti",
-    articleKicker: "Kiitos lukemisesta · Reader-supported project",
-    articleTitle: "Found these grammar notes helpful?",
-    articleBody:
-      "Kieli & Lehti is free and ad-free. If this parallel breakdown helped your study across Finnish, English, and Russian, consider buying a coffee to support automated news parsing and upkeep.",
-    articleCta: "Support via PayPal",
-    articleSubtext: "Card or PayPal · No account needed",
-    footerKicker: "Tukea projektia · Independent language study tool",
-    footerTitle: "Keep Kieli & Lehti free and ad-free",
-    footerBody:
-      "Every six hours, fresh articles from Yle Uutiset and Ilta-Sanomat are analyzed into aligned Finnish, English, and Russian study editions. If you use it in your daily reading, any small contribution helps cover translation API costs and keep this archive open for everyone.",
-    footerCta: "Buy a Coffee via PayPal",
-    footerSubtext: "One-time or monthly · Secure PayPal checkout",
+    dockTitle: "Enjoying Kieli & Lehti?",
+    dockButton: "Buy a coffee",
+    dockImageAlt: "Ceramic cup of coffee next to a broadsheet newspaper and ink pen",
+    dockMinimizeAria: "Minimize support card",
+    dockRestoreLabel: "Support",
     donateAria: "Donate with PayPal to support Kieli & Lehti",
     siteFooterTagline:
       "Kieli & Lehti · Finnish news from Yle Uutiset & Ilta-Sanomat with aligned English & Russian study notes",
