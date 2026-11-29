@@ -7,9 +7,9 @@ export const enMessages: TranslationMessages = {
     switchLanguageAria: "Select website interface language",
   },
   translationModes: {
-    all: "EN + RU",
-    en: "EN Only",
-    ru: "RU Only",
+    all: "FI + EN + RU",
+    en: "FI + EN",
+    ru: "FI + RU",
     none: "FI Only",
   },
   translationModeGroupAria: "Translation display mode",

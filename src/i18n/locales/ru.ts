@@ -7,9 +7,9 @@ export const ruMessages: TranslationMessages = {
     switchLanguageAria: "Выбрать язык интерфейса сайта",
   },
   translationModes: {
-    all: "EN + RU",
-    en: "Только EN",
-    ru: "Только RU",
+    all: "FI + EN + RU",
+    en: "FI + EN",
+    ru: "FI + RU",
     none: "Только FI",
   },
   translationModeGroupAria: "Режим отображения переводов",

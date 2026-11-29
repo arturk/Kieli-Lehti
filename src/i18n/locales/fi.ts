@@ -7,9 +7,9 @@ export const fiMessages: TranslationMessages = {
     switchLanguageAria: "Valitse käyttöliittymän kieli",
   },
   translationModes: {
-    all: "EN + RU",
-    en: "Vain EN",
-    ru: "Vain RU",
+    all: "FI + EN + RU",
+    en: "FI + EN",
+    ru: "FI + RU",
     none: "Vain FI",
   },
   translationModeGroupAria: "Käännösten näyttötapa",

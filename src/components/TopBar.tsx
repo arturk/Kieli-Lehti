@@ -1,3 +1,5 @@
+import { LocaleSwitcher } from "./LocaleSwitcher";
+
 export type AppView = "edition" | "reader" | "lexicon";
 
 interface TopBarProps {
@@ -7,7 +9,7 @@ interface TopBarProps {
 export function TopBar({ onGoHome }: TopBarProps) {
   return (
     <header className="sticky top-0 z-30 border-b border-[var(--hairline)] bg-[var(--bg-canvas)]/95 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-[1360px] items-center justify-between px-6 py-4">
+      <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-4 px-6 py-3.5">
         <button
           type="button"
           onClick={onGoHome}
@@ -15,6 +17,8 @@ export function TopBar({ onGoHome }: TopBarProps) {
         >
           Kieli &amp; Lehti
         </button>
+
+        <LocaleSwitcher />
       </div>
     </header>
   );

@@ -2,7 +2,6 @@ import { ArrowUpRight, Coffee, X } from "lucide-react";
 import { useState } from "react";
 import nordicCoffeeImage from "../assets/images/nordic_coffee_broadsheet_1795942834737.jpg";
 import { useI18n } from "../i18n/I18nContext";
-import { LocaleSwitcher } from "./LocaleSwitcher";
 
 const PAYPAL_DONATE_URL =
   "https://www.paypal.com/donate/?hosted_button_id=6Y9MHRLTFJE2S";
@@ -104,18 +103,15 @@ export function SiteFooter() {
         <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-[var(--ink-muted)]">
           <p>{messages.support.siteFooterTagline}</p>
 
-          <div className="flex flex-wrap items-center gap-5">
-            <LocaleSwitcher showLabel />
-            <a
-              href={PAYPAL_DONATE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-medium text-[var(--ink-secondary)] hover:text-[var(--accent-lapis)] transition-colors whitespace-nowrap shrink-0"
-            >
-              <Coffee className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{messages.support.siteFooterSupportLink}</span>
-            </a>
-          </div>
+          <a
+            href={PAYPAL_DONATE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 font-medium text-[var(--ink-secondary)] hover:text-[var(--accent-lapis)] transition-colors whitespace-nowrap shrink-0"
+          >
+            <Coffee className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{messages.support.siteFooterSupportLink}</span>
+          </a>
         </div>
       </div>
     </footer>

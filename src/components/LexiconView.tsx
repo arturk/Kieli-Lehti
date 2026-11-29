@@ -9,7 +9,6 @@ import {
   type TranslationMode,
   type VocabEntry,
 } from "../types/linguistics";
-import { LocaleSwitcher } from "./LocaleSwitcher";
 
 interface LexiconViewProps {
   items: ArticleSummary[];
@@ -62,8 +61,8 @@ export function LexiconView({
 
   return (
     <div className="mx-auto max-w-[1360px] px-6 py-10">
-      <div className="flex flex-wrap items-end justify-between gap-6 border-b border-[var(--hairline)] pb-6">
-        <div>
+      <div className="grid grid-cols-1 gap-6 border-b border-[var(--hairline)] pb-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+        <div className="min-w-0">
           <p className="text-xs font-medium text-[var(--ink-muted)]">
             {messages.lexicon.kicker}
           </p>
@@ -77,8 +76,7 @@ export function LexiconView({
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <LocaleSwitcher compact />
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
           <button
             type="button"
             onClick={onBackToList}
@@ -98,54 +96,33 @@ export function LexiconView({
         </div>
       </div>
 
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex flex-wrap items-center gap-3">
-          <select
-            aria-label={messages.lexicon.selectArticleAria}
-            value={activeArticle.id}
-            onChange={(e) => onSelectArticle(e.target.value)}
-            className="max-w-[360px] rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-3 py-1.5 text-xs text-[var(--ink-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent-lapis)]"
-          >
-            {items.map((a, idx) => (
-              <option key={a.id} value={a.id}>
-                {String(idx + 1).padStart(2, "0")}. {a.source} — {a.titleFi}
-              </option>
-            ))}
-          </select>
-          <span className="font-mono-code text-xs text-[var(--ink-muted)]">
-            {t(messages.edition.lexiconItemsCount, {
-              count: activeArticle.vocabulary.length,
-              unit: plural(
-                activeArticle.vocabulary.length,
-                messages.edition.plurals.lexiconItem
-              ),
-            })}
-          </span>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-3">
-          <div
-            role="group"
-            aria-label={messages.translationModeGroupAria}
-            className="flex items-center gap-1 rounded-lg bg-[var(--bg-surface)] p-1"
-          >
-            {TRANSLATION_MODE_OPTIONS.map((mode) => (
-              <button
-                key={mode.id}
-                type="button"
-                onClick={() => onChangeTranslationMode(mode.id)}
-                className={`rounded-md px-2.5 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
-                  translationMode === mode.id
-                    ? "bg-[var(--bg-card)] text-[var(--ink-primary)] shadow-xs"
-                    : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-                }`}
-              >
-                {messages.translationModes[mode.id]}
-              </button>
-            ))}
+      <div className="mt-6 space-y-3">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
+          <div className="flex flex-wrap items-center gap-3 min-w-0">
+            <select
+              aria-label={messages.lexicon.selectArticleAria}
+              value={activeArticle.id}
+              onChange={(e) => onSelectArticle(e.target.value)}
+              className="min-w-0 max-w-[360px] w-full sm:w-auto rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-3 py-1.5 text-xs text-[var(--ink-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent-lapis)]"
+            >
+              {items.map((a, idx) => (
+                <option key={a.id} value={a.id}>
+                  {String(idx + 1).padStart(2, "0")}. {a.source} — {a.titleFi}
+                </option>
+              ))}
+            </select>
+            <span className="font-mono-code text-xs text-[var(--ink-muted)] whitespace-nowrap shrink-0">
+              {t(messages.edition.lexiconItemsCount, {
+                count: activeArticle.vocabulary.length,
+                unit: plural(
+                  activeArticle.vocabulary.length,
+                  messages.edition.plurals.lexiconItem
+                ),
+              })}
+            </span>
           </div>
 
-          <label className="relative block w-full sm:w-72">
+          <label className="relative block w-full md:w-72 shrink-0">
             <Search
               className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[var(--ink-muted)]"
               aria-hidden="true"
@@ -158,6 +135,27 @@ export function LexiconView({
               className="w-full rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] py-1.5 pr-3 pl-9 text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus-visible:outline-2 focus-visible:outline-[var(--accent-lapis)]"
             />
           </label>
+        </div>
+
+        <div
+          role="group"
+          aria-label={messages.translationModeGroupAria}
+          className="inline-flex flex-wrap items-center gap-1 rounded-lg bg-[var(--bg-surface)] p-1"
+        >
+          {TRANSLATION_MODE_OPTIONS.map((mode) => (
+            <button
+              key={mode.id}
+              type="button"
+              onClick={() => onChangeTranslationMode(mode.id)}
+              className={`rounded-md px-2.5 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
+                translationMode === mode.id
+                  ? "bg-[var(--bg-card)] text-[var(--ink-primary)] shadow-xs"
+                  : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+              }`}
+            >
+              {messages.translationModes[mode.id]}
+            </button>
+          ))}
         </div>
       </div>
 

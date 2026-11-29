@@ -16,7 +16,6 @@ import {
   type TargetLanguage,
   type TranslationMode,
 } from "../types/linguistics";
-import { LocaleSwitcher } from "./LocaleSwitcher";
 
 interface ParallelReaderProps {
   items: ArticleSummary[];
@@ -138,8 +137,8 @@ export function ParallelReader({
 
   return (
     <div className="min-w-0">
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--hairline)] pb-4">
-        <div className="flex flex-wrap items-center gap-2">
+      <div className="mb-8 grid grid-cols-1 gap-3 border-b border-[var(--hairline)] pb-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
+        <div className="flex min-w-0 items-center gap-2">
           <button
             type="button"
             onClick={onBackToList}
@@ -153,7 +152,7 @@ export function ParallelReader({
             aria-label={messages.reader.chooseArticleAria}
             value={article.id}
             onChange={(e) => onSelectArticle(e.target.value)}
-            className="max-w-[340px] rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-3 py-1.5 text-xs text-[var(--ink-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent-lapis)]"
+            className="min-w-0 flex-1 max-w-[340px] rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-3 py-1.5 text-xs text-[var(--ink-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent-lapis)]"
           >
             {items.map((item, idx) => (
               <option key={item.id} value={item.id}>
@@ -163,33 +162,29 @@ export function ParallelReader({
           </select>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          <LocaleSwitcher compact />
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              disabled={!prevItem}
-              onClick={() => prevItem && onSelectArticle(prevItem.id)}
-              className="inline-flex items-center gap-1 rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-2.5 py-1.5 text-xs text-[var(--ink-primary)] whitespace-nowrap shrink-0 hover:bg-[var(--bg-surface)] disabled:opacity-40 cursor-pointer"
-            >
-              <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{messages.reader.newer}</span>
-            </button>
-            <span className="font-mono-code text-xs text-[var(--ink-muted)] px-1">
-              {String(currentIndex + 1).padStart(2, "0")} /{" "}
-              {String(items.length).padStart(2, "0")}
-            </span>
-            <button
-              type="button"
-              disabled={!nextItem}
-              onClick={() => nextItem && onSelectArticle(nextItem.id)}
-              className="inline-flex items-center gap-1 rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-2.5 py-1.5 text-xs text-[var(--ink-primary)] whitespace-nowrap shrink-0 hover:bg-[var(--bg-surface)] disabled:opacity-40 cursor-pointer"
-            >
-              <span>{messages.reader.older}</span>
-              <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </button>
-          </div>
+        <div className="flex items-center gap-2 shrink-0 sm:justify-end">
+          <button
+            type="button"
+            disabled={!prevItem}
+            onClick={() => prevItem && onSelectArticle(prevItem.id)}
+            className="inline-flex items-center gap-1 rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-2.5 py-1.5 text-xs text-[var(--ink-primary)] whitespace-nowrap shrink-0 hover:bg-[var(--bg-surface)] disabled:opacity-40 cursor-pointer"
+          >
+            <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{messages.reader.newer}</span>
+          </button>
+          <span className="font-mono-code text-xs text-[var(--ink-muted)] px-1 whitespace-nowrap shrink-0">
+            {String(currentIndex + 1).padStart(2, "0")} /{" "}
+            {String(items.length).padStart(2, "0")}
+          </span>
+          <button
+            type="button"
+            disabled={!nextItem}
+            onClick={() => nextItem && onSelectArticle(nextItem.id)}
+            className="inline-flex items-center gap-1 rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-2.5 py-1.5 text-xs text-[var(--ink-primary)] whitespace-nowrap shrink-0 hover:bg-[var(--bg-surface)] disabled:opacity-40 cursor-pointer"
+          >
+            <span>{messages.reader.older}</span>
+            <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
         </div>
       </div>
 
@@ -249,58 +244,62 @@ export function ParallelReader({
         </div>
       </header>
 
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--hairline)] pb-4">
-        <div
-          role="group"
-          aria-label={messages.reader.filterGrammarAria}
-          className="flex flex-wrap items-center gap-1 rounded-lg bg-[var(--bg-surface)] p-1"
-        >
-          <button
-            type="button"
-            onClick={() => onChangeFilter("all")}
-            className={`rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
-              activeFilter === "all"
-                ? "bg-[var(--bg-card)] text-[var(--ink-primary)] shadow-xs"
-                : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-            }`}
+      <div className="mt-6 space-y-3 border-b border-[var(--hairline)] pb-4">
+        <div>
+          <div
+            role="group"
+            aria-label={messages.translationModeGroupAria}
+            className="inline-flex flex-wrap items-center gap-1 rounded-lg bg-[var(--bg-surface)] p-1"
           >
-            {messages.reader.allStructures}
-          </button>
-          {GRAMMAR_CATEGORIES.map((cat) => (
-            <button
-              key={cat.id}
-              type="button"
-              onClick={() => onChangeFilter(cat.id)}
-              className={`rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
-                activeFilter === cat.id
-                  ? "bg-[var(--bg-card)] text-[var(--ink-primary)] shadow-xs"
-                  : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-              }`}
-            >
-              {messages.grammarCategories[cat.id].title}
-            </button>
-          ))}
+            {TRANSLATION_MODE_OPTIONS.map((mode) => (
+              <button
+                key={mode.id}
+                type="button"
+                onClick={() => onChangeTranslationMode(mode.id)}
+                className={`rounded-md px-2.5 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
+                  translationMode === mode.id
+                    ? "bg-[var(--bg-card)] text-[var(--ink-primary)] shadow-xs"
+                    : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                }`}
+              >
+                {messages.translationModes[mode.id]}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div
-          role="group"
-          aria-label={messages.translationModeGroupAria}
-          className="flex items-center gap-1 rounded-lg bg-[var(--bg-surface)] p-1"
-        >
-          {TRANSLATION_MODE_OPTIONS.map((mode) => (
+        <div>
+          <div
+            role="group"
+            aria-label={messages.reader.filterGrammarAria}
+            className="inline-flex flex-wrap items-center gap-1 rounded-lg bg-[var(--bg-surface)] p-1 max-w-full"
+          >
             <button
-              key={mode.id}
               type="button"
-              onClick={() => onChangeTranslationMode(mode.id)}
-              className={`rounded-md px-2.5 py-1 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
-                translationMode === mode.id
+              onClick={() => onChangeFilter("all")}
+              className={`rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
+                activeFilter === "all"
                   ? "bg-[var(--bg-card)] text-[var(--ink-primary)] shadow-xs"
                   : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
               }`}
             >
-              {messages.translationModes[mode.id]}
+              {messages.reader.allStructures}
             </button>
-          ))}
+            {GRAMMAR_CATEGORIES.map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => onChangeFilter(cat.id)}
+                className={`rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
+                  activeFilter === cat.id
+                    ? "bg-[var(--bg-card)] text-[var(--ink-primary)] shadow-xs"
+                    : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                }`}
+              >
+                {messages.grammarCategories[cat.id].title}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 

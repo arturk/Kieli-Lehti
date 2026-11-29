@@ -9,7 +9,6 @@ import {
   type NewsSource,
   type TranslationMode,
 } from "../types/linguistics";
-import { LocaleSwitcher } from "./LocaleSwitcher";
 
 interface EditionViewProps {
   index: EditionIndex;
@@ -72,8 +71,8 @@ export function EditionView({
   return (
     <div className="mx-auto max-w-[1040px] px-6 py-10">
       <div className="border-b border-[var(--hairline)] pb-6">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+          <div className="min-w-0">
             <p className="text-xs font-medium text-[var(--ink-muted)]">
               {messages.edition.kicker}
             </p>
@@ -81,78 +80,54 @@ export function EditionView({
               {messages.edition.title}
             </h1>
           </div>
-          <div className="flex flex-col items-start gap-2.5 sm:items-end">
-            <LocaleSwitcher />
-            <div className="text-xs text-[var(--ink-muted)] font-mono-code">
-              {summaryLine}
-            </div>
+          <div className="text-xs text-[var(--ink-muted)] font-mono-code shrink-0 md:text-right">
+            {summaryLine}
           </div>
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-          <div
-            role="group"
-            aria-label={messages.edition.filterBySourceAria}
-            className="flex flex-wrap items-center gap-1 rounded-lg bg-[var(--bg-surface)] p-1"
-          >
-            <button
-              type="button"
-              onClick={() => setSourceFilter("all")}
-              className={`rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                sourceFilter === "all"
-                  ? "bg-[var(--bg-card)] text-[var(--ink-primary)] shadow-xs"
-                  : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-              }`}
-            >
-              {t(messages.edition.allSources, { count: index.items.length })}
-            </button>
-            <button
-              type="button"
-              onClick={() => setSourceFilter("Yle Uutiset")}
-              className={`rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                sourceFilter === "Yle Uutiset"
-                  ? "bg-[var(--bg-card)] text-[var(--ink-primary)] shadow-xs"
-                  : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-              }`}
-            >
-              Yle Uutiset ({yleCount})
-            </button>
-            <button
-              type="button"
-              onClick={() => setSourceFilter("Ilta-Sanomat")}
-              className={`rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                sourceFilter === "Ilta-Sanomat"
-                  ? "bg-[var(--bg-card)] text-[var(--ink-primary)] shadow-xs"
-                  : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-              }`}
-            >
-              Ilta-Sanomat ({isCount})
-            </button>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3">
+        <div className="mt-6 space-y-3">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
             <div
               role="group"
-              aria-label={messages.translationModeGroupAria}
-              className="flex items-center gap-1 rounded-lg bg-[var(--bg-surface)] p-1"
+              aria-label={messages.edition.filterBySourceAria}
+              className="flex flex-wrap items-center gap-1 rounded-lg bg-[var(--bg-surface)] p-1 w-fit max-w-full"
             >
-              {TRANSLATION_MODE_OPTIONS.map((mode) => (
-                <button
-                  key={mode.id}
-                  type="button"
-                  onClick={() => onChangeTranslationMode(mode.id)}
-                  className={`rounded-md px-2.5 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
-                    translationMode === mode.id
-                      ? "bg-[var(--bg-card)] text-[var(--ink-primary)] shadow-xs"
-                      : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-                  }`}
-                >
-                  {messages.translationModes[mode.id]}
-                </button>
-              ))}
+              <button
+                type="button"
+                onClick={() => setSourceFilter("all")}
+                className={`rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                  sourceFilter === "all"
+                    ? "bg-[var(--bg-card)] text-[var(--ink-primary)] shadow-xs"
+                    : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                }`}
+              >
+                {t(messages.edition.allSources, { count: index.items.length })}
+              </button>
+              <button
+                type="button"
+                onClick={() => setSourceFilter("Yle Uutiset")}
+                className={`rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                  sourceFilter === "Yle Uutiset"
+                    ? "bg-[var(--bg-card)] text-[var(--ink-primary)] shadow-xs"
+                    : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                }`}
+              >
+                Yle Uutiset ({yleCount})
+              </button>
+              <button
+                type="button"
+                onClick={() => setSourceFilter("Ilta-Sanomat")}
+                className={`rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                  sourceFilter === "Ilta-Sanomat"
+                    ? "bg-[var(--bg-card)] text-[var(--ink-primary)] shadow-xs"
+                    : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                }`}
+              >
+                Ilta-Sanomat ({isCount})
+              </button>
             </div>
 
-            <label className="relative block w-full sm:w-64">
+            <label className="relative block w-full md:w-64 shrink-0">
               <Search
                 className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[var(--ink-muted)]"
                 aria-hidden="true"
@@ -165,6 +140,27 @@ export function EditionView({
                 className="w-full rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] py-1.5 pr-3 pl-9 text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus-visible:outline-2 focus-visible:outline-[var(--accent-lapis)]"
               />
             </label>
+          </div>
+
+          <div
+            role="group"
+            aria-label={messages.translationModeGroupAria}
+            className="inline-flex flex-wrap items-center gap-1 rounded-lg bg-[var(--bg-surface)] p-1"
+          >
+            {TRANSLATION_MODE_OPTIONS.map((mode) => (
+              <button
+                key={mode.id}
+                type="button"
+                onClick={() => onChangeTranslationMode(mode.id)}
+                className={`rounded-md px-2.5 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
+                  translationMode === mode.id
+                    ? "bg-[var(--bg-card)] text-[var(--ink-primary)] shadow-xs"
+                    : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                }`}
+              >
+                {messages.translationModes[mode.id]}
+              </button>
+            ))}
           </div>
         </div>
       </div>

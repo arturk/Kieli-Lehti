@@ -19,9 +19,9 @@ export const TRANSLATION_MODE_OPTIONS: ReadonlyArray<{
   id: TranslationMode;
   label: string;
 }> = [
-  { id: "all", label: "EN + RU" },
-  { id: "en", label: "EN Only" },
-  { id: "ru", label: "RU Only" },
+  { id: "all", label: "FI + EN + RU" },
+  { id: "en", label: "FI + EN" },
+  { id: "ru", label: "FI + RU" },
   { id: "none", label: "FI Only" },
 ];
 
