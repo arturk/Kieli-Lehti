@@ -24,6 +24,7 @@ interface FlashcardReviewSurfaceProps {
   onToggleMastered?: (id: string) => void;
   onRemoveCard?: (id: string) => void;
   onOpenArticle?: (articleId: string) => void;
+  isSourceArticleAvailable?: (articleId: string) => boolean;
   showSourceMeta?: boolean;
   minCardHeightClass?: string;
 }
@@ -38,6 +39,7 @@ export function FlashcardReviewSurface({
   onToggleMastered,
   onRemoveCard,
   onOpenArticle,
+  isSourceArticleAvailable,
   showSourceMeta = false,
   minCardHeightClass = "min-h-[168px]",
 }: FlashcardReviewSurfaceProps) {
@@ -190,16 +192,18 @@ export function FlashcardReviewSurface({
             </span>
           </button>
 
-          {onOpenArticle && (
-            <button
-              type="button"
-              onClick={() => onOpenArticle(currentCard.articleId)}
-              className="inline-flex items-center gap-1.5 rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-3 py-1.5 text-xs font-medium text-[var(--ink-secondary)] whitespace-nowrap shrink-0 hover:bg-[var(--bg-surface)] hover:text-[var(--ink-primary)] transition-colors cursor-pointer"
-            >
-              <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{messages.savedPopup.openSourceArticle}</span>
-            </button>
-          )}
+          {onOpenArticle &&
+            (!isSourceArticleAvailable ||
+              isSourceArticleAvailable(currentCard.articleId)) && (
+              <button
+                type="button"
+                onClick={() => onOpenArticle(currentCard.articleId)}
+                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-3 py-1.5 text-xs font-medium text-[var(--ink-secondary)] whitespace-nowrap shrink-0 hover:bg-[var(--bg-surface)] hover:text-[var(--ink-primary)] transition-colors cursor-pointer"
+              >
+                <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{messages.savedPopup.openSourceArticle}</span>
+              </button>
+            )}
         </div>
 
         <button

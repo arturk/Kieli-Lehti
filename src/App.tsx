@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { EditionView } from "./components/EditionView";
 import { LexiconView } from "./components/LexiconView";
 import { LinguisticMarginRail } from "./components/LinguisticMarginRail";
@@ -30,6 +30,11 @@ export default function App() {
   resetGrammarSelectionRef.current = grammar.resetSelection;
 
   const savedDeck = useSavedDeck();
+
+  const availableArticleIds = useMemo(
+    () => new Set((archive.index?.items ?? []).map((item) => item.id)),
+    [archive.index]
+  );
 
   useEffect(() => {
     if (archive.index) {
@@ -261,6 +266,7 @@ export default function App() {
           setIsSavedModalOpen(false);
           route.navigateTo("reader", articleId);
         }}
+        availableArticleIds={availableArticleIds}
       />
     </div>
   );

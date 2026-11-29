@@ -15,6 +15,7 @@ interface SavedDeckModalProps {
   onRemoveItem: (id: string) => void;
   onClearDeck: () => void;
   onOpenArticle: (articleId: string) => void;
+  availableArticleIds?: ReadonlySet<string>;
 }
 
 type DeckFilter = "all" | "unmastered" | "mastered";
@@ -28,6 +29,7 @@ export function SavedDeckModal({
   onRemoveItem,
   onClearDeck,
   onOpenArticle,
+  availableArticleIds,
 }: SavedDeckModalProps) {
   const { messages, t } = useI18n();
   const [filter, setFilter] = useState<DeckFilter>("all");
@@ -234,6 +236,11 @@ export function SavedDeckModal({
                     setIsFlipped(false);
                   }}
                   onOpenArticle={onOpenArticle}
+                  isSourceArticleAvailable={
+                    availableArticleIds
+                      ? (id) => availableArticleIds.has(id)
+                      : undefined
+                  }
                   showSourceMeta
                   minCardHeightClass="min-h-[196px]"
                 />
