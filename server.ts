@@ -1,5 +1,6 @@
 import "dotenv/config";
 import express from "express";
+import rateLimit from "express-rate-limit";
 import path from "node:path";
 import { createServer as createViteServer } from "vite";
 import { serverConfig } from "./server/config/env.ts";
@@ -12,11 +13,27 @@ async function startServer() {
   const app = express();
   const repo = new EditionRepository();
 
+  app.set("trust proxy", 1);
+
+  const dataRateLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 300,
+    standardHeaders: true,
+    legacyHeaders: false,
+  });
+
+  const staticPageLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 600,
+    standardHeaders: true,
+    legacyHeaders: false,
+  });
+
   app.get("/api/health", (_req, res) => {
     res.json({ ok: true });
   });
 
-  app.get("/api/edition", async (_req, res) => {
+  app.get("/api/edition", dataRateLimiter, async (_req, res) => {
     try {
       const index = await editionUpdater.readIndexOnly();
       res.json(index);
@@ -27,9 +44,14 @@ async function startServer() {
     }
   });
 
-  app.get("/api/articles/:id", async (req, res) => {
+  app.get("/api/articles/:id", dataRateLimiter, async (req, res) => {
+    const rawId = req.params.id;
+    if (typeof rawId !== "string") {
+      res.status(400).json({ error: "Invalid article identifier." });
+      return;
+    }
     try {
-      const article = await repo.readArticleById(req.params.id);
+      const article = await repo.readArticleById(rawId);
       if (!article) {
         res.status(404).json({ error: "Article not found." });
         return;
@@ -41,9 +63,9 @@ async function startServer() {
   });
 
   // Strict path-traversal guard for direct article folder reads
-  app.get("/data/articles/:file", async (req, res, next) => {
+  app.get("/data/articles/:file", dataRateLimiter, async (req, res, next) => {
     const rawFile = req.params.file;
-    if (!SAFE_DATA_FILE_REGEX.test(rawFile)) {
+    if (typeof rawFile !== "string" || !SAFE_DATA_FILE_REGEX.test(rawFile)) {
       res.status(400).json({ error: "Invalid article path." });
       return;
     }
@@ -82,8 +104,8 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(process.cwd(), "dist");
-    app.use(express.static(distDir));
-    app.get("/{*splat}", (_req, res) => {
+    app.use(staticPageLimiter, express.static(distDir));
+    app.get("/{*splat}", staticPageLimiter, (_req, res) => {
       res.sendFile(path.join(distDir, "index.html"));
     });
   }
