@@ -25,12 +25,18 @@
       "paragraphIndex": 0,
       "fiSegments": [
         {
-          "text": "Jokereista lähtöpassit saanut ",
+          "text": "Jokereista lähtöpassit saanut",
           "spanId": "s1"
         },
         {
-          "text": "Maxime Fortier on palaamassa ",
+          "text": " "
+        },
+        {
+          "text": "Maxime Fortier on palaamassa",
           "spanId": "s2"
+        },
+        {
+          "text": " "
         },
         {
           "text": "Ruotsiin",
@@ -43,38 +49,48 @@
       "translations": {
         "en": [
           {
-            "text": "Maxime Fortier, who got his marching orders from Jokerit, ",
+            "text": "Maxime Fortier, who got his marching orders from Jokerit,",
             "spanId": "s1"
           },
           {
-            "text": "is returning ",
+            "text": " "
+          },
+          {
+            "text": "is returning",
             "spanId": "s2"
+          },
+          {
+            "text": " "
           },
           {
             "text": "to Sweden",
             "spanId": "s3"
           },
           {
-            "text": ".",
-            "spanId": "s3"
+            "text": "."
           }
         ],
         "ru": [
           {
-            "text": "Максим Фортье, получивший расчет из «Йокерита», ",
+            "text": "Максим Фортье, получивший расчет из «Йокерита»,",
             "spanId": "s1"
           },
           {
-            "text": "возвращается ",
+            "text": " "
+          },
+          {
+            "text": "возвращается",
             "spanId": "s2"
+          },
+          {
+            "text": " "
           },
           {
             "text": "в Швецию",
             "spanId": "s3"
           },
           {
-            "text": ".",
-            "spanId": "s3"
+            "text": "."
           }
         ]
       },
@@ -116,8 +132,8 @@
           "lemma": "Ruotsi",
           "finnishFeature": "Ruotsiin",
           "mappings": {
-            "en": "to Sweden.",
-            "ru": "в Швецию."
+            "en": "to Sweden",
+            "ru": "в Швецию"
           },
           "explanations": {
             "en": "The word Ruotsiin has the -iin illative ending (illatiivi) meaning 'into Sweden'. English uses the preposition 'to', while Finnish adds the ending directly to the country name.",
@@ -131,12 +147,18 @@
       "paragraphIndex": 1,
       "fiSegments": [
         {
-          "text": "SM-liigan Jokereista maanantaina pois potkittu ",
+          "text": "SM-liigan Jokereista maanantaina pois potkittu",
           "spanId": "s1"
         },
         {
-          "text": "kanadalaishyökkääjä Maxime Fortier on palaamassa ",
+          "text": " "
+        },
+        {
+          "text": "kanadalaishyökkääjä Maxime Fortier on palaamassa",
           "spanId": "s2"
+        },
+        {
+          "text": " "
         },
         {
           "text": "Ruotsiin",
@@ -149,38 +171,48 @@
       "translations": {
         "en": [
           {
-            "text": "Canadian forward Maxime Fortier, who was kicked out of SM-liiga's Jokerit on Monday, ",
+            "text": "Canadian forward Maxime Fortier, who was kicked out of SM-liiga's Jokerit on Monday,",
             "spanId": "s1"
           },
           {
-            "text": "is returning ",
+            "text": " "
+          },
+          {
+            "text": "is returning",
             "spanId": "s2"
+          },
+          {
+            "text": " "
           },
           {
             "text": "to Sweden",
             "spanId": "s3"
           },
           {
-            "text": ".",
-            "spanId": "s3"
+            "text": "."
           }
         ],
         "ru": [
           {
-            "text": "Канадский нападающий Максим Фортье, выгнанный в понедельник из «Йокерита» (SM-liiga), ",
+            "text": "Канадский нападающий Максим Фортье, выгнанный в понедельник из «Йокерита» (SM-liiga),",
             "spanId": "s1"
           },
           {
-            "text": "возвращается ",
+            "text": " "
+          },
+          {
+            "text": "возвращается",
             "spanId": "s2"
+          },
+          {
+            "text": " "
           },
           {
             "text": "в Швецию",
             "spanId": "s3"
           },
           {
-            "text": ".",
-            "spanId": "s3"
+            "text": "."
           }
         ]
       },
@@ -222,8 +254,8 @@
           "lemma": "Ruotsi",
           "finnishFeature": "Ruotsiin",
           "mappings": {
-            "en": "to Sweden.",
-            "ru": "в Швецию."
+            "en": "to Sweden",
+            "ru": "в Швецию"
           },
           "explanations": {
             "en": "The word Ruotsiin has the -iin illative ending (illatiivi) meaning 'into Sweden'. English uses the preposition 'to', while Finnish adds the ending directly to the country name.",
@@ -237,12 +269,18 @@
       "paragraphIndex": 1,
       "fiSegments": [
         {
-          "text": "Expressenin tietojen mukaan ",
+          "text": "Expressenin tietojen mukaan",
           "spanId": "s1"
         },
         {
-          "text": "28-vuotiaan laiturin sopimusneuvottelut uumajalaisseura Björklövenin kanssa ",
+          "text": " "
+        },
+        {
+          "text": "28-vuotiaan laiturin sopimusneuvottelut uumajalaisseura Björklövenin kanssa",
           "spanId": "s2"
+        },
+        {
+          "text": " "
         },
         {
           "text": "ovat loppusuoralla",
@@ -255,38 +293,48 @@
       "translations": {
         "en": [
           {
-            "text": "According to Expressen's information, ",
+            "text": "According to Expressen's information,",
             "spanId": "s1"
           },
           {
-            "text": "the contract negotiations of the 28-year-old winger with the Umeå club Björklöven ",
+            "text": " "
+          },
+          {
+            "text": "the contract negotiations of the 28-year-old winger with the Umeå club Björklöven",
             "spanId": "s2"
+          },
+          {
+            "text": " "
           },
           {
             "text": "are on the home stretch",
             "spanId": "s3"
           },
           {
-            "text": ".",
-            "spanId": "s3"
+            "text": "."
           }
         ],
         "ru": [
           {
-            "text": "По данным Expressen, ",
+            "text": "По данным Expressen,",
             "spanId": "s1"
           },
           {
-            "text": "переговоры о контракте 28-летнего крайнего нападающего с клубом из Умео Björklöven ",
+            "text": " "
+          },
+          {
+            "text": "переговоры о контракте 28-летнего крайнего нападающего с клубом из Умео Björklöven",
             "spanId": "s2"
+          },
+          {
+            "text": " "
           },
           {
             "text": "находятся на финишной прямой",
             "spanId": "s3"
           },
           {
-            "text": ".",
-            "spanId": "s3"
+            "text": "."
           }
         ]
       },
@@ -328,8 +376,8 @@
           "lemma": "loppusuora",
           "finnishFeature": "ovat loppusuoralla",
           "mappings": {
-            "en": "are on the home stretch.",
-            "ru": "находятся на финишной прямой."
+            "en": "are on the home stretch",
+            "ru": "находятся на финишной прямой"
           },
           "explanations": {
             "en": "The word loppusuoralla has the -lla adessive ending (adessiivi) meaning 'on the home stretch'. English uses the preposition 'on', while Finnish adds the ending directly to the noun.",
@@ -343,12 +391,18 @@
       "paragraphIndex": 2,
       "fiSegments": [
         {
-          "text": "Fortier pelasi Björklövenissä ",
+          "text": "Fortier pelasi Björklövenissä",
           "spanId": "s1"
         },
         {
-          "text": "kolme kautta ",
+          "text": " "
+        },
+        {
+          "text": "kolme kautta",
           "spanId": "s2"
+        },
+        {
+          "text": " "
         },
         {
           "text": "vuosina 2022–2025",
@@ -361,38 +415,48 @@
       "translations": {
         "en": [
           {
-            "text": "Fortier played in Björklöven ",
+            "text": "Fortier played in Björklöven",
             "spanId": "s1"
+          },
+          {
+            "text": " "
           },
           {
             "text": "for three seasons",
             "spanId": "s2"
           },
           {
+            "text": " "
+          },
+          {
             "text": "in the years 2022–2025",
             "spanId": "s3"
           },
           {
-            "text": ".",
-            "spanId": "s3"
+            "text": "."
           }
         ],
         "ru": [
           {
-            "text": "Фортье играл в Björklöven ",
+            "text": "Фортье играл в Björklöven",
             "spanId": "s1"
+          },
+          {
+            "text": " "
           },
           {
             "text": "три сезона",
             "spanId": "s2"
           },
           {
+            "text": " "
+          },
+          {
             "text": "в 2022–2025 годах",
             "spanId": "s3"
           },
           {
-            "text": ".",
-            "spanId": "s3"
+            "text": "."
           }
         ]
       },
@@ -434,8 +498,8 @@
           "lemma": "vuosi",
           "finnishFeature": "vuosina 2022–2025",
           "mappings": {
-            "en": "in the years 2022–2025.",
-            "ru": "в 2022–2025 годах."
+            "en": "in the years 2022–2025",
+            "ru": "в 2022–2025 годах"
           },
           "explanations": {
             "en": "The word vuosina has the -na essive ending (essiivi) meaning 'as years, in the years'. English uses 'in the years', while Finnish marks the time period with the -na ending.",
@@ -449,8 +513,11 @@
       "paragraphIndex": 2,
       "fiSegments": [
         {
-          "text": "Viime kaudella SaiPassa hän kasasi 58 ottelussa ",
+          "text": "Viime kaudella SaiPassa hän kasasi 58 ottelussa",
           "spanId": "s1"
+        },
+        {
+          "text": " "
         },
         {
           "text": "hurjat tehopisteet 29+37=66",
@@ -467,8 +534,11 @@
       "translations": {
         "en": [
           {
-            "text": "Last season at SaiPa, he racked up in 58 games ",
+            "text": "Last season at SaiPa, he racked up in 58 games",
             "spanId": "s1"
+          },
+          {
+            "text": " "
           },
           {
             "text": "a whopping 29+37=66 points",
@@ -479,14 +549,16 @@
             "spanId": "s3"
           },
           {
-            "text": ".",
-            "spanId": "s3"
+            "text": "."
           }
         ],
         "ru": [
           {
-            "text": "В прошлом сезоне в SaiPa он набрал в 58 матчах ",
+            "text": "В прошлом сезоне в SaiPa он набрал в 58 матчах",
             "spanId": "s1"
+          },
+          {
+            "text": " "
           },
           {
             "text": "внушительные 29+37=66 очков",
@@ -497,8 +569,7 @@
             "spanId": "s3"
           },
           {
-            "text": ".",
-            "spanId": "s3"
+            "text": "."
           }
         ]
       },
@@ -540,8 +611,8 @@
           "lemma": "jäädä piippuun",
           "finnishFeature": ", mutta Jokereissa kuti jäi piippuun",
           "mappings": {
-            "en": ", but at Jokerit the shot stayed in the barrel.",
-            "ru": ", но в «Йокерите» выстрел остался в стволе."
+            "en": ", but at Jokerit the shot stayed in the barrel",
+            "ru": ", но в «Йокерите» выстрел остался в стволе"
           },
           "explanations": {
             "en": "The phrase jäi piippuun (literally 'stayed in the barrel') is a fixed verb + adverb combination meaning 'failed to take off'. English uses the idiom 'stayed in the barrel', while Finnish keeps the two parts together.",
@@ -555,8 +626,11 @@
       "paragraphIndex": 2,
       "fiSegments": [
         {
-          "text": "20 ottelussa syntyi vain ",
+          "text": "20 ottelussa syntyi vain",
           "spanId": "s1"
+        },
+        {
+          "text": " "
         },
         {
           "text": "11 tehopistettä (6+5)",
@@ -569,30 +643,34 @@
       "translations": {
         "en": [
           {
-            "text": "In 20 games, only ",
+            "text": "In 20 games, only",
             "spanId": "s1"
+          },
+          {
+            "text": " "
           },
           {
             "text": "11 points (6+5) were born",
             "spanId": "s2"
           },
           {
-            "text": ".",
-            "spanId": "s2"
+            "text": "."
           }
         ],
         "ru": [
           {
-            "text": "В 20 матчах родилось лишь ",
+            "text": "В 20 матчах родилось лишь",
             "spanId": "s1"
+          },
+          {
+            "text": " "
           },
           {
             "text": "11 очков (6+5)",
             "spanId": "s2"
           },
           {
-            "text": ".",
-            "spanId": "s2"
+            "text": "."
           }
         ]
       },
@@ -619,8 +697,8 @@
           "lemma": "tehopiste",
           "finnishFeature": "11 tehopistettä (6+5)",
           "mappings": {
-            "en": "11 points (6+5) were born.",
-            "ru": "11 очков (6+5)."
+            "en": "11 points (6+5) were born",
+            "ru": "11 очков (6+5)"
           },
           "explanations": {
             "en": "The phrase 11 tehopistettä uses the partitive case (partitiivi) after the number 11. English says '11 points' with a plain plural, while Finnish requires the partitive after numbers.",
@@ -656,8 +734,7 @@
             "spanId": "s2"
           },
           {
-            "text": ".",
-            "spanId": "s2"
+            "text": "."
           }
         ],
         "ru": [
@@ -670,8 +747,7 @@
             "spanId": "s2"
           },
           {
-            "text": ".",
-            "spanId": "s2"
+            "text": "."
           }
         ]
       },
@@ -698,8 +774,8 @@
           "lemma": "purkaa",
           "finnishFeature": ", kun seura ilmoitti purkaneensa Tristen Robinsin sopimuksen",
           "mappings": {
-            "en": ", when the club announced it had terminated Tristen Robins' contract.",
-            "ru": ", когда клуб объявил, что расторг контракт Тристана Робинса."
+            "en": ", when the club announced it had terminated Tristen Robins' contract",
+            "ru": ", когда клуб объявил, что расторг контракт Тристана Робинса"
           },
           "explanations": {
             "en": "The participle purkaneensa ('having terminated') with its phrase replaces a that-clause after ilmoitti. English uses 'announced it had terminated', while Finnish packs the same idea into a participle.",
@@ -713,8 +789,11 @@
       "paragraphIndex": 3,
       "fiSegments": [
         {
-          "text": "Lehden mukaan ",
+          "text": "Lehden mukaan",
           "spanId": "s1"
+        },
+        {
+          "text": " "
         },
         {
           "text": "Fortierista kaavaillaan Robinsin korvaajaa",
@@ -727,30 +806,34 @@
       "translations": {
         "en": [
           {
-            "text": "According to the paper, ",
+            "text": "According to the paper,",
             "spanId": "s1"
+          },
+          {
+            "text": " "
           },
           {
             "text": "Fortier is being planned as Robins' replacement",
             "spanId": "s2"
           },
           {
-            "text": ".",
-            "spanId": "s2"
+            "text": "."
           }
         ],
         "ru": [
           {
-            "text": "По данным газеты, ",
+            "text": "По данным газеты,",
             "spanId": "s1"
+          },
+          {
+            "text": " "
           },
           {
             "text": "Фортье планируется как замена Робинсу",
             "spanId": "s2"
           },
           {
-            "text": ".",
-            "spanId": "s2"
+            "text": "."
           }
         ]
       },
@@ -777,8 +860,8 @@
           "lemma": "Fortier",
           "finnishFeature": "Fortierista kaavaillaan Robinsin korvaajaa",
           "mappings": {
-            "en": "Fortier is being planned as Robins' replacement.",
-            "ru": "Фортье планируется как замена Робинсу."
+            "en": "Fortier is being planned as Robins' replacement",
+            "ru": "Фортье планируется как замена Робинсу"
           },
           "explanations": {
             "en": "The word Fortierista has the -sta elative ending (elatiivi) meaning 'out of Fortier, about Fortier'. English uses 'Fortier is being planned', while Finnish marks the person with the elative ending.",
@@ -810,12 +893,14 @@
             "spanId": "s1"
           },
           {
+            "text": " "
+          },
+          {
             "text": "that in addition to Fortier, Antti Kalapudas is also leaving the club",
             "spanId": "s2"
           },
           {
-            "text": ".",
-            "spanId": "s2"
+            "text": "."
           }
         ],
         "ru": [
@@ -828,8 +913,7 @@
             "spanId": "s2"
           },
           {
-            "text": ".",
-            "spanId": "s2"
+            "text": "."
           }
         ]
       },
@@ -856,8 +940,8 @@
           "lemma": "että",
           "finnishFeature": ", että Fortierin lisäksi myös Antti Kalapudas lähtee seurasta",
           "mappings": {
-            "en": "that in addition to Fortier, Antti Kalapudas is also leaving the club.",
-            "ru": ", что помимо Фортье, Антти Калапудас также покидает клуб."
+            "en": "that in addition to Fortier, Antti Kalapudas is also leaving the club",
+            "ru": ", что помимо Фортье, Антти Калапудас также покидает клуб"
           },
           "explanations": {
             "en": "The conjunction että ('that') introduces a that-clause after ilmoitti. English uses 'that' in the same way, but Finnish word order keeps the verb at the end of the clause.",
@@ -871,8 +955,11 @@
       "paragraphIndex": 4,
       "fiSegments": [
         {
-          "text": "Hänen uusi seuransa ",
+          "text": "Hänen uusi seuransa",
           "spanId": "s1"
+        },
+        {
+          "text": " "
         },
         {
           "text": "on HPK",
@@ -885,30 +972,34 @@
       "translations": {
         "en": [
           {
-            "text": "His new club ",
+            "text": "His new club",
             "spanId": "s1"
+          },
+          {
+            "text": " "
           },
           {
             "text": "is HPK",
             "spanId": "s2"
           },
           {
-            "text": ".",
-            "spanId": "s2"
+            "text": "."
           }
         ],
         "ru": [
           {
-            "text": "Его новый клуб ",
+            "text": "Его новый клуб",
             "spanId": "s1"
+          },
+          {
+            "text": " "
           },
           {
             "text": "— HPK",
             "spanId": "s2"
           },
           {
-            "text": ".",
-            "spanId": "s2"
+            "text": "."
           }
         ]
       },
@@ -935,8 +1026,8 @@
           "lemma": "olla",
           "finnishFeature": "on HPK",
           "mappings": {
-            "en": "is HPK.",
-            "ru": "— HPK."
+            "en": "is HPK",
+            "ru": "— HPK"
           },
           "explanations": {
             "en": "The verb on ('is') links the subject to the name HPK. English uses 'is' in the same way, but Finnish has no article before the name.",
@@ -1007,8 +1098,8 @@
       },
       "contextFi": "Fortier pelasi Björklövenissä kolme kautta vuosina 2022–2025.",
       "contextTranslations": {
-        "en": "Fortier played in Björklöven for three seasonsin the years 2022–2025.",
-        "ru": "Фортье играл в Björklöven три сезонав 2022–2025 годах."
+        "en": "Fortier played in Björklöven for three seasons in the years 2022–2025.",
+        "ru": "Фортье играл в Björklöven три сезона в 2022–2025 годах."
       }
     },
     {
@@ -1071,7 +1162,7 @@
       },
       "contextFi": "Jokerit ilmoitti maanantaina, että Fortierin lisäksi myös Antti Kalapudas lähtee seurasta.",
       "contextTranslations": {
-        "en": "Jokerit announced on Mondaythat in addition to Fortier, Antti Kalapudas is also leaving the club.",
+        "en": "Jokerit announced on Monday that in addition to Fortier, Antti Kalapudas is also leaving the club.",
         "ru": "«Йокерит» объявил в понедельник, что помимо Фортье, Антти Калапудас также покидает клуб."
       }
     }

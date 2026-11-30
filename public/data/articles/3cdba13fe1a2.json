@@ -25,19 +25,25 @@
       "paragraphIndex": 0,
       "fiSegments": [
         {
-          "text": "Datakeskuksesta yllättyneillä ",
+          "text": "Datakeskuksesta yllättyneillä",
           "spanId": "s1"
         },
         {
-          "text": "helsinkiläisillä poliitikoilla "
+          "text": " helsinkiläisillä poliitikoilla "
         },
         {
-          "text": "on ",
+          "text": "on",
           "spanId": "s3"
         },
         {
-          "text": "aihetta ",
+          "text": " "
+        },
+        {
+          "text": "aihetta",
           "spanId": "s4"
+        },
+        {
+          "text": " "
         },
         {
           "text": "myös itsekritiikkiin",
@@ -50,16 +56,25 @@
       "translations": {
         "en": [
           {
-            "text": "The Helsinki politicians surprised by the data center ",
+            "text": "The Helsinki politicians surprised by the data center",
             "spanId": "s1"
           },
           {
-            "text": "have ",
+            "text": " "
+          },
+          {
+            "text": "have",
             "spanId": "s3"
           },
           {
-            "text": "reason ",
+            "text": " "
+          },
+          {
+            "text": "reason",
             "spanId": "s4"
+          },
+          {
+            "text": " "
           },
           {
             "text": "also for self-criticism",
@@ -71,19 +86,25 @@
         ],
         "ru": [
           {
-            "text": "У удивлённых дата-центром ",
+            "text": "У удивлённых дата-центром",
             "spanId": "s1"
           },
           {
-            "text": "хельсинкских политиков "
+            "text": " хельсинкских политиков "
           },
           {
-            "text": "есть ",
+            "text": "есть",
             "spanId": "s3"
           },
           {
-            "text": "повод ",
+            "text": " "
+          },
+          {
+            "text": "повод",
             "spanId": "s4"
+          },
+          {
+            "text": " "
           },
           {
             "text": "и для самокритики",
@@ -162,20 +183,32 @@
       "paragraphIndex": 0,
       "fiSegments": [
         {
-          "text": "Tieto ",
+          "text": "Tieto",
           "spanId": "s1"
         },
         {
-          "text": "ehti ",
+          "text": " "
+        },
+        {
+          "text": "ehti",
           "spanId": "s2"
         },
         {
-          "text": "olla julkinen ",
+          "text": " "
+        },
+        {
+          "text": "olla julkinen",
           "spanId": "s3"
         },
         {
-          "text": "kolmen kuukauden ajan ",
+          "text": " "
+        },
+        {
+          "text": "kolmen kuukauden ajan",
           "spanId": "s4"
+        },
+        {
+          "text": " "
         },
         {
           "text": "ennen Ylen uutista",
@@ -188,20 +221,32 @@
       "translations": {
         "en": [
           {
-            "text": "The information ",
+            "text": "The information",
             "spanId": "s1"
           },
           {
-            "text": "had time ",
+            "text": " "
+          },
+          {
+            "text": "had time",
             "spanId": "s2"
           },
           {
-            "text": "to be public ",
+            "text": " "
+          },
+          {
+            "text": "to be public",
             "spanId": "s3"
           },
           {
-            "text": "for three months ",
+            "text": " "
+          },
+          {
+            "text": "for three months",
             "spanId": "s4"
+          },
+          {
+            "text": " "
           },
           {
             "text": "before Yle's news",
@@ -213,20 +258,32 @@
         ],
         "ru": [
           {
-            "text": "Информация ",
+            "text": "Информация",
             "spanId": "s1"
           },
           {
-            "text": "успела ",
+            "text": " "
+          },
+          {
+            "text": "успела",
             "spanId": "s2"
           },
           {
-            "text": "быть публичной ",
+            "text": " "
+          },
+          {
+            "text": "быть публичной",
             "spanId": "s3"
           },
           {
-            "text": "три месяца ",
+            "text": " "
+          },
+          {
+            "text": "три месяца",
             "spanId": "s4"
+          },
+          {
+            "text": " "
           },
           {
             "text": "до новости Yle",
@@ -320,20 +377,32 @@
       "paragraphIndex": 1,
       "fiSegments": [
         {
-          "text": "Poliitikkojen reaktiot ",
+          "text": "Poliitikkojen reaktiot",
           "spanId": "s1"
         },
         {
-          "text": "datakeskusuutisointiin ",
+          "text": " "
+        },
+        {
+          "text": "datakeskusuutisointiin",
           "spanId": "s2"
         },
         {
-          "text": "paljastavat ",
+          "text": " "
+        },
+        {
+          "text": "paljastavat",
           "spanId": "s3"
         },
         {
-          "text": "hämmentävän tilanteen ",
+          "text": " "
+        },
+        {
+          "text": "hämmentävän tilanteen",
           "spanId": "s4"
+        },
+        {
+          "text": " "
         },
         {
           "text": "Helsingissä",
@@ -346,20 +415,32 @@
       "translations": {
         "en": [
           {
-            "text": "The politicians' reactions ",
+            "text": "The politicians' reactions",
             "spanId": "s1"
           },
           {
-            "text": "to the data center news coverage ",
+            "text": " "
+          },
+          {
+            "text": "to the data center news coverage",
             "spanId": "s2"
           },
           {
-            "text": "reveal ",
+            "text": " "
+          },
+          {
+            "text": "reveal",
             "spanId": "s3"
           },
           {
-            "text": "a confusing situation ",
+            "text": " "
+          },
+          {
+            "text": "a confusing situation",
             "spanId": "s4"
+          },
+          {
+            "text": " "
           },
           {
             "text": "in Helsinki",
@@ -371,20 +452,32 @@
         ],
         "ru": [
           {
-            "text": "Реакции политиков ",
+            "text": "Реакции политиков",
             "spanId": "s1"
           },
           {
-            "text": "на освещение дата-центра в новостях ",
+            "text": " "
+          },
+          {
+            "text": "на освещение дата-центра в новостях",
             "spanId": "s2"
           },
           {
-            "text": "раскрывают ",
+            "text": " "
+          },
+          {
+            "text": "раскрывают",
             "spanId": "s3"
           },
           {
-            "text": "запутанную ситуацию ",
+            "text": " "
+          },
+          {
+            "text": "запутанную ситуацию",
             "spanId": "s4"
+          },
+          {
+            "text": " "
           },
           {
             "text": "в Хельсинки",
@@ -478,24 +571,36 @@
       "paragraphIndex": 2,
       "fiSegments": [
         {
-          "text": "Yle uutisoi ",
+          "text": "Yle uutisoi",
           "spanId": "s1"
+        },
+        {
+          "text": " "
         },
         {
           "text": "viime viikolla",
           "spanId": "s2"
         },
         {
-          "text": ", että ",
+          "text": ", että",
           "spanId": "s3"
         },
         {
-          "text": "Helsingin Herttoniemen asukkaat ",
+          "text": " "
+        },
+        {
+          "text": "Helsingin Herttoniemen asukkaat",
           "spanId": "s4"
         },
         {
-          "text": "yllättyivät ",
+          "text": " "
+        },
+        {
+          "text": "yllättyivät",
           "spanId": "s5"
+        },
+        {
+          "text": " "
         },
         {
           "text": "kaupunginosaan kaavaillusta datakeskuksesta",
@@ -508,24 +613,39 @@
       "translations": {
         "en": [
           {
-            "text": "Yle reported ",
+            "text": "Yle reported",
             "spanId": "s1"
+          },
+          {
+            "text": " "
           },
           {
             "text": "last week",
             "spanId": "s2"
           },
           {
-            "text": "that ",
+            "text": " "
+          },
+          {
+            "text": "that",
             "spanId": "s3"
           },
           {
-            "text": "the residents of Herttoniemi in Helsinki ",
+            "text": " "
+          },
+          {
+            "text": "the residents of Herttoniemi in Helsinki",
             "spanId": "s4"
           },
           {
-            "text": "were surprised ",
+            "text": " "
+          },
+          {
+            "text": "were surprised",
             "spanId": "s5"
+          },
+          {
+            "text": " "
           },
           {
             "text": "by the data center planned for the neighborhood",
@@ -537,24 +657,36 @@
         ],
         "ru": [
           {
-            "text": "Yle сообщило ",
+            "text": "Yle сообщило",
             "spanId": "s1"
+          },
+          {
+            "text": " "
           },
           {
             "text": "на прошлой неделе",
             "spanId": "s2"
           },
           {
-            "text": ", что ",
+            "text": ", что",
             "spanId": "s3"
           },
           {
-            "text": "жители Хертониеми в Хельсинки ",
+            "text": " "
+          },
+          {
+            "text": "жители Хертониеми в Хельсинки",
             "spanId": "s4"
           },
           {
-            "text": "удивились ",
+            "text": " "
+          },
+          {
+            "text": "удивились",
             "spanId": "s5"
+          },
+          {
+            "text": " "
           },
           {
             "text": "дата-центру, запланированному в районе",
@@ -663,8 +795,11 @@
       "paragraphIndex": 2,
       "fiSegments": [
         {
-          "text": "Kun aikanaan soitin Herttoniemi-seuraan ",
+          "text": "Kun aikanaan soitin Herttoniemi-seuraan",
           "spanId": "s1"
+        },
+        {
+          "text": " "
         },
         {
           "text": "kysyäkseni",
@@ -689,20 +824,29 @@
       "translations": {
         "en": [
           {
-            "text": "When I once called the Herttoniemi Society ",
+            "text": "When I once called the Herttoniemi Society",
             "spanId": "s1"
           },
           {
-            "text": "to ask ",
+            "text": " "
+          },
+          {
+            "text": "to ask",
             "spanId": "s2"
+          },
+          {
+            "text": " "
           },
           {
             "text": "what thoughts the project raises",
             "spanId": "s3"
           },
           {
-            "text": ", I was only slightly surprised ",
+            "text": ", I was only slightly surprised",
             "spanId": "s4"
+          },
+          {
+            "text": " "
           },
           {
             "text": "that they had not heard about it at all",
@@ -714,20 +858,29 @@
         ],
         "ru": [
           {
-            "text": "Когда я однажды позвонил в общество Хертониеми ",
+            "text": "Когда я однажды позвонил в общество Хертониеми",
             "spanId": "s1"
           },
           {
-            "text": "чтобы спросить ",
+            "text": " "
+          },
+          {
+            "text": "чтобы спросить",
             "spanId": "s2"
+          },
+          {
+            "text": " "
           },
           {
             "text": "какие мысли вызывает проект",
             "spanId": "s3"
           },
           {
-            "text": ", я удивился лишь немного ",
+            "text": ", я удивился лишь немного",
             "spanId": "s4"
+          },
+          {
+            "text": " "
           },
           {
             "text": "что они вообще не слышали об этом",
@@ -821,20 +974,29 @@
       "paragraphIndex": 3,
       "fiSegments": [
         {
-          "text": "Jälkikäteen ajateltuna ",
+          "text": "Jälkikäteen ajateltuna",
           "spanId": "s1"
+        },
+        {
+          "text": " "
         },
         {
           "text": "syy oli selvä",
           "spanId": "s2"
         },
         {
-          "text": ": ",
+          "text": ":",
           "spanId": "s3"
         },
         {
-          "text": "kaupunki ei ollut Herttoniemi-seuraa tiedottanut ",
+          "text": " "
+        },
+        {
+          "text": "kaupunki ei ollut Herttoniemi-seuraa tiedottanut",
           "spanId": "s4"
+        },
+        {
+          "text": " "
         },
         {
           "text": "ja tontilla tiedottaminen on ollut ilmeisesti niukkaa",
@@ -847,20 +1009,29 @@
       "translations": {
         "en": [
           {
-            "text": "In hindsight ",
+            "text": "In hindsight",
             "spanId": "s1"
+          },
+          {
+            "text": " "
           },
           {
             "text": "the reason was clear",
             "spanId": "s2"
           },
           {
-            "text": ": ",
+            "text": ":",
             "spanId": "s3"
           },
           {
-            "text": "the city had not informed the Herttoniemi Society ",
+            "text": " "
+          },
+          {
+            "text": "the city had not informed the Herttoniemi Society",
             "spanId": "s4"
+          },
+          {
+            "text": " "
           },
           {
             "text": "and informing on the plot has apparently been scarce",
@@ -872,20 +1043,29 @@
         ],
         "ru": [
           {
-            "text": "Оглядываясь назад ",
+            "text": "Оглядываясь назад",
             "spanId": "s1"
+          },
+          {
+            "text": " "
           },
           {
             "text": "причина была ясна",
             "spanId": "s2"
           },
           {
-            "text": ": ",
+            "text": ":",
             "spanId": "s3"
           },
           {
-            "text": "город не информировал общество Хертониеми ",
+            "text": " "
+          },
+          {
+            "text": "город не информировал общество Хертониеми",
             "spanId": "s4"
+          },
+          {
+            "text": " "
           },
           {
             "text": "и информирование на участке, очевидно, было скудным",
@@ -979,16 +1159,25 @@
       "paragraphIndex": 4,
       "fiSegments": [
         {
-          "text": "Uutisoinnin aikaan ",
+          "text": "Uutisoinnin aikaan",
           "spanId": "s1"
         },
         {
-          "text": "tontilla ",
+          "text": " "
+        },
+        {
+          "text": "tontilla",
           "spanId": "s2"
         },
         {
-          "text": "ei ollut lainkaan tietoa ",
+          "text": " "
+        },
+        {
+          "text": "ei ollut lainkaan tietoa",
           "spanId": "s3"
+        },
+        {
+          "text": " "
         },
         {
           "text": "datakeskuksesta",
@@ -1001,16 +1190,25 @@
       "translations": {
         "en": [
           {
-            "text": "At the time of the news coverage ",
+            "text": "At the time of the news coverage",
             "spanId": "s1"
           },
           {
-            "text": "on the plot ",
+            "text": " "
+          },
+          {
+            "text": "on the plot",
             "spanId": "s2"
           },
           {
-            "text": "there was no information at all ",
+            "text": " "
+          },
+          {
+            "text": "there was no information at all",
             "spanId": "s3"
+          },
+          {
+            "text": " "
           },
           {
             "text": "about the data center",
@@ -1022,16 +1220,25 @@
         ],
         "ru": [
           {
-            "text": "Во время освещения в новостях ",
+            "text": "Во время освещения в новостях",
             "spanId": "s1"
           },
           {
-            "text": "на участке ",
+            "text": " "
+          },
+          {
+            "text": "на участке",
             "spanId": "s2"
           },
           {
-            "text": "не было никакой информации ",
+            "text": " "
+          },
+          {
+            "text": "не было никакой информации",
             "spanId": "s3"
+          },
+          {
+            "text": " "
           },
           {
             "text": "о дата-центре",
@@ -1110,12 +1317,18 @@
       "paragraphIndex": 4,
       "fiSegments": [
         {
-          "text": "Välittömästi uutisen jälkeen ",
+          "text": "Välittömästi uutisen jälkeen",
           "spanId": "s1"
         },
         {
-          "text": "aitaan kiinnitetty lappukin ",
+          "text": " "
+        },
+        {
+          "text": "aitaan kiinnitetty lappukin",
           "spanId": "s2"
+        },
+        {
+          "text": " "
         },
         {
           "text": "on aika vaatimaton",
@@ -1128,12 +1341,18 @@
       "translations": {
         "en": [
           {
-            "text": "Immediately after the news ",
+            "text": "Immediately after the news",
             "spanId": "s1"
           },
           {
-            "text": "even the note attached to the fence ",
+            "text": " "
+          },
+          {
+            "text": "even the note attached to the fence",
             "spanId": "s2"
+          },
+          {
+            "text": " "
           },
           {
             "text": "is quite modest",
@@ -1145,12 +1364,18 @@
         ],
         "ru": [
           {
-            "text": "Сразу после новости ",
+            "text": "Сразу после новости",
             "spanId": "s1"
           },
           {
-            "text": "даже записка, прикреплённая к забору, ",
+            "text": " "
+          },
+          {
+            "text": "даже записка, прикреплённая к забору,",
             "spanId": "s2"
+          },
+          {
+            "text": " "
           },
           {
             "text": "довольно скромная",
@@ -1287,7 +1512,7 @@
       },
       "contextFi": "Yle uutisoi viime viikolla, että Helsingin Herttoniemen asukkaat yllättyivät kaupunginosaan kaavaillusta datakeskuksesta.",
       "contextTranslations": {
-        "en": "Yle reported last weekthat the residents of Herttoniemi in Helsinki were surprised by the data center planned for the neighborhood.",
+        "en": "Yle reported last week that the residents of Herttoniemi in Helsinki were surprised by the data center planned for the neighborhood.",
         "ru": "Yle сообщило на прошлой неделе, что жители Хертониеми в Хельсинки удивились дата-центру, запланированному в районе."
       }
     },

@@ -25,12 +25,18 @@
       "paragraphIndex": 0,
       "fiSegments": [
         {
-          "text": "Sijoittajat ",
+          "text": "Sijoittajat",
           "spanId": "s1"
         },
         {
-          "text": "hyötyvät ",
+          "text": " "
+        },
+        {
+          "text": "hyötyvät",
           "spanId": "s2"
+        },
+        {
+          "text": " "
         },
         {
           "text": "myös Suomessa",
@@ -47,12 +53,18 @@
       "translations": {
         "en": [
           {
-            "text": "Investors ",
+            "text": "Investors",
             "spanId": "s1"
           },
           {
-            "text": "benefit ",
+            "text": " "
+          },
+          {
+            "text": "benefit",
             "spanId": "s2"
+          },
+          {
+            "text": " "
           },
           {
             "text": "also in Finland",
@@ -68,12 +80,18 @@
         ],
         "ru": [
           {
-            "text": "Инвесторы ",
+            "text": "Инвесторы",
             "spanId": "s1"
           },
           {
-            "text": "выигрывают ",
+            "text": " "
+          },
+          {
+            "text": "выигрывают",
             "spanId": "s2"
+          },
+          {
+            "text": " "
           },
           {
             "text": "также в Финляндии",
@@ -156,16 +174,25 @@
       "paragraphIndex": 1,
       "fiSegments": [
         {
-          "text": "Joulukuun 6. päivästä lähtien ",
+          "text": "Joulukuun 6. päivästä lähtien",
           "spanId": "s1"
         },
         {
-          "text": "osakekauppaa voi käydä ",
+          "text": " "
+        },
+        {
+          "text": "osakekauppaa voi käydä",
           "spanId": "s2"
         },
         {
-          "text": "lähes kellon ympäri ",
+          "text": " "
+        },
+        {
+          "text": "lähes kellon ympäri",
           "spanId": "s3"
+        },
+        {
+          "text": " "
         },
         {
           "text": "Yhdysvalloissa",
@@ -178,16 +205,25 @@
       "translations": {
         "en": [
           {
-            "text": "Starting from December 6th ",
+            "text": "Starting from December 6th",
             "spanId": "s1"
           },
           {
-            "text": "you can trade shares ",
+            "text": " "
+          },
+          {
+            "text": "you can trade shares",
             "spanId": "s2"
           },
           {
-            "text": "almost around the clock ",
+            "text": " "
+          },
+          {
+            "text": "almost around the clock",
             "spanId": "s3"
+          },
+          {
+            "text": " "
           },
           {
             "text": "in the United States",
@@ -199,16 +235,25 @@
         ],
         "ru": [
           {
-            "text": "С 6 декабря ",
+            "text": "С 6 декабря",
             "spanId": "s1"
           },
           {
-            "text": "можно торговать акциями ",
+            "text": " "
+          },
+          {
+            "text": "можно торговать акциями",
             "spanId": "s2"
           },
           {
-            "text": "почти круглосуточно ",
+            "text": " "
+          },
+          {
+            "text": "почти круглосуточно",
             "spanId": "s3"
+          },
+          {
+            "text": " "
           },
           {
             "text": "в Соединённых Штатах",
@@ -287,16 +332,25 @@
       "paragraphIndex": 2,
       "fiSegments": [
         {
-          "text": "Kauppaa voi käydä ",
+          "text": "Kauppaa voi käydä",
           "spanId": "s1"
         },
         {
-          "text": "23 tuntia vuorokaudessa ",
+          "text": " "
+        },
+        {
+          "text": "23 tuntia vuorokaudessa",
           "spanId": "s2"
         },
         {
-          "text": "ja viitenä päivänä viikossa ",
+          "text": " "
+        },
+        {
+          "text": "ja viitenä päivänä viikossa",
           "spanId": "s3"
+        },
+        {
+          "text": " "
         },
         {
           "text": "ainakin Nasdaqissa, NYSE Arcassa ja Cboe EDGX:ssä",
@@ -309,16 +363,25 @@
       "translations": {
         "en": [
           {
-            "text": "You can trade ",
+            "text": "You can trade",
             "spanId": "s1"
           },
           {
-            "text": "23 hours a day ",
+            "text": " "
+          },
+          {
+            "text": "23 hours a day",
             "spanId": "s2"
           },
           {
-            "text": "and five days a week ",
+            "text": " "
+          },
+          {
+            "text": "and five days a week",
             "spanId": "s3"
+          },
+          {
+            "text": " "
           },
           {
             "text": "at least on Nasdaq, NYSE Arca and Cboe EDGX",
@@ -330,16 +393,25 @@
         ],
         "ru": [
           {
-            "text": "Можно торговать ",
+            "text": "Можно торговать",
             "spanId": "s1"
           },
           {
-            "text": "23 часа в сутки ",
+            "text": " "
+          },
+          {
+            "text": "23 часа в сутки",
             "spanId": "s2"
           },
           {
-            "text": "и пять дней в неделю ",
+            "text": " "
+          },
+          {
+            "text": "и пять дней в неделю",
             "spanId": "s3"
+          },
+          {
+            "text": " "
           },
           {
             "text": "по крайней мере на Nasdaq, NYSE Arca и Cboe EDGX",
@@ -418,20 +490,32 @@
       "paragraphIndex": 3,
       "fiSegments": [
         {
-          "text": "Tunnin huoltotauko ",
+          "text": "Tunnin huoltotauko",
           "spanId": "s1"
         },
         {
-          "text": "olisi ",
+          "text": " "
+        },
+        {
+          "text": "olisi",
           "spanId": "s2"
         },
         {
-          "text": "iltaisin ",
+          "text": " "
+        },
+        {
+          "text": "iltaisin",
           "spanId": "s3"
         },
         {
-          "text": "kahdeksan ja yhdeksän välillä ",
+          "text": " "
+        },
+        {
+          "text": "kahdeksan ja yhdeksän välillä",
           "spanId": "s4"
+        },
+        {
+          "text": " "
         },
         {
           "text": "Yhdysvaltain itäistä aikaa",
@@ -444,20 +528,32 @@
       "translations": {
         "en": [
           {
-            "text": "A one-hour maintenance break ",
+            "text": "A one-hour maintenance break",
             "spanId": "s1"
           },
           {
-            "text": "would be ",
+            "text": " "
+          },
+          {
+            "text": "would be",
             "spanId": "s2"
           },
           {
-            "text": "in the evenings ",
+            "text": " "
+          },
+          {
+            "text": "in the evenings",
             "spanId": "s3"
           },
           {
-            "text": "between eight and nine ",
+            "text": " "
+          },
+          {
+            "text": "between eight and nine",
             "spanId": "s4"
+          },
+          {
+            "text": " "
           },
           {
             "text": "US Eastern Time",
@@ -469,20 +565,32 @@
         ],
         "ru": [
           {
-            "text": "Часовой перерыв на обслуживание ",
+            "text": "Часовой перерыв на обслуживание",
             "spanId": "s1"
           },
           {
-            "text": "был бы ",
+            "text": " "
+          },
+          {
+            "text": "был бы",
             "spanId": "s2"
           },
           {
-            "text": "по вечерам ",
+            "text": " "
+          },
+          {
+            "text": "по вечерам",
             "spanId": "s3"
           },
           {
-            "text": "между восемью и девятью ",
+            "text": " "
+          },
+          {
+            "text": "между восемью и девятью",
             "spanId": "s4"
+          },
+          {
+            "text": " "
           },
           {
             "text": "по восточному времени США",
@@ -576,16 +684,25 @@
       "paragraphIndex": 4,
       "fiSegments": [
         {
-          "text": "Nykyisin ",
+          "text": "Nykyisin",
           "spanId": "s1"
         },
         {
-          "text": "esimerkiksi Nasdaq ",
+          "text": " "
+        },
+        {
+          "text": "esimerkiksi Nasdaq",
           "spanId": "s2"
         },
         {
-          "text": "on auki ",
+          "text": " "
+        },
+        {
+          "text": "on auki",
           "spanId": "s3"
+        },
+        {
+          "text": " "
         },
         {
           "text": "16 tuntia vuorokaudessa",
@@ -598,16 +715,25 @@
       "translations": {
         "en": [
           {
-            "text": "Currently ",
+            "text": "Currently",
             "spanId": "s1"
           },
           {
-            "text": "for example Nasdaq ",
+            "text": " "
+          },
+          {
+            "text": "for example Nasdaq",
             "spanId": "s2"
           },
           {
-            "text": "is open ",
+            "text": " "
+          },
+          {
+            "text": "is open",
             "spanId": "s3"
+          },
+          {
+            "text": " "
           },
           {
             "text": "16 hours a day",
@@ -619,16 +745,25 @@
         ],
         "ru": [
           {
-            "text": "В настоящее время ",
+            "text": "В настоящее время",
             "spanId": "s1"
           },
           {
-            "text": "например, Nasdaq ",
+            "text": " "
+          },
+          {
+            "text": "например, Nasdaq",
             "spanId": "s2"
           },
           {
-            "text": "открыт ",
+            "text": " "
+          },
+          {
+            "text": "открыт",
             "spanId": "s3"
+          },
+          {
+            "text": " "
           },
           {
             "text": "16 часов в сутки",

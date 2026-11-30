@@ -237,40 +237,159 @@ function canonicalizeFinnishForComparison(text: string): string {
   );
 }
 
+function splitBoundarySpacesOutsideSpans(
+  segments: TextSegment[]
+): TextSegment[] {
+  const result: TextSegment[] = [];
+
+  for (const seg of segments) {
+    if (!seg.text) continue;
+    if (!seg.spanId) {
+      const prev = result[result.length - 1];
+      if (prev && !prev.spanId) {
+        prev.text += seg.text;
+      } else {
+        result.push({ text: seg.text });
+      }
+      continue;
+    }
+
+    const leadingMatch = seg.text.match(/^\s+/);
+    const trailingMatch = seg.text.match(/\s+$/);
+    const leading = leadingMatch ? leadingMatch[0] : "";
+    const trailing =
+      trailingMatch && trailingMatch[0].length < seg.text.length
+        ? trailingMatch[0]
+        : "";
+    const core = seg.text.slice(leading.length, seg.text.length - trailing.length);
+
+    if (!core) {
+      const prev = result[result.length - 1];
+      if (prev && !prev.spanId) {
+        prev.text += seg.text;
+      } else {
+        result.push({ text: seg.text });
+      }
+      continue;
+    }
+
+    if (leading) {
+      const prev = result[result.length - 1];
+      if (prev && !prev.spanId) {
+        prev.text += leading;
+      } else {
+        result.push({ text: leading });
+      }
+    }
+
+    result.push({ text: core, spanId: seg.spanId });
+
+    if (trailing) {
+      result.push({ text: trailing });
+    }
+  }
+
+  return result;
+}
+
 function repairSegmentJoinSpacing(
   segments: TextSegment[],
   expectedFi: string
 ): TextSegment[] {
-  const joined = normalizeWhitespace(segments.map((s) => s.text).join(""));
-  const expectedCanon = canonicalizeFinnishForComparison(expectedFi);
-  const joinedCanon = canonicalizeFinnishForComparison(joined);
+  const nonEmpty = segments.filter((seg) => seg.text.length > 0);
+  const expectedNorm = normalizeWhitespace(expectedFi);
+  const expectedCanon = canonicalizeFinnishForComparison(expectedNorm);
+  const joinedCanon = canonicalizeFinnishForComparison(
+    normalizeWhitespace(nonEmpty.map((s) => s.text).join(""))
+  );
+
   if (joinedCanon === expectedCanon) {
-    return segments;
+    return splitBoundarySpacesOutsideSpans(nonEmpty);
   }
   if (joinedCanon.replace(/\s+/g, "") !== expectedCanon.replace(/\s+/g, "")) {
-    return segments;
+    return splitBoundarySpacesOutsideSpans(nonEmpty);
   }
 
-  // Reconstruct missing spaces between adjacent segments when non-space chars already match
-  return segments.map((seg, idx) => {
-    if (idx === segments.length - 1) return seg;
-    const next = segments[idx + 1];
-    const endsWithSpace = /\s$/.test(seg.text);
-    const startsWithSpace = /^\s/.test(next.text);
-    const nextStartsWithPunct = /^[,.;:!?%)\]"'”»]/.test(next.text);
-    const prevEndsWithOpening = /[(\["'“«]$/.test(seg.text);
-    if (!endsWithSpace && !startsWithSpace && !nextStartsWithPunct && !prevEndsWithOpening) {
-      return { ...seg, text: `${seg.text} ` };
+  const repaired: TextSegment[] = [];
+  let expPos = 0;
+
+  for (let i = 0; i < nonEmpty.length; i += 1) {
+    const seg = nonEmpty[i];
+    const segNonSpaceLen = canonicalizeFinnishForComparison(seg.text).replace(
+      /\s+/g,
+      ""
+    ).length;
+
+    let sawWhitespaceBeforeSeg = false;
+    while (expPos < expectedNorm.length && /\s/.test(expectedNorm[expPos])) {
+      sawWhitespaceBeforeSeg = true;
+      expPos += 1;
     }
-    return seg;
-  });
+
+    if (i > 0 && sawWhitespaceBeforeSeg) {
+      const prev = repaired[repaired.length - 1];
+      if (prev && !/\s$/.test(prev.text) && !/^\s/.test(seg.text)) {
+        repaired.push({ text: " " });
+      }
+    }
+
+    const sliceStart = expPos;
+    let matched = 0;
+    while (expPos < expectedNorm.length && matched < segNonSpaceLen) {
+      if (!/\s/.test(expectedNorm[expPos])) {
+        matched += 1;
+      }
+      expPos += 1;
+    }
+    const expectedSlice = expectedNorm.slice(sliceStart, expPos);
+    const segTextNorm = normalizeWhitespace(seg.text);
+    const needsInternalSpaceFix =
+      expectedSlice.length > 0 &&
+      canonicalizeFinnishForComparison(segTextNorm) !==
+        canonicalizeFinnishForComparison(expectedSlice);
+
+    repaired.push(
+      seg.spanId
+        ? {
+            text: needsInternalSpaceFix ? expectedSlice : seg.text,
+            spanId: seg.spanId,
+          }
+        : { text: needsInternalSpaceFix ? expectedSlice : seg.text }
+    );
+  }
+
+  return splitBoundarySpacesOutsideSpans(repaired);
+}
+
+function repairTranslationJoinSpacing(segments: TextSegment[]): TextSegment[] {
+  const nonEmpty = segments.filter((seg) => seg.text.length > 0);
+  const repaired: TextSegment[] = [];
+
+  for (let i = 0; i < nonEmpty.length; i += 1) {
+    const seg = nonEmpty[i];
+    if (i > 0) {
+      const prev = repaired[repaired.length - 1];
+      if (
+        prev &&
+        !/\s$/.test(prev.text) &&
+        !/^\s/.test(seg.text) &&
+        !/^[,.;:!?%)\]"'’”»\-–—/]/.test(seg.text) &&
+        !/[(\["'‘“«\-–—/]$/.test(prev.text)
+      ) {
+        repaired.push({ text: " " });
+      }
+    }
+    repaired.push(seg);
+  }
+
+  return splitBoundarySpacesOutsideSpans(repaired);
 }
 
 function sanitizeSegments(
   segments: TextSegment[],
   validSpanIds: Set<string>
 ): TextSegment[] {
-  return segments
+  const mapped = segments
     .filter((seg) => typeof seg.text === "string" && seg.text.length > 0)
     .map((seg) => {
       if (seg.spanId && validSpanIds.has(seg.spanId)) {
@@ -278,6 +397,25 @@ function sanitizeSegments(
       }
       return { text: seg.text };
     });
+
+  const nonPunctSpanIds = new Set<string>();
+  for (const seg of mapped) {
+    if (seg.spanId && !/^[.!?]+$/.test(seg.text.trim())) {
+      nonPunctSpanIds.add(seg.spanId);
+    }
+  }
+
+  return mapped.map((seg, idx) => {
+    if (
+      idx === mapped.length - 1 &&
+      seg.spanId &&
+      /^[.!?]+$/.test(seg.text.trim()) &&
+      nonPunctSpanIds.has(seg.spanId)
+    ) {
+      return { text: seg.text };
+    }
+    return seg;
+  });
 }
 
 function extractSpanPhrase(segments: TextSegment[], spanId: string): string {
@@ -957,13 +1095,19 @@ ${articleBlock}`;
         sanitizeSegments(sanitizedFi, validSpanIds),
         expected.text
       );
+      const finalEnSegments = repairTranslationJoinSpacing(
+        sanitizeSegments(sanitizedEn, validSpanIds)
+      );
+      const finalRuSegments = repairTranslationJoinSpacing(
+        sanitizeSegments(sanitizedRu, validSpanIds)
+      );
       return {
         id: `${articleId}-sent-${expected.sentenceIndex}`,
         paragraphIndex: expected.paragraphIndex,
         fiSegments: finalFiSegments,
         translations: {
-          en: sanitizeSegments(sanitizedEn, validSpanIds),
-          ru: sanitizeSegments(sanitizedRu, validSpanIds),
+          en: finalEnSegments,
+          ru: finalRuSegments,
         },
         grammarAnnotations: Array.from(annotationsMap.values()),
       };

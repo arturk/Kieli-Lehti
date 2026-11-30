@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { Fragment, type CSSProperties } from "react";
 import type {
   GrammarAnnotation,
   GrammarCategory,
@@ -45,6 +45,14 @@ function WaveText({ text }: WaveTextProps) {
   );
 }
 
+function needsFallbackSpaceBetween(prevText: string, nextText: string): boolean {
+  if (!prevText || !nextText) return false;
+  if (/\s$/.test(prevText) || /^\s/.test(nextText)) return false;
+  if (/^[,.;:!?%)\]"'’”»\-–—/]/.test(nextText)) return false;
+  if (/[(\["'‘“«\-–—/]$/.test(prevText)) return false;
+  return true;
+}
+
 interface AnnotatedSegmentsProps {
   sentenceId: string;
   segments: TextSegment[];
@@ -71,12 +79,52 @@ export function AnnotatedSegments({
   return (
     <>
       {segments.map((seg, idx) => {
+        const prevSeg = idx > 0 ? segments[idx - 1] : undefined;
+        const interSegmentSpace =
+          prevSeg &&
+          (Boolean(prevSeg.spanId) || Boolean(seg.spanId)) &&
+          needsFallbackSpaceBetween(prevSeg.text, seg.text)
+            ? " "
+            : "";
+
         if (!seg.spanId) {
-          return <span key={idx}>{seg.text}</span>;
+          return (
+            <Fragment key={idx}>
+              {interSegmentSpace}
+              <span>{seg.text}</span>
+            </Fragment>
+          );
         }
+
         const ann = annotationsById.get(seg.spanId);
         if (!ann) {
-          return <span key={idx}>{seg.text}</span>;
+          return (
+            <Fragment key={idx}>
+              {interSegmentSpace}
+              <span>{seg.text}</span>
+            </Fragment>
+          );
+        }
+
+        const leadingMatch = seg.text.match(/^\s+/);
+        const trailingMatch = seg.text.match(/\s+$/);
+        const leadingSpace = leadingMatch ? leadingMatch[0] : "";
+        const trailingSpace =
+          trailingMatch && trailingMatch[0].length < seg.text.length
+            ? trailingMatch[0]
+            : "";
+        const coreText = seg.text.slice(
+          leadingSpace.length,
+          seg.text.length - trailingSpace.length
+        );
+
+        if (!coreText) {
+          return (
+            <Fragment key={idx}>
+              {interSegmentSpace}
+              <span>{seg.text}</span>
+            </Fragment>
+          );
         }
 
         const matchesFilter =
@@ -88,9 +136,12 @@ export function AnnotatedSegments({
 
         if (!matchesFilter) {
           return (
-            <span key={idx} className="grammar-span is-dimmed">
-              {seg.text}
-            </span>
+            <Fragment key={idx}>
+              {interSegmentSpace}
+              {leadingSpace}
+              <span className="grammar-span is-dimmed">{coreText}</span>
+              {trailingSpace}
+            </Fragment>
           );
         }
 
@@ -98,23 +149,27 @@ export function AnnotatedSegments({
           role === "source" ? "grammar-role-source" : "grammar-role-counterpart";
 
         return (
-          <button
-            key={idx}
-            type="button"
-            onMouseEnter={() => onHoverSpan(sentenceId, seg.spanId!)}
-            onMouseLeave={() => onHoverSpan(null, null)}
-            onFocus={() => onHoverSpan(sentenceId, seg.spanId!)}
-            onBlur={() => onHoverSpan(null, null)}
-            onClick={() => onToggleLockSpan(sentenceId, seg.spanId!)}
-            aria-pressed={isLocked}
-            aria-label={role === "source" ? seg.text : undefined}
-            title={`${ann.label}: ${ann.finnishFeature}`}
-            className={`grammar-span grammar-span-${ann.category} ${roleClass} inline text-left font-inherit leading-inherit ${
-              isHovered ? "is-active" : ""
-            } ${isLocked ? "is-locked" : ""} ${shouldWave ? "is-waving" : ""}`}
-          >
-            {role === "source" ? <WaveText text={seg.text} /> : seg.text}
-          </button>
+          <Fragment key={idx}>
+            {interSegmentSpace}
+            {leadingSpace}
+            <button
+              type="button"
+              onMouseEnter={() => onHoverSpan(sentenceId, seg.spanId!)}
+              onMouseLeave={() => onHoverSpan(null, null)}
+              onFocus={() => onHoverSpan(sentenceId, seg.spanId!)}
+              onBlur={() => onHoverSpan(null, null)}
+              onClick={() => onToggleLockSpan(sentenceId, seg.spanId!)}
+              aria-pressed={isLocked}
+              aria-label={role === "source" ? coreText : undefined}
+              title={`${ann.label}: ${ann.finnishFeature}`}
+              className={`grammar-span grammar-span-${ann.category} ${roleClass} inline text-left font-inherit leading-inherit ${
+                isHovered ? "is-active" : ""
+              } ${isLocked ? "is-locked" : ""} ${shouldWave ? "is-waving" : ""}`}
+            >
+              {role === "source" ? <WaveText text={coreText} /> : coreText}
+            </button>
+            {trailingSpace}
+          </Fragment>
         );
       })}
     </>

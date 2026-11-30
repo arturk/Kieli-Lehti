@@ -25,8 +25,11 @@
       "paragraphIndex": 0,
       "fiSegments": [
         {
-          "text": "Viron sisäministerin mukaan ",
+          "text": "Viron sisäministerin mukaan",
           "spanId": "s1"
+        },
+        {
+          "text": " "
         },
         {
           "text": "Viro voi keskustella rajan tilanteesta",
@@ -43,38 +46,48 @@
       "translations": {
         "en": [
           {
-            "text": "According to Estonia's interior minister, ",
+            "text": "According to Estonia's interior minister,",
             "spanId": "s1"
+          },
+          {
+            "text": " "
           },
           {
             "text": "Estonia can discuss the border situation",
             "spanId": "s2"
           },
           {
+            "text": " "
+          },
+          {
             "text": "if Russia stops its aggressive actions",
             "spanId": "s3"
           },
           {
-            "text": ".",
-            "spanId": "s3"
+            "text": "."
           }
         ],
         "ru": [
           {
-            "text": "По словам министра внутренних дел Эстонии, ",
+            "text": "По словам министра внутренних дел Эстонии,",
             "spanId": "s1"
+          },
+          {
+            "text": " "
           },
           {
             "text": "Эстония может обсудить ситуацию на границе",
             "spanId": "s2"
           },
           {
+            "text": " "
+          },
+          {
             "text": "если Россия прекратит свои агрессивные действия",
             "spanId": "s3"
           },
           {
-            "text": ".",
-            "spanId": "s3"
+            "text": "."
           }
         ]
       },
@@ -116,8 +129,8 @@
           "lemma": "jos",
           "finnishFeature": ", jos Venäjä lopettaa aggressiiviset toimensa",
           "mappings": {
-            "en": "if Russia stops its aggressive actions.",
-            "ru": "если Россия прекратит свои агрессивные действия."
+            "en": "if Russia stops its aggressive actions",
+            "ru": "если Россия прекратит свои агрессивные действия"
           },
           "explanations": {
             "en": "The conjunction jos ('if') introduces a conditional clause. English uses 'if' in the same way, but Finnish word order keeps the verb at the end of the clause.",
@@ -153,8 +166,7 @@
             "spanId": "s2"
           },
           {
-            "text": ".",
-            "spanId": "s2"
+            "text": "."
           }
         ],
         "ru": [
@@ -167,8 +179,7 @@
             "spanId": "s2"
           },
           {
-            "text": ".",
-            "spanId": "s2"
+            "text": "."
           }
         ]
       },
@@ -195,8 +206,8 @@
           "lemma": "ei",
           "finnishFeature": ", eikä raja avaudu tavalliseen tapaan huomenna tiistaina",
           "mappings": {
-            "en": ", and the border will not open as usual tomorrow, Tuesday.",
-            "ru": ", и граница не откроется как обычно завтра, во вторник."
+            "en": ", and the border will not open as usual tomorrow, Tuesday",
+            "ru": ", и граница не откроется как обычно завтра, во вторник"
           },
           "explanations": {
             "en": "The negative word eikä ('and not') combines the conjunction ja with the negative verb ei. English uses 'and ... not', while Finnish uses a special negative verb that changes form with the subject.",
@@ -210,8 +221,11 @@
       "paragraphIndex": 2,
       "fiSegments": [
         {
-          "text": "Viron sisäministerin Igor Tagon mukaan ",
+          "text": "Viron sisäministerin Igor Tagon mukaan",
           "spanId": "s1"
+        },
+        {
+          "text": " "
         },
         {
           "text": "Viro avaa rajansa uudestaan",
@@ -228,38 +242,48 @@
       "translations": {
         "en": [
           {
-            "text": "According to Estonia's interior minister Igor Tago, ",
+            "text": "According to Estonia's interior minister Igor Tago,",
             "spanId": "s1"
+          },
+          {
+            "text": " "
           },
           {
             "text": "Estonia will open its border again",
             "spanId": "s2"
           },
           {
+            "text": " "
+          },
+          {
             "text": "if Russia stops its aggressive behavior",
             "spanId": "s3"
           },
           {
-            "text": ".",
-            "spanId": "s3"
+            "text": "."
           }
         ],
         "ru": [
           {
-            "text": "По словам министра внутренних дел Эстонии Игоря Таго, ",
+            "text": "По словам министра внутренних дел Эстонии Игоря Таго,",
             "spanId": "s1"
+          },
+          {
+            "text": " "
           },
           {
             "text": "Эстония снова откроет свою границу",
             "spanId": "s2"
           },
           {
+            "text": " "
+          },
+          {
             "text": "если Россия прекратит свое агрессивное поведение",
             "spanId": "s3"
           },
           {
-            "text": ".",
-            "spanId": "s3"
+            "text": "."
           }
         ]
       },
@@ -301,8 +325,8 @@
           "lemma": "jos",
           "finnishFeature": ", jos Venäjä lopettaa aggressiivisen käytöksensä",
           "mappings": {
-            "en": "if Russia stops its aggressive behavior.",
-            "ru": "если Россия прекратит свое агрессивное поведение."
+            "en": "if Russia stops its aggressive behavior",
+            "ru": "если Россия прекратит свое агрессивное поведение"
           },
           "explanations": {
             "en": "The conjunction jos ('if') introduces a conditional clause. English uses 'if' in the same way, but Finnish word order keeps the verb at the end of the clause.",
@@ -316,8 +340,11 @@
       "paragraphIndex": 3,
       "fiSegments": [
         {
-          "text": "– Jos Venäjä lopettaa aggressionsa Ukrainaa vastaan ",
+          "text": "– Jos Venäjä lopettaa aggressionsa Ukrainaa vastaan",
           "spanId": "s1"
+        },
+        {
+          "text": " "
         },
         {
           "text": "ja myös kaikki aggressiiviset toimet eurooppalaisia maita, Nato-maita ja Viroa kohtaan",
@@ -338,8 +365,11 @@
       "translations": {
         "en": [
           {
-            "text": "– If Russia stops its aggression against Ukraine ",
+            "text": "– If Russia stops its aggression against Ukraine",
             "spanId": "s1"
+          },
+          {
+            "text": " "
           },
           {
             "text": "and also all aggressive actions toward European countries, NATO countries and Estonia",
@@ -354,14 +384,16 @@
             "spanId": "s4"
           },
           {
-            "text": ".",
-            "spanId": "s4"
+            "text": "."
           }
         ],
         "ru": [
           {
-            "text": "– Если Россия прекратит свою агрессию против Украины ",
+            "text": "– Если Россия прекратит свою агрессию против Украины",
             "spanId": "s1"
+          },
+          {
+            "text": " "
           },
           {
             "text": "а также все агрессивные действия в отношении европейских стран, стран НАТО и Эстонии",
@@ -376,8 +408,7 @@
             "spanId": "s4"
           },
           {
-            "text": ".",
-            "spanId": "s4"
+            "text": "."
           }
         ]
       },
@@ -434,8 +465,8 @@
           "lemma": "mukaan",
           "finnishFeature": ", Tago sanoi tänään iltapäivällä uutistoimisto AFP:n mukaan",
           "mappings": {
-            "en": ", Tago said this afternoon according to news agency AFP.",
-            "ru": ", сказал Таго сегодня днем по данным агентства AFP."
+            "en": ", Tago said this afternoon according to news agency AFP",
+            "ru": ", сказал Таго сегодня днем по данным агентства AFP"
           },
           "explanations": {
             "en": "The postposition mukaan ('according to') takes the genitive case on the preceding word, here AFP:n. English uses the preposition 'according to' before the noun, while Finnish puts mukaan after the noun.",
@@ -467,12 +498,14 @@
             "spanId": "s1"
           },
           {
+            "text": " "
+          },
+          {
             "text": "that the border will stay closed for at least six months",
             "spanId": "s2"
           },
           {
-            "text": ".",
-            "spanId": "s2"
+            "text": "."
           }
         ],
         "ru": [
@@ -485,8 +518,7 @@
             "spanId": "s2"
           },
           {
-            "text": ".",
-            "spanId": "s2"
+            "text": "."
           }
         ]
       },
@@ -513,8 +545,8 @@
           "lemma": "kuukausi",
           "finnishFeature": ", että raja pysyy kiinni ainakin kuuden kuukauden ajan",
           "mappings": {
-            "en": "that the border will stay closed for at least six months.",
-            "ru": ", что граница останется закрытой как минимум на шесть месяцев."
+            "en": "that the border will stay closed for at least six months",
+            "ru": ", что граница останется закрытой как минимум на шесть месяцев"
           },
           "explanations": {
             "en": "The phrase kuuden kuukauden ajan uses the genitive case (genetiivi) on kuuden kuukauden with the postposition ajan ('for'). English uses 'for six months', while Finnish marks the duration with the genitive.",
@@ -537,8 +569,8 @@
       },
       "contextFi": "Viron sisäministerin mukaan Viro voi keskustella rajan tilanteesta, jos Venäjä lopettaa aggressiiviset toimensa.",
       "contextTranslations": {
-        "en": "According to Estonia's interior minister, Estonia can discuss the border situationif Russia stops its aggressive actions.",
-        "ru": "По словам министра внутренних дел Эстонии, Эстония может обсудить ситуацию на границеесли Россия прекратит свои агрессивные действия."
+        "en": "According to Estonia's interior minister, Estonia can discuss the border situation if Russia stops its aggressive actions.",
+        "ru": "По словам министра внутренних дел Эстонии, Эстония может обсудить ситуацию на границе если Россия прекратит свои агрессивные действия."
       }
     },
     {
@@ -553,8 +585,8 @@
       },
       "contextFi": "Viron sisäministerin mukaan Viro voi keskustella rajan tilanteesta, jos Venäjä lopettaa aggressiiviset toimensa.",
       "contextTranslations": {
-        "en": "According to Estonia's interior minister, Estonia can discuss the border situationif Russia stops its aggressive actions.",
-        "ru": "По словам министра внутренних дел Эстонии, Эстония может обсудить ситуацию на границеесли Россия прекратит свои агрессивные действия."
+        "en": "According to Estonia's interior minister, Estonia can discuss the border situation if Russia stops its aggressive actions.",
+        "ru": "По словам министра внутренних дел Эстонии, Эстония может обсудить ситуацию на границе если Россия прекратит свои агрессивные действия."
       }
     },
     {
@@ -601,8 +633,8 @@
       },
       "contextFi": "Viron sisäministerin Igor Tagon mukaan Viro avaa rajansa uudestaan, jos Venäjä lopettaa aggressiivisen käytöksensä.",
       "contextTranslations": {
-        "en": "According to Estonia's interior minister Igor Tago, Estonia will open its border againif Russia stops its aggressive behavior.",
-        "ru": "По словам министра внутренних дел Эстонии Игоря Таго, Эстония снова откроет свою границуесли Россия прекратит свое агрессивное поведение."
+        "en": "According to Estonia's interior minister Igor Tago, Estonia will open its border again if Russia stops its aggressive behavior.",
+        "ru": "По словам министра внутренних дел Эстонии Игоря Таго, Эстония снова откроет свою границу если Россия прекратит свое агрессивное поведение."
       }
     },
     {
@@ -649,7 +681,7 @@
       },
       "contextFi": "Viro on aiemmin kertonut, että raja pysyy kiinni ainakin kuuden kuukauden ajan.",
       "contextTranslations": {
-        "en": "Estonia has previously saidthat the border will stay closed for at least six months.",
+        "en": "Estonia has previously said that the border will stay closed for at least six months.",
         "ru": "Эстония ранее сообщала, что граница останется закрытой как минимум на шесть месяцев."
       }
     }

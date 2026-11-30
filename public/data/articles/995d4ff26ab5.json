@@ -25,20 +25,32 @@
       "paragraphIndex": 0,
       "fiSegments": [
         {
-          "text": "Suomalaiset ",
+          "text": "Suomalaiset",
           "spanId": "s1"
         },
         {
-          "text": "säntäsivät ",
+          "text": " "
+        },
+        {
+          "text": "säntäsivät",
           "spanId": "s2"
         },
         {
-          "text": "Tuomaan markkinoille ",
+          "text": " "
+        },
+        {
+          "text": "Tuomaan markkinoille",
           "spanId": "s3"
         },
         {
-          "text": "syömään ja juomaan ",
+          "text": " "
+        },
+        {
+          "text": "syömään ja juomaan",
           "spanId": "s4"
+        },
+        {
+          "text": " "
         },
         {
           "text": "annoksia, jotka tulevat vastaan somessa",
@@ -51,20 +63,32 @@
       "translations": {
         "en": [
           {
-            "text": "Finns ",
+            "text": "Finns",
             "spanId": "s1"
           },
           {
-            "text": "rushed ",
+            "text": " "
+          },
+          {
+            "text": "rushed",
             "spanId": "s2"
           },
           {
-            "text": "to the Tuomas Market ",
+            "text": " "
+          },
+          {
+            "text": "to the Tuomas Market",
             "spanId": "s3"
           },
           {
-            "text": "to eat and drink ",
+            "text": " "
+          },
+          {
+            "text": "to eat and drink",
             "spanId": "s4"
+          },
+          {
+            "text": " "
           },
           {
             "text": "portions that they come across on social media",
@@ -76,20 +100,32 @@
         ],
         "ru": [
           {
-            "text": "Финны ",
+            "text": "Финны",
             "spanId": "s1"
           },
           {
-            "text": "бросились ",
+            "text": " "
+          },
+          {
+            "text": "бросились",
             "spanId": "s2"
           },
           {
-            "text": "на рынок Туомаса ",
+            "text": " "
+          },
+          {
+            "text": "на рынок Туомаса",
             "spanId": "s3"
           },
           {
-            "text": "есть и пить ",
+            "text": " "
+          },
+          {
+            "text": "есть и пить",
             "spanId": "s4"
+          },
+          {
+            "text": " "
           },
           {
             "text": "порции, которые встречаются в соцсетях",
@@ -183,16 +219,25 @@
       "paragraphIndex": 0,
       "fiSegments": [
         {
-          "text": "Mutta ",
+          "text": "Mutta",
           "spanId": "s1"
         },
         {
-          "text": "miltä ",
+          "text": " "
+        },
+        {
+          "text": "miltä",
           "spanId": "s2"
         },
         {
-          "text": "todellisuus ",
+          "text": " "
+        },
+        {
+          "text": "todellisuus",
           "spanId": "s3"
+        },
+        {
+          "text": " "
         },
         {
           "text": "näyttää ja maistuu",
@@ -205,16 +250,25 @@
       "translations": {
         "en": [
           {
-            "text": "But ",
+            "text": "But",
             "spanId": "s1"
           },
           {
-            "text": "what does ",
+            "text": " "
+          },
+          {
+            "text": "what does",
             "spanId": "s2"
           },
           {
-            "text": "reality ",
+            "text": " "
+          },
+          {
+            "text": "reality",
             "spanId": "s3"
+          },
+          {
+            "text": " "
           },
           {
             "text": "look and taste like",
@@ -226,16 +280,25 @@
         ],
         "ru": [
           {
-            "text": "Но ",
+            "text": "Но",
             "spanId": "s1"
           },
           {
-            "text": "как ",
+            "text": " "
+          },
+          {
+            "text": "как",
             "spanId": "s2"
           },
           {
-            "text": "реальность ",
+            "text": " "
+          },
+          {
+            "text": "реальность",
             "spanId": "s3"
+          },
+          {
+            "text": " "
           },
           {
             "text": "выглядит и каковa на вкус",
@@ -314,20 +377,32 @@
       "paragraphIndex": 1,
       "fiSegments": [
         {
-          "text": "Mitä ",
+          "text": "Mitä",
           "spanId": "s1"
         },
         {
-          "text": "saa ",
+          "text": " "
+        },
+        {
+          "text": "saa",
           "spanId": "s2"
         },
         {
-          "text": "8,90 euron kaakaolla ",
+          "text": " "
+        },
+        {
+          "text": "8,90 euron kaakaolla",
           "spanId": "s3"
         },
         {
-          "text": "tai ",
+          "text": " "
+        },
+        {
+          "text": "tai",
           "spanId": "s4"
+        },
+        {
+          "text": " "
         },
         {
           "text": "11 euron palleroannoksella",
@@ -340,20 +415,32 @@
       "translations": {
         "en": [
           {
-            "text": "What ",
+            "text": "What",
             "spanId": "s1"
           },
           {
-            "text": "do you get ",
+            "text": " "
+          },
+          {
+            "text": "do you get",
             "spanId": "s2"
           },
           {
-            "text": "with an 8.90 euro cocoa ",
+            "text": " "
+          },
+          {
+            "text": "with an 8.90 euro cocoa",
             "spanId": "s3"
           },
           {
-            "text": "or ",
+            "text": " "
+          },
+          {
+            "text": "or",
             "spanId": "s4"
+          },
+          {
+            "text": " "
           },
           {
             "text": "an 11 euro ball portion",
@@ -365,20 +452,32 @@
         ],
         "ru": [
           {
-            "text": "Что ",
+            "text": "Что",
             "spanId": "s1"
           },
           {
-            "text": "получаешь ",
+            "text": " "
+          },
+          {
+            "text": "получаешь",
             "spanId": "s2"
           },
           {
-            "text": "за какао за 8,90 евро ",
+            "text": " "
+          },
+          {
+            "text": "за какао за 8,90 евро",
             "spanId": "s3"
           },
           {
-            "text": "или ",
+            "text": " "
+          },
+          {
+            "text": "или",
             "spanId": "s4"
+          },
+          {
+            "text": " "
           },
           {
             "text": "за порцию шариков за 11 евро",
@@ -472,28 +571,43 @@
       "paragraphIndex": 1,
       "fiSegments": [
         {
-          "text": "Videolla ",
+          "text": "Videolla",
           "spanId": "s1"
         },
         {
-          "text": "asiakkaat ",
+          "text": " "
+        },
+        {
+          "text": "asiakkaat",
           "spanId": "s2"
         },
         {
-          "text": "arvioivat ",
+          "text": " "
+        },
+        {
+          "text": "arvioivat",
           "spanId": "s3"
+        },
+        {
+          "text": " "
         },
         {
           "text": "herkkujen makua ja hintaa",
           "spanId": "s4"
         },
         {
-          "text": ", ja ",
+          "text": ", ja",
           "spanId": "s5"
         },
         {
-          "text": "kurkkasimme ",
+          "text": " "
+        },
+        {
+          "text": "kurkkasimme",
           "spanId": "s6"
+        },
+        {
+          "text": " "
         },
         {
           "text": "myös keittiöihin",
@@ -506,28 +620,43 @@
       "translations": {
         "en": [
           {
-            "text": "In the video ",
+            "text": "In the video",
             "spanId": "s1"
           },
           {
-            "text": "customers ",
+            "text": " "
+          },
+          {
+            "text": "customers",
             "spanId": "s2"
           },
           {
-            "text": "evaluate ",
+            "text": " "
+          },
+          {
+            "text": "evaluate",
             "spanId": "s3"
+          },
+          {
+            "text": " "
           },
           {
             "text": "the taste and price of the treats",
             "spanId": "s4"
           },
           {
-            "text": ", and ",
+            "text": ", and",
             "spanId": "s5"
           },
           {
-            "text": "we also peeked ",
+            "text": " "
+          },
+          {
+            "text": "we also peeked",
             "spanId": "s6"
+          },
+          {
+            "text": " "
           },
           {
             "text": "into the kitchens",
@@ -539,28 +668,43 @@
         ],
         "ru": [
           {
-            "text": "В видео ",
+            "text": "В видео",
             "spanId": "s1"
           },
           {
-            "text": "клиенты ",
+            "text": " "
+          },
+          {
+            "text": "клиенты",
             "spanId": "s2"
           },
           {
-            "text": "оценивают ",
+            "text": " "
+          },
+          {
+            "text": "оценивают",
             "spanId": "s3"
+          },
+          {
+            "text": " "
           },
           {
             "text": "вкус и цену лакомств",
             "spanId": "s4"
           },
           {
-            "text": ", и ",
+            "text": ", и",
             "spanId": "s5"
           },
           {
-            "text": "мы также заглянули ",
+            "text": " "
+          },
+          {
+            "text": "мы также заглянули",
             "spanId": "s6"
+          },
+          {
+            "text": " "
           },
           {
             "text": "на кухни",

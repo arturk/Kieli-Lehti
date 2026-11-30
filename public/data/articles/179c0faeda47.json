@@ -25,12 +25,18 @@
       "paragraphIndex": 0,
       "fiSegments": [
         {
-          "text": "Yle kävi läpi ",
+          "text": "Yle kävi läpi",
           "spanId": "s1"
         },
         {
-          "text": "hallitukseen mahdollisesti nousevan ",
+          "text": " "
+        },
+        {
+          "text": "hallitukseen mahdollisesti nousevan",
           "spanId": "s2"
+        },
+        {
+          "text": " "
         },
         {
           "text": "Voxin puolueohjelman",
@@ -43,30 +49,48 @@
       "translations": {
         "en": [
           {
-            "text": "Yle went through ",
+            "text": "Yle went through",
             "spanId": "s1"
           },
           {
-            "text": "the party program of Vox, which may possibly rise to government",
+            "text": " "
+          },
+          {
+            "text": "the party program of Vox",
+            "spanId": "s3"
+          },
+          {
+            "text": ", "
+          },
+          {
+            "text": "which may possibly rise to government",
             "spanId": "s2"
           },
           {
-            "text": ".",
-            "spanId": "s3"
+            "text": "."
           }
         ],
         "ru": [
           {
-            "text": "Yle изучила ",
+            "text": "Yle изучила",
             "spanId": "s1"
           },
           {
-            "text": "партийную программу Vox, которая, возможно, войдёт в правительство",
+            "text": " "
+          },
+          {
+            "text": "партийную программу Vox",
+            "spanId": "s3"
+          },
+          {
+            "text": ", "
+          },
+          {
+            "text": "которая, возможно, войдёт в правительство",
             "spanId": "s2"
           },
           {
-            "text": ".",
-            "spanId": "s3"
+            "text": "."
           }
         ]
       },
@@ -93,8 +117,8 @@
           "lemma": "hallitus",
           "finnishFeature": "hallitukseen mahdollisesti nousevan",
           "mappings": {
-            "en": "the party program of Vox, which may possibly rise to government",
-            "ru": "партийную программу Vox, которая, возможно, войдёт в правительство"
+            "en": "which may possibly rise to government",
+            "ru": "которая, возможно, войдёт в правительство"
           },
           "explanations": {
             "en": "The word hallitukseen has the -seen illative ending (illatiivi) meaning 'into government'. English uses the preposition 'to', while Finnish adds the ending directly to the noun.",
@@ -108,8 +132,8 @@
           "lemma": "puolueohjelma",
           "finnishFeature": "Voxin puolueohjelman",
           "mappings": {
-            "en": ".",
-            "ru": "."
+            "en": "the party program of Vox",
+            "ru": "партийную программу Vox"
           },
           "explanations": {
             "en": "The phrase Voxin puolueohjelman combines the genitive Voxin (of Vox) with the object form puolueohjelman. English shows possession with 'of' or an apostrophe, while Finnish marks the owner with the -n genitive ending.",
@@ -123,12 +147,18 @@
       "paragraphIndex": 1,
       "fiSegments": [
         {
-          "text": "Espanjan parlamenttivaaleissa hyvin menestynyt ",
+          "text": "Espanjan parlamenttivaaleissa hyvin menestynyt",
           "spanId": "s1"
         },
         {
-          "text": "Vox-puolue ajaa ",
+          "text": " "
+        },
+        {
+          "text": "Vox-puolue ajaa",
           "spanId": "s2"
+        },
+        {
+          "text": " "
         },
         {
           "text": "tiukkaa maahanmuuttopolitiikkaa",
@@ -145,12 +175,18 @@
       "translations": {
         "en": [
           {
-            "text": "The Vox party, which did very well in Spain's parliamentary elections, ",
+            "text": "The Vox party, which did very well in Spain's parliamentary elections,",
             "spanId": "s1"
           },
           {
-            "text": "pushes ",
+            "text": " "
+          },
+          {
+            "text": "pushes",
             "spanId": "s2"
+          },
+          {
+            "text": " "
           },
           {
             "text": "a strict immigration policy",
@@ -161,18 +197,23 @@
             "spanId": "s3"
           },
           {
-            "text": ".",
-            "spanId": "s3"
+            "text": "."
           }
         ],
         "ru": [
           {
-            "text": "Партия Vox, успешно выступившая на парламентских выборах в Испании, ",
+            "text": "Партия Vox, успешно выступившая на парламентских выборах в Испании,",
             "spanId": "s1"
           },
           {
-            "text": "проводит ",
+            "text": " "
+          },
+          {
+            "text": "проводит",
             "spanId": "s2"
+          },
+          {
+            "text": " "
           },
           {
             "text": "жёсткую иммиграционную политику",
@@ -183,8 +224,7 @@
             "spanId": "s3"
           },
           {
-            "text": ".",
-            "spanId": "s3"
+            "text": "."
           }
         ]
       },
@@ -226,8 +266,8 @@
           "lemma": "politiikka, veronalennus",
           "finnishFeature": "tiukkaa maahanmuuttopolitiikkaa, omien kansalaisten asettamista etusijalle julkisissa palveluissa ja selviä veronalennuksia",
           "mappings": {
-            "en": "a strict immigration policy, putting its own citizens first in public services, and clear tax cuts.",
-            "ru": "жёсткую иммиграционную политику, ставит своих граждан на первое место в государственных услугах и обещает явные налоговые снижения."
+            "en": "a strict immigration policy, putting its own citizens first in public services, and clear tax cuts",
+            "ru": "жёсткую иммиграционную политику, ставит своих граждан на первое место в государственных услугах и обещает явные налоговые снижения"
           },
           "explanations": {
             "en": "The objects tiukkaa maahanmuuttopolitiikkaa and selviä veronalennuksia are in the partitive case (partitiivi) because the verb ajaa requires it. English uses plain nouns, while Finnish adds -a/-ä to show the object.",
@@ -241,12 +281,18 @@
       "paragraphIndex": 2,
       "fiSegments": [
         {
-          "text": "Puolue haluaa myös ",
+          "text": "Puolue haluaa myös",
           "spanId": "s1"
         },
         {
-          "text": "vallan keskittämistä ",
+          "text": " "
+        },
+        {
+          "text": "vallan keskittämistä",
           "spanId": "s2"
+        },
+        {
+          "text": " "
         },
         {
           "text": "sekä valtion tukea perinteisille arvoille",
@@ -259,38 +305,48 @@
       "translations": {
         "en": [
           {
-            "text": "The party also wants ",
+            "text": "The party also wants",
             "spanId": "s1"
+          },
+          {
+            "text": " "
           },
           {
             "text": "a concentration of power",
             "spanId": "s2"
           },
           {
+            "text": " "
+          },
+          {
             "text": "as well as state support for traditional values",
             "spanId": "s3"
           },
           {
-            "text": ".",
-            "spanId": "s3"
+            "text": "."
           }
         ],
         "ru": [
           {
-            "text": "Партия также хочет ",
+            "text": "Партия также хочет",
             "spanId": "s1"
+          },
+          {
+            "text": " "
           },
           {
             "text": "централизации власти",
             "spanId": "s2"
           },
           {
+            "text": " "
+          },
+          {
             "text": "а также государственной поддержки традиционных ценностей",
             "spanId": "s3"
           },
           {
-            "text": ".",
-            "spanId": "s3"
+            "text": "."
           }
         ]
       },
@@ -332,8 +388,8 @@
           "lemma": "arvot",
           "finnishFeature": "sekä valtion tukea perinteisille arvoille",
           "mappings": {
-            "en": "as well as state support for traditional values.",
-            "ru": "а также государственной поддержки традиционных ценностей."
+            "en": "as well as state support for traditional values",
+            "ru": "а также государственной поддержки традиционных ценностей"
           },
           "explanations": {
             "en": "The word arvoille has the -lle allative ending (allatiivi) meaning 'for/to values'. English uses the preposition 'for', while Finnish adds the ending directly to the noun.",
@@ -351,8 +407,11 @@
           "spanId": "s1"
         },
         {
-          "text": ", kun Yle kävi läpi ",
+          "text": ", kun Yle kävi läpi",
           "spanId": "s2"
+        },
+        {
+          "text": " "
         },
         {
           "text": "puolueen marraskuussa julkaiseman vaaliohjelman ”Tervettä järkeä”",
@@ -373,8 +432,14 @@
             "spanId": "s1"
           },
           {
-            "text": "when Yle went through ",
+            "text": " "
+          },
+          {
+            "text": "when Yle went through",
             "spanId": "s2"
+          },
+          {
+            "text": " "
           },
           {
             "text": "the election program 'Common Sense' published by the party in November",
@@ -385,8 +450,7 @@
             "spanId": "s4"
           },
           {
-            "text": ".",
-            "spanId": "s4"
+            "text": "."
           }
         ],
         "ru": [
@@ -395,8 +459,11 @@
             "spanId": "s1"
           },
           {
-            "text": ", когда Yle изучила ",
+            "text": ", когда Yle изучила",
             "spanId": "s2"
+          },
+          {
+            "text": " "
           },
           {
             "text": "предвыборную программу «Здравый смысл», опубликованную партией в ноябре",
@@ -407,8 +474,7 @@
             "spanId": "s4"
           },
           {
-            "text": ".",
-            "spanId": "s4"
+            "text": "."
           }
         ]
       },
@@ -465,8 +531,8 @@
           "lemma": "joka",
           "finnishFeature": ", joka osaltaan siivitti Voxin historialliseen tulokseen",
           "mappings": {
-            "en": ", which partly drove Vox to its historic result.",
-            "ru": ", которая отчасти привела Vox к историческому результату."
+            "en": ", which partly drove Vox to its historic result",
+            "ru": ", которая отчасти привела Vox к историческому результату"
           },
           "explanations": {
             "en": "The relative pronoun joka ('which') links the clause to vaaliohjelman. English uses 'which' in the same way, but Finnish adds the case ending -n to joka to show its role in the clause.",
@@ -480,12 +546,18 @@
       "paragraphIndex": 4,
       "fiSegments": [
         {
-          "text": "Puolue sai sunnuntaina pidetyissä vaaleissa ",
+          "text": "Puolue sai sunnuntaina pidetyissä vaaleissa",
           "spanId": "s1"
         },
         {
-          "text": "16 prosenttia äänistä ",
+          "text": " "
+        },
+        {
+          "text": "16 prosenttia äänistä",
           "spanId": "s2"
+        },
+        {
+          "text": " "
         },
         {
           "text": "ja 52 paikkaa parlamentin 350-paikkaiseen alahuoneeseen",
@@ -498,38 +570,48 @@
       "translations": {
         "en": [
           {
-            "text": "In the elections held on Sunday, the party got ",
+            "text": "In the elections held on Sunday, the party got",
             "spanId": "s1"
+          },
+          {
+            "text": " "
           },
           {
             "text": "16 percent of the votes",
             "spanId": "s2"
           },
           {
+            "text": " "
+          },
+          {
             "text": "and 52 seats in the 350-seat lower chamber of parliament",
             "spanId": "s3"
           },
           {
-            "text": ".",
-            "spanId": "s3"
+            "text": "."
           }
         ],
         "ru": [
           {
-            "text": "На выборах, состоявшихся в воскресенье, партия получила ",
+            "text": "На выборах, состоявшихся в воскресенье, партия получила",
             "spanId": "s1"
+          },
+          {
+            "text": " "
           },
           {
             "text": "16 процентов голосов",
             "spanId": "s2"
           },
           {
+            "text": " "
+          },
+          {
             "text": "и 52 места в нижней палате парламента из 350 мест",
             "spanId": "s3"
           },
           {
-            "text": ".",
-            "spanId": "s3"
+            "text": "."
           }
         ]
       },
@@ -571,8 +653,8 @@
           "lemma": "alahuone",
           "finnishFeature": "ja 52 paikkaa parlamentin 350-paikkaiseen alahuoneeseen",
           "mappings": {
-            "en": "and 52 seats in the 350-seat lower chamber of parliament.",
-            "ru": "и 52 места в нижней палате парламента из 350 мест."
+            "en": "and 52 seats in the 350-seat lower chamber of parliament",
+            "ru": "и 52 места в нижней палате парламента из 350 мест"
           },
           "explanations": {
             "en": "The word alahuoneeseen has the -seen illative ending (illatiivi) meaning 'into the lower chamber'. English uses the preposition 'in', while Finnish adds the ending directly to the noun.",
@@ -586,8 +668,11 @@
       "paragraphIndex": 4,
       "fiSegments": [
         {
-          "text": "Nyt yhdessä Partido Popularin ja Navarran oikeistopuolue UPN:n kanssa ",
+          "text": "Nyt yhdessä Partido Popularin ja Navarran oikeistopuolue UPN:n kanssa",
           "spanId": "s1"
+        },
+        {
+          "text": " "
         },
         {
           "text": "Vox voi olla osa Espanjaan valtaan nousevaa oikeistohallitusta",
@@ -600,30 +685,34 @@
       "translations": {
         "en": [
           {
-            "text": "Now, together with the Partido Popular and Navarra's right-wing party UPN, ",
+            "text": "Now, together with the Partido Popular and Navarra's right-wing party UPN,",
             "spanId": "s1"
+          },
+          {
+            "text": " "
           },
           {
             "text": "Vox may be part of the right-wing government rising to power in Spain",
             "spanId": "s2"
           },
           {
-            "text": ".",
-            "spanId": "s2"
+            "text": "."
           }
         ],
         "ru": [
           {
-            "text": "Теперь, вместе с Partido Popular и правой партией Наварры UPN, ",
+            "text": "Теперь, вместе с Partido Popular и правой партией Наварры UPN,",
             "spanId": "s1"
+          },
+          {
+            "text": " "
           },
           {
             "text": "Vox может стать частью правого правительства, приходящего к власти в Испании",
             "spanId": "s2"
           },
           {
-            "text": ".",
-            "spanId": "s2"
+            "text": "."
           }
         ]
       },
@@ -650,8 +739,8 @@
           "lemma": "valta",
           "finnishFeature": "Vox voi olla osa Espanjaan valtaan nousevaa oikeistohallitusta",
           "mappings": {
-            "en": "Vox may be part of the right-wing government rising to power in Spain.",
-            "ru": "Vox может стать частью правого правительства, приходящего к власти в Испании."
+            "en": "Vox may be part of the right-wing government rising to power in Spain",
+            "ru": "Vox может стать частью правого правительства, приходящего к власти в Испании"
           },
           "explanations": {
             "en": "The word valtaan has the -an illative ending (illatiivi) meaning 'into power'. English uses the preposition 'to', while Finnish adds the ending directly to the noun.",
@@ -722,8 +811,8 @@
       },
       "contextFi": "Puolue haluaa myös vallan keskittämistä sekä valtion tukea perinteisille arvoille.",
       "contextTranslations": {
-        "en": "The party also wants a concentration of poweras well as state support for traditional values.",
-        "ru": "Партия также хочет централизации властиа также государственной поддержки традиционных ценностей."
+        "en": "The party also wants a concentration of power as well as state support for traditional values.",
+        "ru": "Партия также хочет централизации власти а также государственной поддержки традиционных ценностей."
       }
     },
     {
@@ -738,7 +827,7 @@
       },
       "contextFi": "Nämä asiat nousivat esiin, kun Yle kävi läpi puolueen marraskuussa julkaiseman vaaliohjelman ”Tervettä järkeä”, joka osaltaan siivitti Voxin historialliseen tulokseen.",
       "contextTranslations": {
-        "en": "These things came upwhen Yle went through the election program 'Common Sense' published by the party in November, which partly drove Vox to its historic result.",
+        "en": "These things came up when Yle went through the election program 'Common Sense' published by the party in November, which partly drove Vox to its historic result.",
         "ru": "Эти вопросы всплыли, когда Yle изучила предвыборную программу «Здравый смысл», опубликованную партией в ноябре, которая отчасти привела Vox к историческому результату."
       }
     },
@@ -754,8 +843,8 @@
       },
       "contextFi": "Puolue sai sunnuntaina pidetyissä vaaleissa 16 prosenttia äänistä ja 52 paikkaa parlamentin 350-paikkaiseen alahuoneeseen.",
       "contextTranslations": {
-        "en": "In the elections held on Sunday, the party got 16 percent of the votesand 52 seats in the 350-seat lower chamber of parliament.",
-        "ru": "На выборах, состоявшихся в воскресенье, партия получила 16 процентов голосови 52 места в нижней палате парламента из 350 мест."
+        "en": "In the elections held on Sunday, the party got 16 percent of the votes and 52 seats in the 350-seat lower chamber of parliament.",
+        "ru": "На выборах, состоявшихся в воскресенье, партия получила 16 процентов голосов и 52 места в нижней палате парламента из 350 мест."
       }
     },
     {
@@ -770,8 +859,8 @@
       },
       "contextFi": "Puolue sai sunnuntaina pidetyissä vaaleissa 16 prosenttia äänistä ja 52 paikkaa parlamentin 350-paikkaiseen alahuoneeseen.",
       "contextTranslations": {
-        "en": "In the elections held on Sunday, the party got 16 percent of the votesand 52 seats in the 350-seat lower chamber of parliament.",
-        "ru": "На выборах, состоявшихся в воскресенье, партия получила 16 процентов голосови 52 места в нижней палате парламента из 350 мест."
+        "en": "In the elections held on Sunday, the party got 16 percent of the votes and 52 seats in the 350-seat lower chamber of parliament.",
+        "ru": "На выборах, состоявшихся в воскресенье, партия получила 16 процентов голосов и 52 места в нижней палате парламента из 350 мест."
       }
     },
     {
