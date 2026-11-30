@@ -56,7 +56,10 @@
       "translations": {
         "en": [
           {
-            "text": "The Helsinki politicians surprised by the data center",
+            "text": "The Helsinki politicians "
+          },
+          {
+            "text": "surprised by the data center",
             "spanId": "s1"
           },
           {
@@ -123,7 +126,7 @@
           "lemma": "datakeskus",
           "finnishFeature": "Datakeskuksesta yllättyneillä",
           "mappings": {
-            "en": "The Helsinki politicians surprised by the data center",
+            "en": "surprised by the data center",
             "ru": "У удивлённых дата-центром"
           },
           "explanations": {

@@ -170,12 +170,13 @@ ${languageBrief}
 CRITICAL INSTRUCTIONS FOR TRILINGUAL ALIGNMENT (apply to every article):
 1. Sentences are already split and numbered [S0], [S1], ... in reading order. Return one entry in \`sentences\` for EVERY input \`[S{N}]\` with matching \`sentenceIndex: N\`. Do NOT omit, merge, or skip any sentence.
 2. For each sentence:
-   - Concatenating \`fiSegments.map(s => s.text).join("")\` MUST reconstruct the exact original Finnish sentence \`[S{N}]\` character-for-character (including spaces and punctuation).
+   - Concatenating \`fiSegments.map(s => s.text).join("")\` MUST reconstruct the exact original Finnish sentence \`[S{N}]\` character-for-character (including spaces and punctuation). Keep leading/trailing spaces as plain un-tagged segments (\`{ "text": " " }\`) when possible, and do NOT tag terminal sentence punctuation (\`.\`, \`!\`, \`?\`) with a phrase's \`spanId\`.
    - Concatenating \`translations.en.map(s => s.text).join("")\` and \`translations.ru.map(s => s.text).join("")\` MUST produce natural, accurate English and Russian translations.
    - Select 2 to 3 useful grammatical structures per sentence (word endings like partitiivi/illatiivi/elatiivi/translatiivi/essiivi, verb patterns, participles, shortened clauses, passive forms, and linking words).
    - Tag each selected structure with a short \`spanId\` (e.g. "s1", "s2", "s3").
    - Every \`spanId\` used in \`fiSegments\` MUST also tag the corresponding phrase in BOTH \`translations.en\` AND \`translations.ru\`, AND have a matching entry in \`grammarAnnotations\`.
-   - Do NOT output \`finnishFeature\` or \`mappings\`; the caller computes those directly from your \`spanId\` segments.
+   - When Finnish word order packs words together in one block while English/Russian splits them around another clause (for example, a pre-nominal Finnish participle \`[Jokereista lähtöpassit saanut](s1) [Maxime Fortier on palaamassa](s2)\` vs. English \`[Maxime Fortier](s2), [who got his marching orders from Jokerit](s1), [is returning](s2)\`), or vice versa (such as Finnish split negation \`[ei](s1) ollut ... [kuullut](s1)\`), reuse the SAME \`spanId\` on each separated piece instead of swallowing unrelated words into another span.
+   - Do NOT output \`finnishFeature\` or \`mappings\`; the caller computes those directly from your \`spanId\` segments (joining split pieces with \`...\`).
 3. For \`category\`, strictly use one of: "case", "rection", "clause", "subject", "connector".
 4. In \`grammarAnnotations\`, write \`explanations.en\` and \`explanations.ru\` for regular readers with NO linguistics education:
    - Write exactly two short, plain sentences in everyday language while keeping the rule accurate.

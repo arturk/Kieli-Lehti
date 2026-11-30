@@ -49,11 +49,18 @@
       "translations": {
         "en": [
           {
-            "text": "Maxime Fortier, who got his marching orders from Jokerit,",
+            "text": "Maxime Fortier",
+            "spanId": "s2"
+          },
+          {
+            "text": ", "
+          },
+          {
+            "text": "who got his marching orders from Jokerit",
             "spanId": "s1"
           },
           {
-            "text": " "
+            "text": ", "
           },
           {
             "text": "is returning",
@@ -72,11 +79,18 @@
         ],
         "ru": [
           {
-            "text": "Максим Фортье, получивший расчет из «Йокерита»,",
+            "text": "Максим Фортье",
+            "spanId": "s2"
+          },
+          {
+            "text": ", "
+          },
+          {
+            "text": "получивший расчет из «Йокерита»",
             "spanId": "s1"
           },
           {
-            "text": " "
+            "text": ", "
           },
           {
             "text": "возвращается",
@@ -102,8 +116,8 @@
           "lemma": "saada lähtöpassit",
           "finnishFeature": "Jokereista lähtöpassit saanut",
           "mappings": {
-            "en": "Maxime Fortier, who got his marching orders from Jokerit,",
-            "ru": "Максим Фортье, получивший расчет из «Йокерита»,"
+            "en": "who got his marching orders from Jokerit",
+            "ru": "получивший расчет из «Йокерита»"
           },
           "explanations": {
             "en": "The participle saanut ('having received') with its phrase describes Fortier and replaces a relative clause. English uses 'who got his marching orders', while Finnish can pack the same idea into a participle before the name.",
@@ -117,8 +131,8 @@
           "lemma": "olla + 3. infinitiivi (inessiivi)",
           "finnishFeature": "Maxime Fortier on palaamassa",
           "mappings": {
-            "en": "is returning",
-            "ru": "возвращается"
+            "en": "Maxime Fortier ... is returning",
+            "ru": "Максим Фортье ... возвращается"
           },
           "explanations": {
             "en": "The phrase on palaamassa combines the verb olla with the -massa form of the verb, expressing an ongoing action ('is returning'). English uses the present continuous 'is returning', while Finnish uses this special olla + -massa structure.",
@@ -171,11 +185,18 @@
       "translations": {
         "en": [
           {
-            "text": "Canadian forward Maxime Fortier, who was kicked out of SM-liiga's Jokerit on Monday,",
+            "text": "Canadian forward Maxime Fortier",
+            "spanId": "s2"
+          },
+          {
+            "text": ", "
+          },
+          {
+            "text": "who was kicked out of SM-liiga's Jokerit on Monday",
             "spanId": "s1"
           },
           {
-            "text": " "
+            "text": ", "
           },
           {
             "text": "is returning",
@@ -194,11 +215,18 @@
         ],
         "ru": [
           {
-            "text": "Канадский нападающий Максим Фортье, выгнанный в понедельник из «Йокерита» (SM-liiga),",
+            "text": "Канадский нападающий Максим Фортье",
+            "spanId": "s2"
+          },
+          {
+            "text": ", "
+          },
+          {
+            "text": "выгнанный в понедельник из «Йокерита» (SM-liiga)",
             "spanId": "s1"
           },
           {
-            "text": " "
+            "text": ", "
           },
           {
             "text": "возвращается",
@@ -224,8 +252,8 @@
           "lemma": "potkia pois",
           "finnishFeature": "SM-liigan Jokereista maanantaina pois potkittu",
           "mappings": {
-            "en": "Canadian forward Maxime Fortier, who was kicked out of SM-liiga's Jokerit on Monday,",
-            "ru": "Канадский нападающий Максим Фортье, выгнанный в понедельник из «Йокерита» (SM-liiga),"
+            "en": "who was kicked out of SM-liiga's Jokerit on Monday",
+            "ru": "выгнанный в понедельник из «Йокерита» (SM-liiga)"
           },
           "explanations": {
             "en": "The participle potkittu ('kicked') with its phrase describes Fortier and replaces a relative clause. English uses 'who was kicked out', while Finnish can pack the same idea into a participle before the noun.",
@@ -239,8 +267,8 @@
           "lemma": "olla + 3. infinitiivi (inessiivi)",
           "finnishFeature": "kanadalaishyökkääjä Maxime Fortier on palaamassa",
           "mappings": {
-            "en": "is returning",
-            "ru": "возвращается"
+            "en": "Canadian forward Maxime Fortier ... is returning",
+            "ru": "Канадский нападающий Максим Фортье ... возвращается"
           },
           "explanations": {
             "en": "The phrase on palaamassa combines the verb olla with the -massa form of the verb, expressing an ongoing action ('is returning'). English uses the present continuous 'is returning', while Finnish uses this special olla + -massa structure.",

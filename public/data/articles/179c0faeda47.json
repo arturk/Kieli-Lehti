@@ -175,11 +175,18 @@
       "translations": {
         "en": [
           {
-            "text": "The Vox party, which did very well in Spain's parliamentary elections,",
+            "text": "The Vox party",
+            "spanId": "s2"
+          },
+          {
+            "text": ", "
+          },
+          {
+            "text": "which did very well in Spain's parliamentary elections",
             "spanId": "s1"
           },
           {
-            "text": " "
+            "text": ", "
           },
           {
             "text": "pushes",
@@ -193,7 +200,10 @@
             "spanId": "s3"
           },
           {
-            "text": ", putting its own citizens first in public services, and clear tax cuts",
+            "text": ", "
+          },
+          {
+            "text": "putting its own citizens first in public services, and clear tax cuts",
             "spanId": "s3"
           },
           {
@@ -202,11 +212,18 @@
         ],
         "ru": [
           {
-            "text": "Партия Vox, успешно выступившая на парламентских выборах в Испании,",
+            "text": "Партия Vox",
+            "spanId": "s2"
+          },
+          {
+            "text": ", "
+          },
+          {
+            "text": "успешно выступившая на парламентских выборах в Испании",
             "spanId": "s1"
           },
           {
-            "text": " "
+            "text": ", "
           },
           {
             "text": "проводит",
@@ -220,7 +237,10 @@
             "spanId": "s3"
           },
           {
-            "text": ", ставит своих граждан на первое место в государственных услугах и обещает явные налоговые снижения",
+            "text": ", "
+          },
+          {
+            "text": "ставит своих граждан на первое место в государственных услугах и обещает явные налоговые снижения",
             "spanId": "s3"
           },
           {
@@ -236,8 +256,8 @@
           "lemma": "menestyä",
           "finnishFeature": "Espanjan parlamenttivaaleissa hyvin menestynyt",
           "mappings": {
-            "en": "The Vox party, which did very well in Spain's parliamentary elections,",
-            "ru": "Партия Vox, успешно выступившая на парламентских выборах в Испании,"
+            "en": "which did very well in Spain's parliamentary elections",
+            "ru": "успешно выступившая на парламентских выборах в Испании"
           },
           "explanations": {
             "en": "The participle menestynyt ('having succeeded') with its phrase describes Vox and replaces a full relative clause. English uses 'which did very well', while Finnish can pack the same idea into a participle before the noun.",
@@ -251,8 +271,8 @@
           "lemma": "ajaa + partitiivi",
           "finnishFeature": "Vox-puolue ajaa",
           "mappings": {
-            "en": "pushes",
-            "ru": "проводит"
+            "en": "The Vox party ... pushes",
+            "ru": "Партия Vox ... проводит"
           },
           "explanations": {
             "en": "The verb ajaa ('to drive, pursue') takes its object in the partitive case (verbirektio). English says 'pushes a policy' with a plain object, but Finnish marks the object with the -a partitive ending.",
@@ -266,8 +286,8 @@
           "lemma": "politiikka, veronalennus",
           "finnishFeature": "tiukkaa maahanmuuttopolitiikkaa, omien kansalaisten asettamista etusijalle julkisissa palveluissa ja selviä veronalennuksia",
           "mappings": {
-            "en": "a strict immigration policy, putting its own citizens first in public services, and clear tax cuts",
-            "ru": "жёсткую иммиграционную политику, ставит своих граждан на первое место в государственных услугах и обещает явные налоговые снижения"
+            "en": "a strict immigration policy ... putting its own citizens first in public services, and clear tax cuts",
+            "ru": "жёсткую иммиграционную политику ... ставит своих граждан на первое место в государственных услугах и обещает явные налоговые снижения"
           },
           "explanations": {
             "en": "The objects tiukkaa maahanmuuttopolitiikkaa and selviä veronalennuksia are in the partitive case (partitiivi) because the verb ajaa requires it. English uses plain nouns, while Finnish adds -a/-ä to show the object.",
