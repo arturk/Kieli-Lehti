@@ -13,6 +13,7 @@ export interface AiJsonRequest {
   userPrompt: string;
   responseSchema?: unknown;
   jsonContractHint: string;
+  maxAttempts?: number;
 }
 
 export interface AiProviderResult {
@@ -205,9 +206,9 @@ interface DeepSeekChatResponse {
   };
 }
 
-class DeepSeekReasonerProvider implements AiModelProvider {
+class DeepSeekChatProvider implements AiModelProvider {
   public readonly id = "deepseek";
-  public readonly model = "deepseek-reasoner";
+  public readonly model = "deepseek-chat";
   private readonly endpoint = "https://api.deepseek.com/chat/completions";
 
   public isConfigured(): boolean {
@@ -240,9 +241,10 @@ class DeepSeekReasonerProvider implements AiModelProvider {
             { role: "user", content: request.userPrompt },
           ],
           response_format: { type: "json_object" },
-          max_tokens: 32768,
+          temperature: 0.2,
+          max_tokens: 8192,
         }),
-        signal: AbortSignal.timeout(180_000),
+        signal: AbortSignal.timeout(90_000),
       });
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
@@ -296,7 +298,7 @@ class DeepSeekReasonerProvider implements AiModelProvider {
     const finishReason = choice?.finish_reason ?? "";
     if (finishReason === "length") {
       throw new Error(
-        "MAX_TOKENS reached on deepseek-reasoner before finishing JSON output."
+        "MAX_TOKENS reached on deepseek-chat before finishing JSON output."
       );
     }
 
@@ -314,11 +316,13 @@ class DeepSeekReasonerProvider implements AiModelProvider {
 
 export class AiProviderPool {
   private static instance: AiProviderPool | null = null;
+  private static readonly TRANSIENT_COOLDOWN_MS = 180_000;
   private readonly providers: AiModelProvider[] = [
     new GeminiHydrogenProvider(),
-    new DeepSeekReasonerProvider(),
+    new DeepSeekChatProvider(),
   ];
   private readonly disabledProviders = new Set<string>();
+  private readonly cooldownUntil = new Map<string, number>();
 
   private constructor() {}
 
@@ -330,10 +334,15 @@ export class AiProviderPool {
   }
 
   public getActiveProviders(): AiModelProvider[] {
-    return this.providers.filter(
+    const now = Date.now();
+    const nonDisabled = this.providers.filter(
       (provider) =>
         provider.isConfigured() && !this.disabledProviders.has(provider.id)
     );
+    const ready = nonDisabled.filter(
+      (provider) => now >= (this.cooldownUntil.get(provider.id) ?? 0)
+    );
+    return ready.length > 0 ? ready : nonDisabled;
   }
 
   public async executeJson<T>(
@@ -353,12 +362,17 @@ export class AiProviderPool {
     for (let i = 0; i < activeProviders.length; i += 1) {
       const provider = activeProviders[i];
       const hasBackup = i < activeProviders.length - 1;
-      const maxAttempts = hasBackup ? 1 : 2;
+      const defaultMaxAttempts = hasBackup ? 1 : 2;
+      const maxAttempts = Math.max(
+        1,
+        Math.min(defaultMaxAttempts, request.maxAttempts ?? defaultMaxAttempts)
+      );
 
       for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
         try {
           const jsonText = await provider.generateJson(request);
           const result = parseResult(jsonText, provider);
+          this.cooldownUntil.delete(provider.id);
           if (i > 0) {
             onLog?.(
               `[Pool: ${request.label}] Completed using backup provider ${provider.id} (${provider.model}).`
@@ -372,12 +386,17 @@ export class AiProviderPool {
           if (err instanceof ProviderExecutionError) {
             if (err.disableForRun) {
               this.disabledProviders.add(provider.id);
+            } else if (hasBackup && err.failoverEligible) {
+              this.cooldownUntil.set(
+                provider.id,
+                Date.now() + AiProviderPool.TRANSIENT_COOLDOWN_MS
+              );
             }
 
             if (hasBackup && err.failoverEligible) {
               const nextProvider = activeProviders[i + 1];
               onLog?.(
-                `[Pool: ${request.label}] ${provider.id} (${provider.model}) hit limit/error (${msg}); failing over to ${nextProvider.id} (${nextProvider.model}).`
+                `[Pool: ${request.label}] ${provider.id} (${provider.model}) hit limit/error (${msg}); failing over to ${nextProvider.id} (${nextProvider.model})${err.disableForRun ? "" : " (3m cooldown on primary)"}.`
               );
               break;
             }
@@ -389,6 +408,9 @@ export class AiProviderPool {
             const isRateLimit =
               msg.includes("429") || msg.includes("RESOURCE_EXHAUSTED");
             const backoffMs = isRateLimit ? 20_000 : 15_000;
+            onLog?.(
+              `[Pool: ${request.label}] ${provider.id} (${provider.model}) attempt ${attempt}/${maxAttempts} failed (${msg}); retrying in ${Math.round(backoffMs / 1000)}s.`
+            );
             await sleep(backoffMs);
             continue;
           }
@@ -397,6 +419,9 @@ export class AiProviderPool {
           if (attempt === maxAttempts) {
             throw err;
           }
+          onLog?.(
+            `[Pool: ${request.label}] ${provider.id} (${provider.model}) parse/validation failed (${msg}); retrying once.`
+          );
           await sleep(2_000);
         }
       }

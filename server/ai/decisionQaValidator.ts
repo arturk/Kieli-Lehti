@@ -29,7 +29,7 @@ interface CompactQaArticle {
 }
 
 const MAX_QUESTIONS_PER_CALL = 900;
-const CLEAR_ERROR_THRESHOLD = 0.35;
+const CLEAR_ERROR_THRESHOLD = 0.2;
 
 function isDisableWorthyDecisionError(msg: string): boolean {
   return (
@@ -155,12 +155,12 @@ export class DecisionQaValidator {
           const spanKey = `g_${art.articleIndex}_${sent.sentenceIndex}`;
           questions[spanKey] = {
             type: "noul",
-            instructions: `In article ${art.articleIndex}, sentence ${sent.sentenceIndex}, do ALL items in 'annotations' pair grammatically matching phrases across 'fi', 'en', and 'ru'?`,
+            instructions: `In article ${art.articleIndex}, sentence ${sent.sentenceIndex}, do the items in 'annotations' align the matching functional/idiomatic phrases across 'fi', 'en', and 'ru' (allowing natural translation differences and '...' for split words)?`,
             criteria: {
               true_description:
-                "Every annotation's 'fi' phrase corresponds grammatically to its paired 'en' and 'ru' phrases and matches its 'label'.",
+                "Each annotation pairs the Finnish phrase with its natural English and Russian equivalent in that sentence (including idiomatic phrasing or '...' for non-adjacent words).",
               false_description:
-                "One or more annotations pair unrelated words across languages, align broken fragments, or clearly contradict the grammar 'label'.",
+                "An annotation clearly pairs unrelated parts of the sentence across languages, contains broken/garbled fragments, or points to the wrong clause.",
             },
           };
           questionMeta.set(spanKey, {

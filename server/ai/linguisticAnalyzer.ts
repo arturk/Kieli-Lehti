@@ -745,6 +745,11 @@ ${articlesPrompt}`;
     const expectedSentences = splitArticleParagraphs(raw.paragraphs, raw.leadFi);
     const articleBlock = this.formatArticleForPrompt(raw, expectedSentences);
     const hintBlock = qaHint ? `\nQuality review note: ${qaHint}\n` : "";
+    const shortId = crypto
+      .createHash("md5")
+      .update(raw.guid)
+      .digest("hex")
+      .slice(0, 8);
 
     const prompt = `Analyze the single Finnish news article below and return one complete JSON object containing every pre-split \`[S{N}]\` sentence in full.
 ${hintBlock}
@@ -754,11 +759,12 @@ ${articleBlock}`;
     const { result } = await this.pool.executeJson(
       {
         task: "single-article",
-        label: `single-${raw.guid.slice(0, 8)}`,
+        label: qaHint ? `qa-repair-${shortId}` : `single-${shortId}`,
         systemInstruction: STATIC_ANALYSIS_SYSTEM_INSTRUCTION,
         userPrompt: prompt,
         responseSchema: this.singleSchema,
         jsonContractHint: SINGLE_ARTICLE_JSON_CONTRACT,
+        maxAttempts: qaHint ? 1 : undefined,
       },
       (jsonText) => {
         const payload = JSON.parse(jsonText) as GeminiAnalysisPayload;
