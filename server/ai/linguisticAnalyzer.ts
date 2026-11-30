@@ -228,6 +228,44 @@ const SIMPLIFY_JSON_CONTRACT = `Top-level JSON object key:
   "items": [{ "idx": integer, "en": string, "ru": string }]
 }`;
 
+function canonicalizeFinnishForComparison(text: string): string {
+  return normalizeWhitespace(
+    text
+      .replace(/[”″„«»]/g, '"')
+      .replace(/[’‘‚]/g, "'")
+      .replace(/[–—]/g, "-")
+  );
+}
+
+function repairSegmentJoinSpacing(
+  segments: TextSegment[],
+  expectedFi: string
+): TextSegment[] {
+  const joined = normalizeWhitespace(segments.map((s) => s.text).join(""));
+  const expectedCanon = canonicalizeFinnishForComparison(expectedFi);
+  const joinedCanon = canonicalizeFinnishForComparison(joined);
+  if (joinedCanon === expectedCanon) {
+    return segments;
+  }
+  if (joinedCanon.replace(/\s+/g, "") !== expectedCanon.replace(/\s+/g, "")) {
+    return segments;
+  }
+
+  // Reconstruct missing spaces between adjacent segments when non-space chars already match
+  return segments.map((seg, idx) => {
+    if (idx === segments.length - 1) return seg;
+    const next = segments[idx + 1];
+    const endsWithSpace = /\s$/.test(seg.text);
+    const startsWithSpace = /^\s/.test(next.text);
+    const nextStartsWithPunct = /^[,.;:!?%)\]"'”»]/.test(next.text);
+    const prevEndsWithOpening = /[(\["'“«]$/.test(seg.text);
+    if (!endsWithSpace && !startsWithSpace && !nextStartsWithPunct && !prevEndsWithOpening) {
+      return { ...seg, text: `${seg.text} ` };
+    }
+    return seg;
+  });
+}
+
 function sanitizeSegments(
   segments: TextSegment[],
   validSpanIds: Set<string>
@@ -396,6 +434,11 @@ export class LinguisticAnalyzer {
       return [await this.runSingleAnalysis(rawArticles[0], undefined, onLog)];
     }
 
+    const effectiveBatchSize = this.pool.getEffectiveBatchSize(rawArticles.length);
+    if (effectiveBatchSize <= 1) {
+      return this.runArticlesIndividually(rawArticles, onLog);
+    }
+
     const inputSentencesByArticle = rawArticles.map((raw) =>
       splitArticleParagraphs(raw.paragraphs, raw.leadFi)
     );
@@ -434,37 +477,15 @@ export class LinguisticAnalyzer {
       }
 
       if (needsRetry.length > 0) {
-        if (needsRetry.length === rawArticles.length) {
-          const mid = Math.ceil(rawArticles.length / 2);
-          onLog?.(
-            `All ${rawArticles.length} article(s) in batch failed completeness/quality checks; splitting into ${mid} + ${rawArticles.length - mid}.`
-          );
-          const left = await this.analyzeArticleBatchInternal(
-            rawArticles.slice(0, mid),
-            onLog
-          );
-          const right = await this.analyzeArticleBatchInternal(
-            rawArticles.slice(mid),
-            onLog
-          );
-          return [...left, ...right];
-        }
-
         onLog?.(
-          `Retrying ${needsRetry.length} article(s) that were omitted or failed quality validation.`
+          `Retrying ${needsRetry.length} article(s) individually after batch omission/validation check.`
         );
-        try {
-          const recovered = await this.analyzeArticleBatchInternal(needsRetry, onLog);
-          results.push(...recovered);
-        } catch (retryErr) {
-          if (retryErr instanceof ArticleValidationError && results.length > 0) {
-            onLog?.(
-              `Skipped unrecoverable article(s) after validation retry (${retryErr.message}); keeping ${results.length} valid article(s).`
-            );
-          } else {
-            throw retryErr;
-          }
-        }
+        const recovered = await this.runArticlesIndividually(
+          needsRetry,
+          onLog,
+          results.length > 0
+        );
+        results.push(...recovered);
       }
 
       return results;
@@ -474,20 +495,82 @@ export class LinguisticAnalyzer {
         throw err;
       }
 
+      const nextEffectiveSize = this.pool.getEffectiveBatchSize(rawArticles.length);
+      if (nextEffectiveSize <= 1) {
+        onLog?.(
+          `Batch of ${rawArticles.length} hit output/parse limit (${msg}); switching remaining articles to 1-by-1 mode.`
+        );
+        return this.runArticlesIndividually(rawArticles, onLog);
+      }
+
       const mid = Math.ceil(rawArticles.length / 2);
       onLog?.(
         `Batch of ${rawArticles.length} hit parse/output limit (${msg}); splitting into ${mid} + ${rawArticles.length - mid}.`
       );
-      const left = await this.analyzeArticleBatchInternal(
+      return this.runSplitSubbatchesSafely(
         rawArticles.slice(0, mid),
-        onLog
-      );
-      const right = await this.analyzeArticleBatchInternal(
         rawArticles.slice(mid),
         onLog
       );
-      return [...left, ...right];
     }
+  }
+
+  private async runSplitSubbatchesSafely(
+    leftArticles: RawNewsArticle[],
+    rightArticles: RawNewsArticle[],
+    onLog?: (msg: string) => void
+  ): Promise<AnalyzedArticle[]> {
+    const collected: AnalyzedArticle[] = [];
+    let lastValidationError: ArticleValidationError | null = null;
+
+    for (const subset of [leftArticles, rightArticles]) {
+      try {
+        const subsetResults = await this.analyzeArticleBatchInternal(subset, onLog);
+        collected.push(...subsetResults);
+      } catch (err) {
+        if (err instanceof ArticleValidationError) {
+          lastValidationError = err;
+          onLog?.(`Skipped invalid subset article(s) (${err.message}).`);
+          continue;
+        }
+        throw err;
+      }
+    }
+
+    if (collected.length === 0 && lastValidationError) {
+      throw lastValidationError;
+    }
+    return collected;
+  }
+
+  private async runArticlesIndividually(
+    rawArticles: RawNewsArticle[],
+    onLog?: (msg: string) => void,
+    hasPriorResults = false
+  ): Promise<AnalyzedArticle[]> {
+    const results: AnalyzedArticle[] = [];
+    let lastValidationError: ArticleValidationError | null = null;
+
+    for (const raw of rawArticles) {
+      try {
+        const analyzed = await this.runSingleAnalysis(raw, undefined, onLog);
+        results.push(analyzed);
+      } catch (err) {
+        if (err instanceof ArticleValidationError) {
+          lastValidationError = err;
+          onLog?.(
+            `Skipped "${raw.titleFi}" after validation failure (${err.message}).`
+          );
+          continue;
+        }
+        throw err;
+      }
+    }
+
+    if (results.length === 0 && !hasPriorResults && lastValidationError) {
+      throw lastValidationError;
+    }
+    return results;
   }
 
   private async runDecisionsQaAndTargetedRepair(
@@ -870,10 +953,14 @@ ${articleBlock}`;
       }
 
       const validSpanIds = new Set(annotationsMap.keys());
+      const finalFiSegments = repairSegmentJoinSpacing(
+        sanitizeSegments(sanitizedFi, validSpanIds),
+        expected.text
+      );
       return {
         id: `${articleId}-sent-${expected.sentenceIndex}`,
         paragraphIndex: expected.paragraphIndex,
-        fiSegments: sanitizeSegments(sanitizedFi, validSpanIds),
+        fiSegments: finalFiSegments,
         translations: {
           en: sanitizeSegments(sanitizedEn, validSpanIds),
           ru: sanitizeSegments(sanitizedRu, validSpanIds),
@@ -977,12 +1064,15 @@ ${articleBlock}`;
       const sent = article.sentences[i];
       const expected = expectedSentences[i];
 
-      const reconstructedFi = normalizeWhitespace(
+      const reconstructedCanon = canonicalizeFinnishForComparison(
         sent.fiSegments.map((s) => s.text).join("")
       );
-      const expectedFi = normalizeWhitespace(expected.text);
+      const expectedCanon = canonicalizeFinnishForComparison(expected.text);
 
-      if (reconstructedFi !== expectedFi) {
+      if (
+        reconstructedCanon !== expectedCanon &&
+        reconstructedCanon.replace(/\s+/g, "") !== expectedCanon.replace(/\s+/g, "")
+      ) {
         throw new ArticleValidationError(
           `Sentence S${expected.sentenceIndex} Finnish text mismatch.`
         );

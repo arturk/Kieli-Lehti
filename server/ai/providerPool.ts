@@ -49,6 +49,7 @@ export class ProviderExecutionError extends Error {
 export interface AiModelProvider {
   readonly id: string;
   readonly model: string;
+  readonly preferredMaxBatchSize: number;
   isConfigured(): boolean;
   generateJson(request: AiJsonRequest): Promise<string>;
 }
@@ -101,6 +102,7 @@ function isQuotaOrAvailabilityError(msg: string): boolean {
 class GeminiHydrogenProvider implements AiModelProvider {
   public readonly id = "gemini";
   public readonly model = "gemini-4-hydrogen";
+  public readonly preferredMaxBatchSize = serverConfig.maxArticlesPerBatch;
   private client: GoogleGenAI | null = null;
   private cachedApiKey = "";
   private lastRequestCompletedAt = 0;
@@ -209,6 +211,7 @@ interface DeepSeekChatResponse {
 class DeepSeekChatProvider implements AiModelProvider {
   public readonly id = "deepseek";
   public readonly model = "deepseek-chat";
+  public readonly preferredMaxBatchSize = 1;
   private readonly endpoint = "https://api.deepseek.com/chat/completions";
 
   public isConfigured(): boolean {
@@ -316,13 +319,14 @@ class DeepSeekChatProvider implements AiModelProvider {
 
 export class AiProviderPool {
   private static instance: AiProviderPool | null = null;
-  private static readonly TRANSIENT_COOLDOWN_MS = 180_000;
+  private static readonly TRANSIENT_COOLDOWN_MS = 300_000;
   private readonly providers: AiModelProvider[] = [
     new GeminiHydrogenProvider(),
     new DeepSeekChatProvider(),
   ];
   private readonly disabledProviders = new Set<string>();
   private readonly cooldownUntil = new Map<string, number>();
+  private readonly transientFailureCount = new Map<string, number>();
 
   private constructor() {}
 
@@ -343,6 +347,13 @@ export class AiProviderPool {
       (provider) => now >= (this.cooldownUntil.get(provider.id) ?? 0)
     );
     return ready.length > 0 ? ready : nonDisabled;
+  }
+
+  public getEffectiveBatchSize(requestedBatchSize: number): number {
+    const active = this.getActiveProviders();
+    const first = active[0];
+    if (!first) return requestedBatchSize;
+    return Math.max(1, Math.min(requestedBatchSize, first.preferredMaxBatchSize));
   }
 
   public async executeJson<T>(
@@ -373,6 +384,7 @@ export class AiProviderPool {
           const jsonText = await provider.generateJson(request);
           const result = parseResult(jsonText, provider);
           this.cooldownUntil.delete(provider.id);
+          this.transientFailureCount.delete(provider.id);
           if (i > 0) {
             onLog?.(
               `[Pool: ${request.label}] Completed using backup provider ${provider.id} (${provider.model}).`
@@ -384,19 +396,27 @@ export class AiProviderPool {
           const msg = err instanceof Error ? err.message : String(err);
 
           if (err instanceof ProviderExecutionError) {
-            if (err.disableForRun) {
+            let disabledNow = err.disableForRun;
+            if (disabledNow) {
               this.disabledProviders.add(provider.id);
             } else if (hasBackup && err.failoverEligible) {
-              this.cooldownUntil.set(
-                provider.id,
-                Date.now() + AiProviderPool.TRANSIENT_COOLDOWN_MS
-              );
+              const count = (this.transientFailureCount.get(provider.id) ?? 0) + 1;
+              this.transientFailureCount.set(provider.id, count);
+              if (count >= 2) {
+                this.disabledProviders.add(provider.id);
+                disabledNow = true;
+              } else {
+                this.cooldownUntil.set(
+                  provider.id,
+                  Date.now() + AiProviderPool.TRANSIENT_COOLDOWN_MS
+                );
+              }
             }
 
             if (hasBackup && err.failoverEligible) {
               const nextProvider = activeProviders[i + 1];
               onLog?.(
-                `[Pool: ${request.label}] ${provider.id} (${provider.model}) hit limit/error (${msg}); failing over to ${nextProvider.id} (${nextProvider.model})${err.disableForRun ? "" : " (3m cooldown on primary)"}.`
+                `[Pool: ${request.label}] ${provider.id} (${provider.model}) hit limit/error (${msg}); failing over to ${nextProvider.id} (${nextProvider.model})${disabledNow ? " (disabled for rest of run)" : " (5m cooldown on primary)"}.`
               );
               break;
             }
@@ -415,8 +435,8 @@ export class AiProviderPool {
             continue;
           }
 
-          // Non-provider errors (e.g. SyntaxError, Empty JSON, MAX_TOKENS, ArticleValidationError)
-          if (attempt === maxAttempts) {
+          // Never retry deterministic MAX_TOKENS output-length failures on the exact same batch
+          if (msg.includes("MAX_TOKENS") || attempt === maxAttempts) {
             throw err;
           }
           onLog?.(
