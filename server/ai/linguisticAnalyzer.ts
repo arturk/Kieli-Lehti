@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { GoogleGenAI } from "@google/genai";
+import { GoogleGenAI, ThinkingLevel } from "@google/genai";
 import {
   LANGUAGE_SIGNATURE,
   TARGET_LANGUAGES,
@@ -11,7 +11,7 @@ import {
   type TextSegment,
   type VocabEntry,
 } from "../../src/types/linguistics.ts";
-import { serverConfig, type GeminiModelOption } from "../config/env.ts";
+import { serverConfig } from "../config/env.ts";
 import type { RawNewsArticle } from "../sources/types.ts";
 import {
   buildBatchLinguisticResponseSchema,
@@ -97,25 +97,6 @@ function isNonRetryableAuthError(msg: string): boolean {
   );
 }
 
-function isModelFallbackEligible(msg: string): boolean {
-  if (isNonRetryableAuthError(msg)) {
-    return false;
-  }
-  return (
-    msg.includes("429") ||
-    msg.includes("RESOURCE_EXHAUSTED") ||
-    msg.includes("503") ||
-    msg.includes("UNAVAILABLE") ||
-    msg.includes("high demand") ||
-    msg.includes("500") ||
-    msg.includes("502") ||
-    msg.includes("504") ||
-    msg.includes("DEADLINE_EXCEEDED") ||
-    msg.includes("NOT_FOUND") ||
-    msg.includes("404")
-  );
-}
-
 function isSplittableBatchError(err: unknown, msg: string): boolean {
   if (
     isNonRetryableAuthError(msg) ||
@@ -151,7 +132,6 @@ export class LinguisticAnalyzer {
   private client: GoogleGenAI | null = null;
   private cachedApiKey = "";
   private lastRequestCompletedAt = 0;
-  private readonly exhaustedModels = new Set<string>();
   private readonly inflightJobs = new Map<string, Promise<AnalyzedArticle>>();
   private readonly singleSchema = buildLinguisticResponseSchema();
   private readonly batchSchema = buildBatchLinguisticResponseSchema();
@@ -198,17 +178,14 @@ export class LinguisticAnalyzer {
     }
   }
 
-  public analyzeArticle(
-    raw: RawNewsArticle,
-    onLog?: (msg: string) => void
-  ): Promise<AnalyzedArticle> {
+  public analyzeArticle(raw: RawNewsArticle): Promise<AnalyzedArticle> {
     const jobKey = `${raw.guid}::${raw.contentHash}::${LANGUAGE_SIGNATURE}`;
     const existing = this.inflightJobs.get(jobKey);
     if (existing) {
       return existing;
     }
 
-    const promise = this.runSingleAnalysis(raw, onLog).finally(() => {
+    const promise = this.runSingleAnalysis(raw).finally(() => {
       this.inflightJobs.delete(jobKey);
     });
 
@@ -222,11 +199,11 @@ export class LinguisticAnalyzer {
   ): Promise<AnalyzedArticle[]> {
     if (rawArticles.length === 0) return [];
     if (rawArticles.length === 1) {
-      return [await this.runSingleAnalysis(rawArticles[0], onLog)];
+      return [await this.runSingleAnalysis(rawArticles[0])];
     }
 
     try {
-      const payloadsByIndex = await this.runBatchCall(rawArticles, onLog);
+      const payloadsByIndex = await this.runBatchCall(rawArticles);
       const results: AnalyzedArticle[] = [];
       const missing: RawNewsArticle[] = [];
 
@@ -296,7 +273,7 @@ CRITICAL INSTRUCTIONS FOR TRILINGUAL ALIGNMENT (apply to every article):
     if (items.length === 0) return new Map();
 
     try {
-      const payload = await this.runSimplifyBurstCall(items, onLog);
+      const payload = await this.runSimplifyBurstCall(items);
       const result = new Map<number, Record<TargetLanguage, string>>();
       const validIds = new Set(items.map((item) => item.idx));
 
@@ -345,8 +322,7 @@ CRITICAL INSTRUCTIONS FOR TRILINGUAL ALIGNMENT (apply to every article):
   }
 
   private async runSimplifyBurstCall(
-    items: ExplanationRewriteInput[],
-    onLog?: (msg: string) => void
+    items: ExplanationRewriteInput[]
   ): Promise<SimplifyBurstPayload> {
     const ai = this.getClient();
     const compactItems = items.map((item) => ({
@@ -373,16 +349,16 @@ Rules for EVERY item (both \`en\` and \`ru\`):
 Input annotations JSON:
 ${JSON.stringify(compactItems)}`;
 
-    return this.generateWithModelFallback(
-      "simplify-explanations",
-      async (candidate) => {
+    return this.callWithRetry(async () => {
+      await this.paceForRateLimit();
+      try {
         const response = await ai.models.generateContent({
-          model: candidate.model,
+          model: "gemini-4-hydrogen",
           contents: prompt,
           config: {
             systemInstruction:
               "You are a friendly Finnish language tutor translating academic grammar notes into clear, accurate everyday English and Russian for learners without linguistic training. Return strictly valid JSON matching the schema for every idx.",
-            thinkingConfig: { thinkingLevel: candidate.thinkingLevel },
+            thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
             responseMimeType: "application/json",
             responseSchema: this.simplifySchema,
           },
@@ -397,14 +373,14 @@ ${JSON.stringify(compactItems)}`;
           throw new Error("Simplify burst response missing items array.");
         }
         return parsed;
-      },
-      onLog
-    );
+      } finally {
+        this.lastRequestCompletedAt = Date.now();
+      }
+    });
   }
 
   private async runBatchCall(
-    rawArticles: RawNewsArticle[],
-    onLog?: (msg: string) => void
+    rawArticles: RawNewsArticle[]
   ): Promise<Map<number, GeminiAnalysisPayload>> {
     const ai = this.getClient();
     const articlesPrompt = rawArticles
@@ -429,16 +405,16 @@ ${this.buildInstructionBlock()}
 Articles to analyze:
 ${articlesPrompt}`;
 
-    const batchPayload = await this.generateWithModelFallback(
-      `batch-${rawArticles.length}`,
-      async (candidate) => {
+    const batchPayload = await this.callWithRetry(async () => {
+      await this.paceForRateLimit();
+      try {
         const response = await ai.models.generateContent({
-          model: candidate.model,
+          model: "gemini-4-hydrogen",
           contents: prompt,
           config: {
             systemInstruction:
               "You are a friendly Finnish language tutor helping everyday learners with no linguistics background understand real Finnish news in English and Russian. Explain grammar accurately in plain everyday words with official Finnish terms in brackets. Return strictly valid JSON matching the schema for every input article.",
-            thinkingConfig: { thinkingLevel: candidate.thinkingLevel },
+            thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
             responseMimeType: "application/json",
             responseSchema: this.batchSchema,
           },
@@ -453,9 +429,10 @@ ${articlesPrompt}`;
           throw new Error("Batch response missing articles array.");
         }
         return parsed;
-      },
-      onLog
-    );
+      } finally {
+        this.lastRequestCompletedAt = Date.now();
+      }
+    });
 
     const mapped = new Map<number, GeminiAnalysisPayload>();
     batchPayload.articles.forEach((item, arrayPos) => {
@@ -473,10 +450,7 @@ ${articlesPrompt}`;
     return mapped;
   }
 
-  private async runSingleAnalysis(
-    raw: RawNewsArticle,
-    onLog?: (msg: string) => void
-  ): Promise<AnalyzedArticle> {
+  private async runSingleAnalysis(raw: RawNewsArticle): Promise<AnalyzedArticle> {
     const ai = this.getClient();
     const numberedParagraphs = raw.paragraphs
       .map((p, idx) => `[Paragraph ${idx}]: ${p}`)
@@ -492,16 +466,16 @@ Headline (FI): ${raw.titleFi}
 Paragraphs:
 ${numberedParagraphs}`;
 
-    const payload = await this.generateWithModelFallback(
-      `single-${raw.guid.slice(0, 8)}`,
-      async (candidate) => {
+    const payload = await this.callWithRetry(async () => {
+      await this.paceForRateLimit();
+      try {
         const response = await ai.models.generateContent({
-          model: candidate.model,
+          model: "gemini-4-hydrogen",
           contents: prompt,
           config: {
             systemInstruction:
               "You are a friendly Finnish language tutor helping everyday learners with no linguistics background understand real Finnish news in English and Russian. Explain grammar accurately in plain everyday words with official Finnish terms in brackets. Return strictly valid JSON matching the schema.",
-            thinkingConfig: { thinkingLevel: candidate.thinkingLevel },
+            thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
             responseMimeType: "application/json",
             responseSchema: this.singleSchema,
           },
@@ -512,9 +486,10 @@ ${numberedParagraphs}`;
           throw new Error("Empty response returned from Gemini linguistic analyzer.");
         }
         return JSON.parse(jsonText) as GeminiAnalysisPayload;
-      },
-      onLog
-    );
+      } finally {
+        this.lastRequestCompletedAt = Date.now();
+      }
+    });
 
     return this.materializeArticle(raw, payload);
   }
@@ -629,84 +604,30 @@ ${numberedParagraphs}`;
     };
   }
 
-  private async generateWithModelFallback<T>(
-    operationLabel: string,
-    fn: (candidate: GeminiModelOption) => Promise<T>,
-    onLog?: (msg: string) => void
-  ): Promise<T> {
-    const candidates = serverConfig.geminiModels.filter(
-      (opt) => !this.exhaustedModels.has(opt.model)
-    );
-    if (candidates.length === 0) {
-      throw new Error(
-        "All configured free-tier Gemini models have exhausted their daily quota for this run."
-      );
-    }
-
+  private async callWithRetry<T>(fn: () => Promise<T>, maxAttempts = 2): Promise<T> {
     let lastError: unknown;
-    for (let i = 0; i < candidates.length; i += 1) {
-      const candidate = candidates[i];
-      const isLastCandidate = i === candidates.length - 1;
-      const maxAttempts = isLastCandidate ? 2 : 1;
-
-      for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
-        await this.paceForRateLimit();
-        try {
-          const result = await fn(candidate);
-          this.lastRequestCompletedAt = Date.now();
-          if (i > 0 || candidate.model !== serverConfig.geminiModels[0]?.model) {
-            onLog?.(
-              `[${operationLabel}] Completed with fallback model ${candidate.model}.`
-            );
-          }
-          return result;
-        } catch (err) {
-          lastError = err;
-          this.lastRequestCompletedAt = Date.now();
-          const msg = err instanceof Error ? err.message : String(err);
-
-          if (isNonRetryableAuthError(msg)) {
-            throw err;
-          }
-
-          if (isDailyQuotaExhausted(msg)) {
-            this.exhaustedModels.add(candidate.model);
-            if (!isLastCandidate) {
-              const nextCandidate = candidates[i + 1];
-              onLog?.(
-                `[${operationLabel}] Model ${candidate.model} reached daily quota; switching to ${nextCandidate.model} for remaining requests.`
-              );
-              break;
-            }
-            throw err;
-          }
-
-          if (!isLastCandidate && isModelFallbackEligible(msg)) {
-            const nextCandidate = candidates[i + 1];
-            onLog?.(
-              `[${operationLabel}] Model ${candidate.model} unavailable or rate-limited; falling back to ${nextCandidate.model}.`
-            );
-            break;
-          }
-
-          if (attempt === maxAttempts) {
-            throw err;
-          }
-
-          const isRateLimit =
-            msg.includes("429") || msg.includes("RESOURCE_EXHAUSTED");
-          const isUnavailable =
-            msg.includes("503") || msg.includes("UNAVAILABLE");
-          const backoffMs = isRateLimit
-            ? 20_000
-            : isUnavailable
-              ? 15_000
-              : 2_000;
-          await sleep(backoffMs);
+    for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+      try {
+        return await fn();
+      } catch (err) {
+        lastError = err;
+        const msg = err instanceof Error ? err.message : String(err);
+        if (isNonRetryableAuthError(msg) || isDailyQuotaExhausted(msg)) {
+          throw err;
         }
+        if (attempt === maxAttempts) break;
+        const isRateLimit =
+          msg.includes("429") || msg.includes("RESOURCE_EXHAUSTED");
+        const isUnavailable =
+          msg.includes("503") || msg.includes("UNAVAILABLE");
+        const backoffMs = isRateLimit
+          ? 20_000 * attempt
+          : isUnavailable
+            ? 15_000 * attempt
+            : 2_000 * attempt;
+        await sleep(backoffMs);
       }
     }
-
     throw lastError;
   }
 }
