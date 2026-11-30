@@ -1,0 +1,215 @@
+{
+  "id": "34c4796aada1",
+  "guid": "is-2000012445036",
+  "contentHash": "b720a6f50c96966c",
+  "languageSignature": "en,ru",
+  "source": "Ilta-Sanomat",
+  "section": "Ulkomaat",
+  "titleFi": "Viron ja Venäjän rajalla tapahtuu tänään jotain hyvin poikkeuksellista",
+  "titleTranslations": {
+    "en": "Something very exceptional is happening today at the Estonian-Russian border",
+    "ru": "Сегодня на границе Эстонии и России происходит нечто очень необычное"
+  },
+  "url": "https://www.is.fi/ulkomaat/art-2000012445036.html",
+  "publishedAt": "2026-11-30T10:38:00.000Z",
+  "analyzedAt": "2026-11-30T10:55:21.009Z",
+  "leadFi": "Viro sulkee koko itärajansa Venäjän kanssa kaikelta henkilöliikenteeltä.",
+  "leadTranslations": {
+    "en": "Estonia is closing its entire eastern border with Russia to all passenger traffic.",
+    "ru": "Эстония закрывает всю свою восточную границу с Россией для любого пассажирского сообщения."
+  },
+  "readingMinutes": 2,
+  "sentences": [
+    {
+      "id": "34c4796aada1-sent-0",
+      "paragraphIndex": 0,
+      "fiSegments": [
+        {
+          "text": "Viro sulkee ",
+          "spanId": "s1"
+        },
+        {
+          "text": "koko itärajansa ",
+          "spanId": "s2"
+        },
+        {
+          "text": "Venäjän kanssa kaikelta henkilöliikenteeltä."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Estonia ",
+            "spanId": "s1"
+          },
+          {
+            "text": "is closing its entire eastern border ",
+            "spanId": "s2"
+          },
+          {
+            "text": "with Russia to all passenger traffic."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Эстония ",
+            "spanId": "s1"
+          },
+          {
+            "text": "закрывает всю свою восточную границу ",
+            "spanId": "s2"
+          },
+          {
+            "text": "с Россией для любого пассажирского сообщения."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "subject",
+          "label": "Nominatiivi",
+          "lemma": "Viro",
+          "finnishFeature": "Viro",
+          "mappings": {
+            "en": "Estonia",
+            "ru": "Эстония"
+          },
+          "explanations": {
+            "en": "This is the basic dictionary form (nominatiivi), serving as the active subject of the sentence.",
+            "ru": "Это базовая словарная форма (nominatiivi), выступающая в роли активного подлежащего предложения."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "case",
+          "label": "Genetiivi/Akkusatiivi",
+          "lemma": "itäraja",
+          "finnishFeature": "itärajansa",
+          "mappings": {
+            "en": "its entire eastern border",
+            "ru": "всю свою восточную границу"
+          },
+          "explanations": {
+            "en": "This uses the -n ending for a complete object (genetiivi/akkusatiivi) and the -sa suffix for 'its'. It shows that the action (closing) affects the whole border completely.",
+            "ru": "Здесь используется окончание -n для прямого объекта (genetiivi/akkusatiivi) и суффикс -sa для притяжательного «свою». Это показывает, что действие (закрытие) затрагивает всю границу целиком."
+          }
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "34c4796aada1-vocab-0",
+      "lemma": "raja",
+      "formInArticle": "itärajansa",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "Compound word: itä (east) + raja (border).",
+      "glosses": {
+        "en": "border",
+        "ru": "граница"
+      },
+      "contextFi": "Viro sulkee koko itärajansa Venäjän kanssa kaikelta henkilöliikenteeltä.",
+      "contextTranslations": {
+        "en": "Estonia is closing its entire eastern border with Russia to all passenger traffic.",
+        "ru": "Эстония закрывает всю свою восточную границу с Россией для любого пассажирского сообщения."
+      }
+    },
+    {
+      "id": "34c4796aada1-vocab-1",
+      "lemma": "sulkea",
+      "formInArticle": "sulkee",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "3rd person singular present.",
+      "glosses": {
+        "en": "to close",
+        "ru": "закрывать"
+      },
+      "contextFi": "Viro sulkee koko itärajansa Venäjän kanssa kaikelta henkilöliikenteeltä.",
+      "contextTranslations": {
+        "en": "Estonia is closing its entire eastern border with Russia to all passenger traffic.",
+        "ru": "Эстония закрывает всю свою восточную границу с Россией для любого пассажирского сообщения."
+      }
+    },
+    {
+      "id": "34c4796aada1-vocab-2",
+      "lemma": "henkilöliikenne",
+      "formInArticle": "henkilöliikenteeltä",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "Ablative (-ltä) indicates the separation from traffic.",
+      "glosses": {
+        "en": "passenger traffic",
+        "ru": "пассажирское сообщение"
+      },
+      "contextFi": "Viro sulkee koko itärajansa Venäjän kanssa kaikelta henkilöliikenteeltä.",
+      "contextTranslations": {
+        "en": "Estonia is closing its entire eastern border with Russia to all passenger traffic.",
+        "ru": "Эстония закрывает всю свою восточную границу с Россией для любого пассажирского сообщения."
+      }
+    },
+    {
+      "id": "34c4796aada1-vocab-3",
+      "lemma": "tieliikenne",
+      "formInArticle": "tieliikenteen",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "Genitive (-n) describes the type of crossing points.",
+      "glosses": {
+        "en": "road traffic",
+        "ru": "дорожное сообщение"
+      },
+      "contextFi": "Rajanylitykset keskeytetään kaikilla Viron ja Venäjän välisillä tieliikenteen ylityspaikoilla.",
+      "contextTranslations": {
+        "en": "Border crossings are suspended at all road traffic crossing points between Estonia and Russia.",
+        "ru": "Пересечение границы приостанавливается на всех пунктах пропуска для дорожного транспорта между Эстонией и Россией."
+      }
+    },
+    {
+      "id": "34c4796aada1-vocab-4",
+      "lemma": "rajanylityspaikka",
+      "formInArticle": "rajanylityspaikoilla",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "Adessive (-illa) denotes 'at the crossing points'.",
+      "glosses": {
+        "en": "border crossing point",
+        "ru": "пункт пропуска через границу"
+      },
+      "contextFi": "Rajanylitykset keskeytetään kaikilla Viron ja Venäjän välisillä tieliikenteen ylityspaikoilla.",
+      "contextTranslations": {
+        "en": "Border crossings are suspended at all road traffic crossing points between Estonia and Russia.",
+        "ru": "Пересечение границы приостанавливается на всех пунктах пропуска для дорожного транспорта между Эстонией и Россией."
+      }
+    },
+    {
+      "id": "34c4796aada1-vocab-5",
+      "lemma": "keskeyttää",
+      "formInArticle": "keskeytetään",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "Passive present tense.",
+      "glosses": {
+        "en": "to suspend / interrupt",
+        "ru": "приостанавливать"
+      },
+      "contextFi": "Rajanylitykset keskeytetään kaikilla Viron ja Venäjän välisillä tieliikenteen ylityspaikoilla.",
+      "contextTranslations": {
+        "en": "Border crossings are suspended at all road traffic crossing points between Estonia and Russia.",
+        "ru": "Пересечение границы приостанавливается на всех пунктах пропуска для дорожного транспорта между Эстонией и Россией."
+      }
+    },
+    {
+      "id": "34c4796aada1-vocab-6",
+      "lemma": "vaihtoehtoinen reitti",
+      "formInArticle": "vaihtoehtoisia reittejä",
+      "partOfSpeech": "ilmaus",
+      "morphologyNote": "Partitive plural (-a) used because the object is indefinite (some routes).",
+      "glosses": {
+        "en": "alternative routes",
+        "ru": "альтернативные маршруты"
+      },
+      "contextFi": "Jatkossa Virosta Venäjälle tai päinvastaiseen suuntaan pyrkivien on käytettävä vaihtoehtoisia reittejä.",
+      "contextTranslations": {
+        "en": "In the future, those seeking to go from Estonia to Russia or vice versa must use alternative routes.",
+        "ru": "В дальнейшем тем, кто хочет попасть из Эстонии в Россию или в обратном направлении, придется пользоваться альтернативными маршрутами."
+      }
+    }
+  ]
+}

@@ -1,8 +1,134 @@
 {
-  "updatedAt": "2026-11-29T15:13:06.970Z",
+  "updatedAt": "2026-11-30T10:55:21.013Z",
   "retentionDays": 0,
   "languageSignature": "en,ru",
   "items": [
+    {
+      "id": "34c4796aada1",
+      "guid": "is-2000012445036",
+      "file": "34c4796aada1.json",
+      "languageSignature": "en,ru",
+      "source": "Ilta-Sanomat",
+      "section": "Ulkomaat",
+      "titleFi": "Viron ja Venäjän rajalla tapahtuu tänään jotain hyvin poikkeuksellista",
+      "titleTranslations": {
+        "en": "Something very exceptional is happening today at the Estonian-Russian border",
+        "ru": "Сегодня на границе Эстонии и России происходит нечто очень необычное"
+      },
+      "url": "https://www.is.fi/ulkomaat/art-2000012445036.html",
+      "publishedAt": "2026-11-30T10:38:00.000Z",
+      "analyzedAt": "2026-11-30T10:55:21.009Z",
+      "leadFi": "Viro sulkee koko itärajansa Venäjän kanssa kaikelta henkilöliikenteeltä.",
+      "readingMinutes": 2,
+      "sentenceCount": 1,
+      "annotationCount": 2,
+      "vocabularyCount": 7
+    },
+    {
+      "id": "2fb487e639be",
+      "guid": "https://yle.fi/a/74-20259675",
+      "file": "2fb487e639be.json",
+      "languageSignature": "en,ru",
+      "source": "Yle Uutiset",
+      "section": "Oikeudenkäynnit",
+      "titleFi": "Oikeus tuomitsi ehdollista vankeutta Suomen laajimpaan salametsästysvyyhtiin liittyneestä uhkailusta",
+      "titleTranslations": {
+        "en": "Court issues suspended sentence for threats related to Finland's largest poaching ring",
+        "ru": "Суд вынес условный приговор за угрозы, связанные с крупнейшим в Финляндии делом о браконьерстве"
+      },
+      "url": "https://yle.fi/a/74-20259675",
+      "publishedAt": "2026-11-30T10:37:22.000Z",
+      "analyzedAt": "2026-11-30T10:55:21.009Z",
+      "leadFi": "Rikokset tapahtuivat Pohjois-Savossa Lapinlahdella paikallisen baarin sisällä ja sen läheisyydessä.",
+      "readingMinutes": 2,
+      "sentenceCount": 1,
+      "annotationCount": 2,
+      "vocabularyCount": 7
+    },
+    {
+      "id": "9e77b66e51e6",
+      "guid": "is-2000012446503",
+      "file": "9e77b66e51e6.json",
+      "languageSignature": "en,ru",
+      "source": "Ilta-Sanomat",
+      "section": "Viihde",
+      "titleFi": "Matilda Wirtavuori hurmaa Thaimaassa: ”Tajuttoman upea”",
+      "titleTranslations": {
+        "en": "Matilda Wirtavuori charms in Thailand: \"Insanely stunning\"",
+        "ru": "Матильда Виртавуори очаровывает в Таиланде: «Безумно великолепна»"
+      },
+      "url": "https://www.is.fi/viihde/art-2000012446503.html",
+      "publishedAt": "2026-11-30T10:30:00.000Z",
+      "analyzedAt": "2026-11-30T10:55:21.009Z",
+      "leadFi": "Matilda Wirtavuori on matkannut kilpailemaan Thaimaahan.",
+      "readingMinutes": 2,
+      "sentenceCount": 1,
+      "annotationCount": 2,
+      "vocabularyCount": 7
+    },
+    {
+      "id": "7d46284a09ca",
+      "guid": "is-2000012446618",
+      "file": "7d46284a09ca.json",
+      "languageSignature": "en,ru",
+      "source": "Ilta-Sanomat",
+      "section": "SM-liiga",
+      "titleFi": "SM-liigan kriisiseura: pelaaja pihalle",
+      "titleTranslations": {
+        "en": "SM-liiga crisis team: player out",
+        "ru": "Кризисная команда СМ-лиги: игрок на выход"
+      },
+      "url": "https://www.is.fi/sm-liiga/art-2000012446618.html",
+      "publishedAt": "2026-11-30T10:24:00.000Z",
+      "analyzedAt": "2026-11-30T10:55:21.009Z",
+      "leadFi": "Anton Karlsson ei jatka KalPassa.",
+      "readingMinutes": 2,
+      "sentenceCount": 1,
+      "annotationCount": 1,
+      "vocabularyCount": 7
+    },
+    {
+      "id": "0f67e9b99cd7",
+      "guid": "https://yle.fi/a/74-20259692",
+      "file": "0f67e9b99cd7.json",
+      "languageSignature": "en,ru",
+      "source": "Yle Uutiset",
+      "section": "Oikeudenkäynnit",
+      "titleFi": "Ulkomaalaismiestä epäillään Aleksanteri Kivimäen rikoskumppaniksi – syyttäjä vaatii ehdollista vankeutta",
+      "titleTranslations": {
+        "en": "Foreign national suspected of being Aleksanteri Kivimäki's accomplice – prosecutor seeks suspended sentence",
+        "ru": "Иностранец подозревается в соучастии преступлениям Александра Кивимяки — прокурор требует условный срок"
+      },
+      "url": "https://yle.fi/a/74-20259692",
+      "publishedAt": "2026-11-30T10:23:09.000Z",
+      "analyzedAt": "2026-11-30T10:55:21.009Z",
+      "leadFi": "Oikeudenkäynti toista Vastaamo-rikoksesta syytettyä miestä vastaan on alkanut valmisteluistunnolla. Mies kiistää syytteen.",
+      "readingMinutes": 2,
+      "sentenceCount": 1,
+      "annotationCount": 2,
+      "vocabularyCount": 7
+    },
+    {
+      "id": "9ded908e8e19",
+      "guid": "https://yle.fi/a/74-20258423",
+      "file": "9ded908e8e19.json",
+      "languageSignature": "en,ru",
+      "source": "Yle Uutiset",
+      "section": "Kuluttajat",
+      "titleFi": "Lelutrendit tulevat ja menevät, mutta turkulaiskauppiaan vinkki on toinen: paras lahja löytyy lapsen persoonasta",
+      "titleTranslations": {
+        "en": "Toy trends come and go, but a Turku shopkeeper's tip is different: the best gift is found in the child's personality",
+        "ru": "Тренды на игрушки приходят и уходят, но у продавца из Турку другой совет: лучший подарок кроется в личности ребенка"
+      },
+      "url": "https://yle.fi/a/74-20258423",
+      "publishedAt": "2026-11-30T10:08:53.000Z",
+      "analyzedAt": "2026-11-30T10:55:21.009Z",
+      "leadFi": "Joulunalusaika on lelumyynnin kuuminta sesonkia kesän ohella. Verkkokaupan merkitys lelumyynnissä on kasvanut voimakkaasti.",
+      "readingMinutes": 2,
+      "sentenceCount": 1,
+      "annotationCount": 2,
+      "vocabularyCount": 7
+    },
     {
       "id": "3c5ad3e33867",
       "guid": "is-2000012445177",

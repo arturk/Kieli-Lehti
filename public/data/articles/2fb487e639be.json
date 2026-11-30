@@ -1,0 +1,215 @@
+{
+  "id": "2fb487e639be",
+  "guid": "https://yle.fi/a/74-20259675",
+  "contentHash": "0aa7c368b0afd77e",
+  "languageSignature": "en,ru",
+  "source": "Yle Uutiset",
+  "section": "Oikeudenkäynnit",
+  "titleFi": "Oikeus tuomitsi ehdollista vankeutta Suomen laajimpaan salametsästysvyyhtiin liittyneestä uhkailusta",
+  "titleTranslations": {
+    "en": "Court issues suspended sentence for threats related to Finland's largest poaching ring",
+    "ru": "Суд вынес условный приговор за угрозы, связанные с крупнейшим в Финляндии делом о браконьерстве"
+  },
+  "url": "https://yle.fi/a/74-20259675",
+  "publishedAt": "2026-11-30T10:37:22.000Z",
+  "analyzedAt": "2026-11-30T10:55:21.009Z",
+  "leadFi": "Rikokset tapahtuivat Pohjois-Savossa Lapinlahdella paikallisen baarin sisällä ja sen läheisyydessä.",
+  "leadTranslations": {
+    "en": "The crimes took place in Lapinlahti, Northern Savonia, inside a local bar and its vicinity.",
+    "ru": "Преступления произошли в Северном Саво в Лапинлахти, внутри местного бара и поблизости от него."
+  },
+  "readingMinutes": 2,
+  "sentences": [
+    {
+      "id": "2fb487e639be-sent-0",
+      "paragraphIndex": 0,
+      "fiSegments": [
+        {
+          "text": "Rikokset tapahtuivat ",
+          "spanId": "s1"
+        },
+        {
+          "text": "Pohjois-Savossa ",
+          "spanId": "s2"
+        },
+        {
+          "text": "Lapinlahdella paikallisen baarin sisällä ja sen läheisyydessä."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The crimes ",
+            "spanId": "s1"
+          },
+          {
+            "text": "in Northern Savonia ",
+            "spanId": "s2"
+          },
+          {
+            "text": "took place in Lapinlahti inside a local bar and its vicinity."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Преступления ",
+            "spanId": "s1"
+          },
+          {
+            "text": "в Северном Саво ",
+            "spanId": "s2"
+          },
+          {
+            "text": "произошли в Лапинлахти внутри местного бара и поблизости от него."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "subject",
+          "label": "Nominiatiivi (monikko)",
+          "lemma": "rikos",
+          "finnishFeature": "Rikokset",
+          "mappings": {
+            "en": "The crimes",
+            "ru": "Преступления"
+          },
+          "explanations": {
+            "en": "This is the plural form of the word, which uses the -t ending (nominatiivi). It acts as the subject, performing the action of the sentence.",
+            "ru": "Это множественное число слова с окончанием -t (nominatiivi). Оно выступает в роли подлежащего, совершающего действие в предложении."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "case",
+          "label": "Inessiivi",
+          "lemma": "Pohjois-Savo",
+          "finnishFeature": "Pohjois-Savossa",
+          "mappings": {
+            "en": "in Northern Savonia",
+            "ru": "в Северном Саво"
+          },
+          "explanations": {
+            "en": "The -ssa ending tells us location (inessiivi), meaning 'inside' a place. It corresponds to the English preposition 'in'.",
+            "ru": "Окончание -ssa указывает на местоположение (inessiivi), означающее «внутри» чего-то. Оно соответствует русскому предлогу «в»."
+          }
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "2fb487e639be-vocab-0",
+      "lemma": "oikeudenkäynti",
+      "formInArticle": "oikeudenkäytössä",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -n, part. -a; 'oikeus' (court) + 'käynti' (visit/process).",
+      "glosses": {
+        "en": "legal proceedings",
+        "ru": "судебный процесс"
+      },
+      "contextFi": "Tällä kertaa tuomio tuli oikeudenkäytössä kuultavan uhkaamisesta kesällä ja syksyllä 2024.",
+      "contextTranslations": {
+        "en": "This time, the sentence came from threatening a witness in court proceedings during summer and autumn 2024.",
+        "ru": "В этот раз приговор был вынесен за угрозы в адрес свидетеля в ходе судебного процесса летом и осенью 2024 года."
+      }
+    },
+    {
+      "id": "2fb487e639be-vocab-1",
+      "lemma": "tuomio",
+      "formInArticle": "tuomio",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. -n, part. -ta.",
+      "glosses": {
+        "en": "verdict / sentence",
+        "ru": "приговор"
+      },
+      "contextFi": "Pohjois-Savon käräjäoikeus on tuominnut noin 40-vuotiaan miehen 60 päivän ehdolliseen vankeuteen.",
+      "contextTranslations": {
+        "en": "The Northern Savonia District Court has sentenced a man around 40 years old to 60 days of suspended prison.",
+        "ru": "Районный суд Северного Саво приговорил мужчину около 40 лет к 60 дням условного заключения."
+      }
+    },
+    {
+      "id": "2fb487e639be-vocab-2",
+      "lemma": "ehdollinen vankeus",
+      "formInArticle": "ehdolliseen vankeuteen",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "Illative (-en) used with 'tuomita' (to sentence).",
+      "glosses": {
+        "en": "suspended sentence",
+        "ru": "условное заключение"
+      },
+      "contextFi": "Pohjois-Savon käräjäoikeus on tuominnut noin 40-vuotiaan miehen 60 päivän ehdolliseen vankeuteen.",
+      "contextTranslations": {
+        "en": "The Northern Savonia District Court has sentenced a man around 40 years old to 60 days of suspended prison.",
+        "ru": "Районный суд Северного Саво приговорил мужчину около 40 лет к 60 дням условного заключения."
+      }
+    },
+    {
+      "id": "2fb487e639be-vocab-3",
+      "lemma": "salametsästys",
+      "formInArticle": "salametsästysvyyhtiin",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "Compound word: sala (secret) + metsästys (hunting).",
+      "glosses": {
+        "en": "poaching",
+        "ru": "браконьерство"
+      },
+      "contextFi": "Hän sai aiemmin tuomion myös kyseisestä salametsästysvyyhdistä.",
+      "contextTranslations": {
+        "en": "He previously received a sentence for that same poaching ring as well.",
+        "ru": "Ранее он также получил приговор по этому же делу о браконьерстве."
+      }
+    },
+    {
+      "id": "2fb487e639be-vocab-4",
+      "lemma": "uhkailu",
+      "formInArticle": "uhkailusta",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "Elative (-sta) here indicates the reason for the punishment.",
+      "glosses": {
+        "en": "threatening / harassment",
+        "ru": "угрозы"
+      },
+      "contextFi": "Rikokset tapahtuivat Pohjois-Savossa Lapinlahdella paikallisen baarin sisällä ja sen läheisyydessä.",
+      "contextTranslations": {
+        "en": "The crimes took place in Lapinlahti, Northern Savonia, inside a local bar and its vicinity.",
+        "ru": "Преступления произошли в Северном Саво в Лапинлахти, внутри местного бара и поблизости от него."
+      }
+    },
+    {
+      "id": "2fb487e639be-vocab-5",
+      "lemma": "pahoinpitely",
+      "formInArticle": "pahoinpitelystä",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "Elative (-sta) denotes the cause of the fine.",
+      "glosses": {
+        "en": "assault",
+        "ru": "нападение / избиение"
+      },
+      "contextFi": "Toinen noin 40-vuotias mies tuomittiin lievästä pahoinpitelystä 30 päiväsakkoon.",
+      "contextTranslations": {
+        "en": "Another man around 40 years old was sentenced to 30 day-fines for minor assault.",
+        "ru": "Другой мужчина в возрасте около 40 лет был приговорен к 30 дневным штрафам за мелкое нападение."
+      }
+    },
+    {
+      "id": "2fb487e639be-vocab-6",
+      "lemma": "päiväsakko",
+      "formInArticle": "päiväsakkoon",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "Illative (-on) denotes the sentence type.",
+      "glosses": {
+        "en": "day-fine",
+        "ru": "дневной штраф"
+      },
+      "contextFi": "Toinen noin 40-vuotias mies tuomittiin lievästä pahoinpitelystä 30 päiväsakkoon.",
+      "contextTranslations": {
+        "en": "Another man around 40 years old was sentenced to 30 day-fines for minor assault.",
+        "ru": "Другой мужчина в возрасте около 40 лет был приговорен к 30 дневным штрафам за мелкое нападение."
+      }
+    }
+  ]
+}
