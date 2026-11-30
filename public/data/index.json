@@ -1,8 +1,134 @@
 {
-  "updatedAt": "2026-11-29T15:13:06.970Z",
+  "updatedAt": "2026-11-30T15:30:10.927Z",
   "retentionDays": 0,
   "languageSignature": "en,ru",
   "items": [
+    {
+      "id": "8f2ac083ed6c",
+      "guid": "is-2000012447841",
+      "file": "8f2ac083ed6c.json",
+      "languageSignature": "en,ru",
+      "source": "Ilta-Sanomat",
+      "section": "SM-liiga",
+      "titleFi": "Jokerit heivasi tähtipelaajan ulos – lehti: uusi osoite ratkeamassa",
+      "titleTranslations": {
+        "en": "Jokerit tossed a star player out – paper: new address being settled",
+        "ru": "«Йокерит» выбросил звездного игрока – газета: новый адрес решается"
+      },
+      "url": "https://www.is.fi/sm-liiga/art-2000012447841.html",
+      "publishedAt": "2026-11-30T15:18:00.000Z",
+      "analyzedAt": "2026-11-30T15:28:40.335Z",
+      "leadFi": "Jokereista lähtöpassit saanut Maxime Fortier on palaamassa Ruotsiin.",
+      "readingMinutes": 2,
+      "sentenceCount": 10,
+      "annotationCount": 25,
+      "vocabularyCount": 8
+    },
+    {
+      "id": "995d4ff26ab5",
+      "guid": "is-2000012446091",
+      "file": "995d4ff26ab5.json",
+      "languageSignature": "en,ru",
+      "source": "Ilta-Sanomat",
+      "section": "Kotimaa",
+      "titleFi": "8,90 kaakaosta? Siiri maistoi",
+      "titleTranslations": {
+        "en": "8.90 for cocoa? Siiri tasted it",
+        "ru": "8,90 за какао? Сиири попробовала"
+      },
+      "url": "https://www.is.fi/kotimaa/art-2000012446091.html",
+      "publishedAt": "2026-11-30T15:18:00.000Z",
+      "analyzedAt": "2026-11-30T15:30:10.081Z",
+      "leadFi": "Suomalaiset säntäsivät Tuomaan markkinoille syömään ja juomaan annoksia, jotka tulevat vastaan somessa. Mutta miltä todellisuus näyttää ja maistuu?",
+      "readingMinutes": 2,
+      "sentenceCount": 4,
+      "annotationCount": 21,
+      "vocabularyCount": 8
+    },
+    {
+      "id": "855fd64d6fea",
+      "guid": "is-2000012446376",
+      "file": "855fd64d6fea.json",
+      "languageSignature": "en,ru",
+      "source": "Ilta-Sanomat",
+      "section": "Taloussanomat",
+      "titleFi": "Pörssiin jättimuutos Yhdysvalloissa – KL: näin se vaikuttaa suomalaisiin",
+      "titleTranslations": {
+        "en": "Huge change in the US stock market – KL: this is how it affects Finns",
+        "ru": "Огромное изменение на фондовом рынке США – KL: как это повлияет на финнов"
+      },
+      "url": "https://www.is.fi/taloussanomat/art-2000012446376.html",
+      "publishedAt": "2026-11-30T15:15:00.000Z",
+      "analyzedAt": "2026-11-30T15:30:10.082Z",
+      "leadFi": "Sijoittajat hyötyvät myös Suomessa, Kauppalehti kertoo.",
+      "readingMinutes": 2,
+      "sentenceCount": 5,
+      "annotationCount": 21,
+      "vocabularyCount": 8
+    },
+    {
+      "id": "179c0faeda47",
+      "guid": "https://yle.fi/a/74-20259755",
+      "file": "179c0faeda47.json",
+      "languageSignature": "en,ru",
+      "source": "Yle Uutiset",
+      "section": "Vaalit",
+      "titleFi": "Näin äärioikeistolainen Vox haluaa muuttaa Espanjan",
+      "titleTranslations": {
+        "en": "This is how the far-right Vox wants to change Spain",
+        "ru": "Вот как ультраправая Vox хочет изменить Испанию"
+      },
+      "url": "https://yle.fi/a/74-20259755",
+      "publishedAt": "2026-11-30T15:00:36.000Z",
+      "analyzedAt": "2026-11-30T15:28:40.335Z",
+      "leadFi": "Yle kävi läpi hallitukseen mahdollisesti nousevan Voxin puolueohjelman.",
+      "readingMinutes": 2,
+      "sentenceCount": 6,
+      "annotationCount": 18,
+      "vocabularyCount": 8
+    },
+    {
+      "id": "0239f2bc0be6",
+      "guid": "https://yle.fi/a/74-20259784",
+      "file": "0239f2bc0be6.json",
+      "languageSignature": "en,ru",
+      "source": "Yle Uutiset",
+      "section": "Venäjän hyökkäys",
+      "titleFi": "Viron raja Venäjälle menee kiinni – sisäministeri: Rajasulun kesto riippuu naapurimaasta",
+      "titleTranslations": {
+        "en": "Estonia's border with Russia is closing – interior minister: the duration of the border closure depends on the neighboring country",
+        "ru": "Граница Эстонии с Россией закрывается – министр внутренних дел: продолжительность закрытия границы зависит от соседней страны"
+      },
+      "url": "https://yle.fi/a/74-20259784",
+      "publishedAt": "2026-11-30T14:47:29.000Z",
+      "analyzedAt": "2026-11-30T15:28:40.336Z",
+      "leadFi": "Viron sisäministerin mukaan Viro voi keskustella rajan tilanteesta, jos Venäjä lopettaa aggressiiviset toimensa.",
+      "readingMinutes": 2,
+      "sentenceCount": 5,
+      "annotationCount": 14,
+      "vocabularyCount": 8
+    },
+    {
+      "id": "3cdba13fe1a2",
+      "guid": "https://yle.fi/a/74-20259743",
+      "file": "3cdba13fe1a2.json",
+      "languageSignature": "en,ru",
+      "source": "Yle Uutiset",
+      "section": "Politiikka",
+      "titleFi": "Analyysi: Yllätyin siitä, että Helsingin datakeskus yllätti poliitikot",
+      "titleTranslations": {
+        "en": "Analysis: I was surprised that the Helsinki data center surprised politicians",
+        "ru": "Анализ: Я удивился, что дата-центр в Хельсинки удивил политиков"
+      },
+      "url": "https://yle.fi/a/74-20259743",
+      "publishedAt": "2026-11-30T14:31:03.000Z",
+      "analyzedAt": "2026-11-30T15:30:10.081Z",
+      "leadFi": "Datakeskuksesta yllättyneillä helsinkiläisillä poliitikoilla on aihetta myös itsekritiikkiin. Tieto ehti olla julkinen kolmen kuukauden ajan ennen Ylen uutista.",
+      "readingMinutes": 2,
+      "sentenceCount": 8,
+      "annotationCount": 37,
+      "vocabularyCount": 9
+    },
     {
       "id": "3c5ad3e33867",
       "guid": "is-2000012445177",

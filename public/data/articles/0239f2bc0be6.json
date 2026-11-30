@@ -1,0 +1,657 @@
+{
+  "id": "0239f2bc0be6",
+  "guid": "https://yle.fi/a/74-20259784",
+  "contentHash": "baf253d153fdf515",
+  "languageSignature": "en,ru",
+  "source": "Yle Uutiset",
+  "section": "Venäjän hyökkäys",
+  "titleFi": "Viron raja Venäjälle menee kiinni – sisäministeri: Rajasulun kesto riippuu naapurimaasta",
+  "titleTranslations": {
+    "en": "Estonia's border with Russia is closing – interior minister: the duration of the border closure depends on the neighboring country",
+    "ru": "Граница Эстонии с Россией закрывается – министр внутренних дел: продолжительность закрытия границы зависит от соседней страны"
+  },
+  "url": "https://yle.fi/a/74-20259784",
+  "publishedAt": "2026-11-30T14:47:29.000Z",
+  "analyzedAt": "2026-11-30T15:28:40.336Z",
+  "leadFi": "Viron sisäministerin mukaan Viro voi keskustella rajan tilanteesta, jos Venäjä lopettaa aggressiiviset toimensa.",
+  "leadTranslations": {
+    "en": "According to Estonia's interior minister, Estonia can discuss the border situation if Russia stops its aggressive actions.",
+    "ru": "По словам министра внутренних дел Эстонии, Эстония может обсудить ситуацию на границе, если Россия прекратит агрессивные действия."
+  },
+  "readingMinutes": 2,
+  "sentences": [
+    {
+      "id": "0239f2bc0be6-sent-0",
+      "paragraphIndex": 0,
+      "fiSegments": [
+        {
+          "text": "Viron sisäministerin mukaan ",
+          "spanId": "s1"
+        },
+        {
+          "text": "Viro voi keskustella rajan tilanteesta",
+          "spanId": "s2"
+        },
+        {
+          "text": ", jos Venäjä lopettaa aggressiiviset toimensa",
+          "spanId": "s3"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "According to Estonia's interior minister, ",
+            "spanId": "s1"
+          },
+          {
+            "text": "Estonia can discuss the border situation",
+            "spanId": "s2"
+          },
+          {
+            "text": "if Russia stops its aggressive actions",
+            "spanId": "s3"
+          },
+          {
+            "text": ".",
+            "spanId": "s3"
+          }
+        ],
+        "ru": [
+          {
+            "text": "По словам министра внутренних дел Эстонии, ",
+            "spanId": "s1"
+          },
+          {
+            "text": "Эстония может обсудить ситуацию на границе",
+            "spanId": "s2"
+          },
+          {
+            "text": "если Россия прекратит свои агрессивные действия",
+            "spanId": "s3"
+          },
+          {
+            "text": ".",
+            "spanId": "s3"
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Postpositio + genetiivi",
+          "lemma": "mukaan",
+          "finnishFeature": "Viron sisäministerin mukaan",
+          "mappings": {
+            "en": "According to Estonia's interior minister,",
+            "ru": "По словам министра внутренних дел Эстонии,"
+          },
+          "explanations": {
+            "en": "The postposition mukaan ('according to') takes the genitive case on the preceding word, here sisäministerin. English uses the preposition 'according to' before the noun, while Finnish puts mukaan after the noun.",
+            "ru": "Послелог mukaan («согласно») требует генитива от предшествующего слова, здесь sisäministerin. В русском предлог «согласно» стоит перед словом, а в финском mukaan ставится после."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "case",
+          "label": "Elatiivi",
+          "lemma": "tilanne",
+          "finnishFeature": "Viro voi keskustella rajan tilanteesta",
+          "mappings": {
+            "en": "Estonia can discuss the border situation",
+            "ru": "Эстония может обсудить ситуацию на границе"
+          },
+          "explanations": {
+            "en": "The word tilanteesta has the -sta elative ending (elatiivi) meaning 'about the situation'. English uses the preposition 'about', while Finnish adds the ending directly to the noun.",
+            "ru": "Слово tilanteesta имеет окончание элатива -sta (elatiivi) со значением «о ситуации». В русском используется предлог «о», а в финском окончание прибавляется прямо к слову."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "clause",
+          "label": "Ehtolause",
+          "lemma": "jos",
+          "finnishFeature": ", jos Venäjä lopettaa aggressiiviset toimensa",
+          "mappings": {
+            "en": "if Russia stops its aggressive actions.",
+            "ru": "если Россия прекратит свои агрессивные действия."
+          },
+          "explanations": {
+            "en": "The conjunction jos ('if') introduces a conditional clause. English uses 'if' in the same way, but Finnish word order keeps the verb at the end of the clause.",
+            "ru": "Союз jos («если») вводит условное придаточное. В русском тоже используется «если», но в финском порядок слов ставит глагол в конец придаточного."
+          }
+        }
+      ]
+    },
+    {
+      "id": "0239f2bc0be6-sent-1",
+      "paragraphIndex": 1,
+      "fiSegments": [
+        {
+          "text": "Viro sulkee rajanylityspaikkansa Venäjälle tänään maanantaina",
+          "spanId": "s1"
+        },
+        {
+          "text": ", eikä raja avaudu tavalliseen tapaan huomenna tiistaina",
+          "spanId": "s2"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Estonia is closing its border crossing points to Russia today, Monday",
+            "spanId": "s1"
+          },
+          {
+            "text": ", and the border will not open as usual tomorrow, Tuesday",
+            "spanId": "s2"
+          },
+          {
+            "text": ".",
+            "spanId": "s2"
+          }
+        ],
+        "ru": [
+          {
+            "text": "Эстония закрывает свои пункты пропуска на границе с Россией сегодня, в понедельник",
+            "spanId": "s1"
+          },
+          {
+            "text": ", и граница не откроется как обычно завтра, во вторник",
+            "spanId": "s2"
+          },
+          {
+            "text": ".",
+            "spanId": "s2"
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Allatiivi",
+          "lemma": "Venäjä",
+          "finnishFeature": "Viro sulkee rajanylityspaikkansa Venäjälle tänään maanantaina",
+          "mappings": {
+            "en": "Estonia is closing its border crossing points to Russia today, Monday",
+            "ru": "Эстония закрывает свои пункты пропуска на границе с Россией сегодня, в понедельник"
+          },
+          "explanations": {
+            "en": "The word Venäjälle has the -lle allative ending (allatiivi) meaning 'to Russia'. English uses the preposition 'to', while Finnish adds the ending directly to the country name.",
+            "ru": "Слово Venäjälle имеет окончание аллатива -lle (allatiivi) со значением «к России, на Россию». В русском используется предлог «на», а в финском окончание прибавляется прямо к названию страны."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "clause",
+          "label": "Kieltolause",
+          "lemma": "ei",
+          "finnishFeature": ", eikä raja avaudu tavalliseen tapaan huomenna tiistaina",
+          "mappings": {
+            "en": ", and the border will not open as usual tomorrow, Tuesday.",
+            "ru": ", и граница не откроется как обычно завтра, во вторник."
+          },
+          "explanations": {
+            "en": "The negative word eikä ('and not') combines the conjunction ja with the negative verb ei. English uses 'and ... not', while Finnish uses a special negative verb that changes form with the subject.",
+            "ru": "Отрицательное слово eikä («и не») соединяет союз ja с отрицательным глаголом ei. В русском говорят «и ... не», а в финском используется особый отрицательный глагол, изменяющийся по лицам."
+          }
+        }
+      ]
+    },
+    {
+      "id": "0239f2bc0be6-sent-2",
+      "paragraphIndex": 2,
+      "fiSegments": [
+        {
+          "text": "Viron sisäministerin Igor Tagon mukaan ",
+          "spanId": "s1"
+        },
+        {
+          "text": "Viro avaa rajansa uudestaan",
+          "spanId": "s2"
+        },
+        {
+          "text": ", jos Venäjä lopettaa aggressiivisen käytöksensä",
+          "spanId": "s3"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "According to Estonia's interior minister Igor Tago, ",
+            "spanId": "s1"
+          },
+          {
+            "text": "Estonia will open its border again",
+            "spanId": "s2"
+          },
+          {
+            "text": "if Russia stops its aggressive behavior",
+            "spanId": "s3"
+          },
+          {
+            "text": ".",
+            "spanId": "s3"
+          }
+        ],
+        "ru": [
+          {
+            "text": "По словам министра внутренних дел Эстонии Игоря Таго, ",
+            "spanId": "s1"
+          },
+          {
+            "text": "Эстония снова откроет свою границу",
+            "spanId": "s2"
+          },
+          {
+            "text": "если Россия прекратит свое агрессивное поведение",
+            "spanId": "s3"
+          },
+          {
+            "text": ".",
+            "spanId": "s3"
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Postpositio + genetiivi",
+          "lemma": "mukaan",
+          "finnishFeature": "Viron sisäministerin Igor Tagon mukaan",
+          "mappings": {
+            "en": "According to Estonia's interior minister Igor Tago,",
+            "ru": "По словам министра внутренних дел Эстонии Игоря Таго,"
+          },
+          "explanations": {
+            "en": "The postposition mukaan ('according to') takes the genitive case on the preceding word, here Tagon. English uses the preposition 'according to' before the noun, while Finnish puts mukaan after the noun.",
+            "ru": "Послелог mukaan («согласно») требует генитива от предшествующего слова, здесь Tagon. В русском предлог «согласно» стоит перед словом, а в финском mukaan ставится после."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "case",
+          "label": "Genetiivi + possessiivisuffiksi",
+          "lemma": "raja",
+          "finnishFeature": "Viro avaa rajansa uudestaan",
+          "mappings": {
+            "en": "Estonia will open its border again",
+            "ru": "Эстония снова откроет свою границу"
+          },
+          "explanations": {
+            "en": "The word rajansa has the possessive suffix -nsa on raja, referring back to Viro. English uses 'its border', while Finnish marks the owner with the suffix alone.",
+            "ru": "Слово rajansa имеет притяжательный суффикс -nsa на raja, указывающий на Viro. В русском говорят «свою границу», а в финском принадлежность выражается одним суффиксом."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "clause",
+          "label": "Ehtolause",
+          "lemma": "jos",
+          "finnishFeature": ", jos Venäjä lopettaa aggressiivisen käytöksensä",
+          "mappings": {
+            "en": "if Russia stops its aggressive behavior.",
+            "ru": "если Россия прекратит свое агрессивное поведение."
+          },
+          "explanations": {
+            "en": "The conjunction jos ('if') introduces a conditional clause. English uses 'if' in the same way, but Finnish word order keeps the verb at the end of the clause.",
+            "ru": "Союз jos («если») вводит условное придаточное. В русском тоже используется «если», но в финском порядок слов ставит глагол в конец придаточного."
+          }
+        }
+      ]
+    },
+    {
+      "id": "0239f2bc0be6-sent-3",
+      "paragraphIndex": 3,
+      "fiSegments": [
+        {
+          "text": "– Jos Venäjä lopettaa aggressionsa Ukrainaa vastaan ",
+          "spanId": "s1"
+        },
+        {
+          "text": "ja myös kaikki aggressiiviset toimet eurooppalaisia maita, Nato-maita ja Viroa kohtaan",
+          "spanId": "s2"
+        },
+        {
+          "text": ", voimme harkita tilanteen muuttumista",
+          "spanId": "s3"
+        },
+        {
+          "text": ", Tago sanoi tänään iltapäivällä uutistoimisto AFP:n mukaan",
+          "spanId": "s4"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "– If Russia stops its aggression against Ukraine ",
+            "spanId": "s1"
+          },
+          {
+            "text": "and also all aggressive actions toward European countries, NATO countries and Estonia",
+            "spanId": "s2"
+          },
+          {
+            "text": ", we can consider a change in the situation",
+            "spanId": "s3"
+          },
+          {
+            "text": ", Tago said this afternoon according to news agency AFP",
+            "spanId": "s4"
+          },
+          {
+            "text": ".",
+            "spanId": "s4"
+          }
+        ],
+        "ru": [
+          {
+            "text": "– Если Россия прекратит свою агрессию против Украины ",
+            "spanId": "s1"
+          },
+          {
+            "text": "а также все агрессивные действия в отношении европейских стран, стран НАТО и Эстонии",
+            "spanId": "s2"
+          },
+          {
+            "text": ", мы можем рассмотреть изменение ситуации",
+            "spanId": "s3"
+          },
+          {
+            "text": ", сказал Таго сегодня днем по данным агентства AFP",
+            "spanId": "s4"
+          },
+          {
+            "text": ".",
+            "spanId": "s4"
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Partitiivi",
+          "lemma": "aggressio",
+          "finnishFeature": "– Jos Venäjä lopettaa aggressionsa Ukrainaa vastaan",
+          "mappings": {
+            "en": "– If Russia stops its aggression against Ukraine",
+            "ru": "– Если Россия прекратит свою агрессию против Украины"
+          },
+          "explanations": {
+            "en": "The word aggressionsa has the partitive ending -nsa (partitiivi) as the object of lopettaa. English uses 'its aggression' with a plain noun, while Finnish marks the object with the partitive.",
+            "ru": "Слово aggressionsa имеет окончание партитива -nsa (partitiivi) как объект глагола lopettaa. В русском говорят «свою агрессию» с винительным падежом, а в финском объект получает партитив."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "case",
+          "label": "Partitiivi",
+          "lemma": "toimi",
+          "finnishFeature": "ja myös kaikki aggressiiviset toimet eurooppalaisia maita, Nato-maita ja Viroa kohtaan",
+          "mappings": {
+            "en": "and also all aggressive actions toward European countries, NATO countries and Estonia",
+            "ru": "а также все агрессивные действия в отношении европейских стран, стран НАТО и Эстонии"
+          },
+          "explanations": {
+            "en": "The phrase kaikki aggressiiviset toimet is the object of lopettaa and stands in the partitive case (partitiivi). English uses a plain object 'all aggressive actions', while Finnish marks the object with the partitive ending.",
+            "ru": "Выражение kaikki aggressiiviset toimet — объект глагола lopettaa, стоящий в партитиве (partitiivi). В русском используется обычное дополнение «все агрессивные действия», а в финском объект получает окончание партитива."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "case",
+          "label": "Partitiivi",
+          "lemma": "muuttuminen",
+          "finnishFeature": ", voimme harkita tilanteen muuttumista",
+          "mappings": {
+            "en": ", we can consider a change in the situation",
+            "ru": ", мы можем рассмотреть изменение ситуации"
+          },
+          "explanations": {
+            "en": "The word muuttumista has the -a partitive ending (partitiivi) as the object of harkita. English says 'consider a change' with a plain noun, while Finnish marks the object with the partitive.",
+            "ru": "Слово muuttumista имеет окончание партитива -a (partitiivi) как объект глагола harkita. В русском говорят «рассмотреть изменение» с винительным падежом, а в финском объект получает партитив."
+          }
+        },
+        {
+          "spanId": "s4",
+          "category": "case",
+          "label": "Postpositio + genetiivi",
+          "lemma": "mukaan",
+          "finnishFeature": ", Tago sanoi tänään iltapäivällä uutistoimisto AFP:n mukaan",
+          "mappings": {
+            "en": ", Tago said this afternoon according to news agency AFP.",
+            "ru": ", сказал Таго сегодня днем по данным агентства AFP."
+          },
+          "explanations": {
+            "en": "The postposition mukaan ('according to') takes the genitive case on the preceding word, here AFP:n. English uses the preposition 'according to' before the noun, while Finnish puts mukaan after the noun.",
+            "ru": "Послелог mukaan («согласно») требует генитива от предшествующего слова, здесь AFP:n. В русском предлог «согласно» стоит перед словом, а в финском mukaan ставится после."
+          }
+        }
+      ]
+    },
+    {
+      "id": "0239f2bc0be6-sent-4",
+      "paragraphIndex": 4,
+      "fiSegments": [
+        {
+          "text": "Viro on aiemmin kertonut",
+          "spanId": "s1"
+        },
+        {
+          "text": ", että raja pysyy kiinni ainakin kuuden kuukauden ajan",
+          "spanId": "s2"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Estonia has previously said",
+            "spanId": "s1"
+          },
+          {
+            "text": "that the border will stay closed for at least six months",
+            "spanId": "s2"
+          },
+          {
+            "text": ".",
+            "spanId": "s2"
+          }
+        ],
+        "ru": [
+          {
+            "text": "Эстония ранее сообщала",
+            "spanId": "s1"
+          },
+          {
+            "text": ", что граница останется закрытой как минимум на шесть месяцев",
+            "spanId": "s2"
+          },
+          {
+            "text": ".",
+            "spanId": "s2"
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "Perfekti",
+          "lemma": "kertoa",
+          "finnishFeature": "Viro on aiemmin kertonut",
+          "mappings": {
+            "en": "Estonia has previously said",
+            "ru": "Эстония ранее сообщала"
+          },
+          "explanations": {
+            "en": "The phrase on kertonut combines the verb olla with the past participle, forming the perfect tense (perfekti). English uses 'has said', while Finnish uses this olla + participle structure.",
+            "ru": "Сочетание on kertonut соединяет глагол olla с причастием прошедшего времени, образуя перфект (perfekti). В русском используется «сообщала», а в финском — конструкция olla + причастие."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "case",
+          "label": "Genetiivi",
+          "lemma": "kuukausi",
+          "finnishFeature": ", että raja pysyy kiinni ainakin kuuden kuukauden ajan",
+          "mappings": {
+            "en": "that the border will stay closed for at least six months.",
+            "ru": ", что граница останется закрытой как минимум на шесть месяцев."
+          },
+          "explanations": {
+            "en": "The phrase kuuden kuukauden ajan uses the genitive case (genetiivi) on kuuden kuukauden with the postposition ajan ('for'). English uses 'for six months', while Finnish marks the duration with the genitive.",
+            "ru": "Выражение kuuden kuukauden ajan использует генитив (genetiivi) на kuuden kuukauden с послелогом ajan («в течение»). В русском говорят «на шесть месяцев», а в финском длительность выражается генитивом."
+          }
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "0239f2bc0be6-vocab-0",
+      "lemma": "sisäministeri",
+      "formInArticle": "sisäministerin",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. sisäministerin (genetiivi)",
+      "glosses": {
+        "en": "interior minister",
+        "ru": "министр внутренних дел"
+      },
+      "contextFi": "Viron sisäministerin mukaan Viro voi keskustella rajan tilanteesta, jos Venäjä lopettaa aggressiiviset toimensa.",
+      "contextTranslations": {
+        "en": "According to Estonia's interior minister, Estonia can discuss the border situationif Russia stops its aggressive actions.",
+        "ru": "По словам министра внутренних дел Эстонии, Эстония может обсудить ситуацию на границеесли Россия прекратит свои агрессивные действия."
+      }
+    },
+    {
+      "id": "0239f2bc0be6-vocab-1",
+      "lemma": "lopettaa",
+      "formInArticle": "lopettaa",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "3. pers. yks. lopettaa",
+      "glosses": {
+        "en": "to stop, end",
+        "ru": "прекращать, заканчивать"
+      },
+      "contextFi": "Viron sisäministerin mukaan Viro voi keskustella rajan tilanteesta, jos Venäjä lopettaa aggressiiviset toimensa.",
+      "contextTranslations": {
+        "en": "According to Estonia's interior minister, Estonia can discuss the border situationif Russia stops its aggressive actions.",
+        "ru": "По словам министра внутренних дел Эстонии, Эстония может обсудить ситуацию на границеесли Россия прекратит свои агрессивные действия."
+      }
+    },
+    {
+      "id": "0239f2bc0be6-vocab-2",
+      "lemma": "rajanylityspaikka",
+      "formInArticle": "rajanylityspaikkansa",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "mon. nominatiivi + possessiivisuffiksi -nsa",
+      "glosses": {
+        "en": "border crossing point",
+        "ru": "пункт пропуска на границе"
+      },
+      "contextFi": "Viro sulkee rajanylityspaikkansa Venäjälle tänään maanantaina, eikä raja avaudu tavalliseen tapaan huomenna tiistaina.",
+      "contextTranslations": {
+        "en": "Estonia is closing its border crossing points to Russia today, Monday, and the border will not open as usual tomorrow, Tuesday.",
+        "ru": "Эстония закрывает свои пункты пропуска на границе с Россией сегодня, в понедельник, и граница не откроется как обычно завтра, во вторник."
+      }
+    },
+    {
+      "id": "0239f2bc0be6-vocab-3",
+      "lemma": "avautua",
+      "formInArticle": "avaudu",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "kieltoverbi + avautua (passiivi)",
+      "glosses": {
+        "en": "to open (intransitive)",
+        "ru": "открываться"
+      },
+      "contextFi": "Viro sulkee rajanylityspaikkansa Venäjälle tänään maanantaina, eikä raja avaudu tavalliseen tapaan huomenna tiistaina.",
+      "contextTranslations": {
+        "en": "Estonia is closing its border crossing points to Russia today, Monday, and the border will not open as usual tomorrow, Tuesday.",
+        "ru": "Эстония закрывает свои пункты пропуска на границе с Россией сегодня, в понедельник, и граница не откроется как обычно завтра, во вторник."
+      }
+    },
+    {
+      "id": "0239f2bc0be6-vocab-4",
+      "lemma": "käytös",
+      "formInArticle": "käytöksensä",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "gen. + possessiivisuffiksi -nsä",
+      "glosses": {
+        "en": "behavior",
+        "ru": "поведение"
+      },
+      "contextFi": "Viron sisäministerin Igor Tagon mukaan Viro avaa rajansa uudestaan, jos Venäjä lopettaa aggressiivisen käytöksensä.",
+      "contextTranslations": {
+        "en": "According to Estonia's interior minister Igor Tago, Estonia will open its border againif Russia stops its aggressive behavior.",
+        "ru": "По словам министра внутренних дел Эстонии Игоря Таго, Эстония снова откроет свою границуесли Россия прекратит свое агрессивное поведение."
+      }
+    },
+    {
+      "id": "0239f2bc0be6-vocab-5",
+      "lemma": "aggressio",
+      "formInArticle": "aggressionsa",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "part. + possessiivisuffiksi -nsa",
+      "glosses": {
+        "en": "aggression",
+        "ru": "агрессия"
+      },
+      "contextFi": "– Jos Venäjä lopettaa aggressionsa Ukrainaa vastaan ja myös kaikki aggressiiviset toimet eurooppalaisia maita, Nato-maita ja Viroa kohtaan, voimme harkita tilanteen muuttumista, Tago sanoi tänään iltapäivällä uutistoimisto AFP:n mukaan.",
+      "contextTranslations": {
+        "en": "– If Russia stops its aggression against Ukraine and also all aggressive actions toward European countries, NATO countries and Estonia, we can consider a change in the situation, Tago said this afternoon according to news agency AFP.",
+        "ru": "– Если Россия прекратит свою агрессию против Украины а также все агрессивные действия в отношении европейских стран, стран НАТО и Эстонии, мы можем рассмотреть изменение ситуации, сказал Таго сегодня днем по данным агентства AFP."
+      }
+    },
+    {
+      "id": "0239f2bc0be6-vocab-6",
+      "lemma": "harkita",
+      "formInArticle": "harkita",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "1. pers. mon. voimme harkita",
+      "glosses": {
+        "en": "to consider",
+        "ru": "рассматривать, обдумывать"
+      },
+      "contextFi": "– Jos Venäjä lopettaa aggressionsa Ukrainaa vastaan ja myös kaikki aggressiiviset toimet eurooppalaisia maita, Nato-maita ja Viroa kohtaan, voimme harkita tilanteen muuttumista, Tago sanoi tänään iltapäivällä uutistoimisto AFP:n mukaan.",
+      "contextTranslations": {
+        "en": "– If Russia stops its aggression against Ukraine and also all aggressive actions toward European countries, NATO countries and Estonia, we can consider a change in the situation, Tago said this afternoon according to news agency AFP.",
+        "ru": "– Если Россия прекратит свою агрессию против Украины а также все агрессивные действия в отношении европейских стран, стран НАТО и Эстонии, мы можем рассмотреть изменение ситуации, сказал Таго сегодня днем по данным агентства AFP."
+      }
+    },
+    {
+      "id": "0239f2bc0be6-vocab-7",
+      "lemma": "pysyä",
+      "formInArticle": "pysyy",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "3. pers. yks. pysyy",
+      "glosses": {
+        "en": "to stay, remain",
+        "ru": "оставаться"
+      },
+      "contextFi": "Viro on aiemmin kertonut, että raja pysyy kiinni ainakin kuuden kuukauden ajan.",
+      "contextTranslations": {
+        "en": "Estonia has previously saidthat the border will stay closed for at least six months.",
+        "ru": "Эстония ранее сообщала, что граница останется закрытой как минимум на шесть месяцев."
+      }
+    }
+  ]
+}
