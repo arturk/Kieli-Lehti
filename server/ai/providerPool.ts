@@ -208,10 +208,10 @@ interface DeepSeekChatResponse {
   };
 }
 
-class DeepSeekChatProvider implements AiModelProvider {
+class DeepSeekFlashProvider implements AiModelProvider {
   public readonly id = "deepseek";
-  public readonly model = "deepseek-chat";
-  public readonly preferredMaxBatchSize = 1;
+  public readonly model = "deepseek-flash";
+  public readonly preferredMaxBatchSize = serverConfig.maxArticlesPerBatch;
   private readonly endpoint = "https://api.deepseek.com/chat/completions";
 
   public isConfigured(): boolean {
@@ -243,11 +243,12 @@ class DeepSeekChatProvider implements AiModelProvider {
             { role: "system", content: systemContent },
             { role: "user", content: request.userPrompt },
           ],
+          thinking: { type: "disabled" },
           response_format: { type: "json_object" },
           temperature: 0.2,
-          max_tokens: 8192,
+          max_tokens: 32768,
         }),
-        signal: AbortSignal.timeout(90_000),
+        signal: AbortSignal.timeout(120_000),
       });
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
@@ -301,7 +302,7 @@ class DeepSeekChatProvider implements AiModelProvider {
     const finishReason = choice?.finish_reason ?? "";
     if (finishReason === "length") {
       throw new Error(
-        "MAX_TOKENS reached on deepseek-chat before finishing JSON output."
+        `MAX_TOKENS reached on ${this.model} before finishing JSON output.`
       );
     }
 
@@ -322,7 +323,7 @@ export class AiProviderPool {
   private static readonly TRANSIENT_COOLDOWN_MS = 300_000;
   private readonly providers: AiModelProvider[] = [
     new GeminiHydrogenProvider(),
-    new DeepSeekChatProvider(),
+    new DeepSeekFlashProvider(),
   ];
   private readonly disabledProviders = new Set<string>();
   private readonly cooldownUntil = new Map<string, number>();
