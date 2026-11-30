@@ -15,4 +15,7 @@ export const serverConfig = {
   get geminiApiKey(): string {
     return process.env.GEMINI_API_KEY ?? "";
   },
+  get deepseekApiKey(): string {
+    return process.env.DEEPSEEK_API_KEY ?? "";
+  },
 };

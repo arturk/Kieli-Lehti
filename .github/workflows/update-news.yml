@@ -42,9 +42,10 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.simplify_existing_explanations
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
         run: |
-          if [ -z "$GEMINI_API_KEY" ]; then
-            echo "Error: GEMINI_API_KEY repository secret is not configured." >&2
+          if [ -z "$GEMINI_API_KEY" ] && [ -z "$DEEPSEEK_API_KEY" ]; then
+            echo "Error: Configure at least GEMINI_API_KEY or DEEPSEEK_API_KEY in repository secrets." >&2
             exit 1
           fi
           npm run simplify-explanations
@@ -53,9 +54,10 @@ jobs:
       - name: Fetch latest news and run linguistic analysis
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
         run: |
-          if [ -z "$GEMINI_API_KEY" ]; then
-            echo "Error: GEMINI_API_KEY repository secret is not configured." >&2
+          if [ -z "$GEMINI_API_KEY" ] && [ -z "$DEEPSEEK_API_KEY" ]; then
+            echo "Error: Configure at least GEMINI_API_KEY or DEEPSEEK_API_KEY in repository secrets." >&2
             exit 1
           fi
           npm run update-news

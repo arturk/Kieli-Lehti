@@ -1,5 +1,4 @@
 import crypto from "node:crypto";
-import { GoogleGenAI, ThinkingLevel } from "@google/genai";
 import {
   LANGUAGE_SIGNATURE,
   TARGET_LANGUAGES,
@@ -11,7 +10,6 @@ import {
   type TextSegment,
   type VocabEntry,
 } from "../../src/types/linguistics.ts";
-import { serverConfig } from "../config/env.ts";
 import type { RawNewsArticle } from "../sources/types.ts";
 import {
   normalizeWhitespace,
@@ -25,6 +23,7 @@ import {
   getTargetLanguageStrategies,
 } from "./languageStrategy.ts";
 import { DecisionQaValidator } from "./decisionQaValidator.ts";
+import { AiProviderPool, ProviderExecutionError } from "./providerPool.ts";
 
 export interface ExplanationRewriteInput {
   idx: number;
@@ -190,6 +189,45 @@ ${STATIC_CACHEABLE_EXAMPLE}`;
 
 const STATIC_ANALYSIS_SYSTEM_INSTRUCTION = buildStaticAnalysisSystemInstruction();
 
+const STATIC_SIMPLIFY_SYSTEM_INSTRUCTION = `You are a friendly Finnish language tutor translating academic grammar notes into clear, accurate everyday English and Russian for learners without linguistic training. Return strictly valid JSON matching the requested schema.
+
+Example JSON output:
+{
+  "items": [
+    {
+      "idx": 0,
+      "en": "The noun takes the -a ending (partitiivi) after the negative verb. Unlike English, Finnish switches objects to this partial form whenever a sentence says something did not happen.",
+      "ru": "Существительное получает окончание -а (partitiivi) после отрицательного глагола. Как и родительный падеж при отрицании в русском, партитив показывает, что действие не состоялось."
+    }
+  ]
+}`;
+
+const SINGLE_ARTICLE_JSON_CONTRACT = `Top-level JSON object keys:
+{
+  "titleTranslations": { "en": string, "ru": string },
+  "leadTranslations": { "en": string, "ru": string },
+  "sentences": [{ "sentenceIndex": integer, "fiSegments": [{ "text": string, "spanId"?: string }], "translations": { "en": [{ "text": string, "spanId"?: string }], "ru": [{ "text": string, "spanId"?: string }] }, "grammarAnnotations": [{ "spanId": string, "category": "case"|"rection"|"clause"|"subject"|"connector", "label": string, "lemma": string, "explanations": { "en": string, "ru": string } }] }],
+  "vocabulary": [{ "sentenceIndex": integer, "lemma": string, "formInArticle": string, "partOfSpeech": string, "morphologyNote": string, "glosses": { "en": string, "ru": string } }]
+}`;
+
+const BATCH_ARTICLES_JSON_CONTRACT = `Top-level JSON object key:
+{
+  "articles": [
+    {
+      "articleIndex": integer,
+      "titleTranslations": { "en": string, "ru": string },
+      "leadTranslations": { "en": string, "ru": string },
+      "sentences": [...],
+      "vocabulary": [...]
+    }
+  ]
+}`;
+
+const SIMPLIFY_JSON_CONTRACT = `Top-level JSON object key:
+{
+  "items": [{ "idx": integer, "en": string, "ru": string }]
+}`;
+
 function sanitizeSegments(
   segments: TextSegment[],
   validSpanIds: Set<string>
@@ -263,29 +301,12 @@ function resolveSentenceForVocab(
   return sentences[0];
 }
 
-function sleep(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
-function isDailyQuotaExhausted(msg: string): boolean {
-  return (
-    msg.includes("PerDay") ||
-    msg.includes("Daily") ||
-    msg.includes("GenerateRequestsPerDay")
-  );
-}
-
-function isNonRetryableAuthError(msg: string): boolean {
-  return (
-    msg.includes("API_KEY_INVALID") ||
-    msg.includes("PERMISSION_DENIED") ||
-    msg.includes("not configured")
-  );
-}
-
 function isSplittableBatchError(err: unknown, msg: string): boolean {
   if (
-    isNonRetryableAuthError(msg) ||
+    err instanceof ProviderExecutionError ||
+    msg.includes("API_KEY_INVALID") ||
+    msg.includes("PERMISSION_DENIED") ||
+    msg.includes("not configured") ||
     msg.includes("RESOURCE_EXHAUSTED") ||
     msg.includes("429") ||
     msg.includes("503") ||
@@ -305,6 +326,7 @@ function isSplittableBatchError(err: unknown, msg: string): boolean {
     err instanceof ArticleValidationError ||
     err instanceof SyntaxError ||
     msg.includes("Empty response") ||
+    msg.includes("Empty JSON content") ||
     msg.includes("missing articles array") ||
     msg.includes("missing items array") ||
     msg.includes("MAX_TOKENS") ||
@@ -316,9 +338,7 @@ function isSplittableBatchError(err: unknown, msg: string): boolean {
 
 export class LinguisticAnalyzer {
   private static instance: LinguisticAnalyzer | null = null;
-  private client: GoogleGenAI | null = null;
-  private cachedApiKey = "";
-  private lastRequestCompletedAt = 0;
+  private readonly pool = AiProviderPool.getInstance();
   private readonly inflightJobs = new Map<string, Promise<AnalyzedArticle>>();
   private readonly singleSchema = buildLinguisticResponseSchema();
   private readonly batchSchema = buildBatchLinguisticResponseSchema();
@@ -333,38 +353,6 @@ export class LinguisticAnalyzer {
     return LinguisticAnalyzer.instance;
   }
 
-  private getClient(): GoogleGenAI {
-    const apiKey = serverConfig.geminiApiKey;
-    if (!apiKey || apiKey === "MY_GEMINI_API_KEY") {
-      throw new Error(
-        "GEMINI_API_KEY is not configured. Please add your Gemini API key in Settings > Secrets."
-      );
-    }
-
-    if (!this.client || this.cachedApiKey !== apiKey) {
-      this.client = new GoogleGenAI({
-        apiKey,
-        httpOptions: {
-          headers: {
-            "User-Agent": "aistudio-build",
-          },
-        },
-      });
-      this.cachedApiKey = apiKey;
-    }
-
-    return this.client;
-  }
-
-  private async paceForRateLimit(): Promise<void> {
-    if (this.lastRequestCompletedAt === 0) return;
-    const elapsed = Date.now() - this.lastRequestCompletedAt;
-    const waitMs = serverConfig.minRequestIntervalMs - elapsed;
-    if (waitMs > 0) {
-      await sleep(waitMs);
-    }
-  }
-
   public analyzeArticle(
     raw: RawNewsArticle,
     onLog?: (msg: string) => void
@@ -376,7 +364,7 @@ export class LinguisticAnalyzer {
     }
 
     const promise = (async () => {
-      const article = await this.runSingleAnalysis(raw);
+      const article = await this.runSingleAnalysis(raw, undefined, onLog);
       const [checked] = await this.runDecisionsQaAndTargetedRepair(
         [article],
         [raw],
@@ -405,7 +393,7 @@ export class LinguisticAnalyzer {
   ): Promise<AnalyzedArticle[]> {
     if (rawArticles.length === 0) return [];
     if (rawArticles.length === 1) {
-      return [await this.runSingleAnalysis(rawArticles[0])];
+      return [await this.runSingleAnalysis(rawArticles[0], undefined, onLog)];
     }
 
     const inputSentencesByArticle = rawArticles.map((raw) =>
@@ -415,7 +403,8 @@ export class LinguisticAnalyzer {
     try {
       const payloadsByIndex = await this.runBatchCall(
         rawArticles,
-        inputSentencesByArticle
+        inputSentencesByArticle,
+        onLog
       );
       const results: AnalyzedArticle[] = [];
       const needsRetry: RawNewsArticle[] = [];
@@ -542,7 +531,7 @@ export class LinguisticAnalyzer {
         const qaHint = `Focus carefully on sentence(s) ${check.flaggedSentenceIndices
           .map((idx) => `[S${idx}]`)
           .join(", ")}: verify accurate case/direction translation in English and Russian and ensure every spanId phrase matches grammatically across all three languages.`;
-        const repaired = await this.runSingleAnalysis(raw, qaHint);
+        const repaired = await this.runSingleAnalysis(raw, qaHint, onLog);
 
         if (!qa.isDisabled()) {
           const recheckMap = await qa.evaluateArticles([repaired], onLog);
@@ -578,7 +567,7 @@ export class LinguisticAnalyzer {
     if (items.length === 0) return new Map();
 
     try {
-      const payload = await this.runSimplifyBurstCall(items);
+      const payload = await this.runSimplifyBurstCall(items, onLog);
       const result = new Map<number, Record<TargetLanguage, string>>();
       const validIds = new Set(items.map((item) => item.idx));
 
@@ -627,9 +616,9 @@ export class LinguisticAnalyzer {
   }
 
   private async runSimplifyBurstCall(
-    items: ExplanationRewriteInput[]
+    items: ExplanationRewriteInput[],
+    onLog?: (msg: string) => void
   ): Promise<SimplifyBurstPayload> {
-    const ai = this.getClient();
     const compactItems = items.map((item) => ({
       idx: item.idx,
       phrase: item.finnishFeature,
@@ -649,39 +638,31 @@ Rules for EVERY item (both \`en\` and \`ru\`):
 2. Sentence 1 (What happens): Explain clearly what ending, word form, or pattern Finnish uses for \`phrase\`, and place the official Finnish grammar term in brackets for reference—for example \`(partitiivi)\`, \`(elatiivi)\`, \`(passiivi)\`, \`(verbirektio)\`.
 3. Sentence 2 (Why & comparison): Explain in everyday words WHY Finnish uses that form in this sentence and how English/Russian expresses the same idea.
 4. Avoid heavy linguistics jargon (such as "genitive-accusative", "morphological realization", "syntactic valence", "clitic particle", "participial modifier", "генитив-аккузатив", "тотальный объект", "препозиционное управление") unless explained in simple everyday terms.
-5. Return one entry in \`items\` for every input \`idx\`.
+5. Return a JSON object with \`items\` containing one entry for every input \`idx\`.
 
 Input annotations JSON:
 ${JSON.stringify(compactItems)}`;
 
-    return this.callWithRetry(async () => {
-      await this.paceForRateLimit();
-      try {
-        const response = await ai.models.generateContent({
-          model: "gemini-4-hydrogen",
-          contents: prompt,
-          config: {
-            systemInstruction:
-              "You are a friendly Finnish language tutor translating academic grammar notes into clear, accurate everyday English and Russian for learners without linguistic training. Return strictly valid JSON matching the schema for every idx.",
-            thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-            responseMimeType: "application/json",
-            responseSchema: this.simplifySchema,
-          },
-        });
-
-        const jsonText = (response.text ?? "").trim();
-        if (!jsonText) {
-          throw new Error("Empty response returned from Gemini explanation simplifier.");
-        }
+    const { result } = await this.pool.executeJson(
+      {
+        task: "simplify-explanations",
+        label: `simplify-${items.length}`,
+        systemInstruction: STATIC_SIMPLIFY_SYSTEM_INSTRUCTION,
+        userPrompt: prompt,
+        responseSchema: this.simplifySchema,
+        jsonContractHint: SIMPLIFY_JSON_CONTRACT,
+      },
+      (jsonText) => {
         const parsed = JSON.parse(jsonText) as SimplifyBurstPayload;
         if (!parsed || !Array.isArray(parsed.items)) {
           throw new Error("Simplify burst response missing items array.");
         }
         return parsed;
-      } finally {
-        this.lastRequestCompletedAt = Date.now();
-      }
-    });
+      },
+      onLog
+    );
+
+    return result;
   }
 
   private formatArticleForPrompt(
@@ -707,47 +688,38 @@ ${numberedSentences}`;
 
   private async runBatchCall(
     rawArticles: RawNewsArticle[],
-    inputSentencesByArticle: SplitFinnishSentence[][]
+    inputSentencesByArticle: SplitFinnishSentence[][],
+    onLog?: (msg: string) => void
   ): Promise<Map<number, GeminiAnalysisPayload>> {
-    const ai = this.getClient();
     const articlesPrompt = rawArticles
       .map((raw, idx) =>
         this.formatArticleForPrompt(raw, inputSentencesByArticle[idx], idx)
       )
       .join("\n\n");
 
-    const prompt = `Analyze ALL ${rawArticles.length} Finnish news articles below. Return an \`articles\` array with one complete entry for every \`[Article N]\` (setting \`articleIndex\` to \`N\` from 0 to ${rawArticles.length - 1}) and every pre-split \`[S{N}]\` sentence included in full.
+    const prompt = `Analyze ALL ${rawArticles.length} Finnish news articles below. Return a JSON object with an \`articles\` array containing one complete entry for every \`[Article N]\` (setting \`articleIndex\` to \`N\` from 0 to ${rawArticles.length - 1}) and every pre-split \`[S{N}]\` sentence included in full.
 
 Articles to analyze:
 ${articlesPrompt}`;
 
-    const batchPayload = await this.callWithRetry(async () => {
-      await this.paceForRateLimit();
-      try {
-        const response = await ai.models.generateContent({
-          model: "gemini-4-hydrogen",
-          contents: prompt,
-          config: {
-            systemInstruction: STATIC_ANALYSIS_SYSTEM_INSTRUCTION,
-            thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-            responseMimeType: "application/json",
-            responseSchema: this.batchSchema,
-          },
-        });
-
-        const jsonText = (response.text ?? "").trim();
-        if (!jsonText) {
-          throw new Error("Empty response returned from Gemini batch analyzer.");
-        }
+    const { result: batchPayload } = await this.pool.executeJson(
+      {
+        task: "batch-articles",
+        label: `batch-${rawArticles.length}`,
+        systemInstruction: STATIC_ANALYSIS_SYSTEM_INSTRUCTION,
+        userPrompt: prompt,
+        responseSchema: this.batchSchema,
+        jsonContractHint: BATCH_ARTICLES_JSON_CONTRACT,
+      },
+      (jsonText) => {
         const parsed = JSON.parse(jsonText) as GeminiBatchPayload;
         if (!parsed || !Array.isArray(parsed.articles)) {
           throw new Error("Batch response missing articles array.");
         }
         return parsed;
-      } finally {
-        this.lastRequestCompletedAt = Date.now();
-      }
-    });
+      },
+      onLog
+    );
 
     const mapped = new Map<number, GeminiAnalysisPayload>();
     batchPayload.articles.forEach((item, arrayPos) => {
@@ -767,9 +739,9 @@ ${articlesPrompt}`;
 
   private async runSingleAnalysis(
     raw: RawNewsArticle,
-    qaHint?: string
+    qaHint?: string,
+    onLog?: (msg: string) => void
   ): Promise<AnalyzedArticle> {
-    const ai = this.getClient();
     const expectedSentences = splitArticleParagraphs(raw.paragraphs, raw.leadFi);
     const articleBlock = this.formatArticleForPrompt(raw, expectedSentences);
     const hintBlock = qaHint ? `\nQuality review note: ${qaHint}\n` : "";
@@ -779,32 +751,25 @@ ${hintBlock}
 Article to analyze:
 ${articleBlock}`;
 
-    return this.callWithRetry(async () => {
-      await this.paceForRateLimit();
-      try {
-        const response = await ai.models.generateContent({
-          model: "gemini-4-hydrogen",
-          contents: prompt,
-          config: {
-            systemInstruction: STATIC_ANALYSIS_SYSTEM_INSTRUCTION,
-            thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-            responseMimeType: "application/json",
-            responseSchema: this.singleSchema,
-          },
-        });
-
-        const jsonText = (response.text ?? "").trim();
-        if (!jsonText) {
-          throw new Error("Empty response returned from Gemini linguistic analyzer.");
-        }
+    const { result } = await this.pool.executeJson(
+      {
+        task: "single-article",
+        label: `single-${raw.guid.slice(0, 8)}`,
+        systemInstruction: STATIC_ANALYSIS_SYSTEM_INSTRUCTION,
+        userPrompt: prompt,
+        responseSchema: this.singleSchema,
+        jsonContractHint: SINGLE_ARTICLE_JSON_CONTRACT,
+      },
+      (jsonText) => {
         const payload = JSON.parse(jsonText) as GeminiAnalysisPayload;
         const analyzed = this.materializeArticle(raw, payload, expectedSentences);
         this.validateMaterializedArticle(raw, analyzed, expectedSentences);
         return analyzed;
-      } finally {
-        this.lastRequestCompletedAt = Date.now();
-      }
-    });
+      },
+      onLog
+    );
+
+    return result;
   }
 
   private materializeArticle(
@@ -1082,32 +1047,5 @@ ${articleBlock}`;
         );
       }
     }
-  }
-
-  private async callWithRetry<T>(fn: () => Promise<T>, maxAttempts = 2): Promise<T> {
-    let lastError: unknown;
-    for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
-      try {
-        return await fn();
-      } catch (err) {
-        lastError = err;
-        const msg = err instanceof Error ? err.message : String(err);
-        if (isNonRetryableAuthError(msg) || isDailyQuotaExhausted(msg)) {
-          throw err;
-        }
-        if (attempt === maxAttempts) break;
-        const isRateLimit =
-          msg.includes("429") || msg.includes("RESOURCE_EXHAUSTED");
-        const isUnavailable =
-          msg.includes("503") || msg.includes("UNAVAILABLE");
-        const backoffMs = isRateLimit
-          ? 20_000 * attempt
-          : isUnavailable
-            ? 15_000 * attempt
-            : 2_000 * attempt;
-        await sleep(backoffMs);
-      }
-    }
-    throw lastError;
   }
 }
