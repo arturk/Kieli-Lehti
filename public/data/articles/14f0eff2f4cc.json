@@ -90,8 +90,8 @@
             "ru": "Предложная конструкция (у + родительный падеж)"
           },
           "explanations": {
-            "en": "With the impersonal verb käydä ('to turn out/happen to'), Finnish marks the affected person in the allative case (-lle). English expresses this experiencer role with a 'for' prepositional phrase.",
-            "ru": "При безличном глаголе käydä («обернуться, случиться») лицо, испытывающее действие, ставится в финском языке в аллативе (-lle). В русском языке этому соответствует конструкция «у + родительный падеж» или дательный падеж."
+            "en": "The name 'Lauri Vuorinen' takes the '-lle' 'to/for' ending (allatiivi) with the verb 'kävi' (turned out). Finnish uses '-lle' for the person affected by good or bad luck, where English says 'for Lauri Vuorinen' or 'things went badly for him'.",
+            "ru": "Имя 'Lauri Vuorinen' получает окончание '-lle' (allatiivi) при безличном глаголе 'kävi' (случилось, вышло). Так финский язык указывает на человека, с которым произошла неприятность, подобно русскому «у Лаури дела пошли скверно»."
           }
         },
         {
@@ -105,8 +105,8 @@
             "ru": "Глагол с наречием (пошли скверно)"
           },
           "explanations": {
-            "en": "Finnish uses an impersonal 3rd-person singular verb without a grammatical subject to describe how an event turned out. English requires a dummy subject such as 'things' or 'it'.",
-            "ru": "Финский язык использует безличную форму глагола в 3-м лице единственного числа без подлежащего. В русском языке в данном контексте естественно ввести подлежащее «дела»."
+            "en": "'Kävi köpelösti' pairs the subject-free past verb 'kävi' (yksipersoonainen verbi) with the '-sti' adverb 'köpelösti' (badly). While English has to add a subject like 'things went badly', Finnish leaves the sentence subject-free.",
+            "ru": "Оборот 'kävi köpelösti' состоит из безличного глагола в 3-м лице единственного числа (yksipersoonainen verbi) без подлежащего и наречия на '-sti'. В русском языке в таком контексте естественно добавить подлежащее «дела» («дела пошли скверно»)."
           }
         }
       ]
@@ -203,8 +203,8 @@
             "ru": "Прилагательное (тревожная)"
           },
           "explanations": {
-            "en": "The active present participle (-vA) functions as an adjective modifying 'trendi'. It corresponds directly to the English '-ing' participle.",
-            "ru": "Действительное причастие настоящего времени (-vA) выступает в роли определения к существительному «trendi». На русский язык оно переводится прилагательным или действительным причастием."
+            "en": "The '-va' ending turns 'huolestuttaa' (to worry) into the describing word 'huolestuttava' (VA-partisiippi) right before 'trendi'. It matches English '-ing' adjectives like 'worrying' directly.",
+            "ru": "Суффикс '-va' превращает глагол 'huolestuttaa' (тревожить) в определение 'huolestuttava' (VA-partisiippi) перед словом 'trendi'. На русский язык оно переводится обычным прилагательным «тревожная»."
           }
         },
         {
@@ -218,8 +218,8 @@
             "ru": "Вводное слово + личный глагол (похоже, продолжается)"
           },
           "explanations": {
-            "en": "With perception and appearance verbs like näyttää ('to seem'), Finnish uses the genitive-like -vAn participle (referatiivirakenne) to express a simultaneous action. English uses 'seem + to-infinitive'.",
-            "ru": "С глаголами видимости (näyttää «казаться») в финском языке используется реферативная конструкция с причастием на -vAn для обозначения одновременного действия. В русском языке этому обычно соответствует вводное слово «похоже» с личной формой глагола."
+            "en": "After 'näyttää' (seems), the second verb 'jatkua' takes the '-van' ending (referatiivirakenne). Finnish uses '-van' here to say something 'seems to be continuing' at the same time, instead of building a 'that' clause.",
+            "ru": "После глагола 'näyttää' (кажется) второй глагол 'jatkua' принимает окончание '-van' (referatiivirakenne). Эта сжатая форма выражает одновременное действие, где по-русски говорят «похоже, продолжается»."
           }
         },
         {
@@ -233,8 +233,8 @@
             "ru": "Творительный падеж времени (этой зимой)"
           },
           "explanations": {
-            "en": "Finnish uses the essive case (-nA) for specific periods of time such as seasons, days of the week, or holidays. English uses a bare noun phrase without a preposition.",
-            "ru": "Финский эссив (-nA) используется для обозначения определённых временных отрезков (времена года, дни недели). В русском языке названия времён года в этом значении ставятся в творительном падеже."
+            "en": "Both 'tämä' and 'talvi' take the '-na' ending (essiivi) to mean 'this winter'. Finnish uses '-na' for seasons and specific times with 'this', while English adds no ending and Russian uses the instrumental case.",
+            "ru": "Оба слова — 'tämä' и 'talvi' — принимают окончание '-na' (essiivi) со значением времени «этой зимой». В русском языке названия времён года в этом значении также ставятся в творительном падеже."
           }
         }
       ]
@@ -334,8 +334,8 @@
             "ru": "Предложно-падежная форма (для финнов)"
           },
           "explanations": {
-            "en": "The derivational suffix -ittain/-ittäin attached to nationality or group stems expresses 'from the perspective of' or 'as far as X is concerned'.",
-            "ru": "Суффикс наречий -ittain/-ittäin, присоединяемый к основам со значением национальности или группы, передаёт значение «с точки зрения кого-либо / для кого-либо»."
+            "en": "The ending '-ittain' on 'suomalaisittain' (adverbinjohdin) turns 'Finnish' into an adverb meaning 'from a Finnish perspective'. Finnish uses this handy suffix on group or country words to show whose point of view is meant.",
+            "ru": "Суффикс '-ittain' в слове 'suomalaisittain' (adverbinjohdin) превращает слово «финский» в наречие со значением «для финнов / с финской точки зрения». Он помогает коротко указать, чей именно взгляд или интерес имеется в виду."
           }
         },
         {
@@ -349,8 +349,8 @@
             "ru": "Прямое дополнение в винительном падеже (катастрофический поворот)"
           },
           "explanations": {
-            "en": "Because 'saada käänne' denotes a completed, bounded event in an affirmative clause, the singular object takes the genitive-like total object ending -n.",
-            "ru": "Поскольку глагол saada («получить/принять») в утвердительном предложении обозначает завершённое действие, прямое дополнение в единственном числе стоит в форме тотального объекта на -n."
+            "en": "Both 'katastrofaalinen' and 'käänne' take the '-n' ending (totaaliobjekti) after 'sai' (got/took). Because the turn for the worse actually happened and finished in the morning qualifiers, Finnish marks the single object with '-n'.",
+            "ru": "И 'katastrofaalinen', и 'käänne' получают окончание '-n' (totaaliobjekti) после глагола 'sai'. Так как резкий поворот уже произошёл и завершился, исчисляемое дополнение в единственном числе оформляется через '-n'."
           }
         },
         {
@@ -364,8 +364,8 @@
             "ru": "Предложный падеж (в утренней квалификации)"
           },
           "explanations": {
-            "en": "Finnish uses the plural inessive (-issA) for sporting events and competitions that consist of multiple heats or runs, such as aika-ajot (qualifiers).",
-            "ru": "Для обозначения соревнований, состоящих из нескольких этапов или заездов (aika-ajot), финский язык использует множественное число инессива (-issA). В русском языке «квалификация» обычно употребляется в единственном числе."
+            "en": "The noun 'aika-ajot' (qualifiers) is plural in Finnish and takes the plural '-issa' 'in' ending (monikon inessiivi). Finnish treats multi-heat sports qualifiers as plural events, unlike Russian which keeps 'квалификация' singular.",
+            "ru": "Слово 'aika-ajot' (квалификация) в финском языке всегда стоит во множественном числе и здесь берёт окончание '-issa' (monikon inessiivi). Это связано с тем, что квалификация состоит из нескольких заездов, хотя в русском слово употребляется в единственном числе."
           }
         }
       ]
@@ -486,8 +486,8 @@
             "ru": "Творительный предикативный (главной надеждой)"
           },
           "explanations": {
-            "en": "The verb povata ('to predict/tout as') governs the translative case (-ksi) for the predicted role or status. English introduces this role with 'as'.",
-            "ru": "Глагол povata («прочить, называть кем-либо») требует после себя транслатива (-ksi) для обозначения приписываемой роли. В русском языке в этой функции выступает творительный падеж."
+            "en": "After 'povata' (to tip/predict), 'menestystoivo' takes the '-ksi' 'as' ending (translatiivi). Finnish uses '-ksi' to mark the role or label people predict for an athlete, matching English 'as the top medal hope'.",
+            "ru": "После глагола 'povata' (прочить) слово 'menestystoivo' получает окончание '-ksi' со значением роли «кем» (translatiivi). В русском языке в этой же функции используется творительный падеж («главной надеждой»)."
           }
         },
         {
@@ -501,8 +501,8 @@
             "ru": "Причастный оборот (называвшийся)"
           },
           "explanations": {
-            "en": "The passive past participle (-ttU) forms a pre-modifying participial phrase before the noun 'Lauri Vuorinen', whereas English places such a participial modifier after the name.",
-            "ru": "Страдательное причастие прошедшего времени (-ttU) образует распространённое препозитивное определение перед именем собственным. В русском языке причастный оборот обычно ставится после определяемого имени."
+            "en": "The '-ttu' passive past form 'povattu' (TU-partisiippi) builds a long describing phrase right in front of the name 'Lauri Vuorinen'. While English places 'touted as...' after the name, Finnish puts the entire phrase before it.",
+            "ru": "Пассивное причастие прошедшего времени 'povattu' (TU-partisiippi) собирает всё определение прямо перед именем 'Lauri Vuorinen'. В русском языке такой причастный оборот чаще ставится после имени («Лаури Вуоринен, которого прочили...»)."
           }
         },
         {
@@ -516,8 +516,8 @@
             "ru": "Винительный направления (в число 30 лучших)"
           },
           "explanations": {
-            "en": "The verb selviytyä ('to make it into') requires the illative case (-On) to express reaching a target group ('joukkoon', literally 'into the group').",
-            "ru": "Глагол selviytyä («пробиться, пройти») требует направления в иллативе (-On): существительное joukko («группа, число») в форме joukkoon передаёт попадание в определённый круг."
+            "en": "The noun 'joukko' (group) takes the '-on' 'into' ending (illatiivi) after 'selviytynyt' (made it). Finnish uses this movement ending to mean getting 'into' the top 30 group.",
+            "ru": "Слово 'joukko' (группа, число) принимает окончание направления '-on' (illatiivi) после глагола 'selviytynyt' (пробился). Так передаётся попадание в нужный круг участников («в число 30 лучших»)."
           }
         },
         {
@@ -531,8 +531,8 @@
             "ru": "Глагол + отложительный предлог (выбыл из финальных забегов)"
           },
           "explanations": {
-            "en": "The intransitive verb karsiutua ('to be eliminated/dropped') governs the elative case (-stA) to indicate the stage from which one is excluded.",
-            "ru": "Непереходный глагол karsiutua («выбыть, отсеяться») управляет элативом (-stA), что соответствует русскому «выбыть из + родительный падеж»."
+            "en": "The verb 'karsiutua' (to be knocked out) always pairs with the '-sta' 'out of' ending (elatiivi) on the stage left behind (verbirektio). It matches English 'eliminated from' and Russian 'выбыл из' directly.",
+            "ru": "Глагол 'karsiutua' (выбыть) всегда требует окончания '-sta' со значением «из» (elatiivi) у названия этапа (verbirektio). Это управление точно совпадает с русским «выбыл из финальных забегов»."
           }
         }
       ]
@@ -611,8 +611,8 @@
             "ru": "Глагол + предлог от + род. п. (отстал от проходного места)"
           },
           "explanations": {
-            "en": "In sports contexts, jäädä + elative (-stA) means 'to fall short of' or 'to miss' a qualifying mark. English translates the idea with 'miss' + gerund.",
-            "ru": "В спортивном контексте конструкция jäädä + элатив (-stA) означает «отстать от чего-либо, не дотянуть до чего-либо», что соответствует русскому «отстать от + родительный падеж»."
+            "en": "In sports, 'jäädä' paired with the '-sta' 'from' ending (elatiivi) means 'to fall short of' or 'miss out on' (verbirektio). Literally 'remained from an advancing spot', it uses '-sta' to show the gap to the target, where English says 'missed advancing'.",
+            "ru": "В спорте глагол 'jäädä' с окончанием '-sta' (elatiivi) означает «отстать от / не дотянуть до» (verbirektio). Это устойчивое управление глагола совпадает с русским «отстал от проходного места»."
           }
         },
         {
@@ -626,8 +626,8 @@
             "ru": "Винительный меры с предлогом «на» (на 0,14 секунды)"
           },
           "explanations": {
-            "en": "Numbers other than one (including decimals) require the singular partitive in Finnish, and the margin of difference appears without a preposition.",
-            "ru": "После числительных (включая десятичные дроби) в финском языке используется партитив единственного числа, а величина отставания выражается беспредложно."
+            "en": "After numbers and decimals like '0,14', the unit 'sekunti' takes the singular '-a' ending (partitiivi). Unlike English 'by 0.14 seconds', Finnish keeps the unit singular and needs no 'by' word.",
+            "ru": "После числительных и десятичных дробей вроде '0,14' слово 'sekunti' ставится в единственное число с окончанием '-a' (partitiivi). Величина отставания в финском передаётся без предлога, в отличие от русского «на 0,14 секунды»."
           }
         }
       ]
@@ -706,8 +706,8 @@
             "ru": "Предложный падеж (в спринте)"
           },
           "explanations": {
-            "en": "Finnish places the discipline in the genitive before the title ('sprintin MM-pronssimitalisti'), whereas English and Russian attach it after the noun with a preposition.",
-            "ru": "Финский язык ставит название дисциплины в родительном падеже перед существительным, тогда как в русском языке оно следует за определяемым словом с предлогом «в»."
+            "en": "The sport name 'sprintti' takes the '-n' 'of' ending (genetiivi) and moves in front of the medal title, with 'tt' softening to 't' in 'sprintin'. Where English says 'world bronze medalist in the sprint' afterward, Finnish puts 'of the sprint' right at the front.",
+            "ru": "Название дисциплины 'sprintti' берёт окончание '-n' (genetiivi) со смягчением 'tt -> t' и ставится перед титулом. В отличие от русского языка, где говорят «бронзовый призёр в спринте» после главного слова, финский ставит его впереди."
           }
         },
         {
@@ -721,8 +721,8 @@
             "ru": "Именное словосочетание (обладатель четвёртого места на прошлогодней Олимпиаде)"
           },
           "explanations": {
-            "en": "Finnish sports journalism compactly combines the event with an ordinal-derived noun (-nelonen, 'fourth-place finisher'). Both English and Russian must unpack this into a longer phrase.",
-            "ru": "В финской спортивной прессе широко используются компактные сложные существительные с суффиксом порядкового номера (-nelonen «занявший четвёртое место»), которые на русский переводятся описательно."
+            "en": "Finnish pairs 'viime talven' ('last winter's', genetiivi) with the single compound noun 'olympianelonen' (literally 'Olympic fourth-er'). Sports news uses '-nelonen' as a compact shortcut for 'fourth-place finisher at last winter's Olympics'.",
+            "ru": "Финский язык соединяет форму на '-n' — 'viime talven' (genetiivi) — со сложным словом 'olympianelonen' (букв. «олимпийский четвёртый»). Такие ёмкие слова в спортивных новостях заменяют длинное русское описание «обладатель четвёртого места»."
           }
         }
       ]
@@ -822,8 +822,8 @@
             "ru": "Прошедшее время (оставался)"
           },
           "explanations": {
-            "en": "Even with a specific past time expression ('kymmenen vuotta sitten'), Finnish can use the perfect tense when viewing the past event as part of the subject's career experience up to the present. English requires the simple past.",
-            "ru": "Даже при наличии точного указания на прошлое («десять лет назад») финский язык может использовать перфект, если событие рассматривается как часть опыта к настоящему моменту. В русском языке используется обычное прошедшее время."
+            "en": "Even though 'kymmenen vuotta sitten' (ten years ago) points to a finished past time, Finnish uses 'on jäänyt' (perfekti, 'has been left out'). Finnish uses this tense because the ten-year streak connects straight up to his career today, whereas English switches to simple past 'was eliminated'.",
+            "ru": "Даже при точном указании прошлого времени ('десять лет назад') финский язык использует перфект 'on jäänyt' (perfekti). Так он связывает прошлую неудачу с текущим опытом спортсмена, тогда как по-русски здесь стоит обычное прошедшее время."
           }
         },
         {
@@ -837,8 +837,8 @@
             "ru": "Предложный падеж (на стадии квалификации)"
           },
           "explanations": {
-            "en": "The verb jäädä ('to remain/stop at') takes the illative case (-An) to indicate the stage where a competitor's progress halts.",
-            "ru": "Глагол jäädä («остаться, застрять на каком-то этапе») в финском языке требует иллатива (-An), хотя в русском языке в этом значении употребляется статичный предложный падеж («на стадии»)."
+            "en": "With 'jäädä' (to get stuck/eliminated at), 'karsinta' takes the '-an' 'into' ending (illatiivi). Finnish treats stopping at a competition stage like landing inside it, whereas English and Russian say 'in qualification'.",
+            "ru": "После глагола 'jäädä' (остаться, застрять) слово 'karsinta' получает окончание направления '-an' (illatiivi). Финский язык видит остановку на этапе как попадание туда, в отличие от русского статичного «на стадии квалификации»."
           }
         },
         {
@@ -852,8 +852,8 @@
             "ru": "Предложное выражение времени (в последний раз)"
           },
           "explanations": {
-            "en": "Frequency and occurrence expressions with 'kerta' ('time') take the -n ending in Finnish without a preposition.",
-            "ru": "Выражения со словом kerta («раз») для обозначения времени события оформляются в финском языке окончанием -n без предлога, тогда как в русском требуется предлог «в»."
+            "en": "Both 'edellinen' and 'kerta' take the '-n' ending (genetiivi) to say 'the last time'. Finnish attaches '-n' directly to time-counting phrases with 'kerta' and needs no 'for' or 'in' word, unlike Russian 'в последний раз'.",
+            "ru": "Оба слова — 'edellinen' и 'kerta' — принимают окончание '-n' (genetiivi) для обозначения времени события. Выражения со словом 'kerta' (раз) обходятся в финском языке без предлога, в отличие от русского «в последний раз»."
           }
         }
       ]
@@ -932,8 +932,8 @@
             "ru": "Краткое страдательное причастие (я разочарован)"
           },
           "explanations": {
-            "en": "The active past participle 'pettynyt' functions as a predicative adjective describing the speaker's resulting emotional state.",
-            "ru": "Действительное причастие прошедшего времени pettynyt употребляется как предикативное прилагательное, обозначая эмоциональное состояние субъекта."
+            "en": "The '-nyt' past form 'pettynyt' from 'pettyä' (to be disappointed) works like an adjective after 'olen' (I am). Finnish uses this form (NUT-partisiippi) to describe a lasting emotional state, just like English 'disappointed'.",
+            "ru": "Форма прошедшего времени на '-nyt' от глагола 'pettyä' (разочароваться) работает после 'olen' как обычное прилагательное (NUT-partisiippi). Она передаёт эмоциональное состояние человека, как русское «я разочарован»."
           }
         },
         {
@@ -947,8 +947,8 @@
             "ru": "Безсвязочное именное предложение (настроение скверное)"
           },
           "explanations": {
-            "en": "In colloquial speech, Finnish omits the possessor ('minulla') and uses a bare existential 'on' + noun phrase. English supplies a dummy 'it', while Russian uses a nominal predicate.",
-            "ru": "В разговорной речи в финском языке обладатель состояния (minulla) часто опускается, оставляя конструкцию «on + существительное». В русском языке в настоящем времени связка опускается."
+            "en": "In everyday speech, Finnish drops 'minulla' (I have) and simply says 'on huono fiilis' (there is a bad vibe) with the singular verb 'on' (eksistentiaalilause). English supplies a filler subject ('it's a bad feeling'), while Russian simply says 'настроение скверное'.",
+            "ru": "В живой речи обладатель чувства ('minulla') часто опускается, оставляя простую связку 'on + существительное' (eksistentiaalilause). В русском языке в настоящем времени не нужен даже глагол «быть» («настроение скверное»)."
           }
         }
       ]
@@ -1048,8 +1048,8 @@
             "ru": "Причинный союз (ведь)"
           },
           "explanations": {
-            "en": "Although 'kun' primarily means 'when', in spoken and journalistic Finnish it frequently introduces a reason or background explanation ('since/given that').",
-            "ru": "Хотя союз kun в основном имеет временное значение («когда»), в разговорном и публицистическом финском языке он часто вводит причину или пояснение («ведь, поскольку»)."
+            "en": "Although 'kun' usually means 'when', here it works as a 'because/since' linking word (konjunktio). In spoken and news Finnish, 'kun' often explains the reason behind a feeling or remark.",
+            "ru": "Хотя союз 'kun' (konjunktio) обычно значит «когда», здесь он объясняет причину и переводится как «ведь / поскольку». В разговорной и журнальной финской речи это очень частый способ пояснить эмоцию."
           }
         },
         {
@@ -1063,8 +1063,8 @@
             "ru": "Творительный предикативный (обычным делом)"
           },
           "explanations": {
-            "en": "The idiomatic mass noun 'peruskaura' (literally 'basic oats') takes the partitive case as a predicative complement because it denotes an uncountable quality or substance.",
-            "ru": "Идиоматическое существительное peruskaura (букв. «обычный овёс», т. е. «обычное дело») стоит в предикативе в партитиве, так как обозначает неисчисляемое качество или массу."
+            "en": "The slang word 'peruskaura' (literally 'basic oats', meaning routine) takes the '-a' ending (partitiivi) after 'on ollut'. Because it refers to an uncountable everyday substance as a metaphor for 'routine', Finnish gives it '-a'.",
+            "ru": "Идиома 'peruskaura' (букв. «обычный овёс», то есть рутина) стоит с окончанием '-a' (partitiivi) после глагола 'on ollut'. Неисчисляемое вещественное понятие в роли характеристики всегда получает эту форму."
           }
         },
         {
@@ -1078,8 +1078,8 @@
             "ru": "Отрицательная безличная конструкция (и об этом даже не приходилось задумываться)"
           },
           "explanations": {
-            "en": "Negated necessity uses 'ei ole tarvinnut + infinitive' without an explicit subject, and the object 'sitä' is obligatorily in the partitive due to negation.",
-            "ru": "Отрицательная модальность отсутствия необходимости выражается безличной формой ei ole tarvinnut + инфинитив, а прямое дополнение при отрицании обязательно стоит в партитиве (sitä)."
+            "en": "'Eikä' combines 'and' + 'not', while 'ole tarvinnut' (it hasn't been necessary) skips naming any person (nesessiivirakenne) and forces 'sitä' (it) into the '-tä' ending (partitiivi). Negation in Finnish always pulls the object into this '-tä' form.",
+            "ru": "Союз 'eikä' объединяет «и» с отрицанием, безличный оборот 'ole tarvinnut' означает «не приходилось» (nesessiivirakenne), а местоимение 'sitä' при отрицании обязательно берёт окончание '-tä' (partitiivi). Вся конструкция похожа на русское «и об этом даже не приходилось задумываться»."
           }
         }
       ]
@@ -1179,8 +1179,8 @@
             "ru": "Изъяснительный союз (что)"
           },
           "explanations": {
-            "en": "In standard written Finnish, 'että' is obligatory and always preceded by a comma when introducing reported speech, unlike English 'that' which is often omitted.",
-            "ru": "В финском языке союз että, вводящий косвенную речь, является обязательным и всегда выделяется запятой, как и русский союз «что»."
+            "en": "The linking word 'että' (that — konjunktio) introduces reported speech after 'sanoi'. Unlike English, which often drops 'that', Finnish always keeps 'että' and puts a comma right before it.",
+            "ru": "Союз 'että' (konjunktio) вводит пересказ чужих слов после глагола 'sanoi' и переводится как «что». В финской пунктуации перед ним, как и в русской, всегда ставится запятая."
           }
         },
         {
@@ -1194,8 +1194,8 @@
             "ru": "Дательный падеж + безличный глагол (его лыжному ходу не хватало)"
           },
           "explanations": {
-            "en": "The verb puuttua ('to be missing') takes the locus of the lack in the elative case (-stA). English converts this into the subject of 'lack'.",
-            "ru": "Глагол puuttua («не хватать, отсутствовать») обозначает носителя недостатка с помощью элатива (-stA), тогда как в русском языке при глаголе «не хватать» используется дательный падеж."
+            "en": "With 'puuttui' (was missing), Finnish puts the place where something is lacking — 'hänen hiihdostaan' (from his skiing) — in the '-sta' 'from' form (elatiivi) plus '-an' (his). Where English makes 'his skiing' the subject of 'lacked', Finnish literally says 'from his skiing was missing'.",
+            "ru": "При глаголе нехватки 'puuttui' носитель недостатка 'hiihdostaan' стоит с окончанием '-sta' (elatiivi) и притяжательным суффиксом '-an' (verbirektio). В русском языке в этой конструкции используется дательный падеж («его лыжному ходу не хватало»)."
           }
         },
         {
@@ -1209,8 +1209,8 @@
             "ru": "Родительный падеж при глаголе нехватки (резкости и скорости)"
           },
           "explanations": {
-            "en": "Abstract uncountable nouns functioning as the existential subject of 'puuttua' take the partitive case, paralleling the Russian genitive with 'не хватать'.",
-            "ru": "Абстрактные неисчисляемые существительные при глаголе puuttua стоят в партитиве, что точно соответствует русскому родительному падежу при глаголе «не хватать»."
+            "en": "The two uncountable words 'herkkyys' and 'vauhti' take the '-tä/-a' ending (partitiivi) after 'puuttui' (was missing). Finnish uses this ending for missing amounts or qualities, matching Russian genitive after 'не хватать'.",
+            "ru": "Неисчисляемые качества 'herkkyys' и 'vauhti' после глагола нехватки 'puuttui' стоят с окончанием '-tä/-a' (partitiivi). Это точно соответствует русскому родительному падежу после глагола «не хватать» («резкости и скорости»)."
           }
         }
       ]
@@ -1303,8 +1303,8 @@
             "ru": "Безличная модальная конструкция (Надо признать)"
           },
           "explanations": {
-            "en": "In speech, the copula 'on' and personal genitive 'minun' are often dropped from '(Minun on) pakko myöntää'. English requires an explicit subject 'I'.",
-            "ru": "В устной речи в конструкции (Minun on) pakko myöntää часто опускаются и субъект в генитиве, и глагол-связка on, что делает её близкой к русскому «Надо признать»."
+            "en": "In casual speech, Finnish drops both 'minun' (my) and 'on' (is) from '(Minun on) pakko myöntää', leaving just 'pakko' + the basic verb 'myöntää' (A-infinitiivi). English must add a subject and helper verb ('I have to admit'), whereas Russian uses a short impersonal phrase ('Надо признать').",
+            "ru": "В разговорной речи из оборота '(Minun on) pakko myöntää' часто выпадают и лицо, и связка 'on', оставляя 'pakko' с начальным глаголом 'myöntää' (A-infinitiivi). Это звучит так же естественно и сжато, как русское «Надо признать»."
           }
         },
         {
@@ -1318,8 +1318,8 @@
             "ru": "Безличный глагол + инфинитив (пришлось ... побегать спринт)"
           },
           "explanations": {
-            "en": "The idiomatic construction 'tulla + -ttUA' (partitive of the passive past participle) expresses an accumulated or somewhat unintended result ('ended up doing').",
-            "ru": "Идиоматическая конструкция tulla + партитив страдательного причастия прошедшего времени (-ttUA) обозначает действие, которое сложилось само собой или в силу обстоятельств («довелось, получилось поделать»)."
+            "en": "Pairing 'on tullut' (has come) with the '-ttua' ending on 'sprintata' creates an everyday expression meaning 'ended up sprinting' or 'got sprinting done' (TU-partisiippi + partitiivi). Finnish uses it for things that happened — or barely happened — over a period of time.",
+            "ru": "Сочетание 'on tullut' с пассивным причастием на '-ttua' от 'sprintata' (TU-partisiippi) образует живой оборот «довелось / получилось поспринтовать». Так финский язык подводит итог тому, сколько чего успели сделать за лето."
           }
         }
       ]
@@ -1398,8 +1398,8 @@
             "ru": "Страдательная безличная форма (было проделано)"
           },
           "explanations": {
-            "en": "Finnish frequently uses the impersonal passive ('on tehty') to include the speaker and their team ('we have done'). English prefers an explicit 'we' in interviews.",
-            "ru": "Финский пассив (on tehty) в речи спортсменов часто подразумевает «мы сделали / нами проделано», а в русском языке здесь естественно звучит безлично-страдательная конструкция."
+            "en": "The athlete uses the passive 'on tehty' (has been done — passiivin perfekti) to mean 'we have done' with his team. In spoken Finnish, the passive regularly stands in for 'we', whereas English interviews usually say 'we have done'.",
+            "ru": "Спортсмен использует пассивную форму 'on tehty' (passiivin perfekti), имея в виду себя и команду («мы сделали / было проделано»). В финской речи пассив очень часто заменяет форму «мы»."
           }
         },
         {
@@ -1413,8 +1413,8 @@
             "ru": "Наречие меры + родительный падеж (много физической работы и тренировок на выносливость)"
           },
           "explanations": {
-            "en": "The quantifier 'paljon' ('a lot of') governs the partitive singular for uncountable nouns ('fysiikkaa', 'harjoittelua').",
-            "ru": "Квантификатор paljon («много») требует после себя партитива единственного числа для неисчисляемых существительных, что соответствует русскому родительному падежу после «много»."
+            "en": "After the quantity word 'paljon' (a lot of), both 'fysiikka' and 'harjoittelu' take the singular '-a' ending (partitiivi). Finnish keeps uncountable things in this singular form after 'paljon', just like Russian uses the genitive after 'много'.",
+            "ru": "После слова количества 'paljon' (много) неисчисляемые существительные 'fysiikka' и 'harjoittelu' получают окончание единственного числа '-a' (partitiivi). Это точно совпадает с русским родительным падежом после «много»."
           }
         }
       ]
@@ -1484,8 +1484,8 @@
             "ru": "Подлежащее в именительном падеже (Небольшой автоматизм)"
           },
           "explanations": {
-            "en": "When the noun phrase precedes the verb 'puuttua' as a bounded topic ('pieni rutiininomaisuus'), it appears in the nominative rather than the partitive.",
-            "ru": "Когда существительное стоит перед глаголом puuttua как определённая тема высказывания («небольшой автоматизм»), оно оформляется номинативом, а не партитивом."
+            "en": "Because 'pieni rutiininomaisuus' comes before the verb as a single specific thing we are talking about, it stays in its basic dictionary form (nominatiivi). Word order changes the ending in Finnish: known topics at the start avoid the '-a' ending.",
+            "ru": "Поскольку 'pieni rutiininomaisuus' стоит перед глаголом как главная тема фразы, слово остаётся в базовой форме (nominatiivi). В финском языке порядок слов влияет на падеж: конкретный предмет в начале предложения не берёт окончание '-a'."
           }
         },
         {
@@ -1499,8 +1499,8 @@
             "ru": "Глагол состояния (отсутствует)"
           },
           "explanations": {
-            "en": "Here 'puuttua' is used without an elative locus ('hiihdosta'), meaning simply 'to be missing/absent'.",
-            "ru": "Здесь глагол puuttua употреблён абсолютно, без указания источника в элативе, и переводится как «отсутствует / не хватает»."
+            "en": "Here 'puuttuu' (is missing) stands in the 3rd-person singular without naming any place where it is missing. It simply states that a bit of routine is absent right now, just like 'is missing' in English or 'отсутствует' in Russian.",
+            "ru": "Глагол 'puuttuu' (отсутствует / не хватает) стоит в 3-м лице единственного числа без указания источника. Он просто констатирует, что автоматизма сейчас нет."
           }
         }
       ]

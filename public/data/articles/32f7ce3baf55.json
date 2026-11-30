@@ -73,8 +73,8 @@
             "ru": "проявляться в капитуляции"
           },
           "explanations": {
-            "en": "The essive case '-na' on the verbal noun 'luovuttaminen' expresses the manifestation or guise in which the fate appears.",
-            "ru": "Эссив на '-na' от отглагольного существительного 'luovuttaminen' обозначает форму, в которой проявляется ситуация."
+            "en": "The action noun 'luovuttaminen' (giving up) takes the '-na' 'as' ending (essiivi) after 'näkyä' (to show/appear). Finnish uses '-na' to show the outward form or guise in which something appears, like English 'show as giving up'.",
+            "ru": "Отглагольное существительное 'luovuttaminen' (сдача, капитуляция) получает окончание '-na' (essiivi) после глагола 'näkyä' (проявляться). Оно показывает, в каком именно виде проявляется ситуация («проявляться как сдача / в капитуляции»)."
           }
         }
       ]
@@ -153,8 +153,8 @@
             "ru": "оставаться"
           },
           "explanations": {
-            "en": "The verb 'jäädä' (to stay) governs the 3rd infinitive illative ('-maan') to express remaining in an ongoing activity.",
-            "ru": "Глагол 'jäädä' (оставаться) управляет иллативом 3-го инфинитива ('-maan') для обозначения продолжения действия."
+            "en": "After 'jäädä' (to stay), the second verb 'roikkua' takes the '-maan' 'into' ending (MA-infinitiivin illatiivi). Finnish verbs of staying or leaving behind pull the next action into this '-maan' form, matching English 'stay hanging'.",
+            "ru": "После глагола 'jäädä' (оставаться) второй глагол 'roikkua' берёт окончание '-maan' (MA-infinitiivin illatiivi). Это устойчивое сочетание показывает продолжение действия на месте."
           }
         },
         {
@@ -168,8 +168,8 @@
             "ru": "на палубе"
           },
           "explanations": {
-            "en": "Unlike static location verbs, 'jäädä' requires a directional case (allative '-lle') for the place where one stays.",
-            "ru": "В отличие от статичных глаголов, 'jäädä' требует направительного падежа (аллатива '-lle') для места пребывания."
+            "en": "With 'jäädä' (to stay), 'kansi' (deck) takes the '-lle' 'onto' ending (allatiivi) instead of static '-lla' ('on'). Finnish treats 'staying' somewhere as keeping a spot in a direction, whereas English simply says 'on the deck'.",
+            "ru": "При глаголе 'jäädä' (оставаться) слово 'kansi' (палуба) берёт окончание направления '-lle' (allatiivi) вместо статичного '-lla'. В финском языке глагол «оставаться» всегда требует падежа направления, хотя по-русски говорят «на палубе»."
           }
         }
       ]
@@ -249,8 +249,8 @@
             "ru": "прикованы к ... грузу"
           },
           "explanations": {
-            "en": "The reflexive-inchoative verb 'kiinnittyä' (to become fixed on) governs the illative case.",
-            "ru": "Возвратный глагол 'kiinnittyä' (приковываться, обращаться к) требует иллатива."
+            "en": "The verb 'kiinnittyä' (to fix/lock onto) pairs with the '-in' 'into' ending (illatiivi) on 'lasti' (cargo) (verbirektio). Finnish uses this movement ending to show eyes locking onto a target, just like Russian 'прикованы к грузу'.",
+            "ru": "Глагол 'kiinnittyä' (приковываться, обращаться к) требует окончания направления '-in' (illatiivi) у слова 'lasti' (verbirektio). Это управление показывает, на чём именно сосредоточено внимание («прикованы к самому ценному грузу»)."
           }
         }
       ]
@@ -351,8 +351,8 @@
             "ru": "Чтобы ... продолжился"
           },
           "explanations": {
-            "en": "Purpose clauses introduced by 'jotta' typically take the conditional mood '-isi' in standard Finnish.",
-            "ru": "Придаточные цели с союзом 'jotta' в литературном финском языке обычно требуют условного наклонения на '-isi'."
+            "en": "The linking word 'jotta' (in order that — konjunktio) opens a goal clause and pairs with the '-isi-' 'would' ending on 'jatkua' (konditionaali). Standard Finnish uses '-isi-' after 'jotta' because the goal is desired, not guaranteed yet.",
+            "ru": "Союз цели 'jotta' (чтобы — konjunktio) сочетается с условной формой на '-isi-' (konditionaali) в глаголе 'jatkuisi'. Литературный финский язык ставит после 'jotta' именно эту форму, так как речь идёт о желаемом результате."
           }
         },
         {
@@ -366,8 +366,8 @@
             "ru": "Холанн должен спасаться"
           },
           "explanations": {
-            "en": "The necessive construction 'genitive + on + passive present participle (-tava)' expresses obligation ('must').",
-            "ru": "Конструкция долженствования «генетив + on + страдательное причастие настоящего времени (-tava)» выражает необходимость."
+            "en": "To say 'Haaland must escape', Finnish puts 'Haaland' in the '-n' form (genetiivi) plus 'on' and the '-ttava' 'must-do' ending on 'pelastautua' (nesessiivirakenne). Instead of a helper verb like 'must', this built-in verb ending expresses strong obligation.",
+            "ru": "Чтобы сказать «Холанн должен спасаться», финский язык ставит имя в форму на '-n' (genetiivi), добавляет 'on' и форму долженствования на '-ttava' (nesessiivirakenne). Вся конструкция выражает строгую необходимость."
           }
         }
       ]
@@ -468,8 +468,8 @@
             "ru": "признала, что клуб виновен"
           },
           "explanations": {
-            "en": "After 'todeta', the genitive subject ('seuran') + '-neen' participle condenses an 'että'-clause referring to a past event.",
-            "ru": "После глагола 'todeta' конструкция «генетив ('seuran') + причастие на '-neen'» заменяет придаточное с 'että' о прошлом событии."
+            "en": "After 'totesi' (found/stated), Finnish uses the '-n' form 'seuran' plus the '-neen' past form 'syyllistyneen' (referatiivirakenne). This neat shortcut replaces a longer 'that the club had been guilty' clause in one compact pair.",
+            "ru": "После глагола 'totesi' (признала, констатировала) связка «форма на '-n' ('seuran') + причастие на '-neen' ('syyllistyneen')» заменяет целое придаточное с «что» о прошлом действии (referatiivirakenne). Это типичная для финской прессы компактная конструкция."
           }
         },
         {
@@ -483,8 +483,8 @@
             "ru": "виновен в ... финансовых нарушениях"
           },
           "explanations": {
-            "en": "The verb 'syyllistyä' (to be guilty of) governs the illative case ('talousrikkomukseen').",
-            "ru": "Глагол 'syyllistyä' (быть виновным в чём-либо) требует иллатива ('talousrikkomukseen')."
+            "en": "The verb 'syyllistyä' (to commit / be guilty of) always pairs with the '-een' 'into' ending (illatiivi) on 'talousrikkomus' (verbirektio). Finnish treats committing an offense as stepping into it, where English uses 'of' and Russian uses 'в'.",
+            "ru": "Глагол 'syyllistyä' (совершить, быть виновным в) всегда требует от следующего слова окончания направления '-een' (illatiivi, verbirektio). В русском языке этому соответствует предлог «в» с предложным падежом («виновен в нарушениях»)."
           }
         }
       ]
@@ -542,8 +542,8 @@
             "ru": "скрывая"
           },
           "explanations": {
-            "en": "The 3rd infinitive adessive '-mällä' expresses the means or instrument ('by doing X').",
-            "ru": "Адессив 3-го инфинитива на '-mällä' выражает способ или средство совершения действия."
+            "en": "The '-mällä' ending on 'pimittää' (MA-infinitiivin adessiivi) means 'by hiding/concealing'. Finnish adds '-malla/-mällä' directly to a verb stem to show the method used, matching English 'by + -ing' or a Russian '-я/-в' verb form.",
+            "ru": "Окончание '-mällä' у глагола 'pimittää' (MA-infinitiivin adessiivi) обозначает способ действия и переводится «скрывая / путём сокрытия». В русском языке этому прямо соответствует деепричастие несовершенного вида."
           }
         }
       ]

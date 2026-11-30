@@ -73,8 +73,8 @@
             "ru": "привести к ухудшению зрения"
           },
           "explanations": {
-            "en": "The verb 'johtaa' (to lead to) governs the illative case ('heikkenemiseen').",
-            "ru": "Глагол 'johtaa' (приводить к чему-либо) требует иллатива ('heikkenemiseen')."
+            "en": "When 'johtaa' means 'to lead to', the outcome 'heikkeneminen' takes the '-een' 'into' ending (illatiivi, verbirektio). Finnish uses this movement ending to point toward a result, just like English 'lead to'.",
+            "ru": "Глагол 'johtaa' в значении «приводить к» требует от результата 'heikkeneminen' окончания направления '-een' (illatiivi, verbirektio). Так финский язык показывает направление к последствию, как русское «привести к ухудшению»."
           }
         }
       ]
@@ -132,8 +132,8 @@
             "ru": "диагностирована"
           },
           "explanations": {
-            "en": "In medical Finnish, the patient takes the adessive ('Kanasella') with the passive 'on todettu' ('has been found').",
-            "ru": "В финской медицинской речи пациент стоит в адессиве ('Kanasella') при пассивном сказуемом 'on todettu'."
+            "en": "In medical news, Finnish puts the patient in the '-lla' 'at' form ('Kanasella', adessiivi) with the passive 'on todettu' ('has been found', passiivin perfekti). Literally 'at Kananen has been detected', it corresponds to 'Kananen has been diagnosed with'.",
+            "ru": "В медицинских сообщениях имя пациента ставится с окончанием '-lla' ('Kanasella', adessiivi) при пассивном глаголе 'on todettu' (passiivin perfekti). Буквально «у Кананен обнаружена», что соответствует русскому «диагностирована у Кананен»."
           }
         }
       ]
@@ -235,8 +235,8 @@
             "ru": "выделяющая гормон роста"
           },
           "explanations": {
-            "en": "The active present participle 'erittävä' takes its own partitive object ('kasvuhormonia') before the head noun.",
-            "ru": "Действительное причастие настоящего времени 'erittävä' имеет при себе зависимое слово в партитиве ('kasvuhormonia') перед определяемым существительным."
+            "en": "The '-va' action-describing word 'erittävä' (VA-partisiippi, secreting) sits before 'kasvain' (tumor) and takes its object 'kasvuhormonia' in '-a' right ahead of it. English turns this into a hyphenated label ('growth-hormone-secreting') or a 'that secretes' clause.",
+            "ru": "Причастие на '-va' — 'erittävä' (VA-partisiippi, выделяющая) — стоит перед словом 'kasvain' (опухоль), а зависимое слово 'kasvuhormonia' с окончанием '-a' идёт ещё раньше. Вся группа «выделяющая гормон роста» располагается перед существительным."
           }
         }
       ]
@@ -337,8 +337,8 @@
             "ru": "других людей с акромегалией"
           },
           "explanations": {
-            "en": "The nominalized VA-participle 'sairastavia' is in the partitive plural as the object of 'pyytää'.",
-            "ru": "Субстантивированное причастие 'sairastavia' стоит в партитиве множественного числа как дополнение при глаголе 'pyytää'."
+            "en": "Adding plural '-ia' to the '-va' form 'sairastava' turns 'people suffering from' into a plural noun phrase (monikon partitiivi) after 'pyytää' (asks). Finnish uses this ending because it refers to an open, unspecified group of patients.",
+            "ru": "Причастие 'sairastava' (болеющий) здесь выступает как существительное во множественном числе с окончанием '-ia' (monikon partitiivi) после глагола 'pyytää'. Такое окончание используется, потому что речь идёт о неопределённом круге других людей."
           }
         },
         {
@@ -352,8 +352,8 @@
             "ru": "связаться с ней"
           },
           "explanations": {
-            "en": "The idiom 'ottaa yhteyttä' (to contact) governs the illative case ('häneen') for the person contacted.",
-            "ru": "Устойчивое выражение 'ottaa yhteyttä' (связаться) требует постановки адресата в иллатив ('häneen')."
+            "en": "The expression 'ottaa yhteyttä' (to contact) puts the person contacted ('hän') into the '-een' 'into' form 'häneen' (illatiivi). Finnish treats making contact as reaching 'into' someone, where English simply says 'contact her'.",
+            "ru": "Выражение 'ottaa yhteyttä' (связаться) требует от того, с кем связываются ('hän'), формы направления '-een' — 'häneen' (illatiivi). В русском языке здесь используется предлог «с» и творительный падеж («связаться с ней»)."
           }
         }
       ]

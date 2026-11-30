@@ -94,8 +94,8 @@
             "ru": "больше его размеров (genitive of comparison)"
           },
           "explanations": {
-            "en": "Finnish places the standard of comparison in the partitive case (kokoaan) before a comparative adjective instead of using 'kuin'.",
-            "ru": "В финском языке объект сравнения перед сравнительной степенью прилагательного ставится в партитив (kokoaan) вместо союза 'kuin'."
+            "en": "Here 'kokoaan' (its size) takes the '-a' ending (partitiivi) right before 'suurempi' (larger) instead of using 'kuin' (than). Finnish often puts the thing being compared in '-a/-ä' in front of '-mpi' words, matching English 'larger than its size'.",
+            "ru": "Слово 'kokoaan' (его размеры) стоит с окончанием '-a' (partitiivi) перед сравнительной степенью 'suurempi' (больше), заменяя союз «чем». В русском языке для такого сравнения без «чем» используется родительный падеж («больше его размеров»)."
           }
         },
         {
@@ -109,8 +109,8 @@
             "ru": "поощряет молодёжь к искусству"
           },
           "explanations": {
-            "en": "The verb 'kannustaa' governs a partitive object (nuoria) and an illative complement (taiteeseen) indicating the direction of encouragement.",
-            "ru": "Глагол 'kannustaa' требует прямого дополнения в партитиве (nuoria) и цели действия в иллативе (taiteeseen)."
+            "en": "With 'kannustaa' (to encourage), the people encouraged ('nuoria') take '-a' (partitiivi) and the goal ('taiteeseen') takes the '-een' 'into' ending (illatiivi). Finnish uses this verb pattern (verbirektio) to show pushing someone toward art.",
+            "ru": "Глагол 'kannustaa' (поощрять) ставит тех, кого поддерживают ('nuoria'), в форму на '-a' (partitiivi), а цель ('taiteeseen') — в окончание направления '-een' (illatiivi, verbirektio). Так передаётся направление поддержки к искусству."
           }
         }
       ]
@@ -168,8 +168,8 @@
             "ru": "развешивает выставку (imperfective)"
           },
           "explanations": {
-            "en": "The partitive object 'näyttelyä' expresses an ongoing, incomplete action, corresponding to the English progressive or Russian imperfective aspect.",
-            "ru": "Дополнение в партитиве 'näyttelyä' выражает незавершённое, продолжающееся действие, что соответствует несовершенному виду в русском языке."
+            "en": "The object 'näyttely' (exhibition) takes the '-ä' ending (partitiivi) after 'ripustaa' (is hanging). Because she is still in the middle of hanging the show right now, Finnish uses '-ä' just like English 'is hanging' or Russian imperfective verbs.",
+            "ru": "Дополнение 'näyttely' (выставка) получает окончание '-ä' (partitiivi) после глагола 'ripustaa' (развешивает). Так финский язык показывает незавершённое действие в самом разгаре, как русский несовершенный вид."
           }
         }
       ]
@@ -248,8 +248,8 @@
             "ru": "третий год"
           },
           "explanations": {
-            "en": "Ordinal durations of ongoing study or residence take the partitive singular in Finnish.",
-            "ru": "Порядковые числительные с существительными времени при обозначении длительности продолжающегося действия стоят в партитиве единственного числа."
+            "en": "Both 'kolmas' (third) and 'vuosi' (year) take the '-tta' ending (partitiivi) to mean 'for a third year'. Finnish uses this ending for ongoing time durations that are still continuing now.",
+            "ru": "И порядковое числительное 'kolmas' (третий), и слово 'vuosi' (год) принимают окончание '-tta' (partitiivi). Так финский язык обозначает длительность действия, которое всё ещё продолжается («учится третий год»)."
           }
         },
         {
@@ -263,8 +263,8 @@
             "ru": "учится изобразительному искусству"
           },
           "explanations": {
-            "en": "The verb 'opiskella' is inherently atelic and regularly takes its object in the partitive case.",
-            "ru": "Глагол 'opiskella' обозначает длительный процесс и регулярно требует дополнения в партитиве."
+            "en": "After 'opiskelee' (is studying), 'kuvataide' (visual arts) takes the '-tta' ending (partitiivi). Studying is an ongoing activity with no single finish point, so Finnish regularly gives its object this ending.",
+            "ru": "После глагола 'opiskelee' (изучает, учится) слово 'kuvataide' (изобразительное искусство) стоит с окончанием '-tta' (partitiivi). Учёба — длительный процесс без мгновенного результата, поэтому объект при этом глаголе всегда берёт такое окончание."
           }
         }
       ]
@@ -319,8 +319,8 @@
             "ru": "целью (instrumental predicative)"
           },
           "explanations": {
-            "en": "The essive case '-na' marks a role or capacity ('as a goal'), functioning like the Russian predicative instrumental.",
-            "ru": "Эссив на '-na' обозначает роль или функцию ('в качестве цели'), аналогично творительному предикативному в русском языке."
+            "en": "The noun 'tavoite' (goal) takes the '-na' 'as' ending (essiivi) before 'on' (is). Putting 'as a goal' first in '-na' frames what the career is aimed at, much like Russian 'целью является'.",
+            "ru": "Слово 'tavoite' (цель) получает окончание '-na' со значением роли (essiivi) перед глаголом 'on'. Это точно соответствует русскому творительному падежу в сочетании «целью является»."
           }
         }
       ]
@@ -399,8 +399,8 @@
             "ru": "после окончания учёбы"
           },
           "explanations": {
-            "en": "The temporal construction '-ttuaan' condenses 'kun hän on valmistunut' into a single non-finite verb form.",
-            "ru": "Темпоральная конструкция на '-ttuaan' заменяет придаточное времени ('kun hän on valmistunut') одним причастным оборотом."
+            "en": "The '-ttuaan' ending on 'valmistuttuaan' (temporaalirakenne) condenses 'after she graduates' into a single word with '-an' (she). Finnish uses this shortcut to link a finished step directly to the next plan.",
+            "ru": "Окончание '-ttuaan' в слове 'valmistuttuaan' (temporaalirakenne) заменяет целое придаточное «после того как она окончит учёбу». В русском языке ему соответствует оборот «после окончания учёбы»."
           }
         },
         {
@@ -414,8 +414,8 @@
             "ru": "в свой родной город Саариярви"
           },
           "explanations": {
-            "en": "Common nouns like 'kotikaupunki' take the internal directional case (illative), whereas 'Saarijärvi' lexically requires the external directional case (allative).",
-            "ru": "Нарицательное существительное 'kotikaupunki' требует внутреннего падежа (иллатива), тогда как топоним 'Saarijärvi' исторически сочетается с внешним падежом (аллативом)."
+            "en": "'Kotikaupunki' takes the '-in' 'into' ending (illatiivi) plus '-nsa' (her), while the town name 'Saarijärvi' takes '-lle' 'to' (allatiivi). Finnish simply pairs certain town names like Saarijärvi with outer '-lle' endings by local tradition.",
+            "ru": "Слово 'kotikaupunki' (родной город) получает внутреннее окончание направления '-in' (illatiivi) и суффикс '-nsa', а название города 'Saarijärvi' — внешнее '-lle' (allatiivi). Выбор между '-in' и '-lle' у названий финских городов зависит от сложившейся традиции."
           }
         }
       ]
@@ -516,8 +516,8 @@
             "ru": "Я чувствую себя"
           },
           "explanations": {
-            "en": "When the subject of the main verb and the embedded clause is the same, Finnish uses the VA-participle with a possessive suffix instead of a 'että'-clause.",
-            "ru": "При совпадении субъектов главного и придаточного предложений финский язык использует VA-причастие с притяжательным суффиксом вместо союза 'että'."
+            "en": "After 'tunnen' (I feel), 'olla' turns into 'olevani' with '-va-' (VA-partisiippi) and '-ni' (my) (referatiivirakenne). When the person feeling and the person being are the same ('I'), Finnish uses this compact word instead of 'että olen' ('that I am').",
+            "ru": "После глагола 'tunnen' (чувствую) глагол 'olla' превращается в 'olevani' с суффиксом '-va-' (VA-partisiippi) и личным суффиксом '-ni' (referatiivirakenne). Когда в обеих частях одно и то же лицо («я»), финский заменяет придаточное с «что» этой краткой формой."
           }
         },
         {
@@ -531,8 +531,8 @@
             "ru": "корни которого"
           },
           "explanations": {
-            "en": "The genitive relative pronoun 'jonka' precedes the possessed noun, whereas in Russian 'которого' follows it.",
-            "ru": "Относительное местоимение в генитиве 'jonka' стоит перед определяемым словом, тогда как в русском 'которого' следует за ним."
+            "en": "The linking word 'jonka' is the '-n' 'whose' form of 'joka' (relatiivipronomini). Unlike Russian, which puts 'которого' after 'корни', Finnish places 'jonka' right before 'juuret' (roots), just like English 'whose roots'.",
+            "ru": "Союзное слово 'jonka' — форма на '-n' от 'joka' (relatiivipronomini) со значением «чей / которого». В отличие от русского порядка слов («корни которого»), финский ставит 'jonka' перед существительным 'juuret'."
           }
         }
       ]
@@ -590,8 +590,8 @@
             "ru": "привычно для Куккис Сван"
           },
           "explanations": {
-            "en": "An abstract or action subject ('esittely') triggers a partitive predicative ('tuttua'), and the experiencer takes the allative ('-lle').",
-            "ru": "Абстрактное подлежащее ('esittely') требует предикатива в партитиве ('tuttua'), а лицо, испытывающее состояние, стоит в аллативе ('-lle')."
+            "en": "'Tuttu' (familiar) takes the '-a' ending (partitiivi) because the subject is a general activity ('esittely', showcasing), while 'Kukkis Svan' gets the '-lle' 'to' ending (allatiivi). Finnish uses '-a' for comments about activities and '-lle' for the person experiencing it.",
+            "ru": "Прилагательное 'tuttu' (привычный/знакомый) берёт окончание '-a' (partitiivi) при отвлечённом подлежащем 'esittely' (представление работ), а имя получает '-lle' (allatiivi). Так строится оценка «привычно для Куккис Сван»."
           }
         }
       ]
@@ -670,8 +670,8 @@
             "ru": "можно было увидеть / выставлялись"
           },
           "explanations": {
-            "en": "The Finnish passive perfect 'on nähty' denotes an action by unspecified people continuing up to the present.",
-            "ru": "Перфект пассива 'on nähty' обозначает действие неопределённых лиц, актуальное вплоть до настоящего момента."
+            "en": "'On nähty' combines 'on' with the passive past form of 'nähdä' (passiivin perfekti). Finnish uses it to mean her works 'have been seen' by audiences right up to the present without naming specific viewers.",
+            "ru": "Форма 'on nähty' соединяет 'on' с пассивным причастием от 'nähdä' (passiivin perfekti). Она обозначает действие неопределённых людей, актуальное до сегодняшнего дня («можно было увидеть / выставлялись»)."
           }
         },
         {
@@ -685,8 +685,8 @@
             "ru": "ещё со школьного возраста"
           },
           "explanations": {
-            "en": "The postposition 'saakka' (or 'asti') combined with the elative case marks the starting point in time.",
-            "ru": "Послелог 'saakka' в сочетании с элативом обозначает начальную точку во времени ('с какого-либо времени')."
+            "en": "'Yläkouluikäinen' takes the '-stä' 'from' ending (elatiivi) right before 'saakka' (since/until). Paired together, '-stä saakka' marks the starting point in time, matching English 'since middle school age'.",
+            "ru": "Слово 'yläkouluikäinen' получает окончание '-stä' (elatiivi) перед послелогом 'saakka' (с, начиная с). Связка «-stä + saakka» всегда указывает начальную точку во времени («ещё со школьного возраста»)."
           }
         }
       ]

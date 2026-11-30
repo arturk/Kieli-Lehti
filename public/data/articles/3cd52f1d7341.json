@@ -94,8 +94,8 @@
             "ru": "стал бы"
           },
           "explanations": {
-            "en": "The conditional '-isi' expresses a hypothetical outcome contingent on the following 'kunhan'-clause.",
-            "ru": "Условное наклонение на '-isi' выражает гипотетический результат, зависящий от условия в придаточном предложении с 'kunhan'."
+            "en": "The '-isi' ending turns 'olla' (to be) into 'olisi' (would be — konditionaali). Finnish uses this ending to present an idea as conditional on what follows in the next clause.",
+            "ru": "Суффикс '-isi' превращает глагол 'olla' в форму 'olisi' («стал бы» — konditionaali). Он показывает, что результат возможен лишь при выполнении условия из следующей части предложения."
           }
         },
         {
@@ -109,8 +109,8 @@
             "ru": "если только будут созданы надлежащие условия"
           },
           "explanations": {
-            "en": "The conjunction 'kunhan' introduces a necessary condition ('provided that'), paired here with the passive 'saadaan'.",
-            "ru": "Союз 'kunhan' вводит необходимое условие ('лишь бы, если только'), сочетаясь с пассивом 'saadaan'."
+            "en": "The linking word 'kunhan' (konjunktio, provided that) pairs with the passive 'saadaan' (passiivi) to state a required condition. Together they mean 'as long as things are put in order' without naming who must fix them.",
+            "ru": "Союз 'kunhan' (лишь бы, если только — konjunktio) в паре с пассивом 'saadaan' (passiivi) задаёт обязательное условие. Вместе они означают «если только будут созданы надлежащие условия» без указания конкретного исполнителя."
           }
         }
       ]
@@ -211,8 +211,8 @@
             "ru": "вяжет носок / вязая носок"
           },
           "explanations": {
-            "en": "The 2nd infinitive instructive '-en' expresses a simultaneous manner or accompanying action, equivalent to the English '-ing' participle.",
-            "ru": "Инструктив 2-го инфинитива на '-en' обозначает сопутствующее действие, соответствуя русскому деепричастию или однородному сказуемому."
+            "en": "Adding '-en' to 'kutoa' (E-infinitiivin instruktiivi) creates 'kutoen' (knitting) to describe a second action happening at the exact same time as 'istuu' (sits). It works just like English 'sits ... knitting' or a Russian '-я' verb form.",
+            "ru": "Окончание '-en' у глагола 'kutoa' (E-infinitiivin instruktiivi) образует форму 'kutoen' (вязая / вяжет) для одновременного действия с главным глаголом 'istuu'. По смыслу это точно соответствует русскому деепричастию или второму сказуемому."
           }
         },
         {
@@ -226,8 +226,8 @@
             "ru": "наблюдает за повседневной суетой вокруг себя"
           },
           "explanations": {
-            "en": "Coordinated with 'kutoen', 'seuraten' also takes a partitive object ('touhuja') to describe an ongoing background activity.",
-            "ru": "Согласованное с 'kutoen' деепричастие 'seuraten' также управляет партитивом ('touhuja'), описывая длительное фоновое действие."
+            "en": "Like 'kutoen', 'seuraten' uses the '-en' ending (E-infinitiivin instruktiivi) for an action happening at the same time, while 'touhuja' takes the plural '-a' ending (partitiivi). Together they paint a calm background scene of her watching daily life around her.",
+            "ru": "Форма 'seuraten' с тем же окончанием '-en' (E-infinitiivin instruktiivi) описывает параллельное фоновое действие («наблюдая»), а слово 'touhuja' стоит с окончанием '-a' (partitiivi), потому что наблюдение за суетой продолжается."
           }
         }
       ]
@@ -285,8 +285,8 @@
             "ru": "хотя и не является"
           },
           "explanations": {
-            "en": "The clitic '-kaan' on the negative verb reinforces the concessive contrast introduced by 'vaikka'.",
-            "ru": "Присоединительная частица '-kaan' при отрицательном глаголе усиливает уступительный контраст союза 'vaikka'."
+            "en": "The linking word 'vaikka' (even though — konjunktio) pairs with the add-on ending '-kaan' (liitepartikkeli) attached to 'ei ole'. Adding '-kaan' emphasizes the contrast, like saying 'even though she is not actually a close relative'.",
+            "ru": "Союз 'vaikka' (хотя — konjunktio) усиливается частицей '-kaan' (liitepartikkeli), прикреплённой к 'ei ole'. Она подчёркивает контраст, как русское «хотя и не является»."
           }
         }
       ]
@@ -366,8 +366,8 @@
             "ru": "уход и заботу"
           },
           "explanations": {
-            "en": "Uncountable abstract nouns ('hoiva', 'huolenpito') take the partitive case as objects of ongoing provision.",
-            "ru": "Неисчисляемые абстрактные существительные ('hoiva', 'huolenpito') в роли объекта постоянного действия стоят в партитиве."
+            "en": "Both 'hoiva' (care) and 'huolenpito' (support) take the '-a' ending (partitiivi) after 'järjestävät' (arrange). Because care and support are uncountable ongoing services rather than single objects, Finnish marks both with '-a'.",
+            "ru": "Оба слова — 'hoiva' (уход) и 'huolenpito' (забота) — принимают окончание '-a' (partitiivi) после глагола 'järjestävät'. Они обозначают неисчисляемые понятия и постоянный процесс, поэтому в роли объекта всегда стоят в этой форме."
           }
         }
       ]
@@ -425,8 +425,8 @@
             "ru": "договаривается ... об уходе"
           },
           "explanations": {
-            "en": "The verb 'sopia' (to agree on) governs the elative case ('hoidosta') for the matter agreed upon.",
-            "ru": "Глагол 'sopia' (договариваться о чём-либо) требует элатива ('hoidosta') для предмета договорённости."
+            "en": "The verb 'sopia' (to agree) always pairs with the '-sta' 'about' ending (elatiivi) for the topic agreed upon (verbirektio). Literally 'agrees from the care', it matches English 'agrees on' and Russian 'договаривается об уходе'.",
+            "ru": "Глагол 'sopia' (договариваться) всегда требует окончания '-sta' (elatiivi) для предмета договорённости (verbirektio). В русском языке этому значению соответствует предлог «о» с предложным падежом («об уходе»)."
           }
         }
       ]

@@ -17,24 +17,24 @@ export const fiMessages: TranslationMessages = {
   translationModeGroupAria: "Käännösten näyttötapa",
   grammarCategories: {
     case: {
-      title: "Sijamuodot",
-      subtitle: "Partitiivi, paikallissijat ja omistusliitteet",
+      title: "Sijapäätteet",
+      subtitle: "Sanojen päätteet ja omistus",
     },
     rection: {
-      title: "Verbirektiot",
-      subtitle: "Rektio, infinitiivit ja verbiketjut",
+      title: "Verbien mallit",
+      subtitle: "Verbit ja niiden vaatimat muodot",
     },
     clause: {
       title: "Lauseet ja partisiipit",
-      subtitle: "Partisiipit, lauseenvastikkeet ja relatiivilauseet",
+      subtitle: "Partisiipit ja tiivistetyt lauseet",
     },
     subject: {
-      title: "Subjekti ja passiivi",
-      subtitle: "Passiivi, nesessiivirakenne ja subjektin sija",
+      title: "Tekijä ja passiivi",
+      subtitle: "Passiivi, täytyy-rakenteet ja tekijä",
     },
     connector: {
-      title: "Sidossanat ja partikkelit",
-      subtitle: "Konjunktiot, liitepartikkelit ja sävypartikkelit",
+      title: "Sidossanat",
+      subtitle: "Sidesanat ja sävypäätteet",
     },
   },
   loading: {
@@ -101,13 +101,13 @@ export const fiMessages: TranslationMessages = {
     hideTranslations: "Piilota käännökset",
   },
   marginRail: {
-    title: "Kielioppihuomautus marginaalissa",
+    title: "Kielioppihuomio",
     unlock: "Vapauta lukitus",
     saveToDeck: "Tallenna pakkaan",
     savedToDeck: "Tallennettu",
     lemmaLabel: "Perusmuoto:",
-    parallelCorrespondence: "Vastaavuus käännöksissä",
-    linguisticExplanation: "Kieliopillinen selitys",
+    parallelCorrespondence: "Käännöksissä",
+    linguisticExplanation: "Miten tämä toimii",
     revealNote: "Näytä englannin- ja venäjänkielinen huomio",
     hideNote: "Piilota englannin- ja venäjänkielinen huomio",
     emptyHintAll:
@@ -117,10 +117,10 @@ export const fiMessages: TranslationMessages = {
     emptyHintRu:
       "Vie osoitin minkä tahansa korostetun suomen- tai venäjänkielisen ilmauksen päälle nähdäksesi sen vastineet.",
     emptyHintNone:
-      "Vie osoitin minkä tahansa korostetun suomenkielisen ilmauksen päälle nähdäksesi sen kieliopillisen luokituksen ja perusmuodon.",
+      "Vie osoitin minkä tahansa korostetun suomenkielisen ilmauksen päälle nähdäksesi sen kielioppihuomion ja perusmuodon.",
     lockHint:
-      "Napsauta ilmausta lukitaksesi tämän marginaalihuomautuksen tarkastelun ajaksi.",
-    legendTitle: "Syntaksi- ja sijamerkinnät",
+      "Napsauta ilmausta lukitaksesi tämän huomion tarkastelun ajaksi.",
+    legendTitle: "Kielioppiopas",
     pairsCount: "{{count}} {{unit}}",
     pairsPlural: { one: "merkintä", many: "merkintää" },
   },

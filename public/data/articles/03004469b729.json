@@ -73,8 +73,8 @@
             "ru": "разбираются"
           },
           "explanations": {
-            "en": "The passive present 'puidaan' takes the partitive plural object 'tapahtumia'.",
-            "ru": "Пассив настоящего времени 'puidaan' управляет прямым дополнением в партитиве множественного числа 'tapahtumia'."
+            "en": "The '-daan' verb form 'puidaan' is the Finnish passive (passiivi), meaning people in general or the panel are discussing it without naming who. In this kind of sentence, the plural topic 'tapahtumia' (events) stays in the '-a' form.",
+            "ru": "Глагол 'puidaan' с окончанием '-daan' — это финский пассив (passiivi), обозначающий действие без указания конкретных лиц («разбирают / разбираются»). Предмет обсуждения 'tapahtumia' при нём стоит во множественном числе с окончанием '-a'."
           }
         }
       ]
@@ -154,8 +154,8 @@
             "ru": "журналисты, следившие"
           },
           "explanations": {
-            "en": "The plural active past participle 'seuranneet' premodifies 'toimittajat', condensing a relative clause.",
-            "ru": "Действительное причастие прошедшего времени во множественном числе 'seuranneet' определяет слово 'toimittajat'."
+            "en": "The '-neet' past form 'seuranneet' (NUT-partisiippi) turns 'who followed the races' into a plural describing word right before 'toimittajat' (journalists). While English puts 'who followed' after the noun, Finnish places the whole action phrase in front.",
+            "ru": "Форма прошедшего времени на '-neet' — 'seuranneet' (NUT-partisiippi) — превращает оборот в определение перед словом 'toimittajat'. В финском языке такое причастие всегда предшествует существительному и согласуется с ним во множественном числе."
           }
         }
       ]
@@ -213,8 +213,8 @@
             "ru": "кажется, не кончаются"
           },
           "explanations": {
-            "en": "The verb 'tuntua' (to seem) takes a VA-participle in '-van' ('loppuvan') to express an apparent ongoing state.",
-            "ru": "Глагол 'tuntua' (казаться) сочетается с причастием на '-van' ('loppuvan') для выражения кажущегося состояния."
+            "en": "After 'tuntua' (to seem), the second verb 'loppua' takes the '-van' ending (VA-partisiippi). Finnish uses this pattern to say something 'seems to be happening', matching English 'don't seem to run out'.",
+            "ru": "После глагола 'tuntua' (казаться) второй глагол 'loppua' получает окончание '-van' (VA-partisiippi). Эта конструкция передаёт значение «кажется, не кончаются», где русский обычно использует вводное слово «кажется»."
           }
         }
       ]
@@ -272,8 +272,8 @@
             "ru": "чьим лучшим результатом на Кубке мира"
           },
           "explanations": {
-            "en": "The genitive relative pronoun 'jonka' introduces a non-restrictive relative clause.",
-            "ru": "Относительное местоимение в генитиве 'jonka' вводит определительное придаточное."
+            "en": "The linking word 'jonka' is the '-n' 'whose' form of 'joka' (relatiivipronomini). It connects extra information about Lisa Eriksson to the main sentence, working just like English 'whose'.",
+            "ru": "Союзное слово 'jonka' — это форма на '-n' местоимения 'joka' (relatiivipronomini) со значением «чей / чьим». Оно присоединяет пояснение к имени спортсменки, как в русском языке."
           }
         }
       ]

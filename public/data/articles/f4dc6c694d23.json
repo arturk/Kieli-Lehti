@@ -110,8 +110,8 @@
             "ru": "Заболев"
           },
           "explanations": {
-            "en": "The temporal construction '-ttuaan' expresses an action completed prior to the main verb ('kirjoitti').",
-            "ru": "Темпоральная конструкция на '-ttuaan' обозначает действие, предшествующее главному глаголу ('kirjoitti')."
+            "en": "The '-tuaan' ending on 'sairastuttuaan' (temporaalirakenne) packs 'after he fell ill' into a single word with '-an' pointing back to him. Finnish uses this shortcut to show the illness happened before he wrote the book.",
+            "ru": "Окончание '-tuaan' в слове 'sairastuttuaan' (temporaalirakenne) сжимает целое придаточное «после того как заболел» в одно слово. В русском языке этому точно соответствует краткое деепричастие «заболев»."
           }
         },
         {
@@ -125,8 +125,8 @@
             "ru": "хочет жить"
           },
           "explanations": {
-            "en": "Because the subject of 'kertoi' and 'haluta' is the same, Finnish uses 'haluavansa' instead of 'että hän halusi'.",
-            "ru": "При совпадении субъектов глаголов 'kertoi' и 'haluta' финский язык использует 'haluavansa' вместо 'että hän halusi'."
+            "en": "After 'kertoi' (told), 'haluta' turns into 'haluavansa' with '-va-' (VA-partisiippi) and '-nsa' (his) (referatiivirakenne). Because the person telling and the person wanting are the same ('he'), Finnish uses this single word instead of 'että hän halusi'.",
+            "ru": "После глагола речи 'kertoi' (рассказал) глагол 'haluta' превращается в 'haluavansa' с суффиксом '-va-' (VA-partisiippi) и суффиксом '-nsa' (referatiivirakenne). Когда в обеих частях одно и то же лицо, финский язык заменяет союз «что» этой краткой формой."
           }
         }
       ]
@@ -184,8 +184,8 @@
             "ru": "в окружении близких"
           },
           "explanations": {
-            "en": "The agent participle 'ympäröimä' in the essive '-nä' describes the state of the subject at the time of death.",
-            "ru": "Агентивное причастие 'ympäröimä' в эссиве '-nä' описывает состояние подлежащего в момент смерти."
+            "en": "The '-mä' form 'ympäröimä' (agenttipartisiippi, surrounded by) takes the '-nä' ending (essiivi) while 'läheisensä' gets '-n' + '-nsä' (his loved ones). Placed before 'ympäröimänä', it describes the peaceful state he was in at the time.",
+            "ru": "Форма на '-mä' — 'ympäröimä' (agenttipartisiippi, окружённый) — берёт окончание состояния '-nä' (essiivi), а слово 'läheisensä' стоит с окончанием '-n' и суффиксом '-nsä' («своими близкими»). Вместе они описывают обстановку в момент смерти («в окружении близких»)."
           }
         }
       ]
@@ -264,8 +264,8 @@
             "ru": "болел раком"
           },
           "explanations": {
-            "en": "The verb 'sairastaa' (to suffer from an illness) takes its object in the partitive case.",
-            "ru": "Глагол 'sairastaa' (болеть чем-либо) требует дополнения в партитиве."
+            "en": "The verb 'sairastaa' (to suffer from an illness) always puts the illness 'syöpä' in the '-ä' ending (partitiivi, verbirektio). Living with an ongoing illness takes '-a/-ä' in Finnish, with no 'from' word needed unlike English.",
+            "ru": "Глагол 'sairastaa' (болеть чем-либо) всегда требует для названия болезни окончания '-ä' (partitiivi, verbirektio). Болезнь — это длительное состояние, поэтому в русском языке здесь стоит творительный падеж («болел раком»), а в финском — это окончание."
           }
         },
         {
@@ -279,8 +279,8 @@
             "ru": "с 2016 года"
           },
           "explanations": {
-            "en": "The elative case + 'saakka' marks the starting point in time.",
-            "ru": "Элатив с послелогом 'saakka' обозначает начальную точку во времени."
+            "en": "'Vuosi' (year) takes the '-sta' 'from' ending (elatiivi) right before 'saakka' (since). Combining '-sta' with 'saakka' always sets the starting year in time, matching English 'since 2016' and Russian 'с 2016 года'.",
+            "ru": "Слово 'vuosi' (год) получает окончание '-sta' (elatiivi) перед послелогом 'saakka' (с, начиная с). Связка «-sta + saakka» всегда указывает начальную точку во времени, как русское «с 2016 года»."
           }
         }
       ]

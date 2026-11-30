@@ -17,24 +17,24 @@ export const enMessages: TranslationMessages = {
   translationModeGroupAria: "Translation display mode",
   grammarCategories: {
     case: {
-      title: "Noun Cases",
-      subtitle: "Partitive, local cases & possession",
+      title: "Noun Endings",
+      subtitle: "Word endings for roles & location",
     },
     rection: {
-      title: "Verb Rections",
-      subtitle: "Rection patterns, infinitives & chains",
+      title: "Verb Patterns",
+      subtitle: "Verbs that require specific endings",
     },
     clause: {
       title: "Clauses & Participles",
-      subtitle: "Participles, clause equivalents & relative clauses",
+      subtitle: "Shortened clauses & verb descriptions",
     },
     subject: {
       title: "Subjects & Passive",
-      subtitle: "Passive voice, necessive & subject marking",
+      subtitle: "Passive voice & 'must / have to' phrases",
     },
     connector: {
-      title: "Discourse & Particles",
-      subtitle: "Conjunctions, clitic particles & connectors",
+      title: "Linking Words",
+      subtitle: "Connectors & small emphasis endings",
     },
   },
   loading: {
@@ -101,13 +101,13 @@ export const enMessages: TranslationMessages = {
     hideTranslations: "Hide translations",
   },
   marginRail: {
-    title: "Grammatical Margin Note",
+    title: "Grammar Note",
     unlock: "Unlock",
     saveToDeck: "Save to deck",
     savedToDeck: "Saved",
-    lemmaLabel: "Lemma:",
-    parallelCorrespondence: "Parallel Correspondence",
-    linguisticExplanation: "Linguistic Explanation",
+    lemmaLabel: "Base form:",
+    parallelCorrespondence: "In translations",
+    linguisticExplanation: "How it works",
     revealNote: "Reveal English & Russian note",
     hideNote: "Hide English & Russian note",
     emptyHintAll:
@@ -117,10 +117,10 @@ export const enMessages: TranslationMessages = {
     emptyHintRu:
       "Hover any highlighted Finnish or Russian phrase to illuminate its matching counterparts.",
     emptyHintNone:
-      "Hover any highlighted Finnish phrase to inspect its grammatical tag and base form.",
+      "Hover any highlighted Finnish phrase to inspect its grammar note and base form.",
     lockHint:
-      "Click a phrase to lock this margin note while you study the grammatical structure.",
-    legendTitle: "Syntax & Case Legend",
+      "Click a phrase to lock this note while you read the rule.",
+    legendTitle: "Grammar Guide",
     pairsCount: "{{count}} {{unit}}",
     pairsPlural: { one: "pair", many: "pairs" },
   },

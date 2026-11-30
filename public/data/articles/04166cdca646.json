@@ -64,8 +64,8 @@
             "ru": "Акцию протеста (винительный падеж)"
           },
           "explanations": {
-            "en": "The total object 'mielenosoituksen' is fronted to the topic position in the genitive-accusative.",
-            "ru": "Тотальный объект 'mielenosoituksen' вынесен в начало предложения в форме генитива-аккузатива."
+            "en": "The object 'mielenosoitus' takes the '-n' ending (totaaliobjekti) and moves to the very front of the sentence. Putting it first highlights the demonstration as the main topic, while keeping the verb active instead of passive like English.",
+            "ru": "Дополнение 'mielenosoitus' получает окончание '-n' (totaaliobjekti) и выносится в самое начало предложения. Такой порядок слов делает акцию протеста темой фразы, при этом глагол остаётся активным («акцию созвали...»)."
           }
         }
       ]
@@ -123,8 +123,8 @@
             "ru": "за сближение с ЕС"
           },
           "explanations": {
-            "en": "The postposition 'puolesta' ('in favor of') governs the genitive case ('EU-lähentymisen').",
-            "ru": "Послелог 'puolesta' ('за / в поддержку') требует генитива ('EU-lähentymisen')."
+            "en": "'EU-lähentyminen' takes the '-n' 'of' ending (genetiivi) right before 'puolesta' (in favor of). Finnish puts words like 'puolesta' after the noun (postpositio) rather than before it like English 'in favor of'.",
+            "ru": "Слово 'EU-lähentyminen' берёт окончание '-n' (genetiivi) перед словом 'puolesta' (за, в поддержку). В финском языке слово 'puolesta' является послелогом (postpositio) и всегда идёт после зависимого слова."
           }
         }
       ]
@@ -179,8 +179,8 @@
             "ru": "размахивавшие флагами ЕС"
           },
           "explanations": {
-            "en": "The active past participle 'heiluttaneet' agrees in plural nominative with 'mielenosoittajat'.",
-            "ru": "Активное причастие прошедшего времени 'heiluttaneet' согласуется во множественном числе с 'mielenosoittajat'."
+            "en": "The '-neet' past form 'heiluttaneet' (NUT-partisiippi) agrees in the plural with 'mielenosoittajat' (protesters) and sits right before it. Unlike English 'protesters waving EU flags', Finnish packs the action phrase in front of the noun.",
+            "ru": "Причастие прошедшего времени на '-neet' — 'heiluttaneet' (NUT-partisiippi) — стоит перед словом 'mielenosoittajat' и согласуется с ним во множественном числе. В русском языке такой оборот обычно ставят после существительного или перед ним с тем же значением."
           }
         }
       ]
@@ -238,8 +238,8 @@
             "ru": "которые"
           },
           "explanations": {
-            "en": "The relative pronoun 'jotka' functions as the plural object of 'kieltämään'.",
-            "ru": "Относительное местоимение 'jotka' выступает в роли объекта при инфинитиве 'kieltämään'."
+            "en": "The plural word 'jotka' (relatiivipronomini) stays in its basic '-t' plural form (nominatiivi) even though it is the target of 'ban'. Finnish uses this plural '-t' form when referring back to multiple whole groups, matching English 'which'.",
+            "ru": "Союзное слово 'jotka' (relatiivipronomini) стоит в базовой форме множественного числа на '-t' (nominatiivi), хотя выступает объектом при глаголе 'kieltämään'. Для целого объекта во множественном числе финский язык использует именно такую форму, как русское «которые»."
           }
         }
       ]
@@ -319,8 +319,8 @@
             "ru": "о приостановке"
           },
           "explanations": {
-            "en": "The VA-participle with a possessive suffix ('keskeyttävänsä') condenses an 'että'-clause after 'ilmoitti'.",
-            "ru": "Причастие на -VA с притяжательным суффиксом ('keskeyttävänsä') заменяет придаточное с 'että' после глагола сообщения."
+            "en": "After 'ilmoitti' (announced), Finnish turns 'keskeyttää' into 'keskeyttävänsä' with '-vä-' (VA-partisiippi) and '-nsä' (its). Instead of writing a longer 'että' (that) clause, Finnish packs 'that it was suspending' into a single verb form.",
+            "ru": "После глагола речи 'ilmoitti' (объявило) глагол 'keskeyttää' превращается в 'keskeyttävänsä' с суффиксом '-vä-' (VA-partisiippi) и суффиксом '-nsä' («свою»). Такая краткая конструкция (referatiivirakenne) заменяет целое придаточное с союзом «что»."
           }
         }
       ]
@@ -378,8 +378,8 @@
             "ru": "для подавления которых"
           },
           "explanations": {
-            "en": "The translative of the verbal noun ('tukahduttamiseksi') expresses purpose ('in order to suppress').",
-            "ru": "Транслатив отглагольного существительного ('tukahduttamiseksi') выражает цель действия."
+            "en": "'Tukahduttaminen' (suppressing) takes the '-ksi' 'for/in order to' ending (translatiivi) after 'joiden' (whose). Finnish uses '-ksi' on an action noun to explain the goal of an action, just like English 'to suppress which'.",
+            "ru": "Слово 'tukahduttaminen' (подавление) получает окончание '-ksi' (translatiivi) после формы на '-n' — 'joiden' («которых»). В сочетании с отглагольным существительным это окончание выражает цель действия («для подавления которых»)."
           }
         }
       ]

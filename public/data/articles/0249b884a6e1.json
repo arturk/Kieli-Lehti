@@ -93,8 +93,8 @@
             "ru": "часть (винительный падеж)"
           },
           "explanations": {
-            "en": "The singular countable noun 'osa' takes the genitive-accusative ending -n as a total object because the action of reserving is completed.",
-            "ru": "Исчисляемое существительное 'osa' в единственном числе принимает форму генитива-аккузатива на -n как тотальный объект, поскольку действие по резервированию завершено."
+            "en": "Here 'osa' (part) takes the '-n' ending (totaaliobjekti) to mark the whole target of the action. Finnish uses '-n' on a single countable thing when the action is finished, just like reserving a full specific share in English.",
+            "ru": "Здесь слово 'osa' (часть) получает окончание '-n' как завершённый объект действия (totaaliobjekti). Финский язык ставит '-n' у исчисляемого предмета в единственном числе, когда действие доведено до результата."
           }
         },
         {
@@ -108,8 +108,8 @@
             "ru": "промышленной зоны (родительный падеж)"
           },
           "explanations": {
-            "en": "The elative case (-sta) expresses a whole from which a part is taken, corresponding to the English 'of' phrase.",
-            "ru": "Элатив (-sta) обозначает целое, из которого выделяется часть, что в русском языке передается родительным падежом без предлога."
+            "en": "The noun 'teollisuusalue' takes the '-sta' 'out of' ending (elatiivi) after 'osa'. Finnish uses this ending to show the bigger whole that a part is taken from, where English uses 'of'.",
+            "ru": "Слово 'teollisuusalue' стоит с окончанием '-sta' со значением «из» (elatiivi). Так финский язык показывает целое, из которого выделяется часть, что в русском передаётся родительным падежом без предлога."
           }
         }
       ]
@@ -188,8 +188,8 @@
             "ru": "дата-центр (винительный падеж)"
           },
           "explanations": {
-            "en": "In a negative clause ('eivät halua'), the direct object is obligatorily in the partitive case (-ta), regardless of definiteness.",
-            "ru": "В отрицательном предложении ('eivät halua') прямое дополнение обязательно стоит в партитиве (-ta), в отличие от русского винительного или родительного падежа."
+            "en": "In a negative sentence ('eivät halua'), the object 'datakeskus' takes the '-ta' ending (partitiivi). Finnish always uses this ending for the thing you don't have or don't want, unlike English 'a data center'.",
+            "ru": "В отрицательном предложении ('eivät halua') дополнение 'datakeskus' обязательно получает окончание '-ta' (partitiivi). В финском языке объект при отрицании всегда ставится в эту форму, независимо от того, идёт ли речь о конкретном предмете."
           }
         },
         {
@@ -203,8 +203,8 @@
             "ru": "по соседству с собой"
           },
           "explanations": {
-            "en": "The illative (-in) indicates direction into the neighborhood, and the 3rd-person possessive suffix (-nsa) refers back to the subject 'asukkaat'.",
-            "ru": "Иллатив (-in) указывает на направление (в соседство), а притяжательный суффикс 3-го лица (-nsa) отсылает к подлежащему 'asukkaat'."
+            "en": "The word 'naapuri' gets the '-in' 'into' ending (illatiivi) plus the '-nsa' 'their' ending (omistusliite). Finnish combines direction into a nearby spot with an ownership suffix referring back to the residents, where English says 'next door to them'.",
+            "ru": "К слову 'naapuri' добавляются окончание направления '-in' (illatiivi) и притяжательный суффикс '-nsa' (omistusliite). Вместе они означают «к себе по соседству» и отсылают к подлежащему 'asukkaat'."
           }
         }
       ]
@@ -304,8 +304,8 @@
             "ru": "считать + вин. п. + твор. п."
           },
           "explanations": {
-            "en": "The verb 'pitää' in the sense of 'consider/regard as' governs a partitive object and an essive predicative complement.",
-            "ru": "Глагол 'pitää' в значении «считать» требует прямого дополнения в партитиве и предикативного определения в эссиве."
+            "en": "The verb 'pitää' (to consider) pairs with the '-a' ending on the thing judged (partitiivi) and the '-na' 'as' ending on the description (essiivi). Because holding an opinion is a state rather than a one-time result, Finnish follows this fixed verb pattern (verbirektio).",
+            "ru": "Глагол 'pitää' в значении «считать» требует окончания '-a' для оцениваемого предмета (partitiivi) и окончания '-na' для оценки (essiivi). Такое устойчивое управление (verbirektio) похоже на русское «считать что-либо (вин. п.) каким-либо (твор. п.)»."
           }
         },
         {
@@ -319,8 +319,8 @@
             "ru": "программу ОВОС (винительный падеж)"
           },
           "explanations": {
-            "en": "Mental state and attitude verbs like 'pitää' (consider) take their object in the partitive case (-a).",
-            "ru": "Глаголы отношения и оценки, такие как 'pitää', управляют объектом в партитиве (-a)."
+            "en": "The object 'yva-ohjelma' takes the '-a' ending (partitiivi) after 'pitävät' (consider). Finnish uses this ending with verbs of opinion and feeling because thinking something does not change or finish the object.",
+            "ru": "Дополнение 'yva-ohjelma' принимает окончание '-a' (partitiivi) после глагола 'pitävät' (считают). Финские глаголы оценки и отношения всегда берут объект в этой форме, так как оценка — это состояние, а не завершённое действие."
           }
         },
         {
@@ -334,8 +334,8 @@
             "ru": "неполной (творительный падеж)"
           },
           "explanations": {
-            "en": "The essive case (-na) marks the quality attributed to the object, similar to English 'as deficient' or a bare object complement.",
-            "ru": "Эссив (-na) обозначает приписываемый объекту признак, что точно соответствует русскому творительному предикативному падежу."
+            "en": "The adjective 'puutteellinen' (deficient) takes the '-na' 'as' ending (essiivi) to describe how the program is viewed. Finnish uses this ending for qualities or roles assigned to something, similar to saying 'as deficient' in English.",
+            "ru": "Прилагательное 'puutteellinen' (неполная) получает окончание '-na' со значением состояния или роли (essiivi). В русском языке этому точно соответствует творительный падеж («считают неполной»)."
           }
         }
       ]
@@ -405,8 +405,8 @@
             "ru": "Лаура Кярккяйнен (подлежащее)"
           },
           "explanations": {
-            "en": "The proper noun stands in the nominative as the grammatical subject, triggering 3rd-person singular agreement on 'olla'.",
-            "ru": "Имя собственное выступает в номинативе в роли подлежащего, согласуясь со связкой 'olla' в 3-м лице единственного числа."
+            "en": "The name 'Laura Kärkkäinen' stays in its basic dictionary form (nominatiivi) as the person the sentence is about. Just like in English, the verb 'on' (is) matches her in the singular.",
+            "ru": "Имя 'Laura Kärkkäinen' стоит в базовой словарной форме (nominatiivi), так как это подлежащее. Как и в русском языке, глагол-связка 'on' согласуется с ним в единственном числе."
           }
         },
         {
@@ -420,8 +420,8 @@
             "ru": "возмущена (краткое страдательное причастие)"
           },
           "explanations": {
-            "en": "The active past participle 'tuohtunut' (from 'tuohtua') functions as a predicative adjective describing an emotional state.",
-            "ru": "Причастие прошедшего времени 'tuohtunut' (от 'tuohtua') адъективировалось и выражает текущее эмоциональное состояние, как русское краткое причастие."
+            "en": "The word 'tuohtunut' comes from the verb 'tuohtua' (to get upset) using the '-nut' past form (NUT-partisiippi) used like an adjective. Paired with 'on', it describes her current emotional state, just like 'is indignant' in English.",
+            "ru": "Форма 'tuohtunut' образована от глагола 'tuohtua' (возмутиться) с помощью суффикса прошедшего времени '-nut' (NUT-partisiippi) и работает как прилагательное. В паре с 'on' она описывает текущее состояние человека, как русское «возмущена»."
           }
         }
       ]
@@ -515,8 +515,8 @@
             "ru": "рядом с ее домом"
           },
           "explanations": {
-            "en": "The postposition 'viereen' (to next to) governs the genitive 'kotitalonsa', which also carries the 3rd-person possessive suffix -nsa.",
-            "ru": "Послелог 'viereen' (рядом с, в направлении к) требует генитива 'kotitalonsa' с притяжательным суффиксом 3-го лица -nsa."
+            "en": "The place word 'viereen' (to next to) pulls 'kotitalo' into the '-n' 'of' form (genetiivi) with '-nsa' (her) attached, while 'viereen' itself carries an '-en' 'into' ending (illatiivi). Finnish puts location words after the noun (postpositio) instead of before it like English 'next to her home'.",
+            "ru": "Послелог 'viereen' (рядом с, в направлении к) ставит слово 'kotitalo' в форму на '-n' (genetiivi) с суффиксом '-nsa' («её»), а сам имеет окончание направления (illatiivi). В финском языке такие служебные слова стоят после существительного (postpositio), а не перед ним, как русские предлоги."
           }
         },
         {
@@ -530,8 +530,8 @@
             "ru": "намечается (процесс/ближайшее будущее)"
           },
           "explanations": {
-            "en": "The construction 'olla + -massa/-mässä' (3rd infinitive inessive) expresses an ongoing or imminent process.",
-            "ru": "Конструкция 'olla + 3-й инфинитив в инессиве (-massa)' выражает развивающийся процесс или близкое будущее."
+            "en": "Finnish pairs 'on' with the '-ssa' 'in' form of 'tulla' (3. infinitiivin inessiivi) to say something 'is coming'. This pattern shows an action already in motion or about to happen soon, much like the English '-ing' form.",
+            "ru": "Сочетание 'on' с формой на '-ssa' от глагола 'tulla' (3. infinitiivin inessiivi) означает действие в процессе или в ближайшем будущем. Оно передаёт смысл, что промышленная зона уже намечается и вот-вот появится."
           }
         },
         {
@@ -545,8 +545,8 @@
             "ru": "промышленной зоны и, возможно, дата-центра"
           },
           "explanations": {
-            "en": "In this existential clause, the post-verbal subject consists of two singular countable nouns, which therefore appear in the nominative.",
-            "ru": "В экзистенциальном предложении подлежащее после глагола состоит из двух исчисляемых существительных в единственном числе, поэтому они стоят в номинативе."
+            "en": "Even though 'teollisuusalue' and 'datakeskus' come after the verb in an 'on' existence sentence (eksistentiaalilause), both stay in their basic form (nominatiivi). Finnish keeps single countable items in this basic form when introducing them as whole new things.",
+            "ru": "Хотя 'teollisuusalue' и 'datakeskus' стоят после глагола в предложении наличия (eksistentiaalilause), оба слова остаются в базовой форме (nominatiivi). Исчисляемые предметы в единственном числе сохраняют её, когда речь идёт о появлении целых объектов."
           }
         }
       ]
@@ -664,8 +664,8 @@
             "ru": "планирующая дата-центр (причастный оборот)"
           },
           "explanations": {
-            "en": "The active present participle 'kaavaileva' precedes the noun 'yhtiö' and takes its own partitive object 'datakeskusta' before it.",
-            "ru": "Действительное причастие настоящего времени 'kaavaileva' стоит перед определяемым словом 'yhtiö' и имеет при себе зависимое дополнение в партитиве."
+            "en": "The '-va' action-describing form 'kaavaileva' (VA-partisiippi) turns 'planning a data center' into a single label placed in front of 'yhtiö' (company). Unlike English, which puts 'that is planning...' after the noun, Finnish packs the whole description in front.",
+            "ru": "Причастие на '-va' — 'kaavaileva' (VA-partisiippi) — превращает оборот «планирующая дата-центр» в определение перед словом 'yhtiö'. В отличие от русского языка, где такой оборот часто ставят после существительного, финский всегда выносит его вперёд."
           }
         },
         {
@@ -679,8 +679,8 @@
             "ru": "экологическое разрешение"
           },
           "explanations": {
-            "en": "The infinitive complement 'saada' expresses a resultative goal, so its singular countable object 'ympäristölupa' takes the -n ending.",
-            "ru": "Инфинитив 'saada' обозначает результативное действие, поэтому исчисляемое дополнение в единственном числе принимает форму генитива-аккузатива на -n."
+            "en": "The object 'ympäristölupa' (environmental permit) takes the '-n' ending (totaaliobjekti). Because 'saada' (to get) aims at obtaining one complete permit, Finnish marks it with '-n', matching English 'an environmental permit'.",
+            "ru": "Дополнение 'ympäristölupa' (экологическое разрешение) получает окончание '-n' (totaaliobjekti). Глагол 'saada' (получить) нацелен на конкретный завершённый результат, поэтому исчисляемое слово в единственном числе берёт '-n'."
           }
         },
         {
@@ -694,8 +694,8 @@
             "ru": "но"
           },
           "explanations": {
-            "en": "The coordinating conjunction 'mutta' contrasts two independent clauses; Finnish punctuation always places a comma before it.",
-            "ru": "Сочинительный союз 'mutta' противопоставляет две части сложного предложения и в финской пунктуации всегда отделяется запятой."
+            "en": "The linking word 'mutta' (konjunktio) connects two contrasting thoughts, meaning 'but'. Unlike English, Finnish spelling rules always require a comma right before 'mutta'.",
+            "ru": "Союз 'mutta' (konjunktio) соединяет две противоположные части предложения и переводится как «но». Как и в русском языке, перед 'mutta' в финской пунктуации всегда ставится запятая."
           }
         },
         {
@@ -709,8 +709,8 @@
             "ru": "график"
           },
           "explanations": {
-            "en": "The verb 'kritisoida' (to criticize) denotes an unbounded attitude/action and therefore governs the partitive case (-a).",
-            "ru": "Глагол 'kritisoida' (критиковать) выражает непредельное действие и поэтому требует дополнения в партитиве (-a)."
+            "en": "The verb 'kritisoida' (to criticize) requires its object 'aikataulu' to take the '-a' ending (partitiivi). Finnish follows this fixed verb rule (verbirektio) because criticizing is an ongoing attitude rather than a physical result.",
+            "ru": "Глагол 'kritisoida' (критиковать) требует от дополнения 'aikataulu' окончания '-a' (partitiivi). Такое управление (verbirektio) связано с тем, что критика — это процесс и отношение, а не законченное изменение предмета."
           }
         }
       ]
@@ -789,8 +789,8 @@
             "ru": "в южной части Куопио"
           },
           "explanations": {
-            "en": "The internal local case inessive (-ssa) is used with 'osa' (part) to locate something inside a bounded administrative division.",
-            "ru": "Внутренне-местный падеж инессив (-ssa) употребляется со словом 'osa' (часть) для указания на местонахождение внутри территории города."
+            "en": "The word 'eteläosa' (southern part) uses the '-ssa' 'inside' ending (inessiivi). Finnish chooses this 'inside' ending for parts of a city or country, matching English 'in the southern part'.",
+            "ru": "Слово 'eteläosa' (южная часть) стоит с окончанием '-ssa' со значением «внутри» (inessiivi). Для районов и частей города финский язык использует внутренний местный падеж, что совпадает с русским «в южной части»."
           }
         },
         {
@@ -804,8 +804,8 @@
             "ru": "в сельской местности"
           },
           "explanations": {
-            "en": "The word 'alue' (area) and its compounds conventionally take the external local case adessive (-lla) when expressing static location.",
-            "ru": "Существительное 'alue' (территория, зона) и сложные слова с ним традиционно употребляются во внешне-местном падеже адессиве (-lla)."
+            "en": "The word 'maaseutualue' (rural area) uses the '-lla' 'on/at' ending (adessiivi) instead of '-ssa'. Finnish words ending in '-alue' (area) always take this 'outer surface' ending by habit, even though English still says 'in'.",
+            "ru": "Слово 'maaseutualue' (сельская местность) принимает окончание '-lla' (adessiivi) вместо '-ssa'. Существительное 'alue' (территория, зона) и сложные слова с ним в финском традиционно требуют именно этого падежа."
           }
         }
       ]
@@ -896,8 +896,8 @@
             "ru": "Вдоль узкой дороги"
           },
           "explanations": {
-            "en": "The postposition 'varrella' (along) requires the genitive case for both the adjective and the noun ('kapean tien').",
-            "ru": "Послелог 'varrella' (вдоль) требует постановки предшествующего определения и существительного в генитиве ('kapean tien')."
+            "en": "Both 'kapea' and 'tie' take the '-n' 'of' ending (genetiivi) before the location word 'varrella' (postpositio). Finnish matches the describing word to the noun in '-n' and places 'along' after them instead of before.",
+            "ru": "И прилагательное 'kapea', и существительное 'tie' стоят с окончанием '-n' (genetiivi) перед служебным словом 'varrella' (postpositio). Финский послелог «вдоль» всегда стоит после группы слов и требует формы на '-n'."
           }
         },
         {
@@ -911,8 +911,8 @@
             "ru": "девять частных домов (род. п. мн. ч.)"
           },
           "explanations": {
-            "en": "After numerals larger than one in nominative/accusative positions, Finnish uses the singular partitive ('omakotitaloa'), unlike English plural.",
-            "ru": "После числительных больше единицы в финском языке используется партитив единственного числа ('omakotitaloa'), тогда как в русском — родительный множественного."
+            "en": "After any number above one like 'yhdeksän' (nine), Finnish puts the noun 'omakotitalo' in the singular '-a' form (partitiivi) instead of making it plural. While English says 'nine houses', Finnish treats a counted group as a singular partitive amount.",
+            "ru": "После любого числа больше единицы, как 'yhdeksän' (девять), финское существительное 'omakotitalo' ставится в единственное число с окончанием '-a' (partitiivi). В отличие от русского «девять домов» во множественном числе, в финском слово после числительного остаётся в единственном."
           }
         },
         {
@@ -926,8 +926,8 @@
             "ru": "посреди леса"
           },
           "explanations": {
-            "en": "The spatial postposition 'keskellä' (in the middle of) governs the genitive 'metsän'.",
-            "ru": "Пространственный послелог 'keskellä' (посреди) управляет родительным падежом 'metsän'."
+            "en": "The word 'metsä' (forest) takes the '-n' 'of' ending (genetiivi) right before 'keskellä' (in the middle of). In Finnish, position words like 'keskellä' go after the noun (postpositio) rather than before it like English 'in the middle of'.",
+            "ru": "Слово 'metsä' (лес) получает окончание '-n' (genetiivi) перед словом 'keskellä' (посреди). В финском языке слово со значением «посреди» является послелогом (postpositio) и ставится после существительного, а не перед ним."
           }
         }
       ]
@@ -1006,8 +1006,8 @@
             "ru": "по соседству с жителями"
           },
           "explanations": {
-            "en": "The illative 'naapuriin' expresses direction into the immediate vicinity of the residents ('asukkaiden', plural genitive).",
-            "ru": "Иллатив 'naapuriin' обозначает направление в непосредственную близость от жителей ('asukkaiden', генитив множественного числа)."
+            "en": "'Asukkaiden' has the plural '-iden' 'of' ending (genetiivi), and 'naapuriin' has the '-in' 'into' ending (illatiivi). Together they express direction right next to the residents, where English says 'next to the residents'.",
+            "ru": "Слово 'asukkaiden' стоит во множественном числе с окончанием '-iden' (genetiivi), а 'naapuriin' имеет окончание направления '-in' (illatiivi). Вместе они показывают, куда именно направлено планирование — «по соседству с жителями»."
           }
         },
         {
@@ -1021,8 +1021,8 @@
             "ru": "промышленную зону площадью более 90 гектаров"
           },
           "explanations": {
-            "en": "The partitive 'teollisuusaluetta' signals that the zoning process is ongoing and not yet finalized, preceded by a genitive measure modifier.",
-            "ru": "Партитив 'teollisuusaluetta' указывает на незавершенность, процессуальность планирования, с предшествующим определением размера в генитиве."
+            "en": "The measurement '90 hehtaarin' uses the '-n' 'of' form (genetiivi) in front, while the main noun 'teollisuusalue' takes the '-ta' ending (partitiivi). Finnish uses '-ta' here because zoning is still in progress and not finished yet.",
+            "ru": "Мера площади '90 hehtaarin' стоит с окончанием '-n' (genetiivi) перед главным словом, а само 'teollisuusalue' получает окончание '-ta' (partitiivi). Окончание '-ta' показывает, что проектирование зоны ещё идёт и не завершено."
           }
         }
       ]
@@ -1101,8 +1101,8 @@
             "ru": "соответствует (+ дательный падеж)"
           },
           "explanations": {
-            "en": "In the meaning 'to correspond to / be equivalent to', the verb 'vastata' takes a direct partitive object without a preposition.",
-            "ru": "В значении «соответствовать» глагол 'vastata' управляет партитивом без предлога, в отличие от русского дательного падежа."
+            "en": "When 'vastata' means 'to equal' or 'correspond to', the word after it takes the '-a/-ä' ending (partitiivi) with no extra word like 'to'. This is a fixed pattern for this verb (verbirektio), unlike English 'corresponds to'.",
+            "ru": "Глагол 'vastata' в значении «соответствовать» требует от следующего слова окончания '-a/-ä' (partitiivi) без каких-либо предлогов. Это устойчивое управление глагола (verbirektio), тогда как в русском языке здесь нужен дательный падеж."
           }
         },
         {
@@ -1116,8 +1116,8 @@
             "ru": "130 полноразмерным футбольным полям"
           },
           "explanations": {
-            "en": "Both the adjective 'täysmittaista' and the noun 'jalkapallokenttää' stand in the singular partitive after the numeral 130.",
-            "ru": "После числительного 130 и прилагательное 'täysmittaista', и существительное 'jalkapallokenttää' стоят в партитиве единственного числа."
+            "en": "After the number 130, both 'täysmittainen' and 'jalkapallokenttä' use the singular '-ta/-ä' ending (partitiivi). Unlike English '130 pitches', Finnish keeps both the adjective and noun singular after numbers above one.",
+            "ru": "После числительного 130 и прилагательное 'täysmittainen', и существительное 'jalkapallokenttä' ставятся в единственное число с окончанием '-ta/-ä' (partitiivi). В финском языке вся группа слов после числа больше одного согласуется именно так, а не во множественном числе."
           }
         }
       ]
@@ -1208,8 +1208,8 @@
             "ru": "Если бы"
           },
           "explanations": {
-            "en": "The subordinating conjunction 'jos' introduces a conditional clause; combined with the conditional mood, it marks a hypothetical scenario.",
-            "ru": "Подчинительный союз 'jos' в сочетании с условным наклонением вводит гипотетическое условие, соответствуя русскому «если бы»."
+            "en": "The linking word 'jos' (konjunktio) opens an 'if' condition and pairs with '-isi-' verbs to describe an imaginary situation. It works just like 'if' in English when picturing how big the area would be as a square.",
+            "ru": "Союз 'jos' (konjunktio) вводит условие и в паре с глаголами на '-isi-' рисует воображаемую ситуацию. Это точный аналог русского «если бы» для условного сравнения."
           }
         },
         {
@@ -1223,8 +1223,8 @@
             "ru": "имел (сослагательное наклонение)"
           },
           "explanations": {
-            "en": "Finnish uses the conditional mood (-isi) in both the 'if'-clause and the main clause for counterfactual comparisons.",
-            "ru": "Финский язык использует условное наклонение (-isi) как в придаточном условия, так и в главном предложении."
+            "en": "The '-isi-' ending on 'olla' creates the 'would' mood (konditionaali) in both parts of the sentence. Unlike English, which uses 'were' in the 'if'-part and 'would be' in the main part, Finnish uses '-isi-' in both.",
+            "ru": "Суффикс '-isi-' в форме 'olisi' выражает условное наклонение «бы» (konditionaali). В финском языке этот показатель ставится и в условии, и в главной части, как русская частица «бы»."
           }
         },
         {
@@ -1238,8 +1238,8 @@
             "ru": "700 метров"
           },
           "explanations": {
-            "en": "Measurement units following a numeral larger than one take the singular partitive ('metriä').",
-            "ru": "Единицы измерения после числительных больше единицы стоят в партитиве единственного числа ('metriä')."
+            "en": "After the number 700, 'metri' takes the singular '-ä' ending (partitiivi). Finnish always uses this singular ending for units of measure after numbers larger than one, whereas English uses plural 'meters'.",
+            "ru": "После числа 700 единица измерения 'metri' принимает форму единственного числа на '-ä' (partitiivi). В отличие от русского «700 метров», в финском существительное после числительного остаётся в единственном числе."
           }
         }
       ]
@@ -1312,8 +1312,8 @@
             "ru": "планируемый к застройке (страдательное причастие)"
           },
           "explanations": {
-            "en": "The passive present participle (-ttava) modifies 'metsäalue' and expresses an action directed at the noun, often with a future or modal nuance.",
-            "ru": "Страдательное причастие настоящего времени (-ttava) определяет существительное 'metsäalue', указывая на планируемое или осуществляемое над ним действие."
+            "en": "The '-ttava' ending turns the verb 'kaavoittaa' (to zone) into a describing word meaning 'to be zoned' (passiivin VA-partisiippi). Finnish places this compact label directly before 'metsäalue', where English puts 'to be zoned' or 'that is being zoned' after the noun.",
+            "ru": "Окончание '-ttava' превращает глагол 'kaavoittaa' (планировать застройку) в определение со значением «планируемый к застройке» (passiivin VA-partisiippi). Финский язык ставит такое пассивное причастие прямо перед существительным 'metsäalue'."
           }
         },
         {
@@ -1327,8 +1327,8 @@
             "ru": "между автомагистралью Куопио и старой трассой № 5"
           },
           "explanations": {
-            "en": "The postposition 'välissä' (between) requires both coordinated noun phrases to be in the genitive case.",
-            "ru": "Послелог 'välissä' (между) требует генитива от обеих однородных именных групп."
+            "en": "Both highway names take the '-n' 'of' ending (genetiivi) before 'välissä' (between). Because 'välissä' is a word placed after the nouns (postpositio), Finnish puts 'between' at the end instead of at the start like English.",
+            "ru": "Названия обеих дорог получают окончание '-n' (genetiivi) перед словом 'välissä' (между). Поскольку 'välissä' — это послелог (postpositio), в финском он завершает фразу, а не стоит перед ней, как русский предлог «между»."
           }
         }
       ]
@@ -1428,8 +1428,8 @@
             "ru": "на этой территории"
           },
           "explanations": {
-            "en": "The ablative (-lta) matches the adessive base of 'alue' (alueella) to indicate the source area from which land is allocated.",
-            "ru": "Аблатив (-lta) соотносится с адессивной основой слова 'alue' (alueella) и указывает на территорию, из которой выделяется участок."
+            "en": "The noun 'alue' (area) takes the '-lta' 'from' ending (ablatiivi). Because 'alue' pairs with outer '-lla/-lta/-lle' endings in Finnish, '-lta' shows the larger area that land is being set aside from.",
+            "ru": "Слово 'alue' (участок, территория) берёт окончание '-lta' со значением «с / из» (ablatiivi). Так как слово 'alue' всегда сочетается с внешними местными падежами, '-lta' указывает на территорию, из которой выделяется земля."
           }
         },
         {
@@ -1443,8 +1443,8 @@
             "ru": "занимающейся разработкой дата-центров"
           },
           "explanations": {
-            "en": "The present participle 'kehittävä' agrees in case (allative -lle) with its head noun 'Polarnode-yhtiölle', while taking a plural partitive object.",
-            "ru": "Причастие 'kehittävä' согласуется в падеже (аллатив -lle) с определяемым словом 'Polarnode-yhtiölle', сохраняя при себе дополнение в партитиве множественного числа."
+            "en": "The '-va' action-describing word 'kehittävä' (VA-partisiippi) takes the same '-lle' 'for' ending (allatiivi) as the company name 'Polarnode-yhtiölle'. In Finnish, describing words placed before a noun must copy its ending, whereas English uses 'which develops'.",
+            "ru": "Причастие на '-va' — 'kehittävä' (VA-partisiippi) — копирует окончание '-lle' (allatiivi) у главного слова 'Polarnode-yhtiölle'. В финском языке определение перед существительным всегда согласуется с ним в падеже."
           }
         },
         {
@@ -1458,8 +1458,8 @@
             "ru": "для компании Polarnode"
           },
           "explanations": {
-            "en": "The allative case (-lle) marks the recipient or beneficiary for whom the land is reserved.",
-            "ru": "Аллатив (-lle) обозначает получателя или бенефициара, для которого резервируется участок."
+            "en": "The company name ends in '-lle' (allatiivi), which means 'to' or 'for'. Finnish uses this ending to mark who receives or benefits from an action, matching English 'for the company'.",
+            "ru": "К названию компании добавлено окончание '-lle' со значением «для / кому» (allatiivi). Так финский язык обозначает получателя, для которого зарезервирован участок, что соответствует русскому «для компании»."
           }
         }
       ]
@@ -1538,8 +1538,8 @@
             "ru": "на этом участке"
           },
           "explanations": {
-            "en": "The directional external case allative (-lle) is used with 'alue' when something is planned to be placed onto the area.",
-            "ru": "Направительный падеж аллатив (-lle) со словом 'alue' указывает на место, куда планируется разместить объект."
+            "en": "Here 'alue' takes the '-lle' 'onto/to' ending (allatiivi). With planning to place something somewhere, Finnish uses a movement ending rather than a static 'in/on' ending.",
+            "ru": "Слово 'alue' стоит с окончанием '-lle' со значением направления «на / для» (allatiivi). При глаголе планирования финский язык указывает, куда именно собираются поместить объект, поэтому выбирает падеж направления."
           }
         },
         {
@@ -1553,8 +1553,8 @@
             "ru": "крупный гипермасштабный дата-центр"
           },
           "explanations": {
-            "en": "The verb 'suunnitella' (to plan) governs a partitive object because the planned center does not yet exist as a completed result.",
-            "ru": "Глагол 'suunnitella' (планировать) требует партитива, поскольку планируемый объект еще не создан и действие не завершено."
+            "en": "Both 'iso' (large) and 'datakeskus' take the '-a' ending (partitiivi) after 'suunnittelee' (plans). Because the data center is only being planned and is not built yet, Finnish marks the unfinished object with '-a'.",
+            "ru": "И прилагательное 'iso', и существительное 'datakeskus' получают окончание '-a' (partitiivi) после глагола 'suunnittelee' (планирует). Планируемый объект ещё не построен, поэтому незавершённость передаётся этой формой."
           }
         }
       ]
@@ -1654,8 +1654,8 @@
             "ru": "классифицирует ... как"
           },
           "explanations": {
-            "en": "The verb 'luokitella' (to classify) takes a translative complement (-ksi) to express the category or threshold assigned.",
-            "ru": "Глагол 'luokitella' (классифицировать) сочетается с транслативом (-ksi) для обозначения присваиваемой категории или критерия."
+            "en": "The verb 'luokitella' (to classify) pairs with the '-ksi' 'as/into' ending (translatiivi) on the category word. Finnish uses this verb pattern (verbirektio) to show what label or group something is put into, like English 'classifies ... as'.",
+            "ru": "Глагол 'luokitella' (классифицировать) требует окончания '-ksi' со значением «в качестве / как» (translatiivi). Это устойчивое управление глагола (verbirektio) показывает, к какой категории относят объект."
           }
         },
         {
@@ -1669,8 +1669,8 @@
             "ru": "как составляющую (электрическую мощность)"
           },
           "explanations": {
-            "en": "The translative (-ksi) marks the resulting classification criterion ('electrical power') before the quantitative value.",
-            "ru": "Транслатив (-ksi) оформляет классификационный признак («в качестве электрической мощности») перед количественным показателем."
+            "en": "'Sähköteho' (electrical power) carries the '-ksi' ending (translatiivi) to mark the assigned category or standard. Finnish uses '-ksi' whenever something is defined or labeled as a certain role or threshold.",
+            "ru": "Слово 'sähköteho' (электрическая мощность) имеет окончание '-ksi' (translatiivi), обозначая присваиваемый критерий. Финский язык использует это окончание, когда предмет определяют «в качестве» чего-либо."
           }
         },
         {
@@ -1684,8 +1684,8 @@
             "ru": "не менее 100 мегаватт"
           },
           "explanations": {
-            "en": "After the numeral 100, the unit 'megawatti' takes the singular partitive form 'megawattia'.",
-            "ru": "После числительного 100 единица измерения 'megawatti' стоит в партитиве единственного числа 'megawattia'."
+            "en": "After the number 100, the unit 'megawatti' takes the singular '-a' ending (partitiivi). Finnish keeps measurement units singular in this form after numbers over one, instead of plural like English '100 megawatts'.",
+            "ru": "После числа 100 слово 'megawatti' ставится в единственное число с окончанием '-a' (partitiivi). В отличие от русского «100 мегаватт», единица измерения здесь оформляется как единственное число."
           }
         }
       ]
@@ -1755,8 +1755,8 @@
             "ru": "Ими (дополнение в начале предложения)"
           },
           "explanations": {
-            "en": "The plural partitive object 'niitä' is fronted as the topic, while Finnish keeps the active verb ('operoivat') instead of switching to a passive.",
-            "ru": "Местоименное дополнение в партитиве множественного числа 'niitä' вынесено в начало как тема высказывания, аналогично русскому порядку слов."
+            "en": "The plural pronoun 'niitä' (them) is in the '-tä' form (partitiivi) and placed at the very start of the sentence as the topic. Finnish keeps an active verb ('operoivat') and just flips the word order, whereas English switches to passive 'They are operated by...'.",
+            "ru": "Местоимение 'niitä' (их) в форме множественного числа с окончанием '-tä' (partitiivi) вынесено в начало как тема предложения. В отличие от английского пассива, финский сохраняет активный глагол и просто меняет порядок слов, как и русский («Ими управляют...»)."
           }
         },
         {
@@ -1770,8 +1770,8 @@
             "ru": "крупные технологические компании (подлежащее)"
           },
           "explanations": {
-            "en": "The grammatical subject appears at the end of the clause as new information (rheme), triggering plural agreement on 'operoivat'.",
-            "ru": "Подлежащее стоит в конце предложения как новая информация (рема) и согласуется со сказуемым 'operoivat' во множественном числе."
+            "en": "The doer 'suuret teknologiayhtiöt' sits at the end of the sentence as the main new piece of information (subjekti), while the verb 'operoivat' matches it in the plural. Putting the doer last lets Finnish spotlight who runs the centers, just like Russian word order.",
+            "ru": "Исполнитель действия 'suuret teknologiayhtiöt' (подлежащее — subjekti) стоит в конце предложения как главная новая информация, а глагол 'operoivat' согласуется с ним во множественном числе. Такой обратный порядок слов позволяет выделить тех, кто именно управляет центрами."
           }
         }
       ]
@@ -1850,8 +1850,8 @@
             "ru": "в районе Мустакорпи в Куопио"
           },
           "explanations": {
-            "en": "With 'suunnitella' (to plan to build), Finnish uses the directional illative (-en) for the location where the facility will be placed.",
-            "ru": "С глаголом 'suunnitella' (планировать строительство) финский язык использует направительный иллатив (-en) для указания места размещения объекта."
+            "en": "The district name 'Mustakorpi' gets the '-en' 'into' ending (illatiivi) instead of an 'in' ending. With 'suunnitella' (to plan to build), Finnish uses a movement ending for where the new project will go.",
+            "ru": "Название района 'Mustakorpi' получает окончание направления '-en' (illatiivi) вместо статичного «в». С глаголом 'suunnitella' (планировать строительство) финский язык указывает, куда именно поместят будущий объект."
           }
         },
         {
@@ -1865,8 +1865,8 @@
             "ru": "дата-центр электрической мощностью более 200 мегаватт"
           },
           "explanations": {
-            "en": "Finnish stacks pre-nominal genitive modifiers ('200 megawatin sähkötehon') before the head noun 'datakeskusta', which is in the partitive.",
-            "ru": "Финский язык выстраивает цепочку определений в генитиве перед главным словом 'datakeskusta', стоящим в партитиве."
+            "en": "Finnish stacks 'of' forms ending in '-n' (genetiivi) in front of 'datakeskus', which itself ends in '-ta' (partitiivi) because it is still in planning. Where English puts 'with over 200 megawatts of...' after the noun with 'with/of', Finnish chains them all beforehand.",
+            "ru": "Финский язык выстраивает цепочку определений с окончанием '-n' (genetiivi) перед главным словом 'datakeskusta', которое стоит в форме на '-ta' (partitiivi) из-за незавершённости планов. В русском языке эти характеристики обычно идут после слова («дата-центр мощностью более 200 мегаватт»)."
           }
         }
       ]
@@ -1957,8 +1957,8 @@
             "ru": "Именно столько"
           },
           "explanations": {
-            "en": "The fixed quantifier 'sen verran' (that amount) consists of the genitive 'sen' and 'verran', and here governs the partitive 'sähköä'.",
-            "ru": "Устойчивое количественное выражение 'sen verran' (столько) состоит из генитива 'sen' и 'verran' и сочетается с партитивом 'sähköä'."
+            "en": "'Sen verran' (that much) combines the '-n' form 'sen' (genetiivi) with 'verran' as a fixed amount expression. Because it acts like a quantity word, the noun after it ('sähköä') takes the '-ä' ending.",
+            "ru": "Выражение 'sen verran' (столько) состоит из формы на '-n' слова 'se' (genetiivi) и слова 'verran'. Оно задаёт количество, поэтому следующее слово 'sähköä' стоит с окончанием '-ä'."
           }
         },
         {
@@ -1972,8 +1972,8 @@
             "ru": "можно подвести (безличное предложение)"
           },
           "explanations": {
-            "en": "The 3rd-person singular modal verb 'voi' without an explicit subject forms a zero-person construction meaning 'one can / it is possible to'.",
-            "ru": "Модальный глагол в 3-м лице единственного числа 'voi' без подлежащего образует нулеволичную конструкцию, соответствующую русскому «можно»."
+            "en": "Using 'voi saada' with no person named creates a 'missing-subject' pattern (nollapersoona) meaning 'one can get' or 'it is possible to supply'. Finnish often drops the subject for general statements, much like Russian 'можно подвести'.",
+            "ru": "Сочетание 'voi saada' без указания действующего лица образует безличную конструкцию (nollapersoona) со значением «можно получить / можно подвести». Как и в русском языке, в финском здесь не нужно называть конкретное лицо."
           }
         },
         {
@@ -1987,8 +1987,8 @@
             "ru": "электроэнергии (родительный падеж)"
           },
           "explanations": {
-            "en": "Uncountable mass nouns like 'sähkö' (electricity) appear in the partitive when quantified by 'sen verran'.",
-            "ru": "Неисчисляемое вещественное существительное 'sähkö' стоит в партитиве при количественном слове 'sen verran', аналогично русскому родительному падежу."
+            "en": "The uncountable word 'sähkö' (electricity) takes the '-ä' ending (partitiivi) after 'sen verran' (that much). Finnish uses this ending for materials and substances when you talk about an amount of them, just like Russian uses the genitive here.",
+            "ru": "Неисчисляемое слово 'sähkö' (электричество) получает окончание '-ä' (partitiivi) после количественного выражения 'sen verran' (столько). В финском вещества и ресурсы после слов меры всегда стоят в этой форме, как и в русском («столько электроэнергии»)."
           }
         }
       ]

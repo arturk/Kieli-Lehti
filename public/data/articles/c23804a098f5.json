@@ -73,8 +73,8 @@
             "ru": "скончался (прошедшее время, совершенный вид)"
           },
           "explanations": {
-            "en": "Finnish uses the perfect tense ('on kuollut') to announce a recent event whose result is relevant to the present, matching English 'has died'.",
-            "ru": "Финский перфект ('on kuollut') используется для сообщения о недавнем событии, актуальном в настоящем, что соответствует русскому глаголу совершенного вида в прошедшем времени."
+            "en": "'On kuollut' combines 'on' (has) with the '-lut' past form of 'kuolla' (perfekti). Finnish news uses this tense to announce a recent death whose impact is current right now, matching English 'has died'.",
+            "ru": "Форма 'on kuollut' соединяет 'on' и причастие прошедшего времени на '-lut' (perfekti). В новостях это время сообщает о недавнем событии, актуальном в настоящий момент («скончался»)."
           }
         }
       ]
@@ -150,8 +150,8 @@
             "ru": "на момент смерти (предложно-падежная конструкция)"
           },
           "explanations": {
-            "en": "The E-infinitive inessive with a possessive suffix ('kuollessaan') condenses a temporal 'when'-clause into a single non-finite word.",
-            "ru": "Инессив Е-инфинитива с притяжательным суффиксом ('kuollessaan') заменяет придаточное времени, обозначая действие, одновременное с главным."
+            "en": "The '-essa' 'while' form of 'kuolla' plus '-an' (his) turns 'when he died' into the single word 'kuollessaan' (temporaalirakenne). Finnish uses this compact 'E-verb + -ssa + ownership ending' shortcut whenever two things happen at the same time.",
+            "ru": "Форма на '-essa' с притяжательным суффиксом '-an' — 'kuollessaan' (temporaalirakenne) — сжимает целое придаточное «когда он умер» в одно слово. Этот оборот показывает одновременность и переводится как «на момент смерти»."
           }
         },
         {
@@ -165,8 +165,8 @@
             "ru": "85 лет (количественно-именное сочетание)"
           },
           "explanations": {
-            "en": "Age is expressed as a compound adjective in the nominative ('85-vuotias') functioning as a predicative complement.",
-            "ru": "Возраст в финском языке выражается сложным прилагательным в номинативе ('85-vuotias') в роли именной части сказуемого."
+            "en": "Finnish states someone's age using a single joined adjective ending in '-vuotias' in its basic dictionary form (nominatiivi) after 'oli' (was). Unlike English '85 years old' or Russian '85 лет', it acts like one describing word.",
+            "ru": "Возраст в финском выражается одним сложным прилагательным на '-vuotias' в базовой форме (nominatiivi) после глагола 'oli'. В отличие от русского сочетания «85 лет», оно ведёт себя как обычное определение."
           }
         }
       ]
@@ -245,8 +245,8 @@
             "ru": "ведущим вокалистом (творительный падеж)"
           },
           "explanations": {
-            "en": "The essive case ('-na') expresses a temporary or role-based state, functioning like Russian instrumental predicate.",
-            "ru": "Эссив ('-na') обозначает роль или функцию субъекта и точно соответствует русскому творительному падежу при глаголе-связке 'быть'."
+            "en": "The noun 'päälaulaja' (lead singer) takes the '-na' 'as' ending (essiivi) after 'oli' (was). Finnish uses '-na' to mark a role or position someone held in a band, matching Russian instrumental ('был ведущим вокалистом').",
+            "ru": "Слово 'päälaulaja' (ведущий вокалист) принимает окончание '-na' со значением роли (essiivi) после глагола 'oli'. В русском языке в этой же функции стоит творительный падеж («был ведущим вокалистом»)."
           }
         },
         {
@@ -260,8 +260,8 @@
             "ru": "во многих хитах группы (предложный падеж)"
           },
           "explanations": {
-            "en": "Finnish pairs adessive 'monella' with plural elative 'hiteistä' to express 'on many of the hits'.",
-            "ru": "Финское сочетание адессива 'monella' и элатива множественного числа 'hiteistä' передает значение 'во многих из хитов'."
+            "en": "Finnish pairs 'moni' (many) in the '-lla' 'on' form ('monella', adessiivi) with 'hitit' in the plural '-istä' 'out of' form ('hiteistä', elatiivi). Literally 'on many out of the band's hits', it means 'on many of the band's hits'.",
+            "ru": "Финский язык соединяет 'monella' с окончанием '-lla' (adessiivi) и множественное число 'hiteistä' с окончанием '-istä' (elatiivi). Буквально «на многих из хитов», что по-русски звучит как «во многих хитах группы»."
           }
         }
       ]
@@ -331,8 +331,8 @@
             "ru": "Кроме того (вводное слово)"
           },
           "explanations": {
-            "en": "The translative form 'lisäksi' acts as a standard additive discourse connector.",
-            "ru": "Форма транслатива 'lisäksi' функционирует как стандартный соединительный коннектор со значением добавления."
+            "en": "The word 'lisäksi' is built with the '-ksi' ending (translatiivi) and works on its own at the start of a sentence as 'in addition'. Finnish uses this ready-made linking word to add one more fact.",
+            "ru": "Слово 'lisäksi' с окончанием '-ksi' (translatiivi) выступает в начале предложения как готовая связка «кроме того». Оно удобно добавляет новый факт к уже сказанному."
           }
         },
         {
@@ -346,8 +346,8 @@
             "ru": "четыре сольных альбома (родительный падеж ед. ч.)"
           },
           "explanations": {
-            "en": "Cardinal numbers greater than one require the noun to be in the singular partitive in Finnish.",
-            "ru": "Числительные больше единицы в финском языке требуют постановки существительного в партитив единственного числа."
+            "en": "After the number 'neljä' (four), 'sooloalbumi' takes the singular '-a' ending (partitiivi) instead of a plural. Finnish always uses the singular partitive after numbers larger than one, unlike English 'four solo albums'.",
+            "ru": "После числительного 'neljä' (четыре) слово 'sooloalbumi' берёт окончание единственного числа '-a' (partitiivi). В отличие от русского «четыре сольных альбома», финский всегда ставит слово после числа больше единицы в единственное число."
           }
         }
       ]
@@ -417,8 +417,8 @@
             "ru": "Помимо них (предложно-падежная форма)"
           },
           "explanations": {
-            "en": "The postposition 'lisäksi' governs the genitive plural 'niiden' to link back to the previously mentioned albums.",
-            "ru": "Послелог 'lisäksi' требует генитива множественного числа 'niiden', отсылая к ранее упомянутым альбомам."
+            "en": "'Niiden' carries the plural '-iden' 'of' ending (genetiivi) right before 'lisäksi' (in addition to — postpositio). Finnish puts 'lisäksi' after 'those' to link back to the albums just mentioned.",
+            "ru": "Местоимение 'niiden' (их) стоит во множественном числе с окончанием '-iden' (genetiivi) перед послелогом 'lisäksi' (помимо — postpositio). Вся связка отсылает к только что упомянутым альбомам и переводится как «помимо них»."
           }
         },
         {
@@ -432,8 +432,8 @@
             "ru": "с группой Celebration (творительный падеж)"
           },
           "explanations": {
-            "en": "The postposition 'kanssa' ('with') requires the preceding noun phrase to be in the genitive case.",
-            "ru": "Послелог 'kanssa' ('с') управляет генитивом предшествующего существительного."
+            "en": "The band noun 'yhtye' takes the '-n' 'of' ending (genetiivi) right before 'kanssa' (with — postpositio). Finnish places 'kanssa' after the group name instead of before it like English 'with the band'.",
+            "ru": "Слово 'yhtye' (группа) получает окончание '-n' (genetiivi) перед послелогом 'kanssa' (с — postpositio). В финском языке слово «с» всегда идёт после существительного, требуя формы на '-n'."
           }
         }
       ]
@@ -533,8 +533,8 @@
             "ru": "в меняющихся составах The Beach Boys"
           },
           "explanations": {
-            "en": "The postposition 'mukana' ('along with') takes a genitive plural modifier ('vaihtuvien kokoonpanojen').",
-            "ru": "Послелог 'mukana' ('вместе с / в составе') управляет генитивом множественного числа."
+            "en": "Both 'vaihtuva' and 'kokoonpano' take plural '-ien/-jen' 'of' endings (monikon genetiivi) right before 'mukana' (along with — postpositio). Placing 'mukana' after the phrase expresses performing together with changing lineups.",
+            "ru": "Оба слова — 'vaihtuva' и 'kokoonpano' — стоят во множественном числе с окончанием '-ien/-jen' (genetiivi) перед послелогом 'mukana' (вместе с / в составе — postpositio). Так передаётся участие в меняющихся составах группы."
           }
         },
         {
@@ -548,8 +548,8 @@
             "ru": "продолжал гастролировать (инфинитив несов. вида)"
           },
           "explanations": {
-            "en": "The verb 'jatkaa' ('to continue') takes a partitive object ('konsertointia') for an ongoing, unbounded activity.",
-            "ru": "Глагол 'jatkaa' ('продолжать') требует партитивного дополнения ('konsertointia') для обозначения длительного процесса."
+            "en": "After 'jatkoi' (continued), the activity noun 'konsertointi' takes the '-a' ending (partitiivi). Because continuing to tour is an ongoing, repeated activity, Finnish uses this ending where English uses '-ing' ('continued performing').",
+            "ru": "После глагола 'jatkoi' (продолжал) отглагольное слово 'konsertointi' (концертная деятельность) берёт окончание '-a' (partitiivi). Продолжение длительного процесса в финском языке всегда требует этой формы."
           }
         },
         {
@@ -563,8 +563,8 @@
             "ru": "в качестве единственного оригинального участника группы"
           },
           "explanations": {
-            "en": "The essive case ('ainoana alkuperäisjäsenenä') denotes the capacity or role in which Love continued performing.",
-            "ru": "Эссив ('ainoana alkuperäisjäsenenä') обозначает статус или роль, в которой субъект совершает действие."
+            "en": "Both 'ainoa' (only) and 'alkuperäisjäsen' (original member) take the '-nä' 'as' ending (essiivi). Finnish uses '-nä' to describe the role or capacity in which he kept touring, matching English 'as the band's only original member'.",
+            "ru": "И прилагательное 'ainoa' (единственный), и слово 'alkuperäisjäsen' (оригинальный участник) получают окончание '-nä' (essiivi). Оно обозначает статус или роль, в которой музыкант продолжал выступать («в качестве единственного...»)."
           }
         }
       ]

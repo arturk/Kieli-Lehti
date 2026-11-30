@@ -94,8 +94,8 @@
             "ru": "в правительство"
           },
           "explanations": {
-            "en": "The illative case ('hallitukseen') indicates entering into the governing coalition.",
-            "ru": "Иллатив ('hallitukseen') обозначает вхождение в состав правительства."
+            "en": "The noun 'hallitus' (government) takes the '-een' 'into' ending (illatiivi). Joining or entering a government uses this 'into' ending in Finnish, matching English 'to government'.",
+            "ru": "Слово 'hallitus' (правительство) получает окончание направления '-een' (illatiivi). Вхождение в состав власти в финском языке оформляется как движение внутрь («в правительство»)."
           }
         },
         {
@@ -109,8 +109,8 @@
             "ru": "со времен диктатуры Франко"
           },
           "explanations": {
-            "en": "The preposition 'sitten' ('since') governs the genitive case ('diktatuurin').",
-            "ru": "Предлог 'sitten' ('со времен') управляет генитивом ('diktatuurin')."
+            "en": "Here 'sitten' (since) stands right before 'Francon diktatuurin' (prepositio) and puts 'diktatuuri' in the '-n' 'of' ending (genetiivi). Unlike most Finnish place words that follow the noun, 'sitten' comes first like English 'since'.",
+            "ru": "Слово 'sitten' (со времён) здесь работает как предлог (prepositio) и ставит слово 'diktatuuri' в форму на '-n' (genetiivi). В отличие от послелогов, 'sitten' стоит перед словосочетанием, как и русский предлог."
           }
         }
       ]
@@ -212,8 +212,8 @@
             "ru": "завершившейся в конце 1970-х годов (причастный оборот)"
           },
           "explanations": {
-            "en": "The active past participle 'päättyneen' agrees in genitive with 'diktatuurin' to form a pre-nominal modifier.",
-            "ru": "Активное причастие прошедшего времени 'päättyneen' согласуется в генитиве с 'diktatuurin'."
+            "en": "The '-neen' past form 'päättyneen' (NUT-partisiippi) takes the '-n' ending (genetiivi) to match 'diktatuurin' after 'sitten'. Finnish packs the whole phrase 'which ended in the late 1970s' right before 'dictatorship', whereas English puts it afterward.",
+            "ru": "Причастие прошедшего времени 'päättyneen' (NUT-partisiippi) согласуется со словом 'diktatuurin' в окончании '-n' (genetiivi). Весь оборот «завершившейся в конце 1970-х годов» стоит перед существительным 'diktatuurin'."
           }
         }
       ]
@@ -283,8 +283,8 @@
             "ru": "Согласно опросам"
           },
           "explanations": {
-            "en": "The postposition 'perusteella' ('based on') governs the genitive plural 'gallupien'.",
-            "ru": "Послелог 'perusteella' ('на основании') требует генитива множественного числа 'gallupien'."
+            "en": "'Gallupien' carries the plural '-ien' 'of' ending (monikon genetiivi) right before 'perusteella' (based on). Finnish places 'perusteella' after the noun (postpositio) instead of before it like English 'based on polls'.",
+            "ru": "Слово 'gallupien' стоит во множественном числе с окончанием '-ien' (genetiivi) перед словом 'perusteella' (на основании, согласно). В финском языке 'perusteella' является послелогом (postpositio) и всегда идёт после существительного."
           }
         },
         {
@@ -298,8 +298,8 @@
             "ru": "на несколько процентных пунктов"
           },
           "explanations": {
-            "en": "The adessive case ('-lla') expresses the margin of difference in a lead or comparison.",
-            "ru": "Адессив ('-lla') обозначает величину отрыва при сравнении."
+            "en": "Both 'muutama' and 'prosenttiyksikkö' take the '-lla/-llä' ending (adessiivi). Finnish uses this ending to show the size of a lead or difference, where English says 'by a few percentage points'.",
+            "ru": "И 'muutama', и 'prosenttiyksikkö' принимают окончание '-lla/-llä' (adessiivi). Финский язык использует этот падеж для обозначения величины отрыва при сравнении («на несколько процентных пунктов»)."
           }
         }
       ]
@@ -357,8 +357,8 @@
             "ru": "похоже, не получит"
           },
           "explanations": {
-            "en": "The perception verb 'näyttää' ('to seem') takes a VA-participle in the genitive ('saavan') to form a participial complement.",
-            "ru": "Глагол 'näytä' ('казаться') управляет генитивом причастия на -VA ('saavan')."
+            "en": "After 'näytä' (seem), the verb 'saada' turns into 'saavan' with the '-van' ending (referatiivirakenne). Finnish uses this one-word form instead of a longer 'that' clause to say neither party 'seems to be winning' a majority.",
+            "ru": "После глагола 'näytä' (похоже, кажется) глагол 'saada' получает форму 'saavan' с окончанием '-van' (referatiivirakenne). Эта сжатая форма переводится на русский с помощью вводного слова «похоже, не получит»."
           }
         }
       ]
@@ -410,8 +410,8 @@
             "ru": "в роли «делателя королей»"
           },
           "explanations": {
-            "en": "The translative case ('-ksi') marks the political role into which the party is rising.",
-            "ru": "Транслатив ('-ksi') обозначает роль, в которую переходит субъект."
+            "en": "The noun 'kuninkaantekijä' (kingmaker) takes the '-ksi' 'as/into' ending (translatiivi). Finnish uses '-ksi' whenever someone or something rises into a new role, matching English 'as the kingmaker'.",
+            "ru": "Слово 'kuninkaantekijä' («делатель королей») берёт окончание '-ksi' со значением новой роли (translatiivi). Так финский язык показывает политическую роль, в которую входит партия."
           }
         }
       ]
@@ -469,8 +469,8 @@
             "ru": "что"
           },
           "explanations": {
-            "en": "The subordinating conjunction 'että' introduces the reported prediction.",
-            "ru": "Подчинительный союз 'että' вводит изъяснительное придаточное."
+            "en": "The linking word 'että' (that — konjunktio) introduces what the polls predict after 'ennakoivat'. Unlike English, which often skips 'that', Finnish always keeps 'että' and puts a comma before it.",
+            "ru": "Союз 'että' (konjunktio) вводит содержание прогноза после глагола 'ennakoivat' и переводится как «что». В финской пунктуации перед ним всегда ставится запятая."
           }
         }
       ]

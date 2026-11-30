@@ -6,9 +6,15 @@ on:
       - main
       - master
   schedule:
-    # Runs once every 6 hours
-    - cron: "0 */6 * * *"
+    # Runs 3x daily off the top-of-the-hour spike to fit comfortably within free-tier quotas
+    - cron: "15 4,12,20 * * *"
   workflow_dispatch:
+    inputs:
+      simplify_existing_explanations:
+        description: "Rewrite existing archived grammar notes into plain 2-sentence rules (1 Gemini request)"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -37,6 +43,18 @@ jobs:
 
       - name: Install dependencies
         run: npm install
+
+      - name: Simplify existing archived grammar notes (optional single burst)
+        if: github.event_name == 'workflow_dispatch' && inputs.simplify_existing_explanations
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "Error: GEMINI_API_KEY repository secret is not configured." >&2
+            exit 1
+          fi
+          npm run simplify-explanations
+          sleep 15
 
       - name: Fetch latest news and run linguistic analysis
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'

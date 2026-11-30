@@ -73,8 +73,8 @@
             "ru": "на той стадии, когда"
           },
           "explanations": {
-            "en": "The inessive phrase 'siinä vaiheessa' paired with 'kun' anchors the temporal clause to a specific stage.",
-            "ru": "Инессив 'siinä vaiheessa' в сочетании с 'kun' вводит придаточное времени, указывающее на конкретный этап."
+            "en": "'Siinä vaiheessa' uses the '-ssa' 'in/at' ending (inessiivi) paired with 'kun' (when) to mean 'at the stage when'. Using 'siinä' (that) points forward directly to the 'kun' clause explaining which stage.",
+            "ru": "Оборот 'siinä vaiheessa' стоит с окончанием '-ssa' (inessiivi) и в паре с союзом 'kun' (когда) означает «на той стадии, когда». Местоимение 'siinä' заранее подготавливает уточнение."
           }
         }
       ]
@@ -132,8 +132,8 @@
             "ru": "с плохим прогнозом"
           },
           "explanations": {
-            "en": "The active present participle 'omaava' ('having') forms a compact pre-nominal modifier with a genitive object.",
-            "ru": "Активное причастие 'omaava' ('имеющий') образует компактное препозитивное определение с генитивным объектом."
+            "en": "The '-va' describing word 'omaava' (VA-partisiippi, having) sits in front of 'syöpä' (cancer) and takes 'huonon ennusteen' in the '-n' form ahead of it. Instead of 'cancer with a poor prognosis', Finnish packs the phrase before the noun.",
+            "ru": "Причастие 'omaava' (VA-partisiippi, имеющий) стоит перед словом 'syöpä' (рак) и берёт перед собой 'huonon ennusteen' с окончанием '-n'. В русском языке это обычно переводится предложным оборотом после слова («рак с плохим прогнозом»)."
           }
         }
       ]
@@ -191,8 +191,8 @@
             "ru": "наиболее трудно поддающихся лечению"
           },
           "explanations": {
-            "en": "The passive present participle 'hoidettavista' in the elative plural expresses 'among those that can be treated'.",
-            "ru": "Пассивное причастие настоящего времени 'hoidettavista' в элативе мн. ч. означает 'среди тех, которые поддаются лечению'."
+            "en": "The passive '-ttava' form 'hoidettavista' (passiivin VA-partisiippi) takes the plural '-ista' 'out of' ending (monikon elatiivi) after 'yksi' (one of). Together with 'vaikeimmin' (most difficultly), it means 'one of the cancers hardest to treat'.",
+            "ru": "Пассивное причастие на '-ttava' — 'hoidettavista' (passiivin VA-partisiippi) — стоит во множественном числе с окончанием '-ista' (monikon elatiivi) после 'yksi' (один из). Вся связка означает «один из наиболее трудно поддающихся лечению»."
           }
         }
       ]
@@ -283,8 +283,8 @@
             "ru": "Плохой прогноз рака поджелудочной железы"
           },
           "explanations": {
-            "en": "The object of 'selittää' ('explains') is fronted in the partitive ('huonoa ennustetta') because explaining is an ongoing, non-resultative process.",
-            "ru": "Дополнение при глаголе 'selittää' ('объяснять') вынесено в начало предложения в партитиве."
+            "en": "The object 'huonoa ennustetta' takes the '-a' ending (partitiivi) and moves to the start of the sentence as the topic. Because 'selittää' (explains) describes an ongoing reason rather than a physical change, the object stays in '-a'.",
+            "ru": "Дополнение 'huonoa ennustetta' (плохой прогноз) стоит с окончанием '-a' (partitiivi) в начале предложения как тема высказывания. При глаголе 'selittää' (объясняет) объект берёт это окончание, потому что речь идёт об объяснении причины, а не о физическом действии."
           }
         },
         {
@@ -298,8 +298,8 @@
             "ru": "после ее распространения"
           },
           "explanations": {
-            "en": "The passive past participle in the partitive ('levittyä') with a genitive subject ('sen') condenses an 'after'-clause.",
-            "ru": "Пассивное причастие прошедшего времени в партитиве ('levittyä') с субъектом в генитиве ('sen') заменяет придаточное времени."
+            "en": "Pairing 'sen' ('its', genetiivi) with the '-tyä' ending on 'levittyä' (temporaalirakenne) packs 'after it has spread' into two short words. Finnish uses this shortcut to show one event happened before the next action.",
+            "ru": "Связка 'sen' (genetiivi) с формой на '-tyä' — 'levittyä' (temporaalirakenne) — заменяет целое придаточное «после того как она распространилась». На русский это удобно перевести как «после её распространения»."
           }
         },
         {
@@ -313,8 +313,8 @@
             "ru": "и (с отрицанием)"
           },
           "explanations": {
-            "en": "Finnish fuses 'ja' + 'ei' into 'eikä' to coordinate a negated clause.",
-            "ru": "Финский союз 'eikä' объединяет соединительный союз 'и' с отрицательным глаголом."
+            "en": "'Eikä' fuses 'and' + 'not' into a single negative linking word (kieltoverbi + liitepartikkeli). Whenever Finnish adds a negative second clause with 'and ... not', it uses 'eikä' instead of 'ja ei'.",
+            "ru": "Слово 'eikä' объединяет союз «и» с отрицательным глаголом (kieltoverbi + liitepartikkeli). В финском языке вместо раздельного 'ja ei' всегда используется слитная форма 'eikä'."
           }
         }
       ]

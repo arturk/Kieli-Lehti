@@ -94,8 +94,8 @@
             "ru": "решительно высказывается"
           },
           "explanations": {
-            "en": "The idiomatic expression 'ottaa kantaa' literally means 'to take a stand' and governs the illative case for the topic.",
-            "ru": "Устойчивое выражение 'ottaa kantaa' ('высказать позицию') требует постановки темы обсуждения в иллатив."
+            "en": "The fixed phrase 'ottaa kantaa' (to take a stand) always pairs with the '-an/-hin' 'into' ending (illatiivi) for the topic commented on. Unlike English 'take a stand on', Finnish uses an 'into' movement ending.",
+            "ru": "Устойчивое выражение 'ottaa kantaa' (высказать позицию, высказаться) требует окончания направления '-an/-hin' (illatiivi) для темы обсуждения. В русском языке вместо направления здесь используется предлог «по» («высказывается по вопросам»)."
           }
         },
         {
@@ -109,8 +109,8 @@
             "ru": "по вопросам"
           },
           "explanations": {
-            "en": "The plural illative 'asioihin' fulfills the directional rection of 'ottaa kantaa'.",
-            "ru": "Иллатив множественного числа 'asioihin' реализует управление глагольного сочетания 'ottaa kantaa'."
+            "en": "The noun 'asiat' (matters) takes the plural '-ihin' 'into' ending (monikon illatiivi). It follows the rule of 'ottaa kantaa', marking the skiing matters Kummola is speaking out on.",
+            "ru": "Слово 'asiat' (вопросы, дела) стоит во множественном числе с окончанием '-ihin' (monikon illatiivi). Это прямое требование выражения 'ottaa kantaa', указывающее на предмет высказывания."
           }
         }
       ]
@@ -168,8 +168,8 @@
             "ru": "о гоночных костюмах, в которых лыжники выступали"
           },
           "explanations": {
-            "en": "The agent participle '-ma/-mä' with a genitive agent ('maastohiihtäjien') premodifies the noun 'kilpa-asuista' in the elative case.",
-            "ru": "Агентивное причастие на '-ma/-mä' с субъектом в генитиве ('maastohiihtäjien') выступает препозитивным определением к слову 'kilpa-asuista' в элативе."
+            "en": "The '-ma' ending on 'käyttämistä' (agenttipartisiippi) turns 'used by cross-country skiers' into a describing word matching the plural '-stä' 'about' ending (elatiivi) of 'kilpa-asuista'. Finnish places the '-n' wearer ('maastohiihtäjien') and the whole phrase before 'suits', where English puts 'worn by...' afterward.",
+            "ru": "Окончание '-ma' в слове 'käyttämistä' (agenttipartisiippi) показывает, кто совершил действие ('maastohiihtäjien' с окончанием '-n'), и копирует падеж '-stä' (elatiivi) от слова 'kilpa-asuista'. Вся группа стоит перед словом «костюмах»."
           }
         }
       ]
@@ -248,8 +248,8 @@
             "ru": "стало просто ужасно"
           },
           "explanations": {
-            "en": "The translative case '-ksi' with 'mennä' expresses a change of state, fronted here for emphatic focus.",
-            "ru": "Транслатив на '-ksi' при глаголе 'mennä' обозначает переход в новое состояние и вынесен в начало предложения для эмфазы."
+            "en": "The adjective 'surkea' (miserable) takes the '-ksi' 'into' ending (translatiivi) and jumps to the very start of the sentence after 'mennä' (to become). Fronting 'surkeaksi' adds strong emotional punch, matching 'miserable is what it has become!'.",
+            "ru": "Прилагательное 'surkea' (ужасный) берёт окончание изменения состояния '-ksi' (translatiivi) при глаголе 'mennä' и выносится в самое начало фразы. Такой порядок слов усиливает эмоцию («стало просто ужасно»)."
           }
         },
         {
@@ -263,8 +263,8 @@
             "ru": "настолько неразличимыми"
           },
           "explanations": {
-            "en": "The plural translative 'vaikeiksi' agrees with 'värit' as the resultative complement of 'vaihtaa', followed by the 1st infinitive 'erottaa'.",
-            "ru": "Транслатив множественного числа 'vaikeiksi' согласуется с 'värit' в роли результативного определения, за которым следует 1-й инфинитив 'erottaa'."
+            "en": "The describing word 'vaikea' (hard) takes the plural '-iksi' ending (monikon translatiivi) to match 'värit' (colors), followed directly by the basic verb 'erottaa' (A-infinitiivi). Together they express the new result after changing colors: 'so hard to tell apart'.",
+            "ru": "Прилагательное 'vaikea' (трудный) согласуется с 'värit' (цвета) во множественном числе с окончанием результата '-iksi' (monikon translatiivi), а за ним идёт инфинитив 'erottaa' (A-infinitiivi). Вместе они передают результат замены цветов — «трудно различимыми»."
           }
         }
       ]
@@ -322,8 +322,8 @@
             "ru": "лыжных костюмах, замеченных"
           },
           "explanations": {
-            "en": "The passive past participle 'nähty' inflects in plural illative ('nähtyihin') to agree with 'hiihtoasuihin'.",
-            "ru": "Страдательное причастие прошедшего времени 'nähty' согласуется с определяемым словом 'hiihtoasuihin' в иллативе множественного числа."
+            "en": "The passive past form 'nähty' (TU-partisiippi, seen) takes the plural '-ihin' 'into' ending (illatiivi) to match 'hiihtoasuihin' (ski suits). Finnish requires the describing word before a noun to mirror its exact plural ending.",
+            "ru": "Пассивное причастие 'nähty' (TU-partisiippi, замеченный) принимает то же окончание множественного числа '-ihin' (illatiivi), что и 'hiihtoasuihin' (лыжные костюмы). В финском языке определение перед существительным всегда согласуется с ним в числе и падеже."
           }
         }
       ]
@@ -403,8 +403,8 @@
             "ru": "уменьшились до крошечных размеров"
           },
           "explanations": {
-            "en": "The translative 'pieneksi' marks the resulting state after the verb 'kuihtua' (to wither/shrink).",
-            "ru": "Транслатив 'pieneksi' обозначает конечное состояние после глагола 'kuihtua' (усохнуть, уменьшиться)."
+            "en": "The adjective 'pieni' (small) takes the '-ksi' 'into' ending (translatiivi) after 'kuihtunut' (shrunk). Finnish uses '-ksi' whenever something changes size or state into a new condition.",
+            "ru": "Прилагательное 'pieni' (маленький) получает окончание перехода в новое состояние '-ksi' (translatiivi) после глагола 'kuihtunut' (уменьшились). Оно показывает конечный результат изменения («уменьшились до крошечных размеров»)."
           }
         }
       ]

@@ -117,8 +117,8 @@
             "ru": "водолаз, работавший"
           },
           "explanations": {
-            "en": "The active past participle 'työskennellyt' precedes the noun, replacing a relative clause.",
-            "ru": "Действительное причастие прошедшего времени 'työskennellyt' стоит перед существительным, заменяя придаточное определительное."
+            "en": "The '-nyt' past form 'työskennellyt' (NUT-partisiippi) sits right in front of 'sukeltaja' (diver) to mean 'who had worked'. Finnish places past action phrases before the noun, whereas English puts 'who had worked' afterward.",
+            "ru": "Причастие прошедшего времени на '-nyt' — 'työskennellyt' (NUT-partisiippi) — стоит перед словом 'sukeltaja' (водолаз). Оно заменяет придаточное «который работал» и помещает всю характеристику до существительного."
           }
         }
       ]
@@ -176,8 +176,8 @@
             "ru": "после поисков, длившихся более часа"
           },
           "explanations": {
-            "en": "The plural genitive NUT-participle 'kestäneiden' agrees with 'etsintöjen' before the postposition 'jälkeen'.",
-            "ru": "Причастие прошедшего времени в генитиве множественного числа 'kestäneiden' согласуется с 'etsintöjen' перед послелогом 'jälkeen'."
+            "en": "The '-neet' past form 'kestäneiden' (NUT-partisiippi) takes the plural '-iden' 'of' ending (genetiivi) to match 'etsintöjen' (searches) right before 'jälkeen' (postpositio — after). Because 'jälkeen' controls the noun, both the describing word and noun share the '-iden' ending.",
+            "ru": "Причастие 'kestäneiden' (NUT-partisiippi) согласуется со словом 'etsintöjen' (поиски) во множественном числе с окончанием '-iden' (genetiivi) перед послелогом 'jälkeen' (после — postpositio). Вся группа слов перед послелогом принимает форму на '-n/-iden'."
           }
         }
       ]
@@ -279,8 +279,8 @@
             "ru": "как промышленным, так и спасательным водолазом"
           },
           "explanations": {
-            "en": "The correlative 'sekä ... että' pairs two professions, with the essive '-na' marking the capacity/role.",
-            "ru": "Парный союз 'sekä ... että' соединяет две профессии, а эссив '-na' обозначает род деятельности."
+            "en": "The two-part pair 'sekä ... että' (konjunktio) means 'both ... and', while '-na' on 'pelastussukeltajana' (essiivi) marks his job role. Finnish only needs to put '-na' on the second word here since the two compound nouns share the same ending '-sukeltajana'.",
+            "ru": "Парный союз 'sekä ... että' (konjunktio) переводится как «как ... так и», а окончание '-na' в слове 'pelastussukeltajana' (essiivi) обозначает профессию. В русском языке в этой роли используется творительный падеж («работал как промышленным, так и спасательным водолазом»)."
           }
         }
       ]
@@ -360,8 +360,8 @@
             "ru": "хотя он и работал"
           },
           "explanations": {
-            "en": "The conjunction 'vaikka' introduces a concessive contrast.",
-            "ru": "Союз 'vaikka' вводит уступительное придаточное."
+            "en": "The linking word 'vaikka' (even though — konjunktio) introduces a contrasting fact. Finnish sets it off with a comma to contrast not knowing that farm with his past experience at another fish farm.",
+            "ru": "Союз 'vaikka' (хотя — konjunktio) вводит контрастную оговорку. Он противопоставляет то, что конкретная ферма ему незнакома, его реальному опыту работы на другой ферме."
           }
         }
       ]

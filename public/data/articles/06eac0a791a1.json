@@ -73,8 +73,8 @@
             "ru": "вопреки наличию родников"
           },
           "explanations": {
-            "en": "The postposition 'huolimatta' ('despite') always governs the elative case ('lähteistä').",
-            "ru": "Послелог 'huolimatta' ('несмотря на / вопреки') всегда требует элатива ('lähteistä')."
+            "en": "The word 'lähteet' (springs) takes the plural '-istä' 'from' ending (elatiivi) right before 'huolimatta' (despite). Unlike English 'despite the springs', Finnish puts 'huolimatta' after the noun (postpositio) and always pairs it with '-sta/-stä'.",
+            "ru": "Слово 'lähteet' (родники) стоит во множественном числе с окончанием '-istä' (elatiivi) перед словом 'huolimatta' (вопреки). В финском языке послелог 'huolimatta' (postpositio) всегда следует за существительным и требует именно окончания «из»."
           }
         }
       ]
@@ -144,8 +144,8 @@
             "ru": "Большинство местных жителей"
           },
           "explanations": {
-            "en": "The collective noun 'enemmistö' takes an elative plural complement ('paikallisista') and a singular verb ('vastustaa').",
-            "ru": "Собирательное существительное 'enemmistö' управляет элативом мн. ч. ('paikallisista') и согласуется с глаголом в единственном числе."
+            "en": "'Enemmistö' (majority) pairs with the plural '-ista' 'out of' ending on 'paikalliset' (elatiivi), while the verb 'vastustaa' stays singular. Finnish treats 'majority' as one singular group and uses '-ista' for 'of the locals'.",
+            "ru": "Слово 'enemmistö' (большинство) сочетается с окончанием '-ista' во множественном числе у слова 'paikalliset' (elatiivi), а глагол 'vastustaa' остаётся в единственном числе. Так выражается значение «большинство из местных жителей»."
           }
         },
         {
@@ -159,8 +159,8 @@
             "ru": "проекта (родительный падеж с предлогом 'против')"
           },
           "explanations": {
-            "en": "The verb 'vastustaa' ('to oppose') always takes a partitive object ('hanketta').",
-            "ru": "Глагол 'vastustaa' ('выступать против') всегда требует партитивного дополнения ('hanketta')."
+            "en": "After 'vastustaa' (opposes), the object 'hanke' (project) takes the '-tta' ending (partitiivi). Finnish verbs of feeling and opposing always use this ending because opposing something is an ongoing stance rather than a finished result.",
+            "ru": "После глагола 'vastustaa' (выступать против) дополнение 'hanke' (проект) получает окончание '-tta' (partitiivi). Глаголы отношения и противодействия всегда требуют этой формы, так как обозначают позицию, а не законченное действие."
           }
         }
       ]
@@ -233,8 +233,8 @@
             "ru": "на сопке, планируемой под гидроэлектростанцию"
           },
           "explanations": {
-            "en": "The passive past participle 'kaavaillulla' agrees in adessive case with 'tunturilla' and governs the translative 'vesivoimalaksi'.",
-            "ru": "Пассивное причастие 'kaavaillulla' согласуется в адессиве с 'tunturilla' и управляет транслативом 'vesivoimalaksi'."
+            "en": "'Kaavailla' becomes 'kaavaillulla' with '-lla' to match 'tunturilla' (on the fell), while 'vesivoimala' takes '-ksi' (translatiivi) meaning 'as/for a power plant'. Finnish chains both the purpose and the past passive label (TU-partisiippi) right in front of the noun, where English puts 'planned for...' after it.",
+            "ru": "Страдательное причастие 'kaavaillulla' (TU-partisiippi) копирует окончание '-lla' у слова 'tunturilla' (на сопке), а 'vesivoimala' берёт окончание цели '-ksi' (translatiivi). Финский язык собирает всё определение «планируемой под ГЭС» перед существительным."
           }
         },
         {
@@ -248,8 +248,8 @@
             "ru": "совершено (краткое страдательное причастие)"
           },
           "explanations": {
-            "en": "The passive perfect ('on tehty') reports an unspecified agent's action whose result is under investigation.",
-            "ru": "Перфект пассива ('on tehty') обозначает действие неуказанного лица, результат которого актуален в настоящем."
+            "en": "The form 'on tehty' combines 'on' (has) with the '-ty' past passive form of 'tehdä' (passiivin perfekti). Finnish uses this to say an environmental crime 'has been committed' when the person responsible is unknown or not named.",
+            "ru": "Форма 'on tehty' соединяет 'on' с пассивным причастием от 'tehdä' (passiivin perfekti). Финский язык использует этот оборот, чтобы сообщить о совершённом преступлении, не называя виновника («совершено»)."
           }
         }
       ]
@@ -328,8 +328,8 @@
             "ru": "расположенной в Кемиярви (причастный оборот)"
           },
           "explanations": {
-            "en": "The active present participle 'sijaitsevaa' agrees in partitive case with 'Ailangantunturia'.",
-            "ru": "Активное причастие настоящего времени 'sijaitsevaa' согласуется в партитиве с определяемым словом 'Ailangantunturia'."
+            "en": "The '-va' form 'sijaitsevaa' (VA-partisiippi) matches the '-a' ending (partitiivi) of the hill name 'Ailangantunturia' and stands in front of it. Finnish places describing action phrases before the noun, unlike English 'located in Kemijärvi' after it.",
+            "ru": "Причастие 'sijaitsevaa' (VA-partisiippi) согласуется с названием 'Ailangantunturia' в окончании '-a' (partitiivi) и стоит перед ним. В отличие от русского оборота «расположенной в Кемиярви», который чаще идёт после слова, в финском определение всегда ставится впереди."
           }
         },
         {
@@ -343,8 +343,8 @@
             "ru": "в качестве места для новой гидроэлектростанции"
           },
           "explanations": {
-            "en": "The translative case ('paikaksi') expresses the intended role or purpose of the fell.",
-            "ru": "Транслатив ('paikaksi') обозначает предполагаемое назначение или роль объекта."
+            "en": "The word 'paikka' (site) takes the '-ksi' 'as/for' ending (translatiivi) after 'havittelee' (seeks/eyes). Finnish uses '-ksi' to show the future role or purpose planned for the hill, matching English 'as the site for'.",
+            "ru": "Слово 'paikka' (место) получает окончание '-ksi' (translatiivi) со значением назначения или роли. Так финский язык показывает, в каком качестве хотят использовать сопку («в качестве места для новой ГЭС»)."
           }
         }
       ]
@@ -423,8 +423,8 @@
             "ru": "проехали (неопределенно-личное)"
           },
           "explanations": {
-            "en": "Finnish uses the impersonal passive ('on ajettu') when the driver is unknown or irrelevant.",
-            "ru": "Финский пассив ('on ajettu') используется, когда субъект действия неизвестен или неважен."
+            "en": "'On ajettu' pairs 'on' with the passive past form of 'ajaa' (passiivin perfekti) to mean 'people/vehicles have driven'. Finnish uses this pattern whenever the focus is on what happened rather than who drove.",
+            "ru": "Оборот 'on ajettu' сочетает 'on' с пассивной формой глагола 'ajaa' (passiivin perfekti) и означает «проехали» без указания водителя. В финском он применяется, когда важнее сам факт нарушения, а не конкретный исполнитель."
           }
         },
         {
@@ -438,8 +438,8 @@
             "ru": "хотя"
           },
           "explanations": {
-            "en": "The concessive conjunction 'vaikka' introduces a contrasting fact.",
-            "ru": "Уступительный союз 'vaikka' вводит противопоставленный факт."
+            "en": "The linking word 'vaikka' (konjunktio) means 'even though' and introduces a surprising contrast. Finnish always sets it off with a comma to contrast the driving with the fact that the springs are protected.",
+            "ru": "Союз 'vaikka' (konjunktio) переводится как «хотя» и вводит противоречие. Он противопоставляет проезд по родникам тому, что они находятся под охраной закона."
           }
         }
       ]
@@ -494,8 +494,8 @@
             "ru": "осуществляющее надзор за Водным законом (причастный оборот)"
           },
           "explanations": {
-            "en": "The active present participle 'valvova' precedes the noun 'LVV' and takes a partitive object 'vesilakia'.",
-            "ru": "Активное причастие настоящего времени 'valvova' стоит перед определяемым словом 'LVV' и управляет партитивом 'vesilakia'."
+            "en": "The '-va' describing word 'valvova' (VA-partisiippi) sits right in front of the agency name 'LVV', with its object 'vesilakia' in the '-a' form right before it. Where English adds 'which oversees the Water Act' afterward, Finnish packs it all in front.",
+            "ru": "Причастие на '-va' — 'valvova' (VA-partisiippi) — стоит перед названием ведомства 'LVV', а зависимое слово 'vesilakia' с окончанием '-a' идёт ещё раньше. Так целый оборот «осуществляющее надзор за Водным законом» компактно помещается перед главным словом."
           }
         }
       ]

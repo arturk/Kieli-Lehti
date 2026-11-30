@@ -121,7 +121,7 @@ function buildArticleAnalysisObjectSchema(
           translations: buildSegmentedTranslationsSchema(strategies),
           grammarAnnotations: {
             type: Type.ARRAY,
-            description: "Scholarly comparative notes for every spanId present in this sentence.",
+            description: "Clear, learner-friendly notes for every spanId present in this sentence.",
             items: {
               type: Type.OBJECT,
               properties: {
@@ -134,7 +134,7 @@ function buildArticleAnalysisObjectSchema(
                 label: {
                   type: Type.STRING,
                   description:
-                    "Concise scholarly grammatical label, e.g. 'Partitiivi', 'VA-partisiippi', 'Verbirektio', 'Passiivi'.",
+                    "Short Finnish grammar tag for reference, e.g. 'Partitiivi', 'Elatiivi', 'Passiivi', 'Verbirektio'.",
                 },
                 lemma: {
                   type: Type.STRING,
@@ -142,17 +142,17 @@ function buildArticleAnalysisObjectSchema(
                 },
                 finnishFeature: {
                   type: Type.STRING,
-                  description: "Exact Finnish grammatical structure shown in this span.",
+                  description: "Exact Finnish phrase shown in this span.",
                 },
                 mappings: buildLanguageStringMapSchema(
                   strategies,
                   (lang) =>
-                    `Corresponding ${lang.name} syntactic/morphological realization for this span.`
+                    `Matching ${lang.name} phrase from the translation for this span.`
                 ),
                 explanations: buildLanguageStringMapSchema(
                   strategies,
                   (lang) =>
-                    `Concise scholarly explanation in ${lang.name} (1 sentence) explaining why Finnish uses this structure and how it corresponds to ${lang.name}.`
+                    `Exactly two short, plain sentences in ${lang.name} for someone with no linguistics training: Sentence 1 explains what ending or word pattern Finnish uses (putting the official Finnish term in brackets, e.g. '(partitiivi)'); Sentence 2 explains in everyday words why Finnish chooses it here and how ${lang.name} says the same idea.`
                 ),
               },
               required: [
@@ -173,7 +173,7 @@ function buildArticleAnalysisObjectSchema(
     vocabulary: {
       type: Type.ARRAY,
       description:
-        "7 to 9 high-value B1-B2 Finnish vocabulary items and idioms from this article.",
+        "7 to 9 useful Finnish words and expressions from this article.",
       items: {
         type: Type.OBJECT,
         properties: {
@@ -191,7 +191,7 @@ function buildArticleAnalysisObjectSchema(
           },
           morphologyNote: {
             type: Type.STRING,
-            description: "Key inflectional cue, e.g. 'gen. -n, part. -a; rection + elatiivi'.",
+            description: "Brief plain form hint, e.g. 'gen. -n, part. -a; pairs with -sta/-stä (elatiivi)'.",
           },
           glosses: buildLanguageStringMapSchema(
             strategies,
@@ -251,3 +251,36 @@ export function buildBatchLinguisticResponseSchema(
   };
 }
 
+export function buildSimplifyExplanationsSchema() {
+  return {
+    type: Type.OBJECT,
+    properties: {
+      items: {
+        type: Type.ARRAY,
+        description:
+          "Simplified two-sentence grammar explanations matching every input idx.",
+        items: {
+          type: Type.OBJECT,
+          properties: {
+            idx: {
+              type: Type.INTEGER,
+              description: "Exact numeric idx from the input item.",
+            },
+            en: {
+              type: Type.STRING,
+              description:
+                "Two short plain English sentences: (1) what form/pattern Finnish uses with the Finnish grammar term in brackets, (2) why Finnish uses it here compared to English.",
+            },
+            ru: {
+              type: Type.STRING,
+              description:
+                "Two short plain Russian sentences: (1) what form/pattern Finnish uses with the Finnish grammar term in brackets, (2) why Finnish uses it here compared to Russian.",
+            },
+          },
+          required: ["idx", "en", "ru"],
+        },
+      },
+    },
+    required: ["items"],
+  };
+}

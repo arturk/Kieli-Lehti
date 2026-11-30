@@ -111,8 +111,8 @@
             "ru": "Родительный падеж с пассивным причастием (охраняемой остромордой лягушки)"
           },
           "explanations": {
-            "en": "The passive past participle suojeltu acts as a premodifying adjective and agrees in case (genitive -n) and number with the head noun viitasammakon, showing consonant gradation (lt -> ll).",
-            "ru": "Страдательное причастие прошедшего времени suojeltu выступает в роли согласованного определения и стоит в родительном падеже единственного числа (чередование lt -> ll), как и определяемое существительное viitasammakon."
+            "en": "Both 'suojeltu' (TU-partisiippi) and 'viitasammakko' take the '-n' 'of' ending (genetiivi), and the 't' in 'suojeltu' softens to 'll' in 'suojellun'. Finnish matches the describing word's ending to the noun so they stick together as 'of the protected moor frog'.",
+            "ru": "И причастие 'suojeltu' (TU-partisiippi), и существительное 'viitasammakko' принимают окончание '-n' (genetiivi), причём 'lt' в причастии смягчается в 'll'. В финском языке определение и главное слово получают одинаковый падеж."
           }
         },
         {
@@ -126,8 +126,8 @@
             "ru": "Предложно-падежная форма (во всем мире)"
           },
           "explanations": {
-            "en": "Finnish uses the outer locative adessive (-lla) with maailma to express 'in the world / globally', rather than the inessive (-ssa).",
-            "ru": "С существительным maailma в значении «в мире / по всему миру» финский язык традиционно использует внешний местный падеж адессив (-lla), а не инессив (-ssa)."
+            "en": "The word 'maailma' (world) uses the '-lla' 'on' ending (adessiivi) instead of '-ssa' 'in'. Finnish traditionally pairs 'maailma' with '-lla' to mean 'in the world' or 'globally', even though English says 'in'.",
+            "ru": "Слово 'maailma' (мир) употребляется с окончанием '-lla' (adessiivi) вместо внутреннего '-ssa'. В значении «в мире / по всему миру» финский язык по традиции выбирает именно это окончание."
           }
         },
         {
@@ -141,8 +141,8 @@
             "ru": "Краткое прилагательное во множественном числе (многочисленны)"
           },
           "explanations": {
-            "en": "The predicative adjective agrees in number with the plural subject ne (referring to kannat, 'populations') and takes the plural nominative -t because the subject is a countable, bounded whole.",
-            "ru": "Именная часть сказуемого согласуется в числе с подлежащим множественного числа ne (kannat) и стоит в номинативе множественного числа (-t), так как речь идет о конкретных исчисляемых популяциях."
+            "en": "The describing word 'vahva' (strong) takes the plural '-t' ending (nominatiivi) to match 'ne' (they, meaning the frog populations). Finnish uses the plural '-t' when describing distinct countable groups, unlike English adjectives which never change for plural.",
+            "ru": "Прилагательное 'vahva' (сильный/многочисленный) получает окончание множественного числа '-t' (nominatiivi), согласуясь с подлежащим 'ne' (популяции). Так как речь идёт о конкретных исчисляемых популяциях, в конце ставится '-t'."
           }
         }
       ]
@@ -221,8 +221,8 @@
             "ru": "Подлежащее в именительном падеже мн. ч. (строительные проекты)"
           },
           "explanations": {
-            "en": "Nouns ending in -e (hanke) form their stem with -ee- before plural -t and undergo reverse consonant gradation (k -> kk), yielding rakennushankkeet.",
-            "ru": "Существительные на -e (hanke) перед показателем множественного числа -t получают основу на -ee- и подвергаются обратному чередованию согласных (k -> kk): rakennushankkeet."
+            "en": "The word 'rakennushanke' ends in '-e', so adding the plural '-t' (monikon nominatiivi) stretches the stem to '-ee-' and doubles 'k' to 'kk' in 'rakennushankkeet'. This regular sound pattern marks the plural subject 'construction projects'.",
+            "ru": "Слово 'rakennushanke' оканчивается на '-e', поэтому перед показателем множественного числа '-t' (monikon nominatiivi) основа удлиняется до '-ee-', а 'k' удваивается в 'kk'. Так образуется форма множественного числа «строительные проекты»."
           }
         },
         {
@@ -236,8 +236,8 @@
             "ru": "Предложная конструкция причины (из-за лягушки)"
           },
           "explanations": {
-            "en": "The causal postposition takia ('because of') governs the genitive case of its complement (sammakko -> sammakon, with kk -> k gradation).",
-            "ru": "Послелог причины takia («из-за») управляет родительным падежом существительного (sammakko -> sammakon с чередованием kk -> k)."
+            "en": "The noun 'sammakko' takes the '-n' 'of' ending (genetiivi), shortening 'kk' to 'k', right before 'takia' (because of). Finnish puts 'takia' after the noun (postpositio) instead of before it like English 'because of the frog'.",
+            "ru": "Слово 'sammakko' берёт окончание '-n' (genetiivi), при этом 'kk' смягчается в 'k', а после него стоит слово 'takia' (из-за). В финском языке 'takia' — это послелог (postpositio), который всегда ставится после существительного."
           }
         }
       ]
@@ -337,8 +337,8 @@
             "ru": "Творительный падеж времени (этой осенью)"
           },
           "explanations": {
-            "en": "Time expressions with a demonstrative modifier and a season or time unit take the essive case (-na/-nä) in Finnish, closely paralleling Russian instrumental of time.",
-            "ru": "Обозначения времени с указательным местоимением и названием времени года в финском языке стоят в эссиве (-na/-nä), что функционально соответствует русскому творительному падежу времени."
+            "en": "Both 'tämä' and 'syksy' take the '-nä' ending (essiivi) to say 'this autumn'. Finnish uses this ending for specific time frames with 'this' or seasons, where English uses no ending at all and Russian uses the instrumental case.",
+            "ru": "Оба слова — 'tämä' и 'syksy' — получают окончание '-nä' (essiivi) для обозначения времени «этой осенью». В русском языке этому точно соответствует творительный падеж времени."
           }
         },
         {
@@ -352,8 +352,8 @@
             "ru": "Прямое дополнение в винительном падеже (исключительно широкое недовольство)"
           },
           "explanations": {
-            "en": "Abstract uncountable nouns like närä ('resentment') take the partitive (-a/-ä) as direct objects, with the modifying adjective laaja agreeing in the partitive; poikkeuksellisen is a genitive-form intensifier.",
-            "ru": "Неисчисляемые абстрактные существительные, такие как närä («недовольство»), выступают в роли прямого дополнения в партитиве (-a/-ä), с которым согласуется прилагательное laaja, тогда как poikkeuksellisen является усилительным наречием в форме генитива."
+            "en": "Because 'närä' (resentment) is an uncountable feeling, both 'laaja' and 'närä' take the '-a/-ä' ending (partitiivi) as the object, while 'poikkeuksellisen' keeps its '-n' intensifier form. Finnish uses '-a/-ä' for feelings and substances that cannot be counted as single items.",
+            "ru": "Поскольку 'närä' (недовольство) — неисчисляемое чувство, и прилагательное 'laaja', и существительное 'närä' стоят с окончанием '-a/-ä' (partitiivi), а усилитель 'poikkeuksellisen' имеет форму на '-n'. Неисчисляемые абстрактные понятия в роли объекта в финском всегда берут это окончание."
           }
         },
         {
@@ -367,8 +367,8 @@
             "ru": "Предложный падеж места (в регионе Оулу)"
           },
           "explanations": {
-            "en": "The noun alue ('area, region') takes the outer locative adessive (-lla) to denote location within a geographical zone.",
-            "ru": "Существительное alue («область, регион») в значении местонахождения требует внешнего местного падежа адессив (-lla)."
+            "en": "The word 'alue' (region/area) uses the '-lla' 'on/at' ending (adessiivi) for location. Finnish always pairs 'alue' with outer '-lla' endings rather than '-ssa', even though English says 'in the Oulu region'.",
+            "ru": "Слово 'alue' (регион, область) требует окончания '-lla' (adessiivi) для указания места. С этим существительным финский язык по правилу использует именно внешнее окончание '-lla', а не '-ssa'."
           }
         }
       ]
@@ -468,8 +468,8 @@
             "ru": "Предложно-падежная группа с причастным оборотом (в своей статье мнений, опубликованной в газете Kaleva)"
           },
           "explanations": {
-            "en": "Finnish packs the participial modifier (Kalevassa julkaistussa) in front of the head noun, both inflected in the inessive (-ssa), while the 3rd-person possessive suffix (-an) attaches to the end of the head noun.",
-            "ru": "Финский язык помещает причастный оборот (Kalevassa julkaistussa) перед определяемым словом, согласуя оба компонента в инессиве (-ssa), а притяжательный суффикс 3-го лица (-an) присоединяется в конце главного слова."
+            "en": "Both 'julkaistu' (TU-partisiippi) and 'mielipidekirjoitus' take the '-ssa' 'in' ending (inessiivi), and '-an' (their) attaches at the very end. Unlike English, which puts 'published in Kaleva' after the noun, Finnish places the whole description before 'opinion piece'.",
+            "ru": "И причастие 'julkaistu' (TU-partisiippi), и слово 'mielipidekirjoitus' принимают окончание '-ssa' (inessiivi), а в самом конце добавляется суффикс '-an' («своей»). Финский язык помещает оборот «опубликованной в Kaleva» перед главным словом."
           }
         },
         {
@@ -483,8 +483,8 @@
             "ru": "Безличная модальная конструкция с дательным падежом (правительству Финляндии следовало бы изучить)"
           },
           "explanations": {
-            "en": "The necessity verb pitää (here in the conditional pitäisi, 'should') is impersonal and requires a genitive subject (Suomen hallituksen) plus the 1st infinitive (selvittää).",
-            "ru": "Глагол долженствования pitää (здесь в условном наклонении pitäisi — «следовало бы») является безличным и требует субъекта в генитиве (Suomen hallituksen) и 1-го инфинитива (selvittää)."
+            "en": "With 'pitäisi' (should), Finnish puts the person who must act in the '-n' form (genetiivi) and keeps 'pitäisi' in the 3rd-person singular (nesessiivirakenne) followed by the basic verb 'selvittää'. Instead of 'the government should' like in English, Finnish literally says 'of the government it would have to investigate'.",
+            "ru": "В конструкции долженствования с 'pitäisi' (следовало бы) действующее лицо ставится в форму на '-n' (genetiivi), а сам глагол остаётся в безличной форме (nesessiivirakenne) с инфинитивом 'selvittää'. Это похоже на русский оборот с дательным падежом («правительству следовало бы изучить»)."
           }
         },
         {
@@ -498,8 +498,8 @@
             "ru": "Существительное + инфинитив (возможность изменить)"
           },
           "explanations": {
-            "en": "The irresultative verb selvittää ('to investigate') takes its object mahdollisuus in the partitive (mahdollisuutta), which in turn takes a 1st infinitive complement (muuttaa).",
-            "ru": "Глагол непредельного действия selvittää («изучать, выяснять») управляет партитивом дополнения (mahdollisuutta), от которого зависит 1-й инфинитив (muuttaa)."
+            "en": "After 'selvittää' (to look into), 'mahdollisuus' (possibility) takes the '-ta' ending (partitiivi), followed directly by the basic verb 'muuttaa' (A-infinitiivi). Studying or investigating something is an open process, so Finnish uses '-ta' before attaching the next action.",
+            "ru": "После глагола 'selvittää' (выяснить, изучить) слово 'mahdollisuus' (возможность) получает окончание '-ta' (partitiivi), а за ним следует начальная форма глагола 'muuttaa' (A-infinitiivi). Так связываются открытый процесс изучения и действие, к которому относится «возможность»."
           }
         }
       ]
@@ -599,8 +599,8 @@
             "ru": "Прилагательное в творительном падеже (аналогичным)"
           },
           "explanations": {
-            "en": "The active present participle (-va) of vastata ('to correspond') functions as an adjective meaning 'corresponding, comparable'.",
-            "ru": "Действительное причастие настоящего времени (-va) от глагола vastata («соответствовать») лексикализовалось в роли прилагательного со значением «аналогичный, соответствующий»."
+            "en": "The '-va' ending turns the verb 'vastata' (to correspond) into the describing word 'vastaava' (VA-partisiippi) meaning 'comparable'. Finnish frequently uses '-va' verb forms as everyday adjectives, much like English '-ing' adjectives.",
+            "ru": "Суффикс '-va' превращает глагол 'vastata' (соответствовать) в прилагательное 'vastaava' (VA-partisiippi) со значением «аналогичный». В финском языке такие причастия часто выступают как обычные определения."
           }
         },
         {
@@ -614,8 +614,8 @@
             "ru": "Безличная модальная конструкция в прошедшем времени (пришлось изменить)"
           },
           "explanations": {
-            "en": "The verb joutua ('to end up having to') governs the illative of the 3rd infinitive (-maan/-mään) and appears here in the passive perfect (on jouduttu) to express an impersonal obligation.",
-            "ru": "Глагол joutua («быть вынужденным, приходиться») управляет иллативом 3-го инфинитива (-maan/-mään) и стоит здесь в пассивном перфекте (on jouduttu) для выражения безличной вынужденности."
+            "en": "'On jouduttu' is the past passive of 'joutua' (passiivin perfekti), and it pulls 'muuttaa' into the '-maan' 'into' form (MA-infinitiivin illatiivi). Together they express that unnamed people 'have been forced to change' projects, much like impersonal Russian 'пришлось изменить'.",
+            "ru": "Форма 'on jouduttu' — это прошедший пассив от 'joutua' (passiivin perfekti), который требует от следующего глагола окончания '-maan' (MA-infinitiivin illatiivi). Вместе они означают «пришлось изменить» без указания конкретных исполнителей."
           }
         },
         {
@@ -629,8 +629,8 @@
             "ru": "Количественно-именное сочетание в винительном падеже (несколько крупных строительных проектов)"
           },
           "explanations": {
-            "en": "The quantifier useita ('several') triggers plural partitive agreement across the entire noun phrase (useita suuria rakennushankkeita), denoting an indefinite plural quantity.",
-            "ru": "Количественное слово useita («несколько») задает согласование в партитиве множественного числа для всей именной группы (useita suuria rakennushankkeita), обозначая неопределенное множество."
+            "en": "After the quantity word 'useita' (several), the whole phrase takes the plural '-ita/-itä' ending (monikon partitiivi). Finnish uses this plural ending when talking about an indefinite number of projects.",
+            "ru": "После слова количества 'useita' (несколько) вся группа слов берёт окончание множественного числа '-ita/-itä' (monikon partitiivi). В финском языке неопределённое множество предметов после таких слов оформляется именно так."
           }
         }
       ]
@@ -730,8 +730,8 @@
             "ru": "Именная часть сказуемого в творительном падеже мн. ч. (строго охраняемыми видами)"
           },
           "explanations": {
-            "en": "When classifying a plural subject into a broader category or class, Finnish uses the plural partitive for the predicative noun and its modifying participle (suojeltuja lajeja).",
-            "ru": "При отнесении подлежащего во множественном числе к более широкому классу или категории финский язык использует партитив множественного числа как для существительного, так и для определяющего его причастия (suojeltuja lajeja)."
+            "en": "Both 'suojeltu' and 'laji' take the plural '-ja' ending (monikon partitiivi) after 'ovat' (are). Finnish uses this plural ending when placing a plural subject ('molemmat', both) into a broader category like 'protected species'.",
+            "ru": "И 'suojeltu', и 'laji' стоят во множественном числе с окончанием '-ja' (monikon partitiivi) после глагола 'ovat'. Это окончание используется, когда несколько предметов относят к более широкой группе («строго охраняемые виды»)."
           }
         },
         {
@@ -745,8 +745,8 @@
             "ru": "Пояснительный союз (то есть)"
           },
           "explanations": {
-            "en": "The conjunction eli introduces a clarification or practical consequence of the preceding clause, unlike tai ('or').",
-            "ru": "Союз eli вводит пояснение или практическое следствие предыдущей части предложения и, в отличие от tai («или»), соответствует русскому «то есть»."
+            "en": "The linking word 'eli' (konjunktio) means 'meaning that' or 'in other words'. Unlike 'tai' (or), 'eli' always introduces a clearer explanation or practical takeaway from the first half of the sentence.",
+            "ru": "Союз 'eli' (konjunktio) означает «то есть» и вводит пояснение или вывод из сказанного выше. В отличие от союза 'tai' («или»), он всегда уточняет ту же самую мысль."
           }
         },
         {
@@ -760,8 +760,8 @@
             "ru": "Краткое страдательное причастие (запрещено)"
           },
           "explanations": {
-            "en": "When the subject is a verbal noun (-minen, hävittäminen) expressing an activity or general state, the predicative adjective or participle takes the partitive singular (-ä/-a).",
-            "ru": "Когда подлежащим выступает отглагольное существительное на -minen (hävittäminen), обозначающее действие или процесс вообще, именная часть сказуемого ставится в партитив единственного числа (-ä/-a)."
+            "en": "The word 'kielletty' takes the '-ä' ending (partitiivi) after 'on' because the subject is an activity word ending in '-minen' ('hävittäminen', destroying). Whenever the subject is an action or general idea rather than a solid object, Finnish gives the describing word '-a/-ä'.",
+            "ru": "Слово 'kielletty' (запрещено) получает окончание '-ä' (partitiivi), потому что подлежащее 'hävittäminen' (уничтожение) обозначает процесс, а не конкретный предмет. При отглагольных существительных на '-minen' оценка после 'on' всегда берёт это окончание."
           }
         }
       ]
@@ -831,8 +831,8 @@
             "ru": "Сопоставительный предлог (В отличие от)"
           },
           "explanations": {
-            "en": "The comparative phrase toisin kuin ('unlike') is followed by a noun in the same case as the item being contrasted (here nominative liito-orava, matching viitasammakko).",
-            "ru": "После сопоставительного оборота toisin kuin («в отличие от») сравниваемое существительное ставится в том же падеже, что и основной субъект (здесь именительный падеж liito-orava, как и viitasammakko)."
+            "en": "The comparison phrase 'toisin kuin' (unlike) leaves the contrasted noun 'liito-orava' in its basic dictionary form (nominatiivi) to match 'viitasammakko'. In Finnish, both things being compared take the same ending.",
+            "ru": "Оборот сравнения 'toisin kuin' (в отличие от) оставляет слово 'liito-orava' в базовой форме (nominatiivi), как и главное слово 'viitasammakko'. В финском языке оба сравниваемых объекта всегда стоят в одном и том же падеже."
           }
         },
         {
@@ -846,8 +846,8 @@
             "ru": "Именная часть сказуемого в творительном падеже ед. ч. (жизнеспособным видом)"
           },
           "explanations": {
-            "en": "With a countable singular subject (viitasammakko), the predicative noun phrase (elinvoimainen laji) takes the nominative singular.",
-            "ru": "При исчисляемом подлежащем в единственном числе (viitasammakko) именная часть сказуемого (elinvoimainen laji) стоит в номинативе единственного числа."
+            "en": "Because 'viitasammakko' is a single countable animal, both 'elinvoimainen' and 'laji' stay in their basic singular form (nominatiivi) after 'on'. Finnish uses the basic form here to equate one distinct species with its label, just like English 'a viable species'.",
+            "ru": "Поскольку 'viitasammakko' — один исчисляемый вид, и 'elinvoimainen', и 'laji' остаются в базовой форме единственного числа (nominatiivi) после 'on'. В русском языке здесь обычно используют творительный падеж («является жизнеспособным видом»)."
           }
         }
       ]
@@ -944,8 +944,8 @@
             "ru": "Предложно-падежная конструкция места (рядом с Оулу)"
           },
           "explanations": {
-            "en": "The spatial postposition vieressä ('next to, beside') governs the genitive case (Oulun).",
-            "ru": "Пространственный послелог vieressä («рядом с») управляет родительным падежом существительного (Oulun)."
+            "en": "'Oulu' takes the '-n' 'of' ending (genetiivi) right before 'vieressä' (next to). Finnish puts position words like 'vieressä' after the city name (postpositio) instead of before it like English 'next to Oulu'.",
+            "ru": "Название города 'Oulu' получает окончание '-n' (genetiivi) перед словом 'vieressä' (рядом с). В финском языке слово 'vieressä' является послелогом (postpositio) и ставится после названия."
           }
         },
         {
@@ -959,8 +959,8 @@
             "ru": "Глагол совершенного вида в прошедшем времени (возник)"
           },
           "explanations": {
-            "en": "The phrasal verb nousta esiin ('to emerge, come to the fore') is used in the present perfect (on noussut) to report a recent event with ongoing relevance.",
-            "ru": "Фразовый глагол nousta esiin («возникнуть, выйти на первый план») употреблен в перфекте (on noussut) для обозначения недавнего события, актуального в настоящий момент."
+            "en": "The two-word verb 'nousta esiin' (to come up / emerge) appears in the 'has + past' form 'on noussut' (perfekti). Finnish uses this tense to report something that happened recently and still matters right now, just like English 'has emerged'.",
+            "ru": "Составной глагол 'nousta esiin' (возникнуть, выйти на первый план) стоит в форме перфекта 'on noussut' (perfekti). Это время показывает, что событие произошло недавно, но его последствия актуальны сейчас."
           }
         },
         {
@@ -974,8 +974,8 @@
             "ru": "Предложная конструкция с числительным (в связи с двумя крупными проектами)"
           },
           "explanations": {
-            "en": "Because the postposition yhteydessä ('in connection with') requires the genitive, the numeral kaksi (kahden), adjective iso (ison), and noun hanke (hankkeen) all inflect in the genitive singular.",
-            "ru": "Поскольку послелог yhteydessä («в связи с») требует генитива, числительное kaksi (kahden), прилагательное iso (ison) и существительное hanke (hankkeen) все стоят в родительном падеже единственного числа."
+            "en": "The word 'yhteydessä' (in connection with) pulls every word before it — 'kahden', 'ison', and 'hankkeen' — into the singular '-n' 'of' form (genetiivi). Notice that even after 'kaksi' (two), all three words stay singular in '-n' because 'yhteydessä' (postpositio) controls the whole group.",
+            "ru": "Послелог 'yhteydessä' (в связи с — postpositio) ставит все три предшествующих слова ('kahden', 'ison', 'hankkeen') в единственное число с окончанием '-n' (genetiivi). В финском языке все части группы перед послелогом получают одинаковое окончание."
           }
         }
       ]

@@ -73,8 +73,8 @@
             "ru": "пропавшую"
           },
           "explanations": {
-            "en": "The verb 'etsiä' ('to search for') always takes a partitive object ('kadonnutta').",
-            "ru": "Глагол 'etsiä' ('искать') всегда требует партитивного дополнения ('kadonnutta')."
+            "en": "After 'etsii' (is searching for), 'kadonnut' (the missing person, NUT-partisiippi) takes the '-tta' ending (partitiivi). Looking for someone is an ongoing search with no guaranteed end yet, so 'etsiä' always takes this ending.",
+            "ru": "После глагола 'etsii' (ищет) слово 'kadonnut' (пропавшая, NUT-partisiippi) берёт окончание '-tta' (partitiivi). Поиск — это процесс без заранее завершённого результата, поэтому глагол 'etsiä' всегда требует этой формы."
           }
         }
       ]
@@ -154,8 +154,8 @@
             "ru": "о пропавшей"
           },
           "explanations": {
-            "en": "The elative case ('kadonneesta') expresses the subject matter of the report ('ilmoitus').",
-            "ru": "Элатив ('kadonneesta') обозначает тему сообщения ('ilmoitus')."
+            "en": "The word 'kadonnut' (missing person) takes the '-sta' 'about/from' ending (elatiivi) after 'ilmoitus' (report). Finnish uses '-sta' to name the topic of a report or announcement, matching English 'of the missing person' or Russian 'о пропавшей'.",
+            "ru": "Слово 'kadonnut' (пропавшая) получает окончание '-sta' (elatiivi) после слова 'ilmoitus' (сообщение). Так финский язык обозначает тему сообщения, что точно соответствует русскому предлогу «о» («сообщение о пропавшей»)."
           }
         }
       ]
@@ -213,8 +213,8 @@
             "ru": "у нее"
           },
           "explanations": {
-            "en": "The adessive possessive construction ('hänellä on') describes physical characteristics.",
-            "ru": "Посессивная конструкция с адессивом ('hänellä on') используется для описания внешности."
+            "en": "Finnish expresses 'she has' with 'hänellä on' — the '-llä' 'at' ending (adessiivi) on 'hän' plus 'on' (is). Without a separate 'have' verb, it literally means 'at her there is', just like Russian 'у неё'.",
+            "ru": "Значение «у неё есть» передаётся связкой 'hänellä on' с окончанием '-llä' (adessiivi) у местоимения 'hän'. Поскольку в финском нет глагола «иметь», эта конструкция полностью совпадает с русской «у неё...»."
           }
         }
       ]
@@ -316,8 +316,8 @@
             "ru": "сообщать"
           },
           "explanations": {
-            "en": "The verb 'pyytää' ('to ask') governs the MA-infinitive illative ('ilmoittamaan').",
-            "ru": "Глагол 'pyytää' ('просить') управляет иллативом МА-инфинитива ('ilmoittamaan')."
+            "en": "After 'pyytää' (asks), 'ilmoittaa' (to report) takes the '-maan' 'into' ending (MA-infinitiivin illatiivi). Finnish verbs of asking or urging pull the requested action into '-maan', matching English 'asks to report'.",
+            "ru": "После глагола просьбы 'pyytää' (просит) следующий глагол 'ilmoittaa' (сообщать) получает окончание '-maan' (MA-infinitiivin illatiivi). Так в финском языке всегда оформляется действие, о котором просят."
           }
         }
       ]

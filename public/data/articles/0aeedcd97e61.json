@@ -85,8 +85,8 @@
             "ru": "У Starlink нет"
           },
           "explanations": {
-            "en": "Negative possession uses the adessive case ('Starlinkillä') with 'ei ole'.",
-            "ru": "Отрицательная посессивная конструкция строится с помощью адессива ('Starlinkillä') и глагола 'ei ole'."
+            "en": "Finnish has no verb for 'to have', so 'Starlinkillä ei ole' uses the '-llä' 'at/on' ending (adessiivi) plus 'ei ole' (is not). Literally 'at Starlink there is not', it works just like 'Starlink does not have' in English or 'У Starlink нет' in Russian.",
+            "ru": "В финском нет отдельного глагола «иметь», поэтому вместо «не имеет» здесь стоит окончание '-llä' (adessiivi) и отрицание 'ei ole'. Буквально «у Starlink не имеется» — это точно соответствует русской конструкции «У Starlink нет»."
           }
         },
         {
@@ -100,8 +100,8 @@
             "ru": "несмотря на это"
           },
           "explanations": {
-            "en": "The elative pronoun 'siitä' with 'huolimatta' forms a concessive discourse connector.",
-            "ru": "Местоимение в элативе 'siitä' с послелогом 'huolimatta' образует уступительный коннектор."
+            "en": "The pronoun 'siitä' has the '-tä' 'from' ending (elatiivi) paired with 'huolimatta' (postpositio) to mean 'despite that'. Finnish joins these two words into a ready-made phrase that contrasts with the first half of the sentence.",
+            "ru": "Местоимение 'siitä' с окончанием '-tä' (elatiivi) вместе со словом 'huolimatta' (postpositio) образует устойчивую связку «несмотря на это». Она подчёркивает противоречие между отсутствием разрешения и реальным использованием сервиса."
           }
         }
       ]
@@ -180,8 +180,8 @@
             "ru": "против США"
           },
           "explanations": {
-            "en": "The postposition 'vastaan' ('against') governs the partitive case ('Yhdysvaltoja').",
-            "ru": "Послелог 'vastaan' ('против') управляет партитивом ('Yhdysvaltoja')."
+            "en": "The plural country name 'Yhdysvallat' takes the '-ja' ending (partitiivi) right before 'vastaan' (against). Finnish puts 'vastaan' after the noun (postpositio) instead of before it like English 'against the United States'.",
+            "ru": "Название страны 'Yhdysvallat' получает окончание множественного числа '-ja' (partitiivi) перед словом 'vastaan' (против). В финском языке 'vastaan' является послелогом (postpositio) и всегда ставится после слова, к которому относится."
           }
         },
         {
@@ -195,8 +195,8 @@
             "ru": "со ссылкой на свои источники"
           },
           "explanations": {
-            "en": "The E-infinitive instructive ('pohjaten') expresses the manner or basis of the report.",
-            "ru": "Инструктив Е-инфинитива ('pohjaten') обозначает способ или основание сообщения."
+            "en": "The '-ten' ending on 'pohjaten' (E-infinitiivin instruktiivi) turns 'base' into 'basing/citing', while 'lähteisiinsä' carries the '-nsä' 'its' suffix. Finnish uses this short verb form to show how a report is backed up, much like English 'citing its sources'.",
+            "ru": "Форма на '-ten' — 'pohjaten' (E-infinitiivin instruktiivi) — показывает способ или опору действия («опираясь на / со ссылкой на»), а 'lähteisiinsä' имеет суффикс '-nsä' («свои»). Так финский язык компактно передаёт источник сведений."
           }
         }
       ]
@@ -275,8 +275,8 @@
             "ru": "услышав (деепричастие сов. вида)"
           },
           "explanations": {
-            "en": "The passive past participle in the partitive with a possessive suffix ('kuultuaan') expresses an action completed just before the main verb.",
-            "ru": "Пассивное причастие прошедшего времени в партитиве с притяжательным суффиксом ('kuultuaan') соответствует русскому деепричастию совершенного вида."
+            "en": "The '-tuaan' ending on 'kuultuaan' (temporaalirakenne) packs 'after he heard' into a single word with '-an' pointing back to Elon Musk. Finnish uses this shortcut to show one action happened right before the main verb 'raivostui' (got furious).",
+            "ru": "Окончание '-tuaan' в слове 'kuultuaan' (temporaalirakenne) заменяет целое придаточное «после того как он услышал». Оно обозначает завершённое действие прямо перед основным глаголом 'raivostui', как русское деепричастие «услышав»."
           }
         },
         {
@@ -290,8 +290,8 @@
             "ru": "в которых"
           },
           "explanations": {
-            "en": "The relative pronoun 'joissa' agrees in plural inessive with 'tapauksesta' ('cases').",
-            "ru": "Относительное местоимение 'joissa' согласуется в инессиве множественного числа со словом 'tapauksesta'."
+            "en": "The linking word 'joissa' is the plural '-ssa' 'in' form of 'joka' (relatiivipronomini). It matches 'kahdesta tapauksesta' (two cases) in plural meaning, working just like English 'in which'.",
+            "ru": "Союзное слово 'joissa' — это форма множественного числа на '-ssa' от 'joka' (relatiivipronomini). Оно связывает пояснение со словом 'tapauksesta' (случаях) и переводится как «в которых»."
           }
         }
       ]
@@ -371,8 +371,8 @@
             "ru": "предназначенная для военного использования"
           },
           "explanations": {
-            "en": "The passive past participle 'tarkoitettu' governs the illative 'sotilaskäyttöön'.",
-            "ru": "Пассивное причастие 'tarkoitettu' управляет иллативом 'sotilaskäyttöön'."
+            "en": "The '-ttu' passive past form 'tarkoitettu' (TU-partisiippi) pairs with the '-ön' 'into/for' ending on 'sotilaskäyttöön' (illatiivi). Finnish places the purpose word in front of 'intended' and puts the whole phrase before 'versio', unlike English 'intended for military use'.",
+            "ru": "Пассивное причастие 'tarkoitettu' (TU-partisiippi) требует окончания направления '-ön' в слове 'sotilaskäyttöön' (illatiivi). Вся группа «предназначенная для военного использования» стоит перед главным словом 'versio'."
           }
         }
       ]

@@ -5,10 +5,10 @@ const DATA_DIR = path.resolve(process.cwd(), "public/data");
 export const serverConfig = {
   port: Number(process.env.PORT) || 3000,
   isProduction: process.env.NODE_ENV === "production",
-  articlesPerSource: 10,
+  articlesPerSource: 3,
   retentionDays: 0,
-  maxArticlesPerBatch: 10,
-  minRequestIntervalMs: 13_000,
+  maxArticlesPerBatch: 6,
+  minRequestIntervalMs: 15_000,
   dataDir: DATA_DIR,
   articlesDir: path.join(DATA_DIR, "articles"),
   indexFile: path.join(DATA_DIR, "index.json"),

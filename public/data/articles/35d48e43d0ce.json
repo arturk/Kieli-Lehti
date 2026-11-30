@@ -94,8 +94,8 @@
             "ru": "принимать"
           },
           "explanations": {
-            "en": "The verb 'kannustaa' ('to encourage') governs the MA-infinitive illative ('ottamaan').",
-            "ru": "Глагол 'kannustaa' ('побуждать / призывать') управляет иллативом МА-инфинитива ('ottamaan')."
+            "en": "After 'kannustan' (I encourage), the next verb 'ottaa' takes the '-maan' 'into' ending (MA-infinitiivin illatiivi). Verbs of urging or encouraging pull the action into '-maan', matching English 'encourage everyone to accept'.",
+            "ru": "После глагола 'kannustan' (призываю, побуждаю) следующий глагол 'ottaa' принимает окончание '-maan' (MA-infinitiivin illatiivi). Глаголы побуждения в финском всегда требуют этой формы для обозначения действия, к которому призывают."
           }
         },
         {
@@ -109,8 +109,8 @@
             "ru": "нашедший новую любовь в 79 лет"
           },
           "explanations": {
-            "en": "The active past participle 'löytänyt' precedes the name 'Seppo Hovi' as a pre-nominal modifier.",
-            "ru": "Активное причастие прошедшего времени 'löytänyt' стоит перед именем собственным в роли определения."
+            "en": "The '-nyt' past form 'löytänyt' (NUT-partisiippi) turns 'who found new love at 79' into a description placed right before 'Seppo Hovi'. Unlike English, which puts 'who found...' after the name, Finnish packs the whole phrase in front.",
+            "ru": "Причастие прошедшего времени 'löytänyt' (NUT-partisiippi) ставит всё определение «нашедший новую любовь в 79 лет» перед именем 'Seppo Hovi'. В отличие от русского придаточного после имени, финский язык выносит характеристику вперёд."
           }
         }
       ]
@@ -180,8 +180,8 @@
             "ru": "В молодости"
           },
           "explanations": {
-            "en": "The essive 'nuorena' expresses a life stage ('as a young man').",
-            "ru": "Эссив 'nuorena' обозначает возрастной период ('будучи молодым')."
+            "en": "The adjective 'nuori' (young) takes the '-na' 'as/when' ending (essiivi) to mean 'when he was young'. Finnish uses '-na' on age or role words to describe a stage of life in a single word.",
+            "ru": "Прилагательное 'nuori' (молодой) получает окончание '-na' (essiivi) для обозначения возрастного периода. Всего одно слово 'nuorena' передаёт целое русское выражение «в молодости / будучи молодым»."
           }
         },
         {
@@ -195,8 +195,8 @@
             "ru": "наслаждаться обычной жизнью"
           },
           "explanations": {
-            "en": "The verb 'nauttia' ('to enjoy') requires the elative case ('-sta') on its complement.",
-            "ru": "Глагол 'nauttia' ('наслаждаться') требует постановки дополнения в элатив ('-sta')."
+            "en": "The verb 'nauttia' (to enjoy) always pairs with the '-sta/-stä' 'from' ending (elatiivi) on the thing enjoyed (verbirektio). Literally 'enjoy from ordinary life', this fixed pattern matches English 'enjoy' with no preposition.",
+            "ru": "Глагол 'nauttia' (наслаждаться) всегда требует от следующего слова окончания '-sta/-stä' (elatiivi, verbirektio). В отличие от русского творительного падежа («наслаждаться жизнью»), финский использует падеж «из»."
           }
         }
       ]
@@ -254,8 +254,8 @@
             "ru": "не испытано"
           },
           "explanations": {
-            "en": "The MA-infinitive abessive ('-matta') expresses an action that has not yet been experienced.",
-            "ru": "Абессив МА-инфинитива ('-matta') обозначает действие, которое еще не совершено."
+            "en": "The '-matta/-mättä' ending on 'kokematta' (MA-infinitiivin abessiivi) means 'without being experienced' or 'left unexperienced'. Finnish adds '-matta' to a verb stem whenever something has not happened yet.",
+            "ru": "Окончание '-matta/-mättä' в слове 'kokematta' (MA-infinitiivin abessiivi) обозначает ещё не совершённое действие («не испытано / осталось неиспытанным»). Этот суффикс всегда указывает на отсутствие действия."
           }
         }
       ]
@@ -356,8 +356,8 @@
             "ru": "от растопки камина"
           },
           "explanations": {
-            "en": "The elative case ('sytyttämisestä') marks the source of the emotion.",
-            "ru": "Элатив ('sytyttämisestä') обозначает источник чувства."
+            "en": "The action noun 'sytyttäminen' (lighting) takes the '-stä' 'from' ending (elatiivi). Finnish uses '-stä' to mark the source or trigger of a feeling, matching English 'from lighting the fireplace'.",
+            "ru": "Отглагольное существительное 'sytyttäminen' (растопка) берёт окончание '-stä' (elatiivi). Так финский язык обозначает источник эмоции, что точно совпадает с русским «от растопки камина»."
           }
         },
         {
@@ -371,8 +371,8 @@
             "ru": "радости"
           },
           "explanations": {
-            "en": "In a negative clause ('ei tunne'), the object must appear in the partitive ('riemua').",
-            "ru": "В отрицательном предложении ('ei tunne') прямое дополнение ставится в партитив ('riemua')."
+            "en": "In a negative sentence ('ei tunne', does not feel), 'riemu' (joy) takes the '-a' ending (partitiivi). Negative verbs in Finnish always push their object into this ending, matching Russian genitive ('не чувствует радости').",
+            "ru": "В отрицательном предложении ('ei tunne') слово 'riemu' (радость) получает окончание '-a' (partitiivi). Дополнение при отрицании в финском всегда ставится в эту форму, как и в русском родительном падеже («не чувствует радости»)."
           }
         }
       ]

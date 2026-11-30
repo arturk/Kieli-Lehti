@@ -73,8 +73,8 @@
             "ru": "стоит посетить"
           },
           "explanations": {
-            "en": "The impersonal verb 'kannattaa' takes the 1st infinitive ('vierailla') without a grammatical subject.",
-            "ru": "Безличный глагол 'kannattaa' сочетается с 1-м инфинитивом ('vierailla') без подлежащего."
+            "en": "'Kannattaa' (it is worth) works without any subject at all and pairs directly with the basic verb 'vierailla' (A-infinitiivi). Where English adds a dummy 'it' ('it is worth visiting'), Finnish simply starts with the verb, much like Russian 'стоит посетить'.",
+            "ru": "Безличный глагол 'kannattaa' (стоит) не требует подлежащего и сразу сочетается с начальной формой глагола 'vierailla' (A-infinitiivi). Конструкция полностью совпадает с русским «стоит посетить»."
           }
         }
       ]
@@ -176,8 +176,8 @@
             "ru": "отелях, расположенных в Финляндии"
           },
           "explanations": {
-            "en": "The active present participle 'sijaitseva' agrees in case and number (plural inessive) with 'hotelleissa'.",
-            "ru": "Действительное причастие настоящего времени 'sijaitseva' согласуется с 'hotelleissa' в падеже и числе (инессив множественного числа)."
+            "en": "The '-va' action-describing word 'sijaitseva' (VA-partisiippi) takes the plural '-issa' 'in' ending (inessiivi) to match 'hotelleissa' (in hotels). Finnish places 'located in Finland' before 'hotels' and makes both words share the exact same ending.",
+            "ru": "Причастие 'sijaitseva' (VA-partisiippi) принимает то же окончание множественного числа '-issa' (inessiivi), что и слово 'hotelleissa' (в отелях). Вся характеристика «расположенных в Финляндии» в финском языке стоит перед существительным."
           }
         }
       ]
@@ -235,8 +235,8 @@
             "ru": "не только ... но и"
           },
           "explanations": {
-            "en": "The correlative conjunction 'paitsi ... (mutta) myös' links two parallel partitive objects.",
-            "ru": "Парный союз 'paitsi ... (mutta) myös' соединяет однородные дополнения в партитиве."
+            "en": "The two-part linking pair 'paitsi ... mutta myös' (konjunktio) connects two balanced ideas, meaning 'not only ... but also'. Both things being appreciated keep the same '-a/-ita' object ending on each side.",
+            "ru": "Парный союз 'paitsi ... mutta myös' (konjunktio) соединяет две части перечисления и переводится как «не только ... но и». Оба однородных дополнения сохраняют одинаковое падежное оформление."
           }
         }
       ]
@@ -294,8 +294,8 @@
             "ru": "Дополнительные баллы начисляются"
           },
           "explanations": {
-            "en": "An indefinite plural partitive subject ('Lisäpisteitä') always takes a 3rd person singular verb ('kertyy').",
-            "ru": "Неопределённое подлежащее в партитиве множественного числа ('Lisäpisteitä') всегда требует глагола в 3-м лице единственного числа ('kertyy')."
+            "en": "Even though 'lisäpisteitä' (extra points) is plural in the '-itä' form (monikon partitiivi), the verb 'kertyy' (accumulates) stays singular (eksistentiaalilause). Finnish always keeps the verb singular when an indefinite plural amount appears.",
+            "ru": "Хотя 'lisäpisteitä' (дополнительные баллы) стоит во множественном числе с окончанием '-itä' (monikon partitiivi), глагол 'kertyy' остаётся в единственном числе (eksistentiaalilause). При неопределённом количестве объектов в таких предложениях финский глагол не ставится во множественное число."
           }
         }
       ]

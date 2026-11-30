@@ -73,8 +73,8 @@
             "ru": "ещё не получены"
           },
           "explanations": {
-            "en": "The negative passive perfect 'ei ole saatu' takes its object ('ympäristölupia') in the partitive plural.",
-            "ru": "Отрицательный перфект пассива 'ei ole saatu' требует постановки прямого дополнения ('ympäristölupia') в партитив множественного числа."
+            "en": "'Ei ole saatu' is the negative passive 'have not been obtained' (passiivi), and negation forces 'ympäristöluvat' into the plural '-ia' ending (monikon partitiivi). Whenever a Finnish passive sentence is negative, its object takes this ending.",
+            "ru": "Оборот 'ei ole saatu' — отрицательный пассив («ещё не получены» — passiivi), который требует от слова 'ympäristöluvat' окончания множественного числа '-ia' (monikon partitiivi). При отрицании объект в финском всегда переходит в эту форму."
           }
         }
       ]
@@ -197,8 +197,8 @@
             "ru": "готовится"
           },
           "explanations": {
-            "en": "The passive present 'valmistellaan' describes an ongoing institutional action without naming the agent.",
-            "ru": "Пассив настоящего времени 'valmistellaan' описывает продолжающееся действие без указания конкретного исполнителя."
+            "en": "The '-laan' verb ending in 'valmistellaan' forms the present passive (passiivi). Finnish uses it to say preparations 'are being made' without naming specific people or workers.",
+            "ru": "Окончание '-laan' в глаголе 'valmistellaan' образует пассив настоящего времени (passiivi). Оно показывает, что подготовка идёт полным ходом, не называя конкретных исполнителей («готовится»)."
           }
         },
         {
@@ -212,8 +212,8 @@
             "ru": "хотя ... только находится на рассмотрении"
           },
           "explanations": {
-            "en": "The conjunction 'vaikka' introduces a concessive clause contrasting with the rapid preparation.",
-            "ru": "Союз 'vaikka' вводит уступительное придаточное, контрастирующее с быстрой подготовкой."
+            "en": "The linking word 'vaikka' (even though — konjunktio) signals a contrast with the main statement. Here it highlights the tension between fast trial preparations and a permit still under review.",
+            "ru": "Союз 'vaikka' (хотя — konjunktio) вводит противоречие с первой частью фразы. Он подчёркивает контраст между быстрой подготовкой и тем, что разрешение всё ещё только рассматривается."
           }
         }
       ]
@@ -271,8 +271,8 @@
             "ru": "построены высокие складские здания"
           },
           "explanations": {
-            "en": "With an indefinite plural object, the passive perfect 'on rakennettu' takes the partitive plural ('varastorakennuksia').",
-            "ru": "При неопределённом множественном объекте перфект пассива 'on rakennettu' требует партитива множественного числа ('varastorakennuksia')."
+            "en": "'On rakennettu' is the 'has/have been built' passive (passiivin perfekti), and 'korkeita varastorakennuksia' takes the plural '-ia' ending (monikon partitiivi). Finnish uses this plural ending because an unspecified number of tall buildings is mentioned.",
+            "ru": "Форма 'on rakennettu' — прошедший пассив (passiivin perfekti, «построены»), а словосочетание 'korkeita varastorakennuksia' стоит во множественном числе с окончанием '-ia' (monikon partitiivi). Это окончание передаёт неопределённое количество зданий."
           }
         }
       ]
@@ -374,8 +374,8 @@
             "ru": "после того, как"
           },
           "explanations": {
-            "en": "The compound conjunction 'sen jälkeen, kun' introduces a finite temporal clause denoting an event prior to the main clause.",
-            "ru": "Составной союз 'sen jälkeen, kun' вводит придаточное времени, обозначающее предшествующее событие."
+            "en": "The multi-word linking phrase 'sen jälkeen, kun' (konjunktio) means 'after' when followed by a full action with a verb. Finnish pairs 'sen jälkeen' (after that) with a comma and 'kun' to mark an earlier event.",
+            "ru": "Составной союз 'sen jälkeen, kun' (konjunktio) переводится как «после того, как» и вводит предшествующее событие. Перед 'kun' в финском языке здесь обычно ставится запятая."
           }
         }
       ]
@@ -454,8 +454,8 @@
             "ru": "добывалось бы"
           },
           "explanations": {
-            "en": "The passive conditional '-ttaisiin' marks planned, hypothetical operations in the proposed trial mine.",
-            "ru": "Условное наклонение пассива на '-ttaisiin' обозначает планируемые, гипотетические работы."
+            "en": "The '-ttaisiin' ending on 'kaivettaisiin' combines the passive with the 'would' mood (passiivin konditionaali). Finnish uses it to describe planned, hypothetical mining that hasn't been approved yet, matching English 'would be mined'.",
+            "ru": "Окончание '-ttaisiin' в форме 'kaivettaisiin' соединяет пассив с условным наклонением «бы» (passiivin konditionaali). Оно показывает, что добыча пока только планируется и остаётся гипотетической («добывалось бы»)."
           }
         },
         {
@@ -469,8 +469,8 @@
             "ru": "проводились бы"
           },
           "explanations": {
-            "en": "Coordinated with 'kaivettaisiin', 'tehtäisiin' continues the hypothetical passive mood.",
-            "ru": "Согласованная с 'kaivettaisiin' форма 'tehtäisiin' продолжает условное наклонение пассива."
+            "en": "Like 'kaivettaisiin', the verb 'tehtäisiin' also uses the '-täisiin' passive 'would' ending (passiivin konditionaali). Both verbs stay in the same hypothetical mood because both belong to the proposed trial-mine plan.",
+            "ru": "Глагол 'tehtäisiin' стоит в той же форме условного пассива на '-täisiin' (passiivin konditionaali), что и 'kaivettaisiin'. Оба действия относятся к планируемому проекту, поэтому оба имеют значение «проводились бы»."
           }
         }
       ]

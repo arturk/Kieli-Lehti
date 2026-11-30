@@ -93,8 +93,8 @@
             "ru": "предложная конструкция (совместно с + творительный падеж)"
           },
           "explanations": {
-            "en": "The postposition 'kanssa' governs the genitive case ('lajiliittojen') and is reinforced by the adverb 'yhdessä' to express joint agency.",
-            "ru": "Послелог 'kanssa' требует генитива ('lajiliittojen') и усиливается наречием 'yhdessä', что соответствует русскому «совместно с + творительный падеж»."
+            "en": "'Yhdessä' (together) pairs with 'lajiliittojen' in the plural '-jen' 'of' form (genetiivi) before 'kanssa' (with — postpositio). Finnish places 'kanssa' after the noun instead of before it like English 'together with'.",
+            "ru": "Наречие 'yhdessä' (вместе) усиливает послелог 'kanssa' (с — postpositio), который ставит 'lajiliittojen' во множественное число с окончанием '-jen' (genetiivi). Вся конструкция соответствует русскому «совместно с федерациями»."
           }
         },
         {
@@ -108,8 +108,8 @@
             "ru": "прямое дополнение в винительном падеже (совершенный вид)"
           },
           "explanations": {
-            "en": "Because the action ('on tehnyt') is completed and affirmative, the singular countable object takes the genitive-like -n ending (total object).",
-            "ru": "Поскольку действие завершено и предложение утвердительное, исчисляемый объект в единственном числе стоит в форме тотального объекта на -n, что соответствует совершенному виду в русском языке."
+            "en": "The noun 'sopimus' (agreement) takes the '-n' ending (totaaliobjekti) after 'on tehnyt' (has made). Because signing the agreement is a completed, whole result, Finnish marks the single object with '-n'.",
+            "ru": "Слово 'sopimus' (соглашение) получает окончание '-n' (totaaliobjekti) после глагола 'on tehnyt' (заключил). Поскольку соглашение уже полностью оформлено, исчисляемое дополнение в единственном числе берёт '-n'."
           }
         }
       ]
@@ -209,8 +209,8 @@
             "ru": "числительное + родительный падеж множественного числа"
           },
           "explanations": {
-            "en": "In Finnish, cardinal numbers greater than one require the following noun to be in the partitive singular, unlike English which uses the plural.",
-            "ru": "В финском языке после количественных числительных больше единицы существительное всегда ставится в партитив единственного числа (в отличие от русского родительного падежа множественного числа после 49)."
+            "en": "After the number 49, 'lajiliitto' takes the singular '-a' ending (partitiivi) instead of a plural form. Finnish always keeps nouns singular in '-a/-ä' after numbers above one, unlike English '49 federations'.",
+            "ru": "После числительного 49 слово 'lajiliitto' ставится в единственное число с окончанием '-a' (partitiivi). В отличие от русского родительного множественного («49 федераций»), финский использует здесь форму единственного числа."
           }
         },
         {
@@ -224,8 +224,8 @@
             "ru": "прошедшее время совершенного вида (заключили)"
           },
           "explanations": {
-            "en": "The Finnish perfect ('olla' + plural NUT-participle '-neet') expresses a past action with current relevance, closely matching the English present perfect.",
-            "ru": "Финский перфект (вспомогательный глагол 'olla' + причастие на -neet во множественном числе) обозначает совершившееся действие, результат которого актуален в настоящем."
+            "en": "'Ovat solmineet' combines plural 'ovat' with the '-neet' past form of 'solmia' (perfekti). It tells about a completed agreement whose impact is active right now, matching English 'have signed'.",
+            "ru": "Форма 'ovat solmineet' соединяет 'ovat' и причастие множественного числа на '-neet' (perfekti). Она обозначает завершённое действие с важным результатом в настоящем («заключили»)."
           }
         },
         {
@@ -239,8 +239,8 @@
             "ru": "предложный падеж с возвратным местоимением (в своём пресс-релизе)"
           },
           "explanations": {
-            "en": "The inessive case ('-ssa') marks location inside a text, while the 3rd-person possessive suffix ('-an', vowel lengthening + n) refers back to the clause subject.",
-            "ru": "Инессив ('-ssa') указывает на местонахождение в тексте, а притяжательный суффикс 3-го лица ('-an') отсылает к подлежащему этого предложения («в своём»)."
+            "en": "'Tiedote' takes the '-ssa' 'in' ending (inessiivi) plus '-an' (its — omistusliite), softening 't' to 'tt' inside 'tiedotteessaan'. The '-an' ending points right back to the Olympic Committee as the owner of the release.",
+            "ru": "К слову 'tiedote' добавляются окончание '-ssa' со значением «в» (inessiivi) и суффикс '-an' (omistusliite). Притяжательный суффикс отсылает к подлежащему предложения, поэтому вся форма переводится как «в своём пресс-релизе»."
           }
         }
       ]
@@ -340,8 +340,8 @@
             "ru": "краткое страдательное причастие прошедшего времени (было обнародовано)"
           },
           "explanations": {
-            "en": "The Finnish past passive ('-ttiin') expresses an action performed by an unspecified human agent, leaving 'sopimus' as the grammatical object in nominative form.",
-            "ru": "Финский пассив имперфекта ('-ttiin') обозначает действие неопределённого лица; при этом прямое дополнение ('sopimus') в пассивной конструкции стоит в номинативе."
+            "en": "The '-ttiin' ending on 'julkistettiin' forms the past passive (passiivin imperfekti), meaning 'was announced' without naming who spoke. Notice that 'sopimus' stays in its basic dictionary form (nominatiivi) even though it is what got announced.",
+            "ru": "Окончание '-ttiin' в глаголе 'julkistettiin' образует прошедший пассив (passiivin imperfekti) без указания конкретного исполнителя. Слово 'sopimus' при этом остаётся в базовой форме (nominatiivi), а вся фраза переводится как «соглашение было обнародовано»."
           }
         },
         {
@@ -355,8 +355,8 @@
             "ru": "винительный падеж времени (в субботу)"
           },
           "explanations": {
-            "en": "Days of the week and specific calendar dates take the essive case ('-na') in Finnish to express 'on [day]'.",
-            "ru": "Названия дней недели и конкретных дат в финском языке ставятся в эссив ('-na') для обозначения времени действия («в субботу»)."
+            "en": "The weekday 'lauantai' (Saturday) takes the '-na' ending (essiivi) to say 'on Saturday'. Finnish always adds '-na/-nä' to days of the week with no extra 'on' word needed.",
+            "ru": "День недели 'lauantai' (суббота) принимает окончание '-na' (essiivi) со значением «в субботу». Для дней недели и конкретных дат в финском языке всегда используется именно это окончание без предлогов."
           }
         },
         {
@@ -370,8 +370,8 @@
             "ru": "предложный оборот (в рамках / в связи с)"
           },
           "explanations": {
-            "en": "The noun 'yhteys' in the inessive ('yhteydessä') functions as a postposition governing the genitive ('vuosikokouksen') to frame the event's context.",
-            "ru": "Существительное 'yhteys' в форме инессива ('yhteydessä') выступает в роли послелога, требующего генитива ('vuosikokouksen')."
+            "en": "'Vuosikokouksen' takes the '-n' 'of' ending (genetiivi) right before 'yhteydessä' (in connection with — postpositio). Finnish places 'yhteydessä' after the noun to frame when and where the announcement happened.",
+            "ru": "Слово 'vuosikokouksen' стоит с окончанием '-n' (genetiivi) перед послелогом 'yhteydessä' (в рамках, в связи с — postpositio). Вместе они указывают на событие, к которому был приурочен анонс."
           }
         }
       ]
@@ -468,8 +468,8 @@
             "ru": "именительный падеж в безглагольной связке (цель —)"
           },
           "explanations": {
-            "en": "Finnish frequently places the role or purpose noun in the essive case ('tavoitteena') before 'on' when introducing an infinitive subject ('uudistaa').",
-            "ru": "Финский язык часто ставит существительное, обозначающее цель или роль, в эссив ('tavoitteena') перед глаголом 'on', когда подлежащим выступает инфинитив ('uudistaa')."
+            "en": "The noun 'tavoite' (goal) takes the '-na' 'as' ending (essiivi) at the start of the sentence before 'on' (is). Putting 'as the goal' first in '-na' sets up the action 'uudistaa' (to reform) as what that goal is.",
+            "ru": "Слово 'tavoite' (цель) стоит с окончанием '-na' (essiivi) перед глаголом 'on', когда роль подлежащего играет инфинитив 'uudistaa'. На русский язык это естественно переводится через тире: «Цель соглашения — обновить...»."
           }
         },
         {
@@ -483,8 +483,8 @@
             "ru": "сравнительная степень прилагательного (младше)"
           },
           "explanations": {
-            "en": "The partitive pronoun 'sitä' serves as the standard of comparison ('than that') before the comparative 'nuorempien', which agrees in genitive plural with 'lasten'.",
-            "ru": "Местоимение 'sitä' в партитиве выступает объектом сравнения («моложе этого»), а сравнительная форма 'nuorempien' согласуется с 'lasten' в генитиве множественного числа."
+            "en": "The pronoun 'sitä' is in the '-tä' form (partitiivi) meaning 'than that' right before 'nuorempien' (younger), which takes plural '-ien' (genetiivi) to match 'lasten' (children's). Finnish packs 'younger than that' cleanly ahead of 'children'.",
+            "ru": "Местоимение 'sitä' с окончанием '-tä' (partitiivi) выступает основой сравнения («младше этого») перед формой 'nuorempien', которая согласуется с 'lasten' в окончании '-ien' (genetiivi). Вся фраза «детей 12 лет и младше» стоит перед главным словом."
           }
         },
         {
@@ -498,8 +498,8 @@
             "ru": "прямое дополнение (спорт)"
           },
           "explanations": {
-            "en": "As an abstract/mass noun undergoing an ongoing process of reform ('uudistaa'), 'urheilu' appears in the partitive case.",
-            "ru": "Поскольку 'urheilu' — неисчисляемое существительное и процесс обновления носит длительный, незавершённый характер, объект стоит в партитиве."
+            "en": "The uncountable word 'urheilu' (sports) takes the '-a' ending (partitiivi) after 'uudistaa' (to reform). Because reforming sports is a broad, ongoing effort rather than one finished item, Finnish marks it with '-a'.",
+            "ru": "Неисчисляемое слово 'urheilu' (спорт) принимает окончание '-a' (partitiivi) после глагола 'uudistaa' (обновить). Обновление спорта — длительный и широкий процесс, поэтому объект стоит в этой форме."
           }
         }
       ]
@@ -599,8 +599,8 @@
             "ru": "соотносительное слово в творительном падеже + союз 'что' (тем, что)"
           },
           "explanations": {
-            "en": "Because 'huoli' governs the elative ('huoli jostakin'), Finnish requires the placeholder pronoun 'siitä' before an 'että'-clause.",
-            "ru": "Поскольку существительное 'huoli' требует элатива ('huoli jostakin'), перед придаточным с 'että' обязательно ставится соотносительное местоимение 'siitä', аналогично русскому «обеспокоенность тем, что»."
+            "en": "Because 'huoli' (concern) pairs with '-sta' ('concern about'), Finnish places 'siitä' (in '-tä', elatiivi) as a placeholder right before a comma and 'että' (that). It works just like Russian 'обеспокоенность тем, что', whereas English skips 'about that' before 'that'.",
+            "ru": "Поскольку слово 'huoli' (беспокойство) требует вопроса «о чём?» в форме на '-sta', перед запятой и союзом 'että' ставится слово-связка 'siitä' (elatiivi). Это полный аналог русской конструкции «беспокойство тем, что»."
           }
         },
         {
@@ -614,8 +614,8 @@
             "ru": "глагольное управление (сосредоточиться на + предложный падеж)"
           },
           "explanations": {
-            "en": "The verb 'keskittyä' governs the illative case ('yhteen lajiin'), expressing direction toward a target.",
-            "ru": "Глагол 'keskittyä' управляет иллативом ('yhteen lajiin'), указывая на направленность внимания на объект."
+            "en": "The verb 'keskittyä' (to focus) always pairs with the '-in' 'into' ending (illatiivi) on 'yhteen lajiin' (verbirektio). Finnish treats focusing as aiming inward at one sport, where English says 'focus on'.",
+            "ru": "Глагол 'keskittyä' (сосредоточиться) всегда требует окончания направления '-in' (illatiivi) у слов 'yhteen lajiin' (verbirektio). В русском языке здесь используется предлог «на» («сосредоточиться на одном виде спорта»)."
           }
         },
         {
@@ -629,8 +629,8 @@
             "ru": "предложный падеж (в юном возрасте)"
           },
           "explanations": {
-            "en": "The essive singular of an adjective ('nuorena') expresses a temporary state or stage of life ('while young').",
-            "ru": "Эссив прилагательного ('nuorena') обозначает возрастной период или состояние во время действия («будучи молодым / в юном возрасте»)."
+            "en": "The adjective 'nuori' (young) takes the '-na' ending (essiivi) at the end of the clause to mean 'at a young age'. Finnish uses '-na' on age words to show what stage of life someone is in during the action.",
+            "ru": "Прилагательное 'nuori' (юный) получает окончание '-na' (essiivi) для обозначения возраста в момент действия. Одно слово 'nuorena' заменяет целое выражение «в юном возрасте»."
           }
         }
       ]
@@ -730,8 +730,8 @@
             "ru": "прямое дополнение (акцент)"
           },
           "explanations": {
-            "en": "'Painopiste' takes the partitive ('painopistettä') because shifting an abstract emphasis is presented as an ongoing, directional process.",
-            "ru": "Существительное 'painopiste' стоит в партитиве ('painopistettä'), так как смещение абстрактного акцента представлено как длительный, направленный процесс."
+            "en": "The noun 'painopiste' (focus/emphasis) takes the '-ttä' ending (partitiivi) after 'siirtää' (to shift). Shifting the focus of children's sports is an ongoing gradual change, so Finnish uses '-ttä'.",
+            "ru": "Слово 'painopiste' (акцент) получает окончание '-ttä' (partitiivi) после глагола 'siirtää' (сместить). Смещение акцента показано как длительный процесс, поэтому дополнение принимает эту форму."
           }
         },
         {
@@ -745,8 +745,8 @@
             "ru": "предлог 'с' + родительный падеж"
           },
           "explanations": {
-            "en": "The elative case ('-sta/-stä') marks the starting point from which the focus is being moved away.",
-            "ru": "Элатив ('-sta/-stä') обозначает исходную точку, от которой происходит смещение («с чего»)."
+            "en": "All three starting points end in '-sta/-stä' (elatiivi, meaning 'out of / away from'). Finnish puts this ending on each listed item to show what children's sports are moving away from.",
+            "ru": "Все три однородных слова имеют окончание '-sta/-stä' со значением «от / из» (elatiivi). Так финский язык показывает исходные явления, от которых стремятся уйти в детском спорте."
           }
         },
         {
@@ -760,8 +760,8 @@
             "ru": "предлог 'в сторону' + родительный падеж"
           },
           "explanations": {
-            "en": "Unlike most Finnish adpositions that take the genitive, the preposition 'kohti' (toward) always governs the partitive case for all coordinated nouns.",
-            "ru": "В отличие от большинства финских послелогов, требующих генитива, предлог 'kohti' («в сторону / по направлению к») всегда управляет партитивом всех однородных членов."
+            "en": "The direction word 'kohti' (toward) stands in front of the nouns (prepositio) and pulls all three of them into '-a/-ä' endings (partitiivi). Unlike most Finnish place words that come after the noun, 'kohti' comes before it just like English 'toward'.",
+            "ru": "Слово 'kohti' (в сторону, по направлению к) работает как предлог (prepositio) и ставит все три последующих слова в форму на '-a/-ä' (partitiivi). В отличие от большинства послелогов, 'kohti' стоит перед существительными, как в русском языке."
           }
         }
       ]
@@ -831,8 +831,8 @@
             "ru": "бытийная конструкция (в соглашении есть/содержатся)"
           },
           "explanations": {
-            "en": "Finnish uses an existential clause (locative + 3rd-person singular 'on' + subject) to introduce new information, even when the subject is plural or quantified.",
-            "ru": "В финской экзистенциальной конструкции (местный падеж + 'on' в единственном числе + подлежащее) глагол всегда остаётся в 3-м лице единственного числа."
+            "en": "'Sopimuksessa on' uses the '-ssa' 'in' ending (inessiivi) plus the singular verb 'on' to mean 'the agreement contains / there are in the agreement' (eksistentiaalilause). Finnish keeps 'on' singular even when introducing four promises.",
+            "ru": "Оборот 'sopimuksessa on' (в соглашении есть) соединяет окончание '-ssa' (inessiivi) с глаголом 'on' в единственном числе (eksistentiaalilause). В таких предложениях наличия глагол всегда остаётся в единственном числе."
           }
         },
         {
@@ -846,8 +846,8 @@
             "ru": "числительное + родительный падеж единственного числа"
           },
           "explanations": {
-            "en": "Both the modifier ('keskeistä') and the head noun ('lupausta') appear in the partitive singular after the numeral 'neljä'.",
-            "ru": "После числительного 'neljä' и определение ('keskeistä'), и определяемое слово ('lupausta') стоят в партитиве единственного числа."
+            "en": "After the number 'neljä' (four), both 'keskeinen' and 'lupaus' take the singular '-tä/-ta' ending (partitiivi). Unlike English 'four key promises', Finnish keeps both the describing word and noun singular after numbers above one.",
+            "ru": "После числа 'neljä' (четыре) и прилагательное 'keskeinen', и слово 'lupaus' стоят в единственном числе с окончанием '-tä/-ta' (partitiivi). В финском языке после числительных больше единицы вся группа согласуется в единственном числе."
           }
         }
       ]
@@ -947,8 +947,8 @@
             "ru": "неопределённо-личная форма будущего времени (будут развивать)"
           },
           "explanations": {
-            "en": "Finnish lacks a dedicated future tense; the present passive ('kehitetään') expresses planned future action.",
-            "ru": "В финском языке нет отдельного будущего времени, поэтому пассив настоящего времени ('kehitetään') здесь выражает запланированное действие в будущем."
+            "en": "The '-tään' passive verb 'kehitetään' is in the present passive (passiivi), yet here it means 'will be developed'. Because Finnish has no separate future tense, present verbs naturally express planned future actions.",
+            "ru": "Глагол 'kehitetään' с окончанием '-tään' — это пассив настоящего времени (passiivi), который здесь обозначает будущее («будут развивать»). В финском нет отдельной формы будущего времени, поэтому для планов используется настоящее."
           }
         },
         {
@@ -962,8 +962,8 @@
             "ru": "союз цели/образа действия (так, чтобы)"
           },
           "explanations": {
-            "en": "'Niin, että' introduces a result or purpose clause; when paired with the conditional mood, it expresses an intended goal.",
-            "ru": "Союз 'niin, että' вводит придаточное образа действия и цели; в сочетании с условным наклонением он передаёт желаемый результат."
+            "en": "The linking phrase 'niin, että' (konjunktio) means 'so that' and pairs with a '-isi-' verb to state a goal. Putting a comma before 'että' separates the planned action from the desired outcome.",
+            "ru": "Связка 'niin, että' (konjunktio) переводится как «так, чтобы» и вводит цель действий. В сочетании с глаголом на '-isi-' она показывает желаемый результат."
           }
         },
         {
@@ -977,8 +977,8 @@
             "ru": "сослагательное наклонение (чтобы поддерживала)"
           },
           "explanations": {
-            "en": "The conditional marker '-isi-' ('tukisivat') indicates that the desired outcome is a goal rather than an established fact.",
-            "ru": "Показатель условного наклонения '-isi-' ('tukisivat') указывает на желаемый характер действия, что точно соответствует русскому сослагательному наклонению после «чтобы»."
+            "en": "The '-isi-' ending on 'tukisivat' forms the 'would' mood (konditionaali) in the goal clause. Finnish uses '-isi-' here because supporting enthusiasm is the hoped-for aim, matching Russian 'чтобы поддерживала'.",
+            "ru": "Суффикс '-isi-' в форме 'tukisivat' выражает условное наклонение (konditionaali). Он показывает, что поддержка интереса детей — желаемая цель, как в русском сослагательном наклонении после «чтобы»."
           }
         }
       ]
@@ -1057,8 +1057,8 @@
             "ru": "прямое дополнение в неопределённо-личном предложении (клубы поощряют)"
           },
           "explanations": {
-            "en": "Because 'kannustaa' (to encourage) inherently takes a partitive object, 'seuroja' remains in the partitive plural even in a passive clause.",
-            "ru": "Глагол 'kannustaa' («поощрять») всегда требует партитива объекта, поэтому 'seuroja' сохраняет форму партитива множественного числа и в пассивном предложении."
+            "en": "Even in the passive sentence 'kannustetaan' ('are encouraged', passiivi), 'seuroja' (clubs) keeps its plural '-ja' ending (monikon partitiivi). Because 'kannustaa' always uses '-a/-ja' for whoever is being encouraged, that ending stays unchanged in the passive.",
+            "ru": "Даже в пассивном предложении 'kannustetaan' (поощряют — passiivi) слово 'seuroja' (клубы) сохраняет окончание множественного числа '-ja' (monikon partitiivi). Глагол 'kannustaa' всегда требует этого окончания для тех, кого поддерживают."
           }
         },
         {
@@ -1072,8 +1072,8 @@
             "ru": "инфинитив (увеличивать)"
           },
           "explanations": {
-            "en": "Verbs of encouragement and persuasion ('kannustaa') govern the illative of the MA-infinitive ('lisäämään') to express the action someone is urged to do.",
-            "ru": "Глаголы побуждения ('kannustaa') требуют иллатива MA-инфинитива ('lisäämään'), обозначая действие, к которому побуждают."
+            "en": "After 'kannustetaan' (are encouraged), 'lisätä' takes the '-mään' 'into' ending (MA-infinitiivin illatiivi). Verbs of urging or encouraging pull the next action into '-maan/-mään', matching English 'encouraged to increase'.",
+            "ru": "После глагола побуждения 'kannustetaan' (поощряют) следующий глагол 'lisätä' берёт окончание '-mään' (MA-infinitiivin illatiivi). Так в финском языке оформляется действие, к которому подталкивают («увеличивать»)."
           }
         }
       ]
@@ -1173,8 +1173,8 @@
             "ru": "инфинитив (заниматься)"
           },
           "explanations": {
-            "en": "This elliptical sentence continues the previous passive clause ('seuroja kannustetaan'), chaining a nested MA-infinitive ('kannustamaan harrastamaan').",
-            "ru": "Это эллиптическое предложение продолжает предыдущую пассивную конструкцию ('seuroja kannustetaan'), образуя цепочку MA-инфинитивов ('kannustamaan harrastamaan')."
+            "en": "This short follow-up sentence picks up from 'are encouraged' in the previous line, chaining two '-maan' action forms together: 'kannustamaan harrastamaan' (MA-infinitiivin illatiivi). Putting one '-maan' verb right after another neatly extends the list of things clubs are urged to do.",
+            "ru": "Это предложение продолжает предыдущую мысль ('seuroja kannustetaan'), выстраивая цепочку из двух форм на '-maan': 'kannustamaan harrastamaan' (MA-infinitiivin illatiivi). Такой приём позволяет продолжить список задач без повтора подлежащего."
           }
         },
         {
@@ -1188,8 +1188,8 @@
             "ru": "вдохновлять [кого] на [что]"
           },
           "explanations": {
-            "en": "'Innostaa' takes the person in the partitive ('lapsia') and the target activity in the illative ('omaehtoiseen liikkumiseen').",
-            "ru": "Глагол 'innostaa' управляет партитивом лица ('lapsia') и иллативом цели ('omaehtoiseen liikkumiseen')."
+            "en": "The verb 'innostaa' (to inspire) puts the children ('lapsia') in '-a' (partitiivi) and the activity ('omaehtoiseen liikkumiseen') in the '-een' 'into' ending (illatiivi, verbirektio). Finnish marks inspiring someone toward an activity with this 'into' ending.",
+            "ru": "Глагол 'innostaa' (вдохновлять) ставит детей ('lapsia') в форму на '-a' (partitiivi), а цель ('omaehtoiseen liikkumiseen') — в окончание направления '-een' (illatiivi, verbirektio). Это точно соответствует русскому «вдохновлять кого на что»."
           }
         },
         {
@@ -1203,8 +1203,8 @@
             "ru": "предложный оборот (за пределами + родительный падеж)"
           },
           "explanations": {
-            "en": "The postposition 'ulkopuolella' governs the genitive plural ('ohjattujen harrastusten') to indicate location outside a domain.",
-            "ru": "Послелог 'ulkopuolella' требует генитива ('ohjattujen harrastusten'), обозначая нахождение за пределами чего-либо."
+            "en": "'Ohjattujen harrastusten' takes the plural '-ten' 'of' ending (genetiivi) right before 'ulkopuolella' (outside — postpositio). Finnish places 'ulkopuolella' after the noun phrase, whereas English puts 'outside' in front.",
+            "ru": "Группа 'ohjattujen harrastusten' (организованных секций) берёт окончание множественного числа '-ten' (genetiivi) перед послелогом 'ulkopuolella' (за пределами — postpositio). В финском языке это слово стоит после существительного, а не перед ним."
           }
         }
       ]
@@ -1283,8 +1283,8 @@
             "ru": "подлежащее возвратного глагола (будет развиваться тренерская работа)"
           },
           "explanations": {
-            "en": "'Valmennus' is an uncountable abstract noun undergoing ongoing development, so it appears in the partitive ('valmennusta') in this passive clause.",
-            "ru": "Неисчисляемое существительное 'valmennus' стоит в партитиве ('valmennusta'), так как развитие носит длительный, процессуальный характер."
+            "en": "In the passive clause 'kehitetään' ('will be developed', passiivi), the uncountable word 'valmennus' (coaching) takes the '-ta' ending (partitiivi). Finnish uses '-ta' because coaching is an ongoing activity being improved step by step.",
+            "ru": "В пассивном предложении 'kehitetään' (будет развиваться — passiivi) неисчисляемое слово 'valmennus' (тренерская работа) стоит с окончанием '-ta' (partitiivi). Оно подчёркивает длительный, постоянный характер изменений."
           }
         },
         {
@@ -1298,8 +1298,8 @@
             "ru": "стремиться + инфинитив"
           },
           "explanations": {
-            "en": "The verb 'pyrkiä' (to strive/aim) always governs the illative of the MA-infinitive ('hillitsemään'), and its object ('kustannuksia') takes the partitive.",
-            "ru": "Глагол 'pyrkiä' («стремиться») всегда управляет иллативом MA-инфинитива ('hillitsemään')."
+            "en": "The passive verb 'pyritään' (efforts are made to — passiivi) always pairs with the '-mään' ending on 'hillitsemään' (MA-infinitiivin illatiivi, verbirektio). 'Pyrkiä' (to strive) pulls the goal action into '-maan/-mään', while 'kustannuksia' stays in the plural '-ia' form.",
+            "ru": "Пассивный глагол 'pyritään' (стремятся — passiivi) всегда требует от следующего действия окончания '-mään' в слове 'hillitsemään' (MA-infinitiivin illatiivi, verbirektio). Дополнение 'kustannuksia' при этом остаётся в форме множественного числа на '-ia'."
           }
         }
       ]
@@ -1399,8 +1399,8 @@
             "ru": "существительное + инфинитив (способы снизить)"
           },
           "explanations": {
-            "en": "The basic A-infinitive ('vähentää') directly modifies the noun 'keinoja' ('ways'), functioning just like 'ways to reduce' in English.",
-            "ru": "Первый инфинитив ('vähentää') выступает определением к существительному 'keinoja' («способы снизить»)."
+            "en": "The basic dictionary verb 'vähentää' (A-infinitiivi) comes right after 'keinoja' (ways) to specify what those ways do. It works identically to English 'ways to reduce' and Russian 'способы снизить'.",
+            "ru": "Начальная форма глагола 'vähentää' (A-infinitiivi) следует сразу за словом 'keinoja' (способы) и уточняет его. Конструкция полностью совпадает с русским «способы снизить»."
           }
         },
         {
@@ -1414,8 +1414,8 @@
             "ru": "предлог 'из-за' + родительный падеж"
           },
           "explanations": {
-            "en": "The verb 'aiheutua' (to arise from) governs the elative case ('-sta'), so all three coordinated sources appear in the elative.",
-            "ru": "Глагол 'aiheutua' («возникать из-за») управляет элативом ('-sta'), поэтому все три однородных источника расходов стоят в элативе."
+            "en": "All three cost sources end in '-sta/-stä' (elatiivi, meaning 'from') because the verb 'aiheutua' (to arise from) always asks 'out of what?'. Finnish puts this ending on every item in the list to show where the expenses come from.",
+            "ru": "Все три источника расходов имеют окончание '-sta/-stä' со значением «из-за / от» (elatiivi), так как этого требует глагол 'aiheutua' (возникать из-за). Окончание повторяется у каждого члена перечисления."
           }
         },
         {
@@ -1429,8 +1429,8 @@
             "ru": "действительное причастие настоящего времени (расходы, возникающие)"
           },
           "explanations": {
-            "en": "The VA-participle ('aiheutuvia') precedes the noun 'kustannuksia' and agrees with it in partitive plural, whereas English and Russian place the participial modifier after the noun.",
-            "ru": "Причастие на -va ('aiheutuvia') стоит перед определяемым словом 'kustannuksia' и согласуется с ним в партитиве множественного числа, тогда как в русском причастный оборот обычно следует за существительным."
+            "en": "The '-va' describing word 'aiheutuvia' (VA-partisiippi, arising) takes plural '-ia' to match 'kustannuksia' (costs) and stands right in front of it. Whereas English places 'costs arising from...' after the noun, Finnish packs the whole phrase beforehand.",
+            "ru": "Причастие 'aiheutuvia' (VA-partisiippi, возникающие) согласуется со словом 'kustannuksia' (расходы) во множественном числе на '-ia' и стоит перед ним. В русском языке причастный оборот «расходы, возникающие из-за...» обычно идёт после существительного."
           }
         }
       ]

@@ -73,8 +73,8 @@
             "ru": "голов (родительный падеж мн. ч.)"
           },
           "explanations": {
-            "en": "The plural partitive 'maaleja' expresses an unspecified quantity of goals scored.",
-            "ru": "Партитив множественного числа 'maaleja' обозначает неопределенное количество забитых голов."
+            "en": "The noun 'maali' (goal) takes the plural '-eja' ending (monikon partitiivi). Finnish uses this ending for an uncounted number of goals, matching English 'goals' with no 'the' or number.",
+            "ru": "Слово 'maali' (гол) стоит во множественном числе с окончанием '-eja' (monikon partitiivi). Так финский язык передаёт неопределённое количество голов, как русское «наколотил голов»."
           }
         }
       ]
@@ -175,8 +175,8 @@
             "ru": "героями своей команды"
           },
           "explanations": {
-            "en": "Plural predicative complements take the partitive ('sankareita') when classifying a group of subjects.",
-            "ru": "Именная часть сказуемого во множественном числе стоит в партитиве ('sankareita'), характеризуя группу субъектов."
+            "en": "Because there are three players, 'sankari' (hero) takes the plural '-eita' ending (monikon partitiivi) after 'olivat' (were). Finnish uses this plural ending when describing a group as members of a category, matching Russian instrumental plural.",
+            "ru": "Так как речь идёт о трёх игроках, слово 'sankari' (герой) после глагола 'olivat' получает окончание множественного числа '-eita' (monikon partitiivi). В русском языке в этой роли используется творительный падеж («были героями»)."
           }
         },
         {
@@ -190,8 +190,8 @@
             "ru": "когда"
           },
           "explanations": {
-            "en": "The conjunction 'kun' introduces the temporal context of the victory.",
-            "ru": "Союз 'kun' вводит придаточное времени, описывающее контекст победы."
+            "en": "The linking word 'kun' (konjunktio) means 'when' and introduces the time background of the sentence. It connects the players' hero status directly to the game when Dallas beat Utah.",
+            "ru": "Союз 'kun' (konjunktio) переводится как «когда» и вводит время события. Он связывает рассказ о героях матча с самой игрой, в которой «Даллас» обыграл «Юту»."
           }
         }
       ]
@@ -292,8 +292,8 @@
             "ru": "пять очков"
           },
           "explanations": {
-            "en": "Under negation ('ei ole tehnyt'), the numeral 'viisi' also shifts into the partitive ('viittä').",
-            "ru": "При отрицании ('ei ole tehnyt') само числительное 'viisi' также ставится в партитив ('viittä')."
+            "en": "In a negative sentence ('ei ole tehnyt'), both the number 'viisi' (five) and 'piste' (point) shift into '-ä/-tä' forms (partitiivi). Even the number itself changes ending under negation in Finnish, unlike English 'five points'.",
+            "ru": "В отрицательном предложении ('ei ole tehnyt') и числительное 'viisi' (пять), и слово 'piste' (очко) принимают формы на '-ä/-tä' (partitiivi). При отрицании в финском языке меняется даже само числительное, хотя по-русски это всё равно «пять очков»."
           }
         },
         {
@@ -307,8 +307,8 @@
             "ru": "в одном матче"
           },
           "explanations": {
-            "en": "The inessive case ('-ssa') locates the achievement within a single match.",
-            "ru": "Инессив ('-ssa') обозначает место или рамки события ('в одном матче')."
+            "en": "Both 'yksi' (one) and 'ottelu' (game) take the '-ssä/-ssa' 'in' ending (inessiivi). Finnish matches the number's ending to the noun to show the event happened inside a single match.",
+            "ru": "И числительное 'yksi' (один), и слово 'ottelu' (матч) получают окончание '-ssä/-ssa' со значением «внутри» (inessiivi). Оба слова согласуются друг с другом, обозначая рамки события («в одном матче»)."
           }
         }
       ]
@@ -410,8 +410,8 @@
             "ru": "2–2 (сравнял счет)"
           },
           "explanations": {
-            "en": "Finnish uses the illative case ('2–2:een') to express the resulting score after 'tasoitti' ('tied').",
-            "ru": "Финский иллатив ('2–2:een') обозначает итоговый счет, к которому привело действие."
+            "en": "The score '2–2' takes the '-een' 'into' ending (illatiivi) after 'tasoitti' (tied). Finnish treats reaching a tie score like moving into a new point, where English simply says 'at 2–2'.",
+            "ru": "Счёт '2–2' получает окончание направления '-een' (illatiivi) после глагола 'tasoitti' (сравнял). Финский язык показывает переход к новому счёту как движение к результату."
           }
         }
       ]
@@ -513,8 +513,8 @@
             "ru": "вперед"
           },
           "explanations": {
-            "en": "The illative 'johtoon' expresses entering the state of leading the game.",
-            "ru": "Иллатив 'johtoon' обозначает переход в состояние лидерства."
+            "en": "The word 'johto' (lead) takes the '-on' 'into' ending (illatiivi). Putting Dallas 'into the lead' uses a movement ending in Finnish because the team moved into a new state.",
+            "ru": "Слово 'johto' (лидерство) принимает окончание направления '-on' (illatiivi). Переход в состояние лидерства оформляется в финском языке как движение в новую точку («вывел вперёд»)."
           }
         }
       ]
@@ -606,8 +606,8 @@
             "ru": "Рантанену (дательный падеж)"
           },
           "explanations": {
-            "en": "Finnish expresses 'to have' with the adessive case on the possessor ('Rantasella') plus 'olla'.",
-            "ru": "Финская посессивная конструкция с адессивом ('Rantasella oli') передает значение обладания."
+            "en": "Finnish says 'Rantasen had' by putting '-lla' 'at/on' (adessiivi) on 'Rantanen' plus 'oli' (was). Instead of a separate 'have' verb like English, Finnish literally says 'at Rantanen was an easy job', much like Russian 'у Рантанена'.",
+            "ru": "Значение «у Рантанена была» выражается с помощью окончания '-lla' (adessiivi) у имени игрока и глагола 'oli'. В финском языке нет глагола «иметь», поэтому эта конструкция строится точно так же, как русское «у + родительный падеж»."
           }
         },
         {
@@ -621,8 +621,8 @@
             "ru": "отправить шайбу в ворота"
           },
           "explanations": {
-            "en": "The first infinitive ('nostaa') specifies the action constituting 'helppo työ' ('an easy job').",
-            "ru": "Первый инфинитив ('nostaa') конкретизирует действие, названное выражением 'helppo työ'."
+            "en": "The basic dictionary verb 'nostaa' (A-infinitiivi) follows 'helppo työ' (an easy job) to explain what that job was. It works just like 'to lift' or 'lifting' in English when specifying an action.",
+            "ru": "Начальная форма глагола 'nostaa' (A-infinitiivi) стоит после сочетания 'helppo työ' (лёгкая задача), уточняя само действие. Она точно соответствует русскому инфинитиву «отправить шайбу в ворота»."
           }
         }
       ]

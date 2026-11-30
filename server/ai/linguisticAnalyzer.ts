@@ -16,8 +16,27 @@ import type { RawNewsArticle } from "../sources/types.ts";
 import {
   buildBatchLinguisticResponseSchema,
   buildLinguisticResponseSchema,
+  buildSimplifyExplanationsSchema,
   getTargetLanguageStrategies,
 } from "./languageStrategy.ts";
+
+export interface ExplanationRewriteInput {
+  idx: number;
+  finnishFeature: string;
+  label: string;
+  lemma: string;
+  sentenceFi: string;
+  mappings: Record<TargetLanguage, string>;
+  currentExplanations: Record<TargetLanguage, string>;
+}
+
+interface SimplifyBurstPayload {
+  items: Array<{
+    idx: number;
+    en: string;
+    ru: string;
+  }>;
+}
 
 const VALID_CATEGORIES = new Set<GrammarCategory>([
   "case",
@@ -62,6 +81,46 @@ function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+function isDailyQuotaExhausted(msg: string): boolean {
+  return (
+    msg.includes("PerDay") ||
+    msg.includes("Daily") ||
+    msg.includes("GenerateRequestsPerDay")
+  );
+}
+
+function isSplittableBatchError(err: unknown, msg: string): boolean {
+  if (
+    msg.includes("API_KEY_INVALID") ||
+    msg.includes("PERMISSION_DENIED") ||
+    msg.includes("not configured") ||
+    msg.includes("RESOURCE_EXHAUSTED") ||
+    msg.includes("429") ||
+    msg.includes("503") ||
+    msg.includes("UNAVAILABLE") ||
+    msg.includes("high demand") ||
+    msg.includes("500") ||
+    msg.includes("502") ||
+    msg.includes("504") ||
+    msg.includes("DEADLINE_EXCEEDED") ||
+    msg.includes("ETIMEDOUT") ||
+    msg.includes("ECONNRESET")
+  ) {
+    return false;
+  }
+
+  return (
+    err instanceof SyntaxError ||
+    msg.includes("Empty response") ||
+    msg.includes("missing articles array") ||
+    msg.includes("missing items array") ||
+    msg.includes("MAX_TOKENS") ||
+    msg.includes("token") ||
+    msg.includes("too large") ||
+    msg.includes("JSON")
+  );
+}
+
 export class LinguisticAnalyzer {
   private static instance: LinguisticAnalyzer | null = null;
   private client: GoogleGenAI | null = null;
@@ -70,6 +129,7 @@ export class LinguisticAnalyzer {
   private readonly inflightJobs = new Map<string, Promise<AnalyzedArticle>>();
   private readonly singleSchema = buildLinguisticResponseSchema();
   private readonly batchSchema = buildBatchLinguisticResponseSchema();
+  private readonly simplifySchema = buildSimplifyExplanationsSchema();
 
   private constructor() {}
 
@@ -161,14 +221,7 @@ export class LinguisticAnalyzer {
       return results;
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
-      const isNonSplittable =
-        msg.includes("API_KEY_INVALID") ||
-        msg.includes("PERMISSION_DENIED") ||
-        msg.includes("not configured") ||
-        msg.includes("RESOURCE_EXHAUSTED") ||
-        msg.includes("429");
-
-      if (isNonSplittable || rawArticles.length <= 1) {
+      if (!isSplittableBatchError(err, msg) || rawArticles.length <= 1) {
         throw err;
       }
 
@@ -196,12 +249,128 @@ CRITICAL INSTRUCTIONS FOR TRILINGUAL ALIGNMENT (apply to every article):
 2. For each sentence, produce \`fiSegments\` and \`translations.en\` + \`translations.ru\`:
    - Concatenating \`fiSegments.map(s => s.text).join("")\` MUST reconstruct the exact original Finnish sentence including spaces and punctuation.
    - Concatenating \`translations.en.map(s => s.text).join("")\` and \`translations.ru.map(s => s.text).join("")\` MUST produce natural, accurate English and Russian translations.
-   - Select 2 to 3 pedagogically rich grammatical structures per sentence (Finnish cases like partitiivi/illatiivi/elatiivi/translatiivi/essiivi, verb rections, VA/NUT/TU participles, lauseenvastike, passive forms, and clause connectors).
+   - Select 2 to 3 useful grammatical structures per sentence (word endings like partitiivi/illatiivi/elatiivi/translatiivi/essiivi, verb patterns, participles, shortened clauses, passive forms, and linking words).
    - Tag each selected pair with a short \`spanId\` (e.g. "s1", "s2", "s3").
-   - Every \`spanId\` used in \`fiSegments\` MUST also tag the corresponding grammatical phrase in BOTH \`translations.en\` AND \`translations.ru\`, AND have an entry in \`grammarAnnotations\`.
+   - Every \`spanId\` used in \`fiSegments\` MUST also tag the corresponding phrase in BOTH \`translations.en\` AND \`translations.ru\`, AND have an entry in \`grammarAnnotations\`.
 3. For \`category\`, strictly use one of: "case", "rection", "clause", "subject", "connector".
-4. In \`grammarAnnotations\`, keep \`explanations.en\` and \`explanations.ru\` crisp (1 scholarly sentence each).
-5. Extract 7–9 high-value B1–B2 vocabulary items in \`vocabulary\` with both \`glosses.en\` and \`glosses.ru\`, plus \`contextTranslations.en\` and \`contextTranslations.ru\`.`;
+4. In \`grammarAnnotations\`, write \`explanations.en\` and \`explanations.ru\` for regular readers with NO linguistics education:
+   - Write exactly two short, plain sentences in everyday language while keeping the rule accurate.
+   - Sentence 1 (What happens): Describe in simple words what ending, form, or word pattern Finnish uses here, and put the official Finnish term in brackets for reference—for example \`(partitiivi)\`, \`(elatiivi)\`, \`(passiivi)\`, \`(verbirektio)\`.
+   - Sentence 2 (Why & comparison): Explain in simple everyday words why Finnish chooses that form in this meaning and how English/Russian expresses the same idea, avoiding heavy jargon (avoid words like "genitive-accusative", "morphological realization", "syntactic valence", "clitic particle", "генитив-аккузатив", "тотальный объект" without plain everyday phrasing).
+5. Extract 7–9 useful Finnish vocabulary items in \`vocabulary\` with both \`glosses.en\` and \`glosses.ru\`, plus \`contextTranslations.en\` and \`contextTranslations.ru\`.`;
+  }
+
+  public async simplifyExplanationsBurst(
+    items: ExplanationRewriteInput[],
+    onLog?: (msg: string) => void
+  ): Promise<Map<number, Record<TargetLanguage, string>>> {
+    if (items.length === 0) return new Map();
+
+    try {
+      const payload = await this.runSimplifyBurstCall(items);
+      const result = new Map<number, Record<TargetLanguage, string>>();
+      const validIds = new Set(items.map((item) => item.idx));
+
+      for (const entry of payload.items) {
+        if (
+          typeof entry.idx === "number" &&
+          validIds.has(entry.idx) &&
+          typeof entry.en === "string" &&
+          entry.en.trim().length > 0 &&
+          typeof entry.ru === "string" &&
+          entry.ru.trim().length > 0
+        ) {
+          result.set(entry.idx, {
+            en: entry.en.trim(),
+            ru: entry.ru.trim(),
+          });
+        }
+      }
+
+      const missing = items.filter((item) => !result.has(item.idx));
+      if (missing.length > 0) {
+        onLog?.(
+          `Single burst omitted ${missing.length} annotation(s); retrying missing subset.`
+        );
+        const recovered = await this.simplifyExplanationsBurst(missing, onLog);
+        for (const [k, v] of recovered.entries()) {
+          result.set(k, v);
+        }
+      }
+
+      return result;
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      if (!isSplittableBatchError(err, msg) || items.length <= 1) {
+        throw err;
+      }
+
+      const mid = Math.ceil(items.length / 2);
+      onLog?.(
+        `Burst of ${items.length} annotations hit parse/output limit (${msg}); splitting into ${mid} + ${items.length - mid}.`
+      );
+      const left = await this.simplifyExplanationsBurst(items.slice(0, mid), onLog);
+      const right = await this.simplifyExplanationsBurst(items.slice(mid), onLog);
+      return new Map([...left.entries(), ...right.entries()]);
+    }
+  }
+
+  private async runSimplifyBurstCall(
+    items: ExplanationRewriteInput[]
+  ): Promise<SimplifyBurstPayload> {
+    const ai = this.getClient();
+    const compactItems = items.map((item) => ({
+      idx: item.idx,
+      phrase: item.finnishFeature,
+      term: item.label,
+      base: item.lemma,
+      sentence: item.sentenceFi,
+      enMatch: item.mappings.en,
+      ruMatch: item.mappings.ru,
+      oldEn: item.currentExplanations.en,
+      oldRu: item.currentExplanations.ru,
+    }));
+
+    const prompt = `Rewrite ALL ${items.length} Finnish grammar explanations below so regular readers with NO linguistics education can understand them effortlessly, while still teaching the real Finnish rule accurately.
+
+Rules for EVERY item (both \`en\` and \`ru\`):
+1. Write exactly TWO short, plain sentences in everyday language.
+2. Sentence 1 (What happens): Explain clearly what ending, word form, or pattern Finnish uses for \`phrase\`, and place the official Finnish grammar term in brackets for reference—for example \`(partitiivi)\`, \`(elatiivi)\`, \`(passiivi)\`, \`(verbirektio)\`.
+3. Sentence 2 (Why & comparison): Explain in everyday words WHY Finnish uses that form in this sentence and how English/Russian expresses the same idea.
+4. Avoid heavy linguistics jargon (such as "genitive-accusative", "morphological realization", "syntactic valence", "clitic particle", "participial modifier", "генитив-аккузатив", "тотальный объект", "препозиционное управление") unless explained in simple everyday terms.
+5. Return one entry in \`items\` for every input \`idx\`.
+
+Input annotations JSON:
+${JSON.stringify(compactItems)}`;
+
+    return this.callWithRetry(async () => {
+      await this.paceForRateLimit();
+      try {
+        const response = await ai.models.generateContent({
+          model: "gemini-4-hydrogen",
+          contents: prompt,
+          config: {
+            systemInstruction:
+              "You are a friendly Finnish language tutor translating academic grammar notes into clear, accurate everyday English and Russian for learners without linguistic training. Return strictly valid JSON matching the schema for every idx.",
+            thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+            responseMimeType: "application/json",
+            responseSchema: this.simplifySchema,
+          },
+        });
+
+        const jsonText = (response.text ?? "").trim();
+        if (!jsonText) {
+          throw new Error("Empty response returned from Gemini explanation simplifier.");
+        }
+        const parsed = JSON.parse(jsonText) as SimplifyBurstPayload;
+        if (!parsed || !Array.isArray(parsed.items)) {
+          throw new Error("Simplify burst response missing items array.");
+        }
+        return parsed;
+      } finally {
+        this.lastRequestCompletedAt = Date.now();
+      }
+    });
   }
 
   private async runBatchCall(
@@ -221,7 +390,7 @@ ${numberedParagraphs}`;
       })
       .join("\n\n");
 
-    const prompt = `Analyze ALL ${rawArticles.length} Finnish news articles below for a learner who passed the intermediate YKI test (B1) and wants to build solid B2/C1 grammatical intuition without simplification.
+    const prompt = `Analyze ALL ${rawArticles.length} Finnish news articles below for learners reading authentic Finnish news who want clear, accurate grammar notes written in plain everyday language without academic jargon.
 
 Return an \`articles\` array with one entry for every \`[Article N]\` (setting \`articleIndex\` to \`N\` from 0 to ${rawArticles.length - 1}).
 
@@ -238,7 +407,7 @@ ${articlesPrompt}`;
           contents: prompt,
           config: {
             systemInstruction:
-              "You are an expert Finnish-English-Russian comparative linguist and university lecturer specializing in Finnish morphology, syntax, and YKI B1-to-B2 progression. Return strictly valid JSON matching the schema for every input article.",
+              "You are a friendly Finnish language tutor helping everyday learners with no linguistics background understand real Finnish news in English and Russian. Explain grammar accurately in plain everyday words with official Finnish terms in brackets. Return strictly valid JSON matching the schema for every input article.",
             thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
             responseMimeType: "application/json",
             responseSchema: this.batchSchema,
@@ -281,7 +450,7 @@ ${articlesPrompt}`;
       .map((p, idx) => `[Paragraph ${idx}]: ${p}`)
       .join("\n\n");
 
-    const prompt = `Analyze the following Finnish news article for a learner who passed the intermediate YKI test (B1) and wants to build solid B2/C1 grammatical intuition and vocabulary without simplification.
+    const prompt = `Analyze the following Finnish news article for learners reading authentic Finnish news who want clear, accurate grammar notes written in plain everyday language without academic jargon.
 
 ${this.buildInstructionBlock()}
 
@@ -299,7 +468,7 @@ ${numberedParagraphs}`;
           contents: prompt,
           config: {
             systemInstruction:
-              "You are an expert Finnish-English-Russian comparative linguist and university lecturer specializing in Finnish morphology, syntax, and YKI B1-to-B2 progression. Return strictly valid JSON matching the schema.",
+              "You are a friendly Finnish language tutor helping everyday learners with no linguistics background understand real Finnish news in English and Russian. Explain grammar accurately in plain everyday words with official Finnish terms in brackets. Return strictly valid JSON matching the schema.",
             thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
             responseMimeType: "application/json",
             responseSchema: this.singleSchema,
@@ -429,7 +598,7 @@ ${numberedParagraphs}`;
     };
   }
 
-  private async callWithRetry<T>(fn: () => Promise<T>, maxAttempts = 3): Promise<T> {
+  private async callWithRetry<T>(fn: () => Promise<T>, maxAttempts = 2): Promise<T> {
     let lastError: unknown;
     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
       try {
@@ -440,14 +609,18 @@ ${numberedParagraphs}`;
         const isNonRetryable =
           msg.includes("API_KEY_INVALID") ||
           msg.includes("PERMISSION_DENIED") ||
-          msg.includes("not configured");
+          msg.includes("not configured") ||
+          isDailyQuotaExhausted(msg);
         if (isNonRetryable || attempt === maxAttempts) {
           throw err;
         }
         const isRateLimit = msg.includes("429") || msg.includes("RESOURCE_EXHAUSTED");
+        const isUnavailable = msg.includes("503") || msg.includes("UNAVAILABLE");
         const backoffMs = isRateLimit
           ? 20_000 * attempt
-          : 1_000 * Math.pow(2, attempt - 1);
+          : isUnavailable
+            ? 15_000 * attempt
+            : 2_000 * attempt;
         await sleep(backoffMs);
       }
     }
