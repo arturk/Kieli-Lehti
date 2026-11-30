@@ -1,0 +1,76 @@
+name: Update News Archive
+
+on:
+  schedule:
+    # Runs 3x daily off the top-of-the-hour spike to fit comfortably within free-tier quotas
+    - cron: "15 4,12,20 * * *"
+  workflow_dispatch:
+    inputs:
+      simplify_existing_explanations:
+        description: "Rewrite existing archived grammar notes into plain 2-sentence rules (1 Gemini request)"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: "news-archive"
+  cancel-in-progress: false
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Simplify existing archived grammar notes (optional single burst)
+        if: github.event_name == 'workflow_dispatch' && inputs.simplify_existing_explanations
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "Error: GEMINI_API_KEY repository secret is not configured." >&2
+            exit 1
+          fi
+          npm run simplify-explanations
+          sleep 15
+
+      - name: Fetch latest news and run linguistic analysis
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "Error: GEMINI_API_KEY repository secret is not configured." >&2
+            exit 1
+          fi
+          npm run update-news
+
+      - name: Verify TypeScript types
+        run: npm run lint
+
+      - name: Commit updated static news archive
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A public/data/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update parsed Finnish news archive"
+            git push origin "HEAD:${{ github.ref_name }}"
+          else
+            echo "No new articles or retention changes to commit."
+          fi

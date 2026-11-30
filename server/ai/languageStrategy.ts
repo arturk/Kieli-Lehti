@@ -97,18 +97,18 @@ function buildArticleAnalysisObjectSchema(
     sentences: {
       type: Type.ARRAY,
       description:
-        "All sentences from the Finnish paragraphs in exact reading order, each paired with synchronized translations and grammar annotations.",
+        "One entry for every pre-split Finnish sentence [S0], [S1], ... in exact reading order, paired with synchronized translations and grammar annotations.",
       items: {
         type: Type.OBJECT,
         properties: {
-          paragraphIndex: {
+          sentenceIndex: {
             type: Type.INTEGER,
-            description: "Zero-based index of the source paragraph.",
+            description: "Zero-based index matching [S{N}] from the input article.",
           },
           fiSegments: {
             type: Type.ARRAY,
             description:
-              "Ordered segments whose concatenated .text reconstructs the exact original Finnish sentence including spaces and punctuation.",
+              "Ordered segments whose concatenated .text reconstructs the exact original Finnish sentence [S{N}] including spaces and punctuation.",
             items: {
               type: Type.OBJECT,
               properties: {
@@ -121,7 +121,8 @@ function buildArticleAnalysisObjectSchema(
           translations: buildSegmentedTranslationsSchema(strategies),
           grammarAnnotations: {
             type: Type.ARRAY,
-            description: "Clear, learner-friendly notes for every spanId present in this sentence.",
+            description:
+              "Clear, learner-friendly notes for every spanId present in this sentence. Do not repeat matched phrases; they are computed from spanId segments.",
             items: {
               type: Type.OBJECT,
               properties: {
@@ -140,50 +141,38 @@ function buildArticleAnalysisObjectSchema(
                   type: Type.STRING,
                   description: "Dictionary base form(s) of the Finnish expression.",
                 },
-                finnishFeature: {
-                  type: Type.STRING,
-                  description: "Exact Finnish phrase shown in this span.",
-                },
-                mappings: buildLanguageStringMapSchema(
-                  strategies,
-                  (lang) =>
-                    `Matching ${lang.name} phrase from the translation for this span.`
-                ),
                 explanations: buildLanguageStringMapSchema(
                   strategies,
                   (lang) =>
                     `Exactly two short, plain sentences in ${lang.name} for someone with no linguistics training: Sentence 1 explains what ending or word pattern Finnish uses (putting the official Finnish term in brackets, e.g. '(partitiivi)'); Sentence 2 explains in everyday words why Finnish chooses it here and how ${lang.name} says the same idea.`
                 ),
               },
-              required: [
-                "spanId",
-                "category",
-                "label",
-                "lemma",
-                "finnishFeature",
-                "mappings",
-                "explanations",
-              ],
+              required: ["spanId", "category", "label", "lemma", "explanations"],
             },
           },
         },
-        required: ["paragraphIndex", "fiSegments", "translations", "grammarAnnotations"],
+        required: ["sentenceIndex", "fiSegments", "translations", "grammarAnnotations"],
       },
     },
     vocabulary: {
       type: Type.ARRAY,
       description:
-        "7 to 9 useful Finnish words and expressions from this article.",
+        "7 to 9 useful Finnish words and expressions from this article, referencing the sentenceIndex [S{N}] where each appears.",
       items: {
         type: Type.OBJECT,
         properties: {
+          sentenceIndex: {
+            type: Type.INTEGER,
+            description:
+              "Zero-based index matching the [S{N}] sentence in this article where formInArticle appears.",
+          },
           lemma: {
             type: Type.STRING,
             description: "Dictionary base form (nominative singular or 1st infinitive).",
           },
           formInArticle: {
             type: Type.STRING,
-            description: "Exact inflected form appearing in the article.",
+            description: "Exact inflected form appearing in sentence [S{N}].",
           },
           partOfSpeech: {
             type: Type.STRING,
@@ -197,23 +186,14 @@ function buildArticleAnalysisObjectSchema(
             strategies,
             (lang) => `Precise ${lang.name} gloss matching the article context.`
           ),
-          contextFi: {
-            type: Type.STRING,
-            description: "Exact Finnish sentence from the article containing this word.",
-          },
-          contextTranslations: buildLanguageStringMapSchema(
-            strategies,
-            (lang) => `${lang.name} translation of the context sentence.`
-          ),
         },
         required: [
+          "sentenceIndex",
           "lemma",
           "formInArticle",
           "partOfSpeech",
           "morphologyNote",
           "glosses",
-          "contextFi",
-          "contextTranslations",
         ],
       },
     },

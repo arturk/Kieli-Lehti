@@ -4,7 +4,10 @@ import {
   type ArticleSummary,
   type EditionIndex,
 } from "../../src/types/linguistics.ts";
-import { LinguisticAnalyzer } from "../ai/linguisticAnalyzer.ts";
+import {
+  ArticleValidationError,
+  LinguisticAnalyzer,
+} from "../ai/linguisticAnalyzer.ts";
 import { serverConfig } from "../config/env.ts";
 import {
   EditionRepository,
@@ -113,6 +116,12 @@ export class EditionUpdater {
         }
         await persistIndex();
       } catch (err) {
+        if (err instanceof ArticleValidationError) {
+          log(
+            `Skipped batch ${batchNum} after quality validation failed (${err.message}); no incomplete articles were saved.`
+          );
+          continue;
+        }
         if (newlyAddedCount > 0) {
           const msg = err instanceof Error ? err.message : String(err);
           log(

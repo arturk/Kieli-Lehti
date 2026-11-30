@@ -7,7 +7,7 @@ export const serverConfig = {
   isProduction: process.env.NODE_ENV === "production",
   articlesPerSource: 3,
   retentionDays: 0,
-  maxArticlesPerBatch: 6,
+  maxArticlesPerBatch: 3,
   minRequestIntervalMs: 15_000,
   dataDir: DATA_DIR,
   articlesDir: path.join(DATA_DIR, "articles"),
