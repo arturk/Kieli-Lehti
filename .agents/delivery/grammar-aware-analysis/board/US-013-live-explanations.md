@@ -1,9 +1,9 @@
-# US-011: Live on-demand explanations if approved
+# US-013: Live on-demand explanations if approved
 
-- **Status:** Conditional; blocked until US-010 explicitly approves a hosted runtime
-- **Dependencies:** US-010 approval
+- **Status:** Conditional; blocked until US-012 explicitly approves a hosted runtime
+- **Dependencies:** US-012 approval
 - **Safe while user is away:** No
-- **User attention required:** Approve US-010 host/security plan and provide required provider configuration before implementation/deployment.
+- **User attention required:** Approve US-012 host/security plan and provide required provider configuration before implementation/deployment.
 - **Context estimate:** 30k tokens
 
 ## User story
@@ -45,4 +45,4 @@ Do not start without approved hosting and privacy/security decisions. Do not cal
 
 ## Bounded implementation brief
 
-Implement only after US-010 approval. Keep the service optional and preserve current article schema/fallback display.
+Implement only after US-012 approval. Keep the service optional and preserve current article schema/fallback display.

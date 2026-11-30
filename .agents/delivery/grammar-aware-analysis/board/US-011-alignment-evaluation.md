@@ -1,4 +1,4 @@
-# US-009: Source/target alignment evaluation
+# US-011: Source/target alignment evaluation
 
 - **Status:** Planned
 - **Dependencies:** US-001, US-002, US-007

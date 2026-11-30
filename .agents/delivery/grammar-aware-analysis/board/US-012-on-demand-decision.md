@@ -1,4 +1,4 @@
-# US-010: On-demand hosting decision
+# US-012: On-demand hosting decision
 
 - **Status:** Optional decision gate
 - **Dependencies:** US-006, US-007
@@ -19,8 +19,8 @@ As the product owner, I want an explicit decision about interactive LLM explanat
 ## Acceptance criteria
 
 - Decision and rationale are recorded in the PRD/board.
-- If deferred, static explanations remain supported and US-011 is marked deferred.
-- If approved, host, secret plan, privacy behavior, and owner are identified before US-011 starts.
+- If deferred, static explanations remain supported and US-013 is marked deferred.
+- If approved, host, secret plan, privacy behavior, and owner are identified before US-013 starts.
 
 ## Relevant paths
 
@@ -41,4 +41,4 @@ This is a decision record only. Do not deploy infrastructure, make client model 
 
 ## Bounded implementation brief
 
-Record one recommended path. Do not implement US-011 unless all approval details are explicit.
+Record one recommended path. Do not implement US-013 unless all approval details are explicit.

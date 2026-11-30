@@ -27,8 +27,10 @@ Finnish learners read a Finnish news article alongside English and Russian trans
 3. Evaluate Finnish morphology/parsing tools on representative project data before adopting dependencies.
 4. Add a narrow analyzer adapter and deterministic, versioned rule matching for a supported subset of Finnish.
 5. Preserve uncertainty and provenance. Unsupported, ambiguous, or low-confidence cases continue through the existing LLM path.
-6. Compare the hybrid pipeline with the existing pipeline and enable it gradually only when it meets agreed quality and operational criteria.
-7. Keep deployment compatible with the static GitHub Pages archive.
+6. Surface recurring unsupported, ambiguous, conflicting, QA-flagged, and editorially corrected cases in a maintainer-only rule-candidate queue.
+7. Establish a recurring, Finnish-reviewed rule-maintenance cycle that evaluates each proposed addition, versions accepted rules, and rechecks the ruleset before release.
+8. Compare the hybrid pipeline with the existing pipeline and enable it gradually only when it meets agreed quality and operational criteria.
+9. Keep deployment compatible with the static GitHub Pages archive.
 
 ## Out of scope
 
@@ -47,6 +49,10 @@ Finnish learners read a Finnish news article alongside English and Russian trans
 - Linguistic analyses include analyzer name/version, available confidence or ambiguity, and provenance. Multiple candidate analyses must not be silently collapsed into a fact.
 - Grammar rules have stable namespaced IDs, explicit supported scope, exceptions/unsupported cases, version, explanation metadata, and executable positive, negative, boundary, and ambiguous examples.
 - Rule results distinguish at least matched, possible/ambiguous, not applicable, and unsupported states.
+- Analyzer/rule diagnostics and QA failures feed a private maintainer review queue; no rule is authored or promoted automatically.
+- Review the queue at least monthly and before each ruleset release. Give every candidate a recorded disposition and rationale.
+- Every new or changed rule receives Finnish-linguistic review, positive/negative/boundary/exception/ambiguous examples, corpus evaluation, shadow comparison, and a versioned release record before enablement.
+- Rule updates preserve earlier ruleset versions and annotation provenance; a rejected or failing candidate cannot change already enabled rules.
 - The LLM route remains available as fallback during evaluation and rollout.
 - Translation, span coverage, exact source reconstruction, article serialization, and rendering behavior remain guarded by existing validations and new compatibility checks.
 - No production rule is introduced from the illustrative examples in the proposal without Finnish-linguistic review and corpus evidence.
@@ -63,6 +69,8 @@ During early milestones, current article display remains unchanged. Later, where
 - Every accepted new article and legacy article remains serializable, loadable, and renderable with unchanged source text and working span selection.
 - Supported rule matches are reproducible for a fixed analyzer version, rule-set version, and input; ambiguity and unsupported cases are retained and routed to fallback.
 - The hybrid path is opt-in until evaluation criteria pass; it can be disabled without data loss.
+- Before hybrid rollout, the project has a working candidate-intake report and recurring rule review/release workflow. After rollout, those tasks continue so new rules can be added through the same quality gate.
+- Every reviewed candidate is marked add, defer, reject, duplicate, or resolved; rule additions are reproducible against a recorded analyzer, corpus, and ruleset version.
 - Each delivery story defines its own observable acceptance criteria and merge-safe verification. The final state is not achieved by a big-bang migration.
 
 ## Rollout and delivery constraints
@@ -71,6 +79,8 @@ During early milestones, current article display remains unchanged. Later, where
 - Each milestone leaves `npm run build` and the existing article-reading flow intact. Where data formats change, the change must read both old and new records before merge.
 - Keep generated corpus fixtures non-sensitive and representative; do not store API keys or private article data in tests/fixtures.
 - Evaluate external NLP candidates separately before adding a runtime dependency.
+- Generate candidate diagnostics from public article analysis and QA results; do not collect learner browsing data or private user text as part of rule maintenance.
+- Keep rule-set updates append-only or explicitly versioned. Do not silently change historical rule meaning or require archive rewrites to add a rule.
 - Any stage that needs a hosted runtime, provider credential, license decision, or language-expert judgment must identify that user attention explicitly and keep dependent work gated.
 
 ## Decisions recorded

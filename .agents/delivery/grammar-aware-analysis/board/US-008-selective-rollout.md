@@ -1,7 +1,7 @@
 # US-008: Selective hybrid rollout
 
 - **Status:** Planned; gated on US-007 go decision
-- **Dependencies:** US-007
+- **Dependencies:** US-007, US-009, US-010
 - **Safe while user is away:** No
 - **User attention required:** Approve quality thresholds and selective production rollout based on US-007 evidence.
 - **Context estimate:** 30k tokens
@@ -12,7 +12,7 @@ As a learner, I want reliable supported notes to use rule-backed analysis while 
 
 ## Scope
 
-- Add a server-side opt-in switch for selected supported rule IDs/groups.
+- Add a server-side opt-in switch for selected supported rule IDs/groups after the candidate intake and recurring rule review/release workflow is in place.
 - Keep existing Gemini analysis/translation for unsupported, ambiguous, disabled, or failed hybrid cases.
 - Persist analyzer/rule-set provenance for new hybrid annotations while keeping article JSON backward compatible.
 - Make the switch reversible without destructive archive migration.
@@ -20,6 +20,7 @@ As a learner, I want reliable supported notes to use rule-backed analysis while 
 ## Acceptance criteria
 
 - Default remains existing behavior until approved switch is enabled.
+- The rule candidate queue and recurring reviewed release cycle are available before enabling hybrid output.
 - Only cases passing US-007 thresholds use hybrid output; all others use current fallback and QA.
 - Old/new article records both load and render.
 - Disabling restores prior behavior for future generation without deleting data.
