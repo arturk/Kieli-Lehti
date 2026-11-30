@@ -24,6 +24,7 @@ import {
   buildSimplifyExplanationsSchema,
   getTargetLanguageStrategies,
 } from "./languageStrategy.ts";
+import { DecisionQaValidator } from "./decisionQaValidator.ts";
 
 export interface ExplanationRewriteInput {
   idx: number;
@@ -364,14 +365,25 @@ export class LinguisticAnalyzer {
     }
   }
 
-  public analyzeArticle(raw: RawNewsArticle): Promise<AnalyzedArticle> {
+  public analyzeArticle(
+    raw: RawNewsArticle,
+    onLog?: (msg: string) => void
+  ): Promise<AnalyzedArticle> {
     const jobKey = `${raw.guid}::${raw.contentHash}::${LANGUAGE_SIGNATURE}`;
     const existing = this.inflightJobs.get(jobKey);
     if (existing) {
       return existing;
     }
 
-    const promise = this.runSingleAnalysis(raw).finally(() => {
+    const promise = (async () => {
+      const article = await this.runSingleAnalysis(raw);
+      const [checked] = await this.runDecisionsQaAndTargetedRepair(
+        [article],
+        [raw],
+        onLog
+      );
+      return checked;
+    })().finally(() => {
       this.inflightJobs.delete(jobKey);
     });
 
@@ -380,6 +392,14 @@ export class LinguisticAnalyzer {
   }
 
   public async analyzeArticleBatch(
+    rawArticles: RawNewsArticle[],
+    onLog?: (msg: string) => void
+  ): Promise<AnalyzedArticle[]> {
+    const analyzed = await this.analyzeArticleBatchInternal(rawArticles, onLog);
+    return this.runDecisionsQaAndTargetedRepair(analyzed, rawArticles, onLog);
+  }
+
+  private async analyzeArticleBatchInternal(
     rawArticles: RawNewsArticle[],
     onLog?: (msg: string) => void
   ): Promise<AnalyzedArticle[]> {
@@ -430,8 +450,14 @@ export class LinguisticAnalyzer {
           onLog?.(
             `All ${rawArticles.length} article(s) in batch failed completeness/quality checks; splitting into ${mid} + ${rawArticles.length - mid}.`
           );
-          const left = await this.analyzeArticleBatch(rawArticles.slice(0, mid), onLog);
-          const right = await this.analyzeArticleBatch(rawArticles.slice(mid), onLog);
+          const left = await this.analyzeArticleBatchInternal(
+            rawArticles.slice(0, mid),
+            onLog
+          );
+          const right = await this.analyzeArticleBatchInternal(
+            rawArticles.slice(mid),
+            onLog
+          );
           return [...left, ...right];
         }
 
@@ -439,7 +465,7 @@ export class LinguisticAnalyzer {
           `Retrying ${needsRetry.length} article(s) that were omitted or failed quality validation.`
         );
         try {
-          const recovered = await this.analyzeArticleBatch(needsRetry, onLog);
+          const recovered = await this.analyzeArticleBatchInternal(needsRetry, onLog);
           results.push(...recovered);
         } catch (retryErr) {
           if (retryErr instanceof ArticleValidationError && results.length > 0) {
@@ -463,10 +489,86 @@ export class LinguisticAnalyzer {
       onLog?.(
         `Batch of ${rawArticles.length} hit parse/output limit (${msg}); splitting into ${mid} + ${rawArticles.length - mid}.`
       );
-      const left = await this.analyzeArticleBatch(rawArticles.slice(0, mid), onLog);
-      const right = await this.analyzeArticleBatch(rawArticles.slice(mid), onLog);
+      const left = await this.analyzeArticleBatchInternal(
+        rawArticles.slice(0, mid),
+        onLog
+      );
+      const right = await this.analyzeArticleBatchInternal(
+        rawArticles.slice(mid),
+        onLog
+      );
       return [...left, ...right];
     }
+  }
+
+  private async runDecisionsQaAndTargetedRepair(
+    articles: AnalyzedArticle[],
+    rawArticles: RawNewsArticle[],
+    onLog?: (msg: string) => void
+  ): Promise<AnalyzedArticle[]> {
+    if (articles.length === 0) return articles;
+
+    const qa = DecisionQaValidator.getInstance();
+    if (qa.isDisabled()) {
+      return articles;
+    }
+
+    const qaResults = await qa.evaluateArticles(articles, onLog);
+    if (qaResults.size === 0) {
+      return articles;
+    }
+
+    const rawByGuid = new Map(rawArticles.map((raw) => [raw.guid, raw]));
+    const updatedArticles: AnalyzedArticle[] = [];
+
+    for (const article of articles) {
+      const check = qaResults.get(article.id);
+      if (!check || check.passed) {
+        updatedArticles.push(article);
+        continue;
+      }
+
+      const raw = rawByGuid.get(article.guid);
+      if (!raw) {
+        updatedArticles.push(article);
+        continue;
+      }
+
+      onLog?.(
+        `[Decisions QA] Flagged "${article.titleFi}": ${check.issues.join(", ")}. Running 1 targeted repair.`
+      );
+
+      try {
+        const qaHint = `Focus carefully on sentence(s) ${check.flaggedSentenceIndices
+          .map((idx) => `[S${idx}]`)
+          .join(", ")}: verify accurate case/direction translation in English and Russian and ensure every spanId phrase matches grammatically across all three languages.`;
+        const repaired = await this.runSingleAnalysis(raw, qaHint);
+
+        if (!qa.isDisabled()) {
+          const recheckMap = await qa.evaluateArticles([repaired], onLog);
+          const recheck = recheckMap.get(repaired.id);
+          if (recheck && !recheck.passed && recheck.averageScore < check.averageScore) {
+            onLog?.(
+              `[Decisions QA] Kept original "${article.titleFi}" (score ${check.averageScore.toFixed(2)} >= repair ${recheck.averageScore.toFixed(2)}).`
+            );
+            updatedArticles.push(article);
+            continue;
+          }
+        }
+
+        onLog?.(`[Decisions QA] Applied repaired analysis for "${article.titleFi}".`);
+        updatedArticles.push(repaired);
+      } catch (repairErr) {
+        const msg =
+          repairErr instanceof Error ? repairErr.message : String(repairErr);
+        onLog?.(
+          `[Decisions QA] Repair skipped (${msg}); keeping structurally validated article "${article.titleFi}".`
+        );
+        updatedArticles.push(article);
+      }
+    }
+
+    return updatedArticles;
   }
 
   public async simplifyExplanationsBurst(
@@ -663,13 +765,17 @@ ${articlesPrompt}`;
     return mapped;
   }
 
-  private async runSingleAnalysis(raw: RawNewsArticle): Promise<AnalyzedArticle> {
+  private async runSingleAnalysis(
+    raw: RawNewsArticle,
+    qaHint?: string
+  ): Promise<AnalyzedArticle> {
     const ai = this.getClient();
     const expectedSentences = splitArticleParagraphs(raw.paragraphs, raw.leadFi);
     const articleBlock = this.formatArticleForPrompt(raw, expectedSentences);
+    const hintBlock = qaHint ? `\nQuality review note: ${qaHint}\n` : "";
 
     const prompt = `Analyze the single Finnish news article below and return one complete JSON object containing every pre-split \`[S{N}]\` sentence in full.
-
+${hintBlock}
 Article to analyze:
 ${articleBlock}`;
 
