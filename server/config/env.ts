@@ -12,9 +12,9 @@ const DATA_DIR = path.resolve(process.cwd(), "public/data");
 export const serverConfig = {
   port: Number(process.env.PORT) || 3000,
   isProduction: process.env.NODE_ENV === "production",
-  articlesPerSource: 3,
+  articlesPerSource: 2,
   retentionDays: 0,
-  maxArticlesPerBatch: 3,
+  maxArticlesPerBatch: 2,
   minRequestIntervalMs: 15_000,
   dataDir: DATA_DIR,
   articlesDir: path.join(DATA_DIR, "articles"),
