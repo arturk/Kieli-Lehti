@@ -56,34 +56,40 @@
   border-radius: 2px;
 }
 
-.grammar-span-case {
+.grammar-slot-0 {
   --grammar-ink-rest: #1e3a8a;
   --grammar-ink-active: #1d4ed8;
   --grammar-line-style: solid;
 }
 
-.grammar-span-rection {
+.grammar-slot-1 {
   --grammar-ink-rest: #166534;
   --grammar-ink-active: #15803d;
   --grammar-line-style: dashed;
 }
 
-.grammar-span-clause {
-  --grammar-ink-rest: #78350f;
-  --grammar-ink-active: #92400e;
+.grammar-slot-2 {
+  --grammar-ink-rest: #92400e;
+  --grammar-ink-active: #b45309;
   --grammar-line-style: dotted;
 }
 
-.grammar-span-subject {
-  --grammar-ink-rest: #581c87;
+.grammar-slot-3 {
+  --grammar-ink-rest: #6b21a8;
   --grammar-ink-active: #7e22ce;
   --grammar-line-style: double;
 }
 
-.grammar-span-connector {
+.grammar-slot-4 {
   --grammar-ink-rest: #9a3412;
   --grammar-ink-active: #c2410c;
   --grammar-line-style: wavy;
+}
+
+.grammar-slot-5 {
+  --grammar-ink-rest: #0f766e;
+  --grammar-ink-active: #0d9488;
+  --grammar-line-style: solid;
 }
 
 /* Finnish source phrases: subtle category ink & signature underline at rest */
@@ -168,15 +174,6 @@
   text-decoration-color: var(--grammar-ink-active);
   text-decoration-thickness: 1.5px;
   text-underline-offset: 4px;
-}
-
-.grammar-span.is-dimmed {
-  color: inherit;
-  background-color: transparent;
-  background-image: none;
-  background-size: 0% 0, 0% 0;
-  text-decoration: none;
-  cursor: text;
 }
 
 /* Compositor-only slow luminous highlight around the translation selector */

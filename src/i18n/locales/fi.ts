@@ -15,28 +15,6 @@ export const fiMessages: TranslationMessages = {
   },
   translationModeLabel: "Käännökset:",
   translationModeGroupAria: "Käännösten näyttötapa",
-  grammarCategories: {
-    case: {
-      title: "Sijapäätteet",
-      subtitle: "Sanojen päätteet ja omistus",
-    },
-    rection: {
-      title: "Verbien mallit",
-      subtitle: "Verbit ja niiden vaatimat muodot",
-    },
-    clause: {
-      title: "Lauseet ja partisiipit",
-      subtitle: "Partisiipit ja tiivistetyt lauseet",
-    },
-    subject: {
-      title: "Tekijä ja passiivi",
-      subtitle: "Passiivi, täytyy-rakenteet ja tekijä",
-    },
-    connector: {
-      title: "Sidossanat",
-      subtitle: "Sidesanat ja sävypäätteet",
-    },
-  },
   loading: {
     broadsheetKicker: "Ladataan lukemistoa",
     broadsheetTitle: "Haetaan artikkeleita, käännöksiä ja kielioppihuomioita...",
@@ -95,8 +73,6 @@ export const fiMessages: TranslationMessages = {
     copyLink: "Kopioi linkki",
     copiedLink: "Kopioitu",
     copyLinkAria: "Kopioi jaettava linkki tähän artikkeliin",
-    filterGrammarAria: "Suodata korostetut kielioppikategoriat",
-    allStructures: "Kaikki rakenteet",
     revealTranslations: "Näytä englanti ja venäjä",
     hideTranslations: "Piilota käännökset",
   },
@@ -120,9 +96,6 @@ export const fiMessages: TranslationMessages = {
       "Vie osoitin minkä tahansa korostetun suomenkielisen ilmauksen päälle nähdäksesi sen kielioppihuomion ja perusmuodon.",
     lockHint:
       "Napsauta ilmausta lukitaksesi tämän huomion tarkastelun ajaksi.",
-    legendTitle: "Kielioppiopas",
-    pairsCount: "{{count}} {{unit}}",
-    pairsPlural: { one: "merkintä", many: "merkintää" },
   },
   lexicon: {
     kicker: "Kontekstisanasto · Keskeinen ja vertaileva sanasto",

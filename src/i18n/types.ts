@@ -1,4 +1,4 @@
-import type { GrammarCategory, TranslationMode } from "../types/linguistics";
+import type { TranslationMode } from "../types/linguistics";
 
 export type SupportedLocale = "en" | "fi" | "ru";
 
@@ -31,13 +31,6 @@ export interface TranslationMessages {
   translationModes: Record<TranslationMode, string>;
   translationModeLabel: string;
   translationModeGroupAria: string;
-  grammarCategories: Record<
-    GrammarCategory,
-    {
-      title: string;
-      subtitle: string;
-    }
-  >;
   loading: {
     broadsheetKicker: string;
     broadsheetTitle: string;
@@ -96,8 +89,6 @@ export interface TranslationMessages {
     copyLink: string;
     copiedLink: string;
     copyLinkAria: string;
-    filterGrammarAria: string;
-    allStructures: string;
     revealTranslations: string;
     hideTranslations: string;
   };
@@ -116,9 +107,6 @@ export interface TranslationMessages {
     emptyHintRu: string;
     emptyHintNone: string;
     lockHint: string;
-    legendTitle: string;
-    pairsCount: string;
-    pairsPlural: PluralForms;
   };
   lexicon: {
     kicker: string;

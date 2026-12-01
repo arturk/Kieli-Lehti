@@ -4,7 +4,6 @@ import { useI18n } from "../i18n/I18nContext";
 import { buildUrlForRoute } from "../utils/urlSync";
 import {
   getVisibleLanguages,
-  GRAMMAR_CATEGORIES,
   LANGUAGE_LABELS,
   TARGET_LANGUAGES,
   toSafeExternalUrl,
@@ -12,7 +11,6 @@ import {
   type AnalyzedArticle,
   type ArticleSummary,
   type GrammarAnnotation,
-  type GrammarCategory,
   type TargetLanguage,
   type TranslationMode,
 } from "../types/linguistics";
@@ -25,8 +23,6 @@ interface ParallelReaderProps {
   article: AnalyzedArticle;
   onSelectArticle: (id: string) => void;
   onBackToList: () => void;
-  activeFilter: GrammarCategory | "all";
-  onChangeFilter: (cat: GrammarCategory | "all") => void;
   translationMode: TranslationMode;
   onChangeTranslationMode: (mode: TranslationMode) => void;
   activeSpanKey: string | null;
@@ -41,8 +37,6 @@ export function ParallelReader({
   article,
   onSelectArticle,
   onBackToList,
-  activeFilter,
-  onChangeFilter,
   translationMode,
   onChangeTranslationMode,
   activeSpanKey,
@@ -205,47 +199,11 @@ export function ParallelReader({
         </div>
       </header>
 
-      <div className="mt-6 space-y-3 border-b border-[var(--hairline)] pb-4">
-        <div>
-          <TranslationModeToggle
-            value={translationMode}
-            onChange={onChangeTranslationMode}
-          />
-        </div>
-
-        <div>
-          <div
-            role="group"
-            aria-label={messages.reader.filterGrammarAria}
-            className="inline-flex flex-wrap items-center gap-1 rounded-lg bg-[var(--bg-surface)] p-1 max-w-full"
-          >
-            <button
-              type="button"
-              onClick={() => onChangeFilter("all")}
-              className={`rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
-                activeFilter === "all"
-                  ? "bg-[var(--bg-card)] text-[var(--ink-primary)] shadow-xs"
-                  : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-              }`}
-            >
-              {messages.reader.allStructures}
-            </button>
-            {GRAMMAR_CATEGORIES.map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => onChangeFilter(cat.id)}
-                className={`rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
-                  activeFilter === cat.id
-                    ? "bg-[var(--bg-card)] text-[var(--ink-primary)] shadow-xs"
-                    : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-                }`}
-              >
-                {messages.grammarCategories[cat.id].title}
-              </button>
-            ))}
-          </div>
-        </div>
+      <div className="mt-6 border-b border-[var(--hairline)] pb-4">
+        <TranslationModeToggle
+          value={translationMode}
+          onChange={onChangeTranslationMode}
+        />
       </div>
 
       <div className="mt-8 max-w-[72ch] space-y-10">
@@ -274,7 +232,6 @@ export function ParallelReader({
                           segments={sent.fiSegments}
                           annotationsById={annotationsById}
                           role="source"
-                          activeFilter={activeFilter}
                           activeSpanKey={activeSpanKey}
                           lockedSpanKey={lockedSpanKey}
                           onHoverSpan={onHoverSpan}
@@ -299,7 +256,6 @@ export function ParallelReader({
                               segments={sent.translations[lang]}
                               annotationsById={annotationsById}
                               role="counterpart"
-                              activeFilter={activeFilter}
                               activeSpanKey={activeSpanKey}
                               lockedSpanKey={lockedSpanKey}
                               onHoverSpan={onHoverSpan}

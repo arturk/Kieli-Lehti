@@ -118,17 +118,6 @@ export interface EditionIndex {
   items: ArticleSummary[];
 }
 
-export const GRAMMAR_CATEGORIES: ReadonlyArray<{
-  id: GrammarCategory;
-  swatchClass: string;
-}> = [
-  { id: "case", swatchClass: "grammar-span-case" },
-  { id: "rection", swatchClass: "grammar-span-rection" },
-  { id: "clause", swatchClass: "grammar-span-clause" },
-  { id: "subject", swatchClass: "grammar-span-subject" },
-  { id: "connector", swatchClass: "grammar-span-connector" },
-];
-
 export function toSafeExternalUrl(rawUrl: string): string | null {
   try {
     const parsed = new URL(rawUrl);

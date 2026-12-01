@@ -15,28 +15,6 @@ export const ruMessages: TranslationMessages = {
   },
   translationModeLabel: "Переводы:",
   translationModeGroupAria: "Режим отображения переводов",
-  grammarCategories: {
-    case: {
-      title: "Окончания и падежи",
-      subtitle: "Падежные окончания и принадлежность",
-    },
-    rection: {
-      title: "Сочетания глаголов",
-      subtitle: "Глаголы и нужные после них формы",
-    },
-    clause: {
-      title: "Причастия и обороты",
-      subtitle: "Причастия, сжатые обороты и придаточные",
-    },
-    subject: {
-      title: "Подлежащее и пассив",
-      subtitle: "Пассив, конструкции «нужно» и субъект",
-    },
-    connector: {
-      title: "Союзы и частицы",
-      subtitle: "Союзы, связки и усилительные частицы",
-    },
-  },
   loading: {
     broadsheetKicker: "Загрузка выпуска",
     broadsheetTitle: "Загружаем финские статьи, переводы и грамматические заметки...",
@@ -95,8 +73,6 @@ export const ruMessages: TranslationMessages = {
     copyLink: "Копировать ссылку",
     copiedLink: "Скопировано",
     copyLinkAria: "Скопировать ссылку на эту статью",
-    filterGrammarAria: "Фильтр грамматических категорий",
-    allStructures: "Все конструкции",
     revealTranslations: "Показать английский и русский",
     hideTranslations: "Скрыть переводы",
   },
@@ -120,9 +96,6 @@ export const ruMessages: TranslationMessages = {
       "Наведите курсор на любую выделенную финскую фразу, чтобы увидеть простое пояснение и начальную форму.",
     lockHint:
       "Нажмите на фразу, чтобы зафиксировать заметку во время чтения правила.",
-    legendTitle: "Обозначения правил",
-    pairsCount: "{{count}} {{unit}}",
-    pairsPlural: { one: "разбор", few: "разбора", many: "разборов" },
   },
   lexicon: {
     kicker: "Контекстный глоссарий · Параллельная лексика",

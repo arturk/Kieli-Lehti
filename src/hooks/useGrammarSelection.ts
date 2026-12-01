@@ -8,6 +8,7 @@ import type {
 export interface ActiveGrammarContext {
   sentenceId: string;
   annotation: GrammarAnnotation;
+  colorSlot: number;
   contextFi: string;
   contextTranslations: Record<TargetLanguage, string>;
 }
@@ -23,13 +24,15 @@ export function useGrammarSelection(activeArticle: AnalyzedArticle | null) {
     const [sentenceId, spanId] = targetKey.split("::");
     const sentence = activeArticle.sentences.find((s) => s.id === sentenceId);
     if (!sentence) return null;
-    const annotation = sentence.grammarAnnotations.find(
+    const annIndex = sentence.grammarAnnotations.findIndex(
       (a) => a.spanId === spanId
     );
-    if (!annotation) return null;
+    if (annIndex < 0) return null;
+    const annotation = sentence.grammarAnnotations[annIndex];
     return {
       sentenceId,
       annotation,
+      colorSlot: annIndex % 6,
       contextFi: sentence.fiSegments.map((s) => s.text).join(""),
       contextTranslations: {
         en: sentence.translations.en.map((s) => s.text).join(""),

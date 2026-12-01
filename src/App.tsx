@@ -12,7 +12,7 @@ import { useArticleArchive } from "./hooks/useArticleArchive";
 import { useGrammarSelection } from "./hooks/useGrammarSelection";
 import { useSavedDeck } from "./hooks/useSavedDeck";
 import { useI18n } from "./i18n/I18nContext";
-import type { GrammarCategory, TranslationMode } from "./types/linguistics";
+import type { TranslationMode } from "./types/linguistics";
 import { makeGrammarDeckId } from "./utils/savedDeckStorage";
 import {
   readInitialTranslationMode,
@@ -23,9 +23,6 @@ import {
 
 export default function App() {
   const { messages, t } = useI18n();
-  const [activeCategoryFilter, setActiveCategoryFilter] = useState<
-    GrammarCategory | "all"
-  >("all");
   const [translationMode, setTranslationMode] = useState<TranslationMode>(() =>
     readInitialTranslationMode()
   );
@@ -181,8 +178,6 @@ export default function App() {
                         onBackToList={() =>
                           route.navigateTo("edition", archive.activeArticle!.id)
                         }
-                        activeFilter={activeCategoryFilter}
-                        onChangeFilter={setActiveCategoryFilter}
                         translationMode={translationMode}
                         onChangeTranslationMode={handleChangeTranslationMode}
                         activeSpanKey={grammar.hoveredSpanKey}
@@ -196,10 +191,10 @@ export default function App() {
                     </div>
                     <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
                       <LinguisticMarginRail
-                        article={archive.activeArticle}
                         activeAnnotation={
                           grammar.activeGrammarContext?.annotation ?? null
                         }
+                        colorSlot={grammar.activeGrammarContext?.colorSlot ?? 0}
                         translationMode={translationMode}
                         isLocked={Boolean(grammar.lockedSpanKey)}
                         onClearLock={grammar.clearLock}

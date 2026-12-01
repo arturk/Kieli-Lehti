@@ -3,17 +3,15 @@ import { useEffect, useState } from "react";
 import { useI18n } from "../i18n/I18nContext";
 import {
   getVisibleLanguages,
-  GRAMMAR_CATEGORIES,
   LANGUAGE_LABELS,
   TARGET_LANGUAGES,
-  type AnalyzedArticle,
   type GrammarAnnotation,
   type TranslationMode,
 } from "../types/linguistics";
 
 interface LinguisticMarginRailProps {
-  article: AnalyzedArticle;
   activeAnnotation: GrammarAnnotation | null;
+  colorSlot?: number;
   translationMode: TranslationMode;
   isLocked: boolean;
   onClearLock: () => void;
@@ -22,25 +20,20 @@ interface LinguisticMarginRailProps {
 }
 
 export function LinguisticMarginRail({
-  article,
   activeAnnotation,
+  colorSlot = 0,
   translationMode,
   isLocked,
   onClearLock,
   isActiveSaved = false,
   onToggleSaveActive,
 }: LinguisticMarginRailProps) {
-  const { messages, t, plural } = useI18n();
+  const { messages } = useI18n();
   const [revealInFiMode, setRevealInFiMode] = useState(false);
 
   useEffect(() => {
     setRevealInFiMode(false);
   }, [activeAnnotation?.spanId, activeAnnotation?.finnishFeature, translationMode]);
-
-  const totalStructures = article.sentences.reduce(
-    (sum, s) => sum + s.grammarAnnotations.length,
-    0
-  );
 
   const visibleLangs =
     translationMode === "none" && revealInFiMode
@@ -80,7 +73,7 @@ export function LinguisticMarginRail({
             <div>
               <div className="flex items-center justify-between gap-2">
                 <span
-                  className={`grammar-span grammar-span-${activeAnnotation.category} grammar-swatch inline-block text-xs font-medium`}
+                  className={`grammar-span grammar-slot-${colorSlot} grammar-swatch inline-block text-xs font-medium`}
                 >
                   {activeAnnotation.label}
                 </span>
@@ -178,39 +171,6 @@ export function LinguisticMarginRail({
             </p>
           </div>
         )}
-      </div>
-
-      {/* Scholarly grammar color + underline legend */}
-      <div className="rounded-lg border border-[var(--hairline)] bg-[var(--bg-surface)]/70 p-5">
-        <div className="flex items-baseline justify-between border-b border-[var(--hairline)] pb-2.5">
-          <h3 className="text-xs font-semibold tracking-wide text-[var(--ink-secondary)] uppercase">
-            {messages.marginRail.legendTitle}
-          </h3>
-          <span className="font-mono-code text-xs text-[var(--ink-muted)]">
-            {t(messages.marginRail.pairsCount, {
-              count: totalStructures,
-              unit: plural(totalStructures, messages.marginRail.pairsPlural),
-            })}
-          </span>
-        </div>
-
-        <ul className="mt-3.5 space-y-3">
-          {GRAMMAR_CATEGORIES.map((cat) => {
-            const localizedCat = messages.grammarCategories[cat.id];
-            return (
-              <li key={cat.id} className="space-y-0.5">
-                <div className="text-xs font-medium text-[var(--ink-primary)]">
-                  <span className={`grammar-span ${cat.swatchClass} grammar-swatch`}>
-                    {localizedCat.title}
-                  </span>
-                </div>
-                <div className="text-xs text-[var(--ink-muted)]">
-                  {localizedCat.subtitle}
-                </div>
-              </li>
-            );
-          })}
-        </ul>
       </div>
     </aside>
   );

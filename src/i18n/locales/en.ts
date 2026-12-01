@@ -15,28 +15,6 @@ export const enMessages: TranslationMessages = {
   },
   translationModeLabel: "Translations:",
   translationModeGroupAria: "Translation display mode",
-  grammarCategories: {
-    case: {
-      title: "Noun Endings",
-      subtitle: "Word endings for roles & location",
-    },
-    rection: {
-      title: "Verb Patterns",
-      subtitle: "Verbs that require specific endings",
-    },
-    clause: {
-      title: "Clauses & Participles",
-      subtitle: "Shortened clauses & verb descriptions",
-    },
-    subject: {
-      title: "Subjects & Passive",
-      subtitle: "Passive voice & 'must / have to' phrases",
-    },
-    connector: {
-      title: "Linking Words",
-      subtitle: "Connectors & small emphasis endings",
-    },
-  },
   loading: {
     broadsheetKicker: "Loading Prepared Broadsheet",
     broadsheetTitle: "Loading Finnish articles, translations, and linguistic notes...",
@@ -95,8 +73,6 @@ export const enMessages: TranslationMessages = {
     copyLink: "Copy link",
     copiedLink: "Copied",
     copyLinkAria: "Copy shareable link to this article",
-    filterGrammarAria: "Filter highlighted grammar categories",
-    allStructures: "All Structures",
     revealTranslations: "Reveal English & Russian",
     hideTranslations: "Hide translations",
   },
@@ -120,9 +96,6 @@ export const enMessages: TranslationMessages = {
       "Hover any highlighted Finnish phrase to inspect its grammar note and base form.",
     lockHint:
       "Click a phrase to lock this note while you read the rule.",
-    legendTitle: "Grammar Guide",
-    pairsCount: "{{count}} {{unit}}",
-    pairsPlural: { one: "pair", many: "pairs" },
   },
   lexicon: {
     kicker: "Contextual Glossary · Parallel Vocabulary",

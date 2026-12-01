@@ -1,9 +1,5 @@
 import { Fragment, type CSSProperties } from "react";
-import type {
-  GrammarAnnotation,
-  GrammarCategory,
-  TextSegment,
-} from "../../types/linguistics";
+import type { GrammarAnnotation, TextSegment } from "../../types/linguistics";
 
 interface WaveTextProps {
   text: string;
@@ -58,7 +54,6 @@ interface AnnotatedSegmentsProps {
   segments: TextSegment[];
   annotationsById: Map<string, GrammarAnnotation>;
   role: "source" | "counterpart";
-  activeFilter: GrammarCategory | "all";
   activeSpanKey: string | null;
   lockedSpanKey: string | null;
   onHoverSpan: (sentenceId: string | null, spanId: string | null) => void;
@@ -70,12 +65,18 @@ export function AnnotatedSegments({
   segments,
   annotationsById,
   role,
-  activeFilter,
   activeSpanKey,
   lockedSpanKey,
   onHoverSpan,
   onToggleLockSpan,
 }: AnnotatedSegmentsProps) {
+  const slotBySpanId = new Map<string, number>();
+  let slotCounter = 0;
+  for (const spanId of annotationsById.keys()) {
+    slotBySpanId.set(spanId, slotCounter % 6);
+    slotCounter += 1;
+  }
+
   return (
     <>
       {segments.map((seg, idx) => {
@@ -127,23 +128,11 @@ export function AnnotatedSegments({
           );
         }
 
-        const matchesFilter =
-          activeFilter === "all" || ann.category === activeFilter;
         const key = `${sentenceId}::${seg.spanId}`;
         const isHovered = activeSpanKey === key;
         const isLocked = lockedSpanKey === key;
         const shouldWave = role === "source" && isHovered && !isLocked;
-
-        if (!matchesFilter) {
-          return (
-            <Fragment key={idx}>
-              {interSegmentSpace}
-              {leadingSpace}
-              <span className="grammar-span is-dimmed">{coreText}</span>
-              {trailingSpace}
-            </Fragment>
-          );
-        }
+        const colorSlot = slotBySpanId.get(seg.spanId) ?? 0;
 
         const roleClass =
           role === "source" ? "grammar-role-source" : "grammar-role-counterpart";
@@ -162,7 +151,7 @@ export function AnnotatedSegments({
               aria-pressed={isLocked}
               aria-label={role === "source" ? coreText : undefined}
               title={`${ann.label}: ${ann.finnishFeature}`}
-              className={`grammar-span grammar-span-${ann.category} ${roleClass} inline text-left font-inherit leading-inherit ${
+              className={`grammar-span grammar-slot-${colorSlot} ${roleClass} inline text-left font-inherit leading-inherit ${
                 isHovered ? "is-active" : ""
               } ${isLocked ? "is-locked" : ""} ${shouldWave ? "is-waving" : ""}`}
             >
