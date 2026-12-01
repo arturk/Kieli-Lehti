@@ -1,0 +1,932 @@
+{
+  "id": "3545acf31e6d",
+  "guid": "is-2000012448292",
+  "contentHash": "edb1c97c3e699a9b",
+  "languageSignature": "en,ru",
+  "source": "Ilta-Sanomat",
+  "section": "NHL",
+  "titleFi": "Uusi käänne NHL-tähti Johnny Gaudreaun kuolemantapauksessa – omaiset järkyttyivät",
+  "titleTranslations": {
+    "en": "New twist in NHL star Johnny Gaudreau's death – family shocked",
+    "ru": "Новый поворот в деле о смерти звезды НХЛ Джонни Годро – родственники шокированы"
+  },
+  "url": "https://www.is.fi/nhl/art-2000012448292.html",
+  "publishedAt": "2026-12-01T01:06:00.000Z",
+  "analyzedAt": "2026-12-01T02:23:01.356Z",
+  "leadFi": "Gaudreaun veljesten omaiset kertoivat olevansa erittäin pettyneitä uuteen käänteeseen.",
+  "leadTranslations": {
+    "en": "The relatives of the Gaudreau brothers said they were extremely disappointed by the new twist.",
+    "ru": "Родственники братьев Годро заявили, что крайне разочарованы новым поворотом."
+  },
+  "readingMinutes": 2,
+  "sentences": [
+    {
+      "id": "3545acf31e6d-sent-0",
+      "paragraphIndex": 0,
+      "fiSegments": [
+        {
+          "text": "Gaudreaun veljesten omaiset",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "kertoivat olevansa",
+          "spanId": "s2"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "erittäin pettyneitä uuteen käänteeseen",
+          "spanId": "s3"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The relatives of the Gaudreau brothers",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "said they were",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "extremely disappointed by the new twist",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Родственники братьев Годро",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "заявили, что они",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "крайне разочарованы новым поворотом",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "subject",
+          "label": "Monikon nominatiivi",
+          "lemma": "omainen",
+          "finnishFeature": "Gaudreaun veljesten omaiset",
+          "mappings": {
+            "en": "The relatives of the Gaudreau brothers",
+            "ru": "Родственники братьев Годро"
+          },
+          "explanations": {
+            "en": "The word omaiset is plural with the -t ending (monikon nominatiivi) and acts as the subject. English treats 'relatives' as plural too, but Finnish marks it clearly with -t.",
+            "ru": "Слово omaiset стоит во множественном числе с окончанием -t (monikon nominatiivi) и является подлежащим. В русском «родственники» тоже множественное число, но финский чётко показывает это окончанием -t."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "clause",
+          "label": "Referatiivirakenne",
+          "lemma": "kertoa + -vansa",
+          "finnishFeature": "kertoivat olevansa",
+          "mappings": {
+            "en": "said they were",
+            "ru": "заявили, что они"
+          },
+          "explanations": {
+            "en": "The form olevansa (referatiivirakenne) means 'that they were' and reports what the relatives said. English uses 'said they were' with a that-clause.",
+            "ru": "Форма olevansa (referatiivirakenne) означает «что они» и передаёт слова родственников. В русском используют «заявили, что они» с придаточным предложением."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "case",
+          "label": "Illatiivi",
+          "lemma": "käänne",
+          "finnishFeature": "erittäin pettyneitä uuteen käänteeseen",
+          "mappings": {
+            "en": "extremely disappointed by the new twist",
+            "ru": "крайне разочарованы новым поворотом"
+          },
+          "explanations": {
+            "en": "The ending -seen (illatiivi) means 'into' and with pettyneitä forms 'disappointed by/with'. English uses the preposition 'by' before 'the new twist'.",
+            "ru": "Окончание -seen (illatiivi) означает «в» и вместе с pettyneitä образует «разочарованы новым поворотом». В русском используют творительный падеж без предлога."
+          }
+        }
+      ]
+    },
+    {
+      "id": "3545acf31e6d-sent-1",
+      "paragraphIndex": 1,
+      "fiSegments": [
+        {
+          "text": "Gaudreaun kiekkoveljesten kuoleman aiheuttanut rattijuoppo Sean M. Higgins",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "myönsi syyllisyytensä",
+          "spanId": "s2"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "NHL-tähti Johnnyn ja hänen veljensä Matthew’n kuolemien aiheuttamiseen",
+          "spanId": "s3"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The drunk driver Sean M. Higgins, who caused the death of the Gaudreau hockey brothers,",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "admitted his guilt",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "for causing the deaths of NHL star Johnny and his brother Matthew",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Пьяный водитель Шон М. Хиггинс, ставший причиной смерти братьев Годро-хоккеистов,",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "признал свою вину",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "в причинении смерти звезде НХЛ Джонни и его брату Мэттью",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "Partisiippirakenne",
+          "lemma": "aiheuttaa",
+          "finnishFeature": "Gaudreaun kiekkoveljesten kuoleman aiheuttanut rattijuoppo Sean M. Higgins",
+          "mappings": {
+            "en": "The drunk driver Sean M. Higgins, who caused the death of the Gaudreau hockey brothers,",
+            "ru": "Пьяный водитель Шон М. Хиггинс, ставший причиной смерти братьев Годро-хоккеистов,"
+          },
+          "explanations": {
+            "en": "The participle aiheuttanut ('caused') comes before the noun and describes it. English uses a relative clause 'who caused' after the noun.",
+            "ru": "Причастие aiheuttanut («ставший причиной») стоит перед существительным и описывает его. В русском используют придаточное «ставший причиной» после существительного."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "case",
+          "label": "Genetiivi",
+          "lemma": "syyllisyys",
+          "finnishFeature": "myönsi syyllisyytensä",
+          "mappings": {
+            "en": "admitted his guilt",
+            "ru": "признал свою вину"
+          },
+          "explanations": {
+            "en": "The ending -nsä (genetiivi) on syyllisyytensä means 'his guilt' and shows possession. English uses the possessive 'his' before 'guilt'.",
+            "ru": "Окончание -nsä (genetiivi) у syyllisyytensä означает «свою вину» и указывает принадлежность. В русском используют притяжательное «свою» перед «вину»."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "case",
+          "label": "Illatiivi",
+          "lemma": "aiheuttaminen",
+          "finnishFeature": "NHL-tähti Johnnyn ja hänen veljensä Matthew’n kuolemien aiheuttamiseen",
+          "mappings": {
+            "en": "for causing the deaths of NHL star Johnny and his brother Matthew",
+            "ru": "в причинении смерти звезде НХЛ Джонни и его брату Мэттью"
+          },
+          "explanations": {
+            "en": "The ending -seen (illatiivi) on aiheuttamiseen means 'for causing' and marks what he admitted to. English uses the preposition 'for' before the gerund.",
+            "ru": "Окончание -seen (illatiivi) у aiheuttamiseen означает «в причинении» и указывает, в чём он признался. В русском используют предлог «в» перед отглагольным существительным."
+          }
+        }
+      ]
+    },
+    {
+      "id": "3545acf31e6d-sent-2",
+      "paragraphIndex": 2,
+      "fiSegments": [
+        {
+          "text": "Higgins",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "myönsi ajaneensa",
+          "spanId": "s2"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "alkoholin vaikutuksen alaisena ja piittaamattomasti",
+          "spanId": "s3"
+        },
+        {
+          "text": ", kun hän törmäsi pyöräileviin veljeksiin elokuussa 2024",
+          "spanId": "s4"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Higgins",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "admitted he had driven",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "under the influence of alcohol and recklessly",
+            "spanId": "s3"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "when he crashed into the cycling brothers in August 2024",
+            "spanId": "s4"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Хиггинс",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "признал, что вёл",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "в состоянии алкогольного опьянения и безрассудно",
+            "spanId": "s3"
+          },
+          {
+            "text": ", когда врезался в ехавших на велосипедах братьев в августе 2024 года",
+            "spanId": "s4"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "subject",
+          "label": "Nominatiivi",
+          "lemma": "Higgins",
+          "finnishFeature": "Higgins",
+          "mappings": {
+            "en": "Higgins",
+            "ru": "Хиггинс"
+          },
+          "explanations": {
+            "en": "The subject is in the basic form (nominatiivi) with no ending. English also uses the basic form for the name.",
+            "ru": "Подлежащее стоит в основной форме (nominatiivi) без окончания. В русском имя тоже стоит в основной форме."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "clause",
+          "label": "Referatiivirakenne",
+          "lemma": "myöntää + -neensa",
+          "finnishFeature": "myönsi ajaneensa",
+          "mappings": {
+            "en": "admitted he had driven",
+            "ru": "признал, что вёл"
+          },
+          "explanations": {
+            "en": "The form ajaneensa (referatiivirakenne) means 'that he had driven' and reports what he admitted. English uses 'admitted he had driven' with a that-clause.",
+            "ru": "Форма ajaneensa (referatiivirakenne) означает «что он вёл» и передаёт признание. В русском используют «признал, что вёл» с придаточным предложением."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "case",
+          "label": "Essiivi",
+          "lemma": "vaikutus",
+          "finnishFeature": "alkoholin vaikutuksen alaisena ja piittaamattomasti",
+          "mappings": {
+            "en": "under the influence of alcohol and recklessly",
+            "ru": "в состоянии алкогольного опьянения и безрассудно"
+          },
+          "explanations": {
+            "en": "The phrase vaikutuksen alaisena (essiivi) means 'under the influence' and describes the state he was in. English uses the preposition 'under' before 'the influence'.",
+            "ru": "Фраза vaikutuksen alaisena (essiivi) означает «под влиянием» и описывает состояние. В русском используют «в состоянии» с предлогом."
+          }
+        },
+        {
+          "spanId": "s4",
+          "category": "case",
+          "label": "Illatiivi",
+          "lemma": "veljekset",
+          "finnishFeature": ", kun hän törmäsi pyöräileviin veljeksiin elokuussa 2024",
+          "mappings": {
+            "en": "when he crashed into the cycling brothers in August 2024",
+            "ru": ", когда врезался в ехавших на велосипедах братьев в августе 2024 года"
+          },
+          "explanations": {
+            "en": "The ending -iin (illatiivi) means 'into' and marks the brothers as the ones he crashed into. English uses the preposition 'into' before 'the brothers'.",
+            "ru": "Окончание -iin (illatiivi) означает «в» и указывает братьев как тех, в кого он врезался. В русском перед «братьев» стоит предлог «в»."
+          }
+        }
+      ]
+    },
+    {
+      "id": "3545acf31e6d-sent-3",
+      "paragraphIndex": 3,
+      "fiSegments": [
+        {
+          "text": "Hän",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "myönsi, että",
+          "spanId": "s2"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "myös ylinopeus ja tieolosuhteet vaikuttivat onnettomuuteen",
+          "spanId": "s3"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "He",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "admitted that",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "also speeding and road conditions contributed to the accident",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Он",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "признал, что",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "также превышение скорости и дорожные условия повлияли на аварию",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "subject",
+          "label": "Nominatiivi",
+          "lemma": "hän",
+          "finnishFeature": "Hän",
+          "mappings": {
+            "en": "He",
+            "ru": "Он"
+          },
+          "explanations": {
+            "en": "The pronoun hän is in the basic form (nominatiivi) and acts as the subject. English uses 'he' in the same way.",
+            "ru": "Местоимение hän стоит в основной форме (nominatiivi) и является подлежащим. В русском аналогично используют «он»."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "connector",
+          "label": "Konjunktio että",
+          "lemma": "että",
+          "finnishFeature": "myönsi, että",
+          "mappings": {
+            "en": "admitted that",
+            "ru": "признал, что"
+          },
+          "explanations": {
+            "en": "The word että (konjunktio) introduces a that-clause reporting what he admitted. English uses 'that' in the same way.",
+            "ru": "Слово että (konjunktio) вводит придаточное предложение, передающее признание. В русском аналогично используют «что»."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "case",
+          "label": "Illatiivi",
+          "lemma": "onnettomuus",
+          "finnishFeature": "myös ylinopeus ja tieolosuhteet vaikuttivat onnettomuuteen",
+          "mappings": {
+            "en": "also speeding and road conditions contributed to the accident",
+            "ru": "также превышение скорости и дорожные условия повлияли на аварию"
+          },
+          "explanations": {
+            "en": "The ending -uteen (illatiivi) means 'into' and with vaikuttivat forms 'contributed to'. English uses the preposition 'to' before 'the accident'.",
+            "ru": "Окончание -uteen (illatiivi) означает «в» и вместе с vaikuttivat образует «повлияли на». В русском перед «аварию» стоит предлог «на»."
+          }
+        }
+      ]
+    },
+    {
+      "id": "3545acf31e6d-sent-4",
+      "paragraphIndex": 4,
+      "fiSegments": [
+        {
+          "text": "Higgins",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "hyväksyi syyteneuvottelussa tehdyn sopimuksen",
+          "spanId": "s2"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "vain päivää ennen kuin hänen oikeudenkäyntinsä valamiehistön valinnan oli määrä alkaa",
+          "spanId": "s3"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Higgins",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "accepted the agreement made in the plea bargain",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "only a day before the jury selection of his trial was due to begin",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Хиггинс",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "принял соглашение, достигнутое в ходе переговоров о признании вины,",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "всего за день до того, как должно было начаться отбор присяжных на его процессе",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "subject",
+          "label": "Nominatiivi",
+          "lemma": "Higgins",
+          "finnishFeature": "Higgins",
+          "mappings": {
+            "en": "Higgins",
+            "ru": "Хиггинс"
+          },
+          "explanations": {
+            "en": "The subject is in the basic form (nominatiivi) with no ending. English also uses the basic form for the name.",
+            "ru": "Подлежащее стоит в основной форме (nominatiivi) без окончания. В русском имя тоже стоит в основной форме."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "clause",
+          "label": "Partisiippirakenne",
+          "lemma": "tehdä",
+          "finnishFeature": "hyväksyi syyteneuvottelussa tehdyn sopimuksen",
+          "mappings": {
+            "en": "accepted the agreement made in the plea bargain",
+            "ru": "принял соглашение, достигнутое в ходе переговоров о признании вины,"
+          },
+          "explanations": {
+            "en": "The participle tehdyn ('made') comes before the noun and describes the agreement. English uses a relative clause 'made in the plea bargain' after the noun.",
+            "ru": "Причастие tehdyn («достигнутое») стоит перед существительным и описывает соглашение. В русском используют придаточное «достигнутое» после существительного."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "clause",
+          "label": "Ennen kuin -rakenne",
+          "lemma": "ennen kuin",
+          "finnishFeature": "vain päivää ennen kuin hänen oikeudenkäyntinsä valamiehistön valinnan oli määrä alkaa",
+          "mappings": {
+            "en": "only a day before the jury selection of his trial was due to begin",
+            "ru": "всего за день до того, как должно было начаться отбор присяжных на его процессе"
+          },
+          "explanations": {
+            "en": "The phrase ennen kuin ('before') introduces a clause with its own subject and verb. English uses 'before' in the same way.",
+            "ru": "Фраза ennen kuin («до того, как») вводит придаточное с собственным подлежащим и глаголом. В русском аналогично используют «до того, как»."
+          }
+        }
+      ]
+    },
+    {
+      "id": "3545acf31e6d-sent-5",
+      "paragraphIndex": 4,
+      "fiSegments": [
+        {
+          "text": "Higgins",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "tunnusti syyllisyytensä",
+          "spanId": "s2"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "kahteen toisen asteen liikennekuolemantuottamukseen",
+          "spanId": "s3"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Higgins",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "confessed his guilt",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "to two counts of second-degree vehicular manslaughter",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Хиггинс",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "признал свою вину",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "по двум эпизодам причинения смерти по неосторожности второй степени",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "subject",
+          "label": "Nominatiivi",
+          "lemma": "Higgins",
+          "finnishFeature": "Higgins",
+          "mappings": {
+            "en": "Higgins",
+            "ru": "Хиггинс"
+          },
+          "explanations": {
+            "en": "The subject is in the basic form (nominatiivi) with no ending. English also uses the basic form for the name.",
+            "ru": "Подлежащее стоит в основной форме (nominatiivi) без окончания. В русском имя тоже стоит в основной форме."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "case",
+          "label": "Genetiivi",
+          "lemma": "syyllisyys",
+          "finnishFeature": "tunnusti syyllisyytensä",
+          "mappings": {
+            "en": "confessed his guilt",
+            "ru": "признал свою вину"
+          },
+          "explanations": {
+            "en": "The ending -nsä (genetiivi) on syyllisyytensä means 'his guilt' and shows possession. English uses the possessive 'his' before 'guilt'.",
+            "ru": "Окончание -nsä (genetiivi) у syyllisyytensä означает «свою вину» и указывает принадлежность. В русском используют притяжательное «свою» перед «вину»."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "case",
+          "label": "Illatiivi",
+          "lemma": "liikennekuolemantuottamus",
+          "finnishFeature": "kahteen toisen asteen liikennekuolemantuottamukseen",
+          "mappings": {
+            "en": "to two counts of second-degree vehicular manslaughter",
+            "ru": "по двум эпизодам причинения смерти по неосторожности второй степени"
+          },
+          "explanations": {
+            "en": "The ending -seen (illatiivi) means 'into' and with tunnusti syyllisyytensä forms 'confessed guilt to'. English uses the preposition 'to' before the charges.",
+            "ru": "Окончание -seen (illatiivi) означает «в» и вместе с tunnusti syyllisyytensä образует «признал вину по». В русском перед обвинениями стоит предлог «по»."
+          }
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "3545acf31e6d-vocab-0",
+      "lemma": "omainen",
+      "formInArticle": "omaiset",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "mon. nom. omaiset",
+      "glosses": {
+        "en": "relative, family member",
+        "ru": "родственник"
+      },
+      "contextFi": "Gaudreaun veljesten omaiset kertoivat olevansa erittäin pettyneitä uuteen käänteeseen.",
+      "contextTranslations": {
+        "en": "The relatives of the Gaudreau brothers said they were extremely disappointed by the new twist.",
+        "ru": "Родственники братьев Годро заявили, что они крайне разочарованы новым поворотом."
+      }
+    },
+    {
+      "id": "3545acf31e6d-vocab-1",
+      "lemma": "käänne",
+      "formInArticle": "käänteeseen",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "illat. käänteeseen",
+      "glosses": {
+        "en": "twist, turn",
+        "ru": "поворот"
+      },
+      "contextFi": "Gaudreaun veljesten omaiset kertoivat olevansa erittäin pettyneitä uuteen käänteeseen.",
+      "contextTranslations": {
+        "en": "The relatives of the Gaudreau brothers said they were extremely disappointed by the new twist.",
+        "ru": "Родственники братьев Годро заявили, что они крайне разочарованы новым поворотом."
+      }
+    },
+    {
+      "id": "3545acf31e6d-vocab-2",
+      "lemma": "rattijuoppo",
+      "formInArticle": "rattijuoppo",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "nom. rattijuoppo",
+      "glosses": {
+        "en": "drunk driver",
+        "ru": "пьяный водитель"
+      },
+      "contextFi": "Gaudreaun kiekkoveljesten kuoleman aiheuttanut rattijuoppo Sean M. Higgins myönsi syyllisyytensä NHL-tähti Johnnyn ja hänen veljensä Matthew’n kuolemien aiheuttamiseen.",
+      "contextTranslations": {
+        "en": "The drunk driver Sean M. Higgins, who caused the death of the Gaudreau hockey brothers, admitted his guilt for causing the deaths of NHL star Johnny and his brother Matthew.",
+        "ru": "Пьяный водитель Шон М. Хиггинс, ставший причиной смерти братьев Годро-хоккеистов, признал свою вину в причинении смерти звезде НХЛ Джонни и его брату Мэттью."
+      }
+    },
+    {
+      "id": "3545acf31e6d-vocab-3",
+      "lemma": "myöntää",
+      "formInArticle": "myönsi",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "imperfekti 3. pers. myönsi",
+      "glosses": {
+        "en": "to admit",
+        "ru": "признавать"
+      },
+      "contextFi": "Gaudreaun kiekkoveljesten kuoleman aiheuttanut rattijuoppo Sean M. Higgins myönsi syyllisyytensä NHL-tähti Johnnyn ja hänen veljensä Matthew’n kuolemien aiheuttamiseen.",
+      "contextTranslations": {
+        "en": "The drunk driver Sean M. Higgins, who caused the death of the Gaudreau hockey brothers, admitted his guilt for causing the deaths of NHL star Johnny and his brother Matthew.",
+        "ru": "Пьяный водитель Шон М. Хиггинс, ставший причиной смерти братьев Годро-хоккеистов, признал свою вину в причинении смерти звезде НХЛ Джонни и его брату Мэттью."
+      }
+    },
+    {
+      "id": "3545acf31e6d-vocab-4",
+      "lemma": "piittaamattomasti",
+      "formInArticle": "piittaamattomasti",
+      "partOfSpeech": "adverbi",
+      "morphologyNote": "adv. piittaamattomasti",
+      "glosses": {
+        "en": "recklessly",
+        "ru": "безрассудно"
+      },
+      "contextFi": "Higgins myönsi ajaneensa alkoholin vaikutuksen alaisena ja piittaamattomasti, kun hän törmäsi pyöräileviin veljeksiin elokuussa 2024.",
+      "contextTranslations": {
+        "en": "Higgins admitted he had driven under the influence of alcohol and recklessly when he crashed into the cycling brothers in August 2024.",
+        "ru": "Хиггинс признал, что вёл в состоянии алкогольного опьянения и безрассудно, когда врезался в ехавших на велосипедах братьев в августе 2024 года."
+      }
+    },
+    {
+      "id": "3545acf31e6d-vocab-5",
+      "lemma": "törmätä",
+      "formInArticle": "törmäsi",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "imperfekti 3. pers. törmäsi",
+      "glosses": {
+        "en": "to crash, collide",
+        "ru": "врезаться"
+      },
+      "contextFi": "Higgins myönsi ajaneensa alkoholin vaikutuksen alaisena ja piittaamattomasti, kun hän törmäsi pyöräileviin veljeksiin elokuussa 2024.",
+      "contextTranslations": {
+        "en": "Higgins admitted he had driven under the influence of alcohol and recklessly when he crashed into the cycling brothers in August 2024.",
+        "ru": "Хиггинс признал, что вёл в состоянии алкогольного опьянения и безрассудно, когда врезался в ехавших на велосипедах братьев в августе 2024 года."
+      }
+    },
+    {
+      "id": "3545acf31e6d-vocab-6",
+      "lemma": "ylinopeus",
+      "formInArticle": "ylinopeus",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "nom. ylinopeus",
+      "glosses": {
+        "en": "speeding",
+        "ru": "превышение скорости"
+      },
+      "contextFi": "Hän myönsi, että myös ylinopeus ja tieolosuhteet vaikuttivat onnettomuuteen.",
+      "contextTranslations": {
+        "en": "He admitted that also speeding and road conditions contributed to the accident.",
+        "ru": "Он признал, что также превышение скорости и дорожные условия повлияли на аварию."
+      }
+    },
+    {
+      "id": "3545acf31e6d-vocab-7",
+      "lemma": "syyteneuvottelu",
+      "formInArticle": "syyteneuvottelussa",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "iness. syyteneuvottelussa",
+      "glosses": {
+        "en": "plea bargain",
+        "ru": "переговоры о признании вины"
+      },
+      "contextFi": "Higgins hyväksyi syyteneuvottelussa tehdyn sopimuksen vain päivää ennen kuin hänen oikeudenkäyntinsä valamiehistön valinnan oli määrä alkaa.",
+      "contextTranslations": {
+        "en": "Higgins accepted the agreement made in the plea bargain only a day before the jury selection of his trial was due to begin.",
+        "ru": "Хиггинс принял соглашение, достигнутое в ходе переговоров о признании вины, всего за день до того, как должно было начаться отбор присяжных на его процессе."
+      }
+    },
+    {
+      "id": "3545acf31e6d-vocab-8",
+      "lemma": "liikennekuolemantuottamus",
+      "formInArticle": "liikennekuolemantuottamukseen",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "illat. liikennekuolemantuottamukseen",
+      "glosses": {
+        "en": "vehicular manslaughter",
+        "ru": "причинение смерти по неосторожности в ДТП"
+      },
+      "contextFi": "Higgins tunnusti syyllisyytensä kahteen toisen asteen liikennekuolemantuottamukseen.",
+      "contextTranslations": {
+        "en": "Higgins confessed his guilt to two counts of second-degree vehicular manslaughter.",
+        "ru": "Хиггинс признал свою вину по двум эпизодам причинения смерти по неосторожности второй степени."
+      }
+    }
+  ]
+}

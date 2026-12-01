@@ -1,0 +1,793 @@
+{
+  "id": "2464a9efa27f",
+  "guid": "is-2000012438391",
+  "contentHash": "69aa4cc8fd36e8e4",
+  "languageSignature": "en,ru",
+  "source": "Ilta-Sanomat",
+  "section": "Horoskooppi",
+  "titleFi": "Päivän horoskooppi tiistaina 1.12.",
+  "titleTranslations": {
+    "en": "Daily horoscope for Tuesday, December 1",
+    "ru": "Гороскоп на вторник, 1 декабря"
+  },
+  "url": "https://www.is.fi/menaiset/horoskooppi/art-2000012438391.html",
+  "publishedAt": "2026-12-01T02:00:00.000Z",
+  "analyzedAt": "2026-12-01T02:21:51.145Z",
+  "leadFi": "Me Naisten päivän horoskooppi kurkistaa tähtiin ja kertoo, mitä niissä näkyy kullekin merkille.",
+  "leadTranslations": {
+    "en": "Me Naiset's daily horoscope looks at the stars and tells what they show for each sign.",
+    "ru": "Ежедневный гороскоп Me Naiset заглядывает в звёзды и рассказывает, что они показывают для каждого знака."
+  },
+  "readingMinutes": 2,
+  "sentences": [
+    {
+      "id": "2464a9efa27f-sent-0",
+      "paragraphIndex": 0,
+      "fiSegments": [
+        {
+          "text": "Me Naisten päivän horoskooppi "
+        },
+        {
+          "text": "kurkistaa",
+          "spanId": "s1"
+        },
+        {
+          "text": " tähtiin ja "
+        },
+        {
+          "text": "kertoo",
+          "spanId": "s2"
+        },
+        {
+          "text": ", mitä niissä näkyy kullekin merkille."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Me Naiset's daily horoscope "
+          },
+          {
+            "text": "peeks into",
+            "spanId": "s1"
+          },
+          {
+            "text": " the stars and "
+          },
+          {
+            "text": "tells",
+            "spanId": "s2"
+          },
+          {
+            "text": " what is visible in them for each sign."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Ежедневный гороскоп Me Naiset "
+          },
+          {
+            "text": "заглядывает в",
+            "spanId": "s1"
+          },
+          {
+            "text": " звёзды и "
+          },
+          {
+            "text": "рассказывает",
+            "spanId": "s2"
+          },
+          {
+            "text": ", что в них видно для каждого знака."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "rection",
+          "label": "kurkistaa + illatiivi",
+          "lemma": "kurkistaa",
+          "finnishFeature": "kurkistaa",
+          "mappings": {
+            "en": "peeks into",
+            "ru": "заглядывает в"
+          },
+          "explanations": {
+            "en": "The verb kurkistaa takes the illative case (-Vn) for the place you look into. English uses 'into', and Russian uses 'в' with the accusative.",
+            "ru": "Глагол kurkistaa требует иллатива (-Vn) для места, куда смотрят. В русском используется «в» с винительным падежом."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "clause",
+          "label": "kertoa + mitä-lause",
+          "lemma": "kertoa",
+          "finnishFeature": "kertoo",
+          "mappings": {
+            "en": "tells",
+            "ru": "рассказывает"
+          },
+          "explanations": {
+            "en": "The verb kertoa is followed by a clause starting with mitä ('what'). English uses 'tells what', and Russian uses 'рассказывает, что'.",
+            "ru": "Глагол kertoa вводит придаточное с mitä («что»). В русском используется «рассказывает, что»."
+          }
+        }
+      ]
+    },
+    {
+      "id": "2464a9efa27f-sent-1",
+      "paragraphIndex": 1,
+      "fiSegments": [
+        {
+          "text": "Olet "
+        },
+        {
+          "text": "ajan hermolla",
+          "spanId": "s1"
+        },
+        {
+          "text": ", ja pystyt nopeisiin päätöksiin ja tarvittaessa muuttamaan suuntaasi hyvinkin rivakasti."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "You are "
+          },
+          {
+            "text": "on the ball",
+            "spanId": "s1"
+          },
+          {
+            "text": ", and you are capable of quick decisions and, if needed, changing your direction very briskly."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Ты "
+          },
+          {
+            "text": "в курсе событий",
+            "spanId": "s1"
+          },
+          {
+            "text": ", и способен на быстрые решения и, при необходимости, очень резко менять направление."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Adessiivi",
+          "lemma": "ajan hermolla",
+          "finnishFeature": "ajan hermolla",
+          "mappings": {
+            "en": "on the ball",
+            "ru": "в курсе событий"
+          },
+          "explanations": {
+            "en": "The ending -lla (adessiivi) on hermolla expresses a state or location. English uses 'on the ball', and Russian uses 'в курсе событий'.",
+            "ru": "Окончание -lla (adessiivi) в слове hermolla выражает состояние или место. В русском используется «в курсе событий»."
+          }
+        }
+      ]
+    },
+    {
+      "id": "2464a9efa27f-sent-2",
+      "paragraphIndex": 1,
+      "fiSegments": [
+        {
+          "text": "Onnistumisen avaimet "
+        },
+        {
+          "text": "ovat omissa käsissäsi",
+          "spanId": "s1"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The keys to success "
+          },
+          {
+            "text": "are in your own hands",
+            "spanId": "s1"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Ключи к успеху "
+          },
+          {
+            "text": "в твоих собственных руках",
+            "spanId": "s1"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Inessiivi + possessiivisuffiksi",
+          "lemma": "omissa käsissäsi",
+          "finnishFeature": "ovat omissa käsissäsi",
+          "mappings": {
+            "en": "are in your own hands",
+            "ru": "в твоих собственных руках"
+          },
+          "explanations": {
+            "en": "The ending -ssa (inessiivi) with the possessive suffix -si means 'in your'. English uses 'in your own hands', and Russian uses 'в твоих собственных руках'.",
+            "ru": "Окончание -ssa (inessiivi) с притяжательным суффиксом -si означает «в твоих». В русском используется «в твоих собственных руках»."
+          }
+        }
+      ]
+    },
+    {
+      "id": "2464a9efa27f-sent-3",
+      "paragraphIndex": 2,
+      "fiSegments": [
+        {
+          "text": "Nopeus "
+        },
+        {
+          "text": "on valttia",
+          "spanId": "s1"
+        },
+        {
+          "text": ", ja eteesi tuleviin mahdollisuuksiin "
+        },
+        {
+          "text": "kannattaa tarttua",
+          "spanId": "s2"
+        },
+        {
+          "text": " heti kaksin käsin."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Speed "
+          },
+          {
+            "text": "is an advantage",
+            "spanId": "s1"
+          },
+          {
+            "text": ", and it "
+          },
+          {
+            "text": "is worth grabbing",
+            "spanId": "s2"
+          },
+          {
+            "text": " the opportunities that come your way immediately with both hands."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Скорость "
+          },
+          {
+            "text": "— это преимущество",
+            "spanId": "s1"
+          },
+          {
+            "text": ", и за возможностями, которые появляются перед тобой, "
+          },
+          {
+            "text": "стоит хвататься",
+            "spanId": "s2"
+          },
+          {
+            "text": " сразу обеими руками."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Partitiivi",
+          "lemma": "valtti",
+          "finnishFeature": "on valttia",
+          "mappings": {
+            "en": "is an advantage",
+            "ru": "— это преимущество"
+          },
+          "explanations": {
+            "en": "The word valttia is in the partitive case (partitiivi) after the verb on. English uses 'is an advantage', and Russian uses '— это преимущество'.",
+            "ru": "Слово valttia стоит в партитиве (partitiivi) после глагола on. В русском используется «— это преимущество»."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "rection",
+          "label": "tarttua + illatiivi",
+          "lemma": "tarttua",
+          "finnishFeature": "kannattaa tarttua",
+          "mappings": {
+            "en": "is worth grabbing",
+            "ru": "стоит хвататься"
+          },
+          "explanations": {
+            "en": "The verb tarttua requires the illative case (-Vn) for what you grab. English uses 'grab', and Russian uses 'хвататься за' with the accusative.",
+            "ru": "Глагол tarttua требует иллатива (-Vn) для того, за что хватаются. В русском используется «хвататься за» с винительным падежом."
+          }
+        }
+      ]
+    },
+    {
+      "id": "2464a9efa27f-sent-4",
+      "paragraphIndex": 2,
+      "fiSegments": [
+        {
+          "text": "Jotain varsin yllättävää "
+        },
+        {
+          "text": "voi tapahtua",
+          "spanId": "s1"
+        },
+        {
+          "text": ", joten "
+        },
+        {
+          "text": "pysy hereillä",
+          "spanId": "s2"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Something quite surprising "
+          },
+          {
+            "text": "can happen",
+            "spanId": "s1"
+          },
+          {
+            "text": ", so "
+          },
+          {
+            "text": "stay alert",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Что-то весьма неожиданное "
+          },
+          {
+            "text": "может произойти",
+            "spanId": "s1"
+          },
+          {
+            "text": ", поэтому "
+          },
+          {
+            "text": "будь начеку",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Partitiivi",
+          "lemma": "jotain yllättävää",
+          "finnishFeature": "voi tapahtua",
+          "mappings": {
+            "en": "can happen",
+            "ru": "может произойти"
+          },
+          "explanations": {
+            "en": "The indefinite pronoun jotain and the adjective yllättävää are in the partitive case (partitiivi) as the subject of an existential sentence. English uses 'something surprising', and Russian uses 'что-то неожиданное'.",
+            "ru": "Неопределённое местоимение jotain и прилагательное yllättävää стоят в партитиве (partitiivi) как подлежащее экзистенциального предложения. В русском используется «что-то неожиданное»."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "clause",
+          "label": "Imperatiivi",
+          "lemma": "pysyä hereillä",
+          "finnishFeature": "pysy hereillä",
+          "mappings": {
+            "en": "stay alert",
+            "ru": "будь начеку"
+          },
+          "explanations": {
+            "en": "The imperative form pysy means 'stay'. English uses 'stay', and Russian uses 'будь'.",
+            "ru": "Императивная форма pysy означает «оставайся». В русском используется «будь»."
+          }
+        }
+      ]
+    },
+    {
+      "id": "2464a9efa27f-sent-5",
+      "paragraphIndex": 3,
+      "fiSegments": [
+        {
+          "text": "Jokin rahaan tai omaisuuteen liittyvä asia "
+        },
+        {
+          "text": "ratkeaa",
+          "spanId": "s1"
+        },
+        {
+          "text": " kannaltasi onnekkaasti, mikä voi herättää jossakussa kateutta."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Some matter related to money or property "
+          },
+          {
+            "text": "will be resolved",
+            "spanId": "s1"
+          },
+          {
+            "text": " luckily for you, which may awaken envy in someone."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Какое-то дело, связанное с деньгами или имуществом, "
+          },
+          {
+            "text": "разрешится",
+            "spanId": "s1"
+          },
+          {
+            "text": " удачно для тебя, что может вызвать у кого-то зависть."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "ratketa-verbi",
+          "lemma": "ratketa",
+          "finnishFeature": "ratkeaa",
+          "mappings": {
+            "en": "will be resolved",
+            "ru": "разрешится"
+          },
+          "explanations": {
+            "en": "The verb ratketa means 'to be resolved' or 'to be settled'. English uses 'will be resolved', and Russian uses 'разрешится'.",
+            "ru": "Глагол ratketa означает «разрешаться» или «улаживаться». В русском используется «разрешится»."
+          }
+        }
+      ]
+    },
+    {
+      "id": "2464a9efa27f-sent-6",
+      "paragraphIndex": 3,
+      "fiSegments": [
+        {
+          "text": "Sinulla "
+        },
+        {
+          "text": "on kuitenkin oikeus iloosi",
+          "spanId": "s1"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "You "
+          },
+          {
+            "text": "however have the right to your joy",
+            "spanId": "s1"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "У тебя "
+          },
+          {
+            "text": "однако есть право на свою радость",
+            "spanId": "s1"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Adessiivi + omistusliite",
+          "lemma": "sinulla on oikeus",
+          "finnishFeature": "on kuitenkin oikeus iloosi",
+          "mappings": {
+            "en": "however have the right to your joy",
+            "ru": "однако есть право на свою радость"
+          },
+          "explanations": {
+            "en": "The adessive case sinulla ('on you') with the verb on expresses possession. English uses 'you have', and Russian uses 'у тебя есть'.",
+            "ru": "Адессив sinulla («на тебе») с глаголом on выражает обладание. В русском используется «у тебя есть»."
+          }
+        }
+      ]
+    },
+    {
+      "id": "2464a9efa27f-sent-7",
+      "paragraphIndex": 4,
+      "fiSegments": [
+        {
+          "text": "Intuitiosi "
+        },
+        {
+          "text": "toimii tarkasti",
+          "spanId": "s1"
+        },
+        {
+          "text": ", mutta ajoituksen suhteen voi olla vaikeuksia."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Your intuition "
+          },
+          {
+            "text": "works accurately",
+            "spanId": "s1"
+          },
+          {
+            "text": ", but there may be difficulties with timing."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Твоя интуиция "
+          },
+          {
+            "text": "работает точно",
+            "spanId": "s1"
+          },
+          {
+            "text": ", но с выбором времени могут быть трудности."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "toimia + adverbi",
+          "lemma": "toimia tarkasti",
+          "finnishFeature": "toimii tarkasti",
+          "mappings": {
+            "en": "works accurately",
+            "ru": "работает точно"
+          },
+          "explanations": {
+            "en": "The verb toimia ('to work, function') is followed by the adverb tarkasti ('accurately'). English uses 'works accurately', and Russian uses 'работает точно'.",
+            "ru": "Глагол toimia («работать, функционировать») сочетается с наречием tarkasti («точно»). В русском используется «работает точно»."
+          }
+        }
+      ]
+    },
+    {
+      "id": "2464a9efa27f-sent-8",
+      "paragraphIndex": 4,
+      "fiSegments": [
+        {
+          "text": "Tiedät, mitä haluat ja miten kannattaa toimia, mutta "
+        },
+        {
+          "text": "hosuminen voi kostautua",
+          "spanId": "s1"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "You know what you want and how it is worth acting, but "
+          },
+          {
+            "text": "rushing can backfire",
+            "spanId": "s1"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Ты знаешь, чего хочешь и как стоит действовать, но "
+          },
+          {
+            "text": "спешка может выйти боком",
+            "spanId": "s1"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "kostautua-verbi",
+          "lemma": "kostautua",
+          "finnishFeature": "hosuminen voi kostautua",
+          "mappings": {
+            "en": "rushing can backfire",
+            "ru": "спешка может выйти боком"
+          },
+          "explanations": {
+            "en": "The verb kostautua means 'to backfire' or 'to come back to haunt'. English uses 'can backfire', and Russian uses 'может выйти боком'.",
+            "ru": "Глагол kostautua означает «обернуться против» или «выйти боком». В русском используется «может выйти боком»."
+          }
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "2464a9efa27f-vocab-0",
+      "lemma": "kurkistaa",
+      "formInArticle": "kurkistaa",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "3. pers. yks. preesens",
+      "glosses": {
+        "en": "peek, take a look",
+        "ru": "заглядывать, заглянуть"
+      },
+      "contextFi": "Me Naisten päivän horoskooppi kurkistaa tähtiin ja kertoo, mitä niissä näkyy kullekin merkille.",
+      "contextTranslations": {
+        "en": "Me Naiset's daily horoscope peeks into the stars and tells what is visible in them for each sign.",
+        "ru": "Ежедневный гороскоп Me Naiset заглядывает в звёзды и рассказывает, что в них видно для каждого знака."
+      }
+    },
+    {
+      "id": "2464a9efa27f-vocab-1",
+      "lemma": "hermo",
+      "formInArticle": "hermolla",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "adessiivi",
+      "glosses": {
+        "en": "nerve; ajan hermolla = on the ball",
+        "ru": "нерв; ajan hermolla = в курсе событий"
+      },
+      "contextFi": "Olet ajan hermolla, ja pystyt nopeisiin päätöksiin ja tarvittaessa muuttamaan suuntaasi hyvinkin rivakasti.",
+      "contextTranslations": {
+        "en": "You are on the ball, and you are capable of quick decisions and, if needed, changing your direction very briskly.",
+        "ru": "Ты в курсе событий, и способен на быстрые решения и, при необходимости, очень резко менять направление."
+      }
+    },
+    {
+      "id": "2464a9efa27f-vocab-2",
+      "lemma": "avain",
+      "formInArticle": "avaimet",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "mon. nominatiivi",
+      "glosses": {
+        "en": "key",
+        "ru": "ключ"
+      },
+      "contextFi": "Onnistumisen avaimet ovat omissa käsissäsi.",
+      "contextTranslations": {
+        "en": "The keys to success are in your own hands.",
+        "ru": "Ключи к успеху в твоих собственных руках."
+      }
+    },
+    {
+      "id": "2464a9efa27f-vocab-3",
+      "lemma": "valtti",
+      "formInArticle": "valttia",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "partitiivi",
+      "glosses": {
+        "en": "advantage, trump",
+        "ru": "преимущество, козырь"
+      },
+      "contextFi": "Nopeus on valttia, ja eteesi tuleviin mahdollisuuksiin kannattaa tarttua heti kaksin käsin.",
+      "contextTranslations": {
+        "en": "Speed is an advantage, and it is worth grabbing the opportunities that come your way immediately with both hands.",
+        "ru": "Скорость — это преимущество, и за возможностями, которые появляются перед тобой, стоит хвататься сразу обеими руками."
+      }
+    },
+    {
+      "id": "2464a9efa27f-vocab-4",
+      "lemma": "hereillä",
+      "formInArticle": "hereillä",
+      "partOfSpeech": "adverbi",
+      "morphologyNote": "adessiivi",
+      "glosses": {
+        "en": "alert, awake",
+        "ru": "начеку, бодрствующий"
+      },
+      "contextFi": "Jotain varsin yllättävää voi tapahtua, joten pysy hereillä.",
+      "contextTranslations": {
+        "en": "Something quite surprising can happen, so stay alert.",
+        "ru": "Что-то весьма неожиданное может произойти, поэтому будь начеку."
+      }
+    },
+    {
+      "id": "2464a9efa27f-vocab-5",
+      "lemma": "ratketa",
+      "formInArticle": "ratkeaa",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "3. pers. yks. preesens",
+      "glosses": {
+        "en": "be resolved, be settled",
+        "ru": "разрешаться, улаживаться"
+      },
+      "contextFi": "Jokin rahaan tai omaisuuteen liittyvä asia ratkeaa kannaltasi onnekkaasti, mikä voi herättää jossakussa kateutta.",
+      "contextTranslations": {
+        "en": "Some matter related to money or property will be resolved luckily for you, which may awaken envy in someone.",
+        "ru": "Какое-то дело, связанное с деньгами или имуществом, разрешится удачно для тебя, что может вызвать у кого-то зависть."
+      }
+    },
+    {
+      "id": "2464a9efa27f-vocab-6",
+      "lemma": "oikeus",
+      "formInArticle": "oikeus",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "nominatiivi",
+      "glosses": {
+        "en": "right, justice",
+        "ru": "право, справедливость"
+      },
+      "contextFi": "Sinulla on kuitenkin oikeus iloosi.",
+      "contextTranslations": {
+        "en": "You however have the right to your joy.",
+        "ru": "У тебя однако есть право на свою радость."
+      }
+    },
+    {
+      "id": "2464a9efa27f-vocab-7",
+      "lemma": "kostautua",
+      "formInArticle": "kostautua",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "1. infinitiivi",
+      "glosses": {
+        "en": "backfire, come back to haunt",
+        "ru": "выйти боком, обернуться против"
+      },
+      "contextFi": "Tiedät, mitä haluat ja miten kannattaa toimia, mutta hosuminen voi kostautua.",
+      "contextTranslations": {
+        "en": "You know what you want and how it is worth acting, but rushing can backfire.",
+        "ru": "Ты знаешь, чего хочешь и как стоит действовать, но спешка может выйти боком."
+      }
+    }
+  ]
+}

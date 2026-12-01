@@ -1,0 +1,1141 @@
+{
+  "id": "1b1d381023dd",
+  "guid": "is-2000012448298",
+  "contentHash": "6e3c63a77e8c0d7d",
+  "languageSignature": "en,ru",
+  "source": "Ilta-Sanomat",
+  "section": "Ulkomaat",
+  "titleFi": "Yhdysvallat kertoo iskeneensä väitettyyn huumeveneeseen Karibialla – kuusi kuoli",
+  "titleTranslations": {
+    "en": "United States says it struck an alleged drug boat in the Caribbean – six died",
+    "ru": "США сообщают об ударе по предполагаемой нарколодке в Карибском море – шесть погибших"
+  },
+  "url": "https://www.is.fi/ulkomaat/art-2000012448298.html",
+  "publishedAt": "2026-12-01T01:31:00.000Z",
+  "analyzedAt": "2026-12-01T02:23:01.355Z",
+  "leadFi": "Yhdysvaltojen veneiskuissa on kuollut tähän mennessä yli 200 ihmistä, arvioi uutistoimisto AFP.",
+  "leadTranslations": {
+    "en": "According to the news agency AFP, more than 200 people have died so far in US boat strikes.",
+    "ru": "По оценке новостного агентства AFP, на данный момент в результате ударов США по лодкам погибло более 200 человек."
+  },
+  "readingMinutes": 2,
+  "sentences": [
+    {
+      "id": "1b1d381023dd-sent-0",
+      "paragraphIndex": 0,
+      "fiSegments": [
+        {
+          "text": "Yhdysvaltojen veneiskuissa",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "on kuollut",
+          "spanId": "s2"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "tähän mennessä yli 200 ihmistä",
+          "spanId": "s2"
+        },
+        {
+          "text": ", arvioi uutistoimisto AFP",
+          "spanId": "s3"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "In US boat strikes",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "have died",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "so far more than 200 people",
+            "spanId": "s2"
+          },
+          {
+            "text": ", estimates the news agency AFP",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "В результате ударов США по лодкам",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "погибло",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "на данный момент более 200 человек",
+            "spanId": "s2"
+          },
+          {
+            "text": ", оценивает новостное агентство AFP",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Monikon inessiivi",
+          "lemma": "veneisku",
+          "finnishFeature": "Yhdysvaltojen veneiskuissa",
+          "mappings": {
+            "en": "In US boat strikes",
+            "ru": "В результате ударов США по лодкам"
+          },
+          "explanations": {
+            "en": "The ending -issa (monikon inessiivi) means 'in' and shows where the deaths happened. English uses the preposition 'in', while Finnish attaches the meaning to the word itself.",
+            "ru": "Окончание -issa (monikon inessiivi) означает «в» и указывает, где произошли смерти. В русском используется предлог «в», а в финском значение прикрепляется к самому слову."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "clause",
+          "label": "Eksistentiaalilause",
+          "lemma": "kuolla",
+          "finnishFeature": "on kuollut tähän mennessä yli 200 ihmistä",
+          "mappings": {
+            "en": "have died so far more than 200 people",
+            "ru": "погибло на данный момент более 200 человек"
+          },
+          "explanations": {
+            "en": "This is an existential sentence: the verb on kuollut comes before the number and the people, and the number has no ending. English says 'more than 200 people have died', putting the people first.",
+            "ru": "Это экзистенциальное предложение: глагол on kuollut стоит перед числом и людьми, а число не имеет окончания. В русском говорят «погибло более 200 человек», ставя людей после глагола."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "clause",
+          "label": "Inversio pää- ja sivulauseessa",
+          "lemma": "arvioida",
+          "finnishFeature": ", arvioi uutistoimisto AFP",
+          "mappings": {
+            "en": ", estimates the news agency AFP",
+            "ru": ", оценивает новостное агентство AFP"
+          },
+          "explanations": {
+            "en": "The reporting verb arvioi comes after the quoted content, and the subject uutistoimisto AFP follows it. English usually puts 'estimates the news agency AFP' before or after with a comma, but the order is freer in Finnish.",
+            "ru": "Глагол arvioi стоит после цитируемого содержания, а подлежащее uutistoimisto AFP следует за ним. В русском обычно говорят «оценивает агентство AFP» до или после с запятой, но в финском порядок свободнее."
+          }
+        }
+      ]
+    },
+    {
+      "id": "1b1d381023dd-sent-1",
+      "paragraphIndex": 1,
+      "fiSegments": [
+        {
+          "text": "Yhdysvaltojen asevoimat",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "kertoo iskeneensä",
+          "spanId": "s2"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "huumekauppaan väitetysti liittyneeseen veneeseen",
+          "spanId": "s3"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "Karibialla",
+          "spanId": "s4"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The US armed forces",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "say they struck",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "a boat allegedly linked to drug trafficking",
+            "spanId": "s3"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "in the Caribbean",
+            "spanId": "s4"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Вооружённые силы США",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "сообщают, что нанесли удар",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "по лодке, предположительно связанной с наркоторговлей",
+            "spanId": "s3"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "в Карибском море",
+            "spanId": "s4"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "subject",
+          "label": "Monikon nominatiivi",
+          "lemma": "asevoimat",
+          "finnishFeature": "Yhdysvaltojen asevoimat",
+          "mappings": {
+            "en": "The US armed forces",
+            "ru": "Вооружённые силы США"
+          },
+          "explanations": {
+            "en": "The word asevoimat is plural with the -t ending (monikon nominatiivi) and acts as the subject. English treats 'armed forces' as plural too, but Finnish marks it clearly with -t.",
+            "ru": "Слово asevoimat стоит во множественном числе с окончанием -t (monikon nominatiivi) и является подлежащим. В русском «вооружённые силы» тоже множественное число, но финский чётко показывает это окончанием -t."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "clause",
+          "label": "Referatiivirakenne",
+          "lemma": "kertoa + -neensa",
+          "finnishFeature": "kertoo iskeneensä",
+          "mappings": {
+            "en": "say they struck",
+            "ru": "сообщают, что нанесли удар"
+          },
+          "explanations": {
+            "en": "The form iskeneensä (referatiivirakenne) means 'that they struck' and reports what the forces say they did. English uses 'say they struck' with a that-clause.",
+            "ru": "Форма iskeneensä (referatiivirakenne) означает «что они нанесли удар» и передаёт слова военных. В русском используют «сообщают, что нанесли удар» с придаточным предложением."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "case",
+          "label": "Illatiivi",
+          "lemma": "vene",
+          "finnishFeature": "huumekauppaan väitetysti liittyneeseen veneeseen",
+          "mappings": {
+            "en": "a boat allegedly linked to drug trafficking",
+            "ru": "по лодке, предположительно связанной с наркоторговлей"
+          },
+          "explanations": {
+            "en": "The ending -seen (illatiivi) means 'into' and marks the boat as the target of the strike. English uses the preposition 'on' or 'at' with the object.",
+            "ru": "Окончание -seen (illatiivi) означает «в» и указывает лодку как цель удара. В русском используют предлог «по» с объектом."
+          }
+        },
+        {
+          "spanId": "s4",
+          "category": "case",
+          "label": "Adessiivi",
+          "lemma": "Karibia",
+          "finnishFeature": "Karibialla",
+          "mappings": {
+            "en": "in the Caribbean",
+            "ru": "в Карибском море"
+          },
+          "explanations": {
+            "en": "The ending -lla (adessiivi) means 'at' or 'in' a place and shows location. English uses the preposition 'in' before 'the Caribbean'.",
+            "ru": "Окончание -lla (adessiivi) означает «в» или «на» и указывает место. В русском перед «Карибским морем» стоит предлог «в»."
+          }
+        }
+      ]
+    },
+    {
+      "id": "1b1d381023dd-sent-2",
+      "paragraphIndex": 1,
+      "fiSegments": [
+        {
+          "text": "Iskussa",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "kuoli",
+          "spanId": "s2"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "asevoimien mukaan",
+          "spanId": "s3"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "kuusi ihmistä",
+          "spanId": "s2"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "In the strike",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "died",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "according to the armed forces",
+            "spanId": "s3"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "six people",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "В результате удара",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "погибло",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "по данным вооружённых сил",
+            "spanId": "s3"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "шесть человек",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Inessiivi",
+          "lemma": "isku",
+          "finnishFeature": "Iskussa",
+          "mappings": {
+            "en": "In the strike",
+            "ru": "В результате удара"
+          },
+          "explanations": {
+            "en": "The ending -ssa (inessiivi) means 'in' and shows the event during which people died. English uses 'in the strike' with a preposition.",
+            "ru": "Окончание -ssa (inessiivi) означает «в» и указывает событие, во время которого погибли люди. В русском используют «в результате удара» с предлогом."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "clause",
+          "label": "Eksistentiaalilause",
+          "lemma": "kuolla",
+          "finnishFeature": "kuoli ... kuusi ihmistä",
+          "mappings": {
+            "en": "died ... six people",
+            "ru": "погибло ... шесть человек"
+          },
+          "explanations": {
+            "en": "The verb kuoli comes before the number and the people, and kuusi ihmistä is in the partitive. English says 'six people died', putting the people first.",
+            "ru": "Глагол kuoli стоит перед числом и людьми, а kuusi ihmistä стоит в партитиве. В русском говорят «погибло шесть человек», ставя людей после глагола."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "clause",
+          "label": "Postpositiorakenne",
+          "lemma": "mukaan",
+          "finnishFeature": "asevoimien mukaan",
+          "mappings": {
+            "en": "according to the armed forces",
+            "ru": "по данным вооружённых сил"
+          },
+          "explanations": {
+            "en": "The word mukaan comes after asevoimien and means 'according to'. English puts 'according to' before the source.",
+            "ru": "Слово mukaan стоит после asevoimien и означает «по данным». В русском «по данным» стоит перед источником."
+          }
+        }
+      ]
+    },
+    {
+      "id": "1b1d381023dd-sent-3",
+      "paragraphIndex": 2,
+      "fiSegments": [
+        {
+          "text": "Isku tehtiin",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "maanantaina",
+          "spanId": "s2"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "alukseen, joka oli tiedustelutietojen mukaan aktiivisesti mukana huumekaupassa",
+          "spanId": "s3"
+        },
+        {
+          "text": ", asevoimat kirjoittaa viestipalvelu X:ssä",
+          "spanId": "s4"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The strike was made",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "on Monday",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "on a vessel that according to intelligence was actively involved in drug trafficking",
+            "spanId": "s3"
+          },
+          {
+            "text": ", the armed forces write on the messaging service X",
+            "spanId": "s4"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Удар был нанесён",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "в понедельник",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "по судну, которое, по данным разведки, активно участвовало в наркоторговле",
+            "spanId": "s3"
+          },
+          {
+            "text": ", пишут вооружённые силы в мессенджере X",
+            "spanId": "s4"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "Passiivi",
+          "lemma": "tehdä",
+          "finnishFeature": "Isku tehtiin",
+          "mappings": {
+            "en": "The strike was made",
+            "ru": "Удар был нанесён"
+          },
+          "explanations": {
+            "en": "The form tehtiin (passiivi) means 'was made' and does not name who did it. English uses the passive 'was made' with the same effect.",
+            "ru": "Форма tehtiin (passiivi) означает «был нанесён» и не называет исполнителя. В русском используют страдательный залог «был нанесён» с тем же эффектом."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "case",
+          "label": "Essiivi",
+          "lemma": "maanantai",
+          "finnishFeature": "maanantaina",
+          "mappings": {
+            "en": "on Monday",
+            "ru": "в понедельник"
+          },
+          "explanations": {
+            "en": "The ending -na (essiivi) means 'as' or 'on' a day and shows when something happened. English uses the preposition 'on' before 'Monday'.",
+            "ru": "Окончание -na (essiivi) означает «в» какой-то день и указывает время. В русском перед «понедельник» стоит предлог «в»."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "case",
+          "label": "Illatiivi",
+          "lemma": "alus",
+          "finnishFeature": "alukseen, joka oli tiedustelutietojen mukaan aktiivisesti mukana huumekaupassa",
+          "mappings": {
+            "en": "on a vessel that according to intelligence was actively involved in drug trafficking",
+            "ru": "по судну, которое, по данным разведки, активно участвовало в наркоторговле"
+          },
+          "explanations": {
+            "en": "The ending -seen (illatiivi) means 'into' and marks the vessel as the target of the strike. English uses the preposition 'on' with the vessel.",
+            "ru": "Окончание -seen (illatiivi) означает «в» и указывает судно как цель удара. В русском используют предлог «по» с судном."
+          }
+        },
+        {
+          "spanId": "s4",
+          "category": "clause",
+          "label": "Inversio pää- ja sivulauseessa",
+          "lemma": "kirjoittaa",
+          "finnishFeature": ", asevoimat kirjoittaa viestipalvelu X:ssä",
+          "mappings": {
+            "en": ", the armed forces write on the messaging service X",
+            "ru": ", пишут вооружённые силы в мессенджере X"
+          },
+          "explanations": {
+            "en": "The reporting verb kirjoittaa comes after the quoted content, and the subject asevoimat follows it. English usually puts 'the armed forces write' before or after with a comma, but the order is freer in Finnish.",
+            "ru": "Глагол kirjoittaa стоит после цитируемого содержания, а подлежащее asevoimat следует за ним. В русском обычно говорят «вооружённые силы пишут» до или после с запятой, но в финском порядок свободнее."
+          }
+        }
+      ]
+    },
+    {
+      "id": "1b1d381023dd-sent-4",
+      "paragraphIndex": 2,
+      "fiSegments": [
+        {
+          "text": "Julkaisuun upotetulla videolla",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "näkyy",
+          "spanId": "s2"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "väitetty isku alukseen",
+          "spanId": "s2"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "In the video embedded in the post",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "is seen",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "the alleged strike on the vessel",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "На видео, встроенном в публикацию,",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "виден",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "предполагаемый удар по судну",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Adessiivi",
+          "lemma": "video",
+          "finnishFeature": "Julkaisuun upotetulla videolla",
+          "mappings": {
+            "en": "In the video embedded in the post",
+            "ru": "На видео, встроенном в публикацию,"
+          },
+          "explanations": {
+            "en": "The ending -lla (adessiivi) means 'on' or 'in' and shows the video as the place where something is seen. English uses the preposition 'in' before 'the video'.",
+            "ru": "Окончание -lla (adessiivi) означает «на» или «в» и указывает видео как место, где что-то видно. В русском перед «видео» стоит предлог «на»."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "clause",
+          "label": "Eksistentiaalilause",
+          "lemma": "näkyä",
+          "finnishFeature": "näkyy väitetty isku alukseen",
+          "mappings": {
+            "en": "is seen the alleged strike on the vessel",
+            "ru": "виден предполагаемый удар по судну"
+          },
+          "explanations": {
+            "en": "The verb näkyy comes before the thing seen, and the subject väitetty isku alukseen follows. English says 'the alleged strike is seen', putting the thing first.",
+            "ru": "Глагол näkyy стоит перед тем, что видно, а подлежащее väitetty isku alukseen следует за ним. В русском говорят «виден предполагаемый удар», ставя предмет первым."
+          }
+        }
+      ]
+    },
+    {
+      "id": "1b1d381023dd-sent-5",
+      "paragraphIndex": 3,
+      "fiSegments": [
+        {
+          "text": "Yhdysvallat",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "on tehnyt lukuisia iskuja",
+          "spanId": "s2"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "Karibialla ja itäisellä Tyynellämerellä liikkuviin väitettyihin huumealuksiin",
+          "spanId": "s3"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "viime vuoden syksystä lähtien",
+          "spanId": "s4"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The United States",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "has made numerous strikes",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "on alleged drug vessels moving in the Caribbean and the eastern Pacific",
+            "spanId": "s3"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "since last autumn",
+            "spanId": "s4"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "США",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "нанесли множество ударов",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "по предполагаемым наркосуднам, перемещающимся в Карибском море и восточной части Тихого океана",
+            "spanId": "s3"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "с прошлой осени",
+            "spanId": "s4"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "subject",
+          "label": "Monikon nominatiivi",
+          "lemma": "Yhdysvallat",
+          "finnishFeature": "Yhdysvallat",
+          "mappings": {
+            "en": "The United States",
+            "ru": "США"
+          },
+          "explanations": {
+            "en": "The word Yhdysvallat is plural with the -t ending (monikon nominatiivi) and acts as the subject. English treats 'United States' as singular, but Finnish uses a plural form.",
+            "ru": "Слово Yhdysvallat стоит во множественном числе с окончанием -t (monikon nominatiivi) и является подлежащим. В русском «США» тоже множественное число, но финский показывает это окончанием -t."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "case",
+          "label": "Partitiivi",
+          "lemma": "isku",
+          "finnishFeature": "on tehnyt lukuisia iskuja",
+          "mappings": {
+            "en": "has made numerous strikes",
+            "ru": "нанесли множество ударов"
+          },
+          "explanations": {
+            "en": "The object iskuja is in the partitive (partitiivi) because the number is indefinite ('numerous'). English uses 'numerous strikes' without a special ending.",
+            "ru": "Дополнение iskuja стоит в партитиве (partitiivi), потому что количество неопределённое («множество»). В русском говорят «множество ударов» без особого окончания."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "case",
+          "label": "Illatiivi",
+          "lemma": "huumealus",
+          "finnishFeature": "Karibialla ja itäisellä Tyynellämerellä liikkuviin väitettyihin huumealuksiin",
+          "mappings": {
+            "en": "on alleged drug vessels moving in the Caribbean and the eastern Pacific",
+            "ru": "по предполагаемым наркосуднам, перемещающимся в Карибском море и восточной части Тихого океана"
+          },
+          "explanations": {
+            "en": "The ending -iin (illatiivi) means 'into' and marks the vessels as the target of the strikes. English uses the preposition 'on' with the vessels.",
+            "ru": "Окончание -iin (illatiivi) означает «в» и указывает суда как цель ударов. В русском используют предлог «по» с судами."
+          }
+        },
+        {
+          "spanId": "s4",
+          "category": "case",
+          "label": "Elatiivi",
+          "lemma": "syksy",
+          "finnishFeature": "viime vuoden syksystä lähtien",
+          "mappings": {
+            "en": "since last autumn",
+            "ru": "с прошлой осени"
+          },
+          "explanations": {
+            "en": "The ending -stä (elatiivi) means 'from' and with lähtien forms 'since last autumn'. English uses the preposition 'since' before the time.",
+            "ru": "Окончание -stä (elatiivi) означает «из» и вместе с lähtien образует «с прошлой осени». В русском перед временем стоит предлог «с»."
+          }
+        }
+      ]
+    },
+    {
+      "id": "1b1d381023dd-sent-6",
+      "paragraphIndex": 3,
+      "fiSegments": [
+        {
+          "text": "Iskuissa",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "on kuollut",
+          "spanId": "s2"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "uutistoimisto AFP:n laskujen mukaan yli 200 ihmistä",
+          "spanId": "s3"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "In the strikes",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "have died",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "according to the news agency AFP's count more than 200 people",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "В результате ударов",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "погибло",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "по подсчётам новостного агентства AFP более 200 человек",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Monikon inessiivi",
+          "lemma": "isku",
+          "finnishFeature": "Iskuissa",
+          "mappings": {
+            "en": "In the strikes",
+            "ru": "В результате ударов"
+          },
+          "explanations": {
+            "en": "The ending -issa (monikon inessiivi) means 'in' and shows the events during which people died. English uses 'in the strikes' with a preposition.",
+            "ru": "Окончание -issa (monikon inessiivi) означает «в» и указывает события, во время которых погибли люди. В русском используют «в результате ударов» с предлогом."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "clause",
+          "label": "Eksistentiaalilause",
+          "lemma": "kuolla",
+          "finnishFeature": "on kuollut",
+          "mappings": {
+            "en": "have died",
+            "ru": "погибло"
+          },
+          "explanations": {
+            "en": "The verb on kuollut comes before the number and the people, and the number has no ending. English says 'more than 200 people have died', putting the people first.",
+            "ru": "Глагол on kuollut стоит перед числом и людьми, а число не имеет окончания. В русском говорят «погибло более 200 человек», ставя людей после глагола."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "clause",
+          "label": "Postpositiorakenne",
+          "lemma": "mukaan",
+          "finnishFeature": "uutistoimisto AFP:n laskujen mukaan yli 200 ihmistä",
+          "mappings": {
+            "en": "according to the news agency AFP's count more than 200 people",
+            "ru": "по подсчётам новостного агентства AFP более 200 человек"
+          },
+          "explanations": {
+            "en": "The word mukaan comes after laskujen and means 'according to'. English puts 'according to' before the source.",
+            "ru": "Слово mukaan стоит после laskujen и означает «по данным». В русском «по данным» стоит перед источником."
+          }
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "1b1d381023dd-vocab-0",
+      "lemma": "veneisku",
+      "formInArticle": "veneiskuissa",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "mon. iness. veneiskuissa",
+      "glosses": {
+        "en": "boat strike",
+        "ru": "удар по лодке"
+      },
+      "contextFi": "Yhdysvaltojen veneiskuissa on kuollut tähän mennessä yli 200 ihmistä, arvioi uutistoimisto AFP.",
+      "contextTranslations": {
+        "en": "In US boat strikes have died so far more than 200 people, estimates the news agency AFP.",
+        "ru": "В результате ударов США по лодкам погибло на данный момент более 200 человек, оценивает новостное агентство AFP."
+      }
+    },
+    {
+      "id": "1b1d381023dd-vocab-1",
+      "lemma": "asevoimat",
+      "formInArticle": "asevoimat",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "mon. nom. asevoimat",
+      "glosses": {
+        "en": "armed forces",
+        "ru": "вооружённые силы"
+      },
+      "contextFi": "Yhdysvaltojen asevoimat kertoo iskeneensä huumekauppaan väitetysti liittyneeseen veneeseen Karibialla.",
+      "contextTranslations": {
+        "en": "The US armed forces say they struck a boat allegedly linked to drug trafficking in the Caribbean.",
+        "ru": "Вооружённые силы США сообщают, что нанесли удар по лодке, предположительно связанной с наркоторговлей в Карибском море."
+      }
+    },
+    {
+      "id": "1b1d381023dd-vocab-2",
+      "lemma": "väitetysti",
+      "formInArticle": "väitetysti",
+      "partOfSpeech": "adverbi",
+      "morphologyNote": "adv. väitetysti",
+      "glosses": {
+        "en": "allegedly",
+        "ru": "предположительно"
+      },
+      "contextFi": "Yhdysvaltojen asevoimat kertoo iskeneensä huumekauppaan väitetysti liittyneeseen veneeseen Karibialla.",
+      "contextTranslations": {
+        "en": "The US armed forces say they struck a boat allegedly linked to drug trafficking in the Caribbean.",
+        "ru": "Вооружённые силы США сообщают, что нанесли удар по лодке, предположительно связанной с наркоторговлей в Карибском море."
+      }
+    },
+    {
+      "id": "1b1d381023dd-vocab-3",
+      "lemma": "alus",
+      "formInArticle": "alukseen",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "illat. alukseen",
+      "glosses": {
+        "en": "vessel",
+        "ru": "судно"
+      },
+      "contextFi": "Isku tehtiin maanantaina alukseen, joka oli tiedustelutietojen mukaan aktiivisesti mukana huumekaupassa, asevoimat kirjoittaa viestipalvelu X:ssä.",
+      "contextTranslations": {
+        "en": "The strike was made on Monday on a vessel that according to intelligence was actively involved in drug trafficking, the armed forces write on the messaging service X.",
+        "ru": "Удар был нанесён в понедельник по судну, которое, по данным разведки, активно участвовало в наркоторговле, пишут вооружённые силы в мессенджере X."
+      }
+    },
+    {
+      "id": "1b1d381023dd-vocab-4",
+      "lemma": "tiedustelutieto",
+      "formInArticle": "tiedustelutietojen",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "mon. gen. tiedustelutietojen",
+      "glosses": {
+        "en": "intelligence information",
+        "ru": "разведданные"
+      },
+      "contextFi": "Isku tehtiin maanantaina alukseen, joka oli tiedustelutietojen mukaan aktiivisesti mukana huumekaupassa, asevoimat kirjoittaa viestipalvelu X:ssä.",
+      "contextTranslations": {
+        "en": "The strike was made on Monday on a vessel that according to intelligence was actively involved in drug trafficking, the armed forces write on the messaging service X.",
+        "ru": "Удар был нанесён в понедельник по судну, которое, по данным разведки, активно участвовало в наркоторговле, пишут вооружённые силы в мессенджере X."
+      }
+    },
+    {
+      "id": "1b1d381023dd-vocab-5",
+      "lemma": "julkaisu",
+      "formInArticle": "julkaisuun",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "illat. julkaisuun",
+      "glosses": {
+        "en": "post, publication",
+        "ru": "публикация"
+      },
+      "contextFi": "Julkaisuun upotetulla videolla näkyy väitetty isku alukseen.",
+      "contextTranslations": {
+        "en": "In the video embedded in the post is seen the alleged strike on the vessel.",
+        "ru": "На видео, встроенном в публикацию, виден предполагаемый удар по судну."
+      }
+    },
+    {
+      "id": "1b1d381023dd-vocab-6",
+      "lemma": "lukuisa",
+      "formInArticle": "lukuisia",
+      "partOfSpeech": "adjektiivi",
+      "morphologyNote": "mon. part. lukuisia",
+      "glosses": {
+        "en": "numerous",
+        "ru": "многочисленный"
+      },
+      "contextFi": "Yhdysvallat on tehnyt lukuisia iskuja Karibialla ja itäisellä Tyynellämerellä liikkuviin väitettyihin huumealuksiin viime vuoden syksystä lähtien.",
+      "contextTranslations": {
+        "en": "The United States has made numerous strikes on alleged drug vessels moving in the Caribbean and the eastern Pacific since last autumn.",
+        "ru": "США нанесли множество ударов по предполагаемым наркосуднам, перемещающимся в Карибском море и восточной части Тихого океана с прошлой осени."
+      }
+    },
+    {
+      "id": "1b1d381023dd-vocab-7",
+      "lemma": "huumealus",
+      "formInArticle": "huumealuksiin",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "mon. illat. huumealuksiin",
+      "glosses": {
+        "en": "drug vessel",
+        "ru": "наркосудно"
+      },
+      "contextFi": "Yhdysvallat on tehnyt lukuisia iskuja Karibialla ja itäisellä Tyynellämerellä liikkuviin väitettyihin huumealuksiin viime vuoden syksystä lähtien.",
+      "contextTranslations": {
+        "en": "The United States has made numerous strikes on alleged drug vessels moving in the Caribbean and the eastern Pacific since last autumn.",
+        "ru": "США нанесли множество ударов по предполагаемым наркосуднам, перемещающимся в Карибском море и восточной части Тихого океана с прошлой осени."
+      }
+    },
+    {
+      "id": "1b1d381023dd-vocab-8",
+      "lemma": "lasku",
+      "formInArticle": "laskujen",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "mon. gen. laskujen",
+      "glosses": {
+        "en": "count, calculation",
+        "ru": "подсчёт"
+      },
+      "contextFi": "Iskuissa on kuollut uutistoimisto AFP:n laskujen mukaan yli 200 ihmistä.",
+      "contextTranslations": {
+        "en": "In the strikes have died according to the news agency AFP's count more than 200 people.",
+        "ru": "В результате ударов погибло по подсчётам новостного агентства AFP более 200 человек."
+      }
+    }
+  ]
+}

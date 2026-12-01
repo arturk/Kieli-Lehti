@@ -1,0 +1,721 @@
+{
+  "id": "c226754908af",
+  "guid": "https://yle.fi/a/74-20259839",
+  "contentHash": "ccf25d22d23a0ddf",
+  "languageSignature": "en,ru",
+  "source": "Yle Uutiset",
+  "section": "Yhdysvallat",
+  "titleFi": "Tuomari lykkäsi Fort Hoodin joukkoampujan sotilasteloitusta",
+  "titleTranslations": {
+    "en": "Judge postponed the military execution of the Fort Hood mass shooter",
+    "ru": "Судья отложил военную казнь массового стрелка из Форт-Худа"
+  },
+  "url": "https://yle.fi/a/74-20259839",
+  "publishedAt": "2026-11-30T22:56:20.000Z",
+  "analyzedAt": "2026-12-01T02:21:51.145Z",
+  "leadFi": "Puolustusministeri Pete Hegseth kertoi syksyllä, että teloitus lähetettäisiin suorana videolähetyksenä. Kiivaan vastustuksen jälkeen Trump perui suunnitelman.",
+  "leadTranslations": {
+    "en": "Defense Minister Pete Hegseth said in the autumn that the execution would be broadcast live. After fierce opposition, Trump canceled the plan.",
+    "ru": "Министр обороны Пит Хегсет осенью заявил, что казнь будет показана в прямой видеотрансляции. После яростного сопротивления Трамп отменил план."
+  },
+  "readingMinutes": 2,
+  "sentences": [
+    {
+      "id": "c226754908af-sent-0",
+      "paragraphIndex": 0,
+      "fiSegments": [
+        {
+          "text": "Puolustusministeri Pete Hegseth "
+        },
+        {
+          "text": "kertoi",
+          "spanId": "s1"
+        },
+        {
+          "text": " syksyllä, että teloitus "
+        },
+        {
+          "text": "lähetettäisiin",
+          "spanId": "s2"
+        },
+        {
+          "text": " suorana videolähetyksenä."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Defense Minister Pete Hegseth "
+          },
+          {
+            "text": "said",
+            "spanId": "s1"
+          },
+          {
+            "text": " in the autumn that the execution "
+          },
+          {
+            "text": "would be broadcast",
+            "spanId": "s2"
+          },
+          {
+            "text": " as a live video transmission."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Министр обороны Пит Хегсет "
+          },
+          {
+            "text": "сообщил",
+            "spanId": "s1"
+          },
+          {
+            "text": " осенью, что казнь "
+          },
+          {
+            "text": "будет показана",
+            "spanId": "s2"
+          },
+          {
+            "text": " в прямой видеотрансляции."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "kertoa + että-lause",
+          "lemma": "kertoa",
+          "finnishFeature": "kertoi",
+          "mappings": {
+            "en": "said",
+            "ru": "сообщил"
+          },
+          "explanations": {
+            "en": "The verb kertoa ('to tell') is followed by an että ('that') clause. English uses 'said that', and Russian uses 'сообщил, что'.",
+            "ru": "Глагол kertoa («рассказывать») вводит придаточное с että («что»). В русском используется «сообщил, что»."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "clause",
+          "label": "Konditionaali passiivi",
+          "lemma": "lähetettäisiin",
+          "finnishFeature": "lähetettäisiin",
+          "mappings": {
+            "en": "would be broadcast",
+            "ru": "будет показана"
+          },
+          "explanations": {
+            "en": "The conditional passive form lähetettäisiin means 'would be sent/broadcast'. English uses 'would be broadcast', and Russian uses 'будет показана'.",
+            "ru": "Условная пассивная форма lähetettäisiin означает «было бы отправлено/показано». В русском используется «будет показана»."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c226754908af-sent-1",
+      "paragraphIndex": 0,
+      "fiSegments": [
+        {
+          "text": "Kiivaan vastustuksen jälkeen Trump "
+        },
+        {
+          "text": "perui",
+          "spanId": "s1"
+        },
+        {
+          "text": " suunnitelman."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "After fierce opposition, Trump "
+          },
+          {
+            "text": "canceled",
+            "spanId": "s1"
+          },
+          {
+            "text": " the plan."
+          }
+        ],
+        "ru": [
+          {
+            "text": "После яростного сопротивления Трамп "
+          },
+          {
+            "text": "отменил",
+            "spanId": "s1"
+          },
+          {
+            "text": " план."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "perua-verbi",
+          "lemma": "perua",
+          "finnishFeature": "perui",
+          "mappings": {
+            "en": "canceled",
+            "ru": "отменил"
+          },
+          "explanations": {
+            "en": "The verb perua means 'to cancel' or 'to withdraw'. English uses 'canceled', and Russian uses 'отменил'.",
+            "ru": "Глагол perua означает «отменять» или «аннулировать». В русском используется «отменил»."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c226754908af-sent-2",
+      "paragraphIndex": 1,
+      "fiSegments": [
+        {
+          "text": "Yhdysvalloissa liittovaltion tuomari "
+        },
+        {
+          "text": "on lykännyt",
+          "spanId": "s1"
+        },
+        {
+          "text": " Fort Hoodin sotilastukikohdan joukkoampumisesta tuomitun sotilasteloitusta."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "In the United States, a federal judge "
+          },
+          {
+            "text": "has postponed",
+            "spanId": "s1"
+          },
+          {
+            "text": " the military execution of the person convicted of the mass shooting at the Fort Hood military base."
+          }
+        ],
+        "ru": [
+          {
+            "text": "В США федеральный судья "
+          },
+          {
+            "text": "отложил",
+            "spanId": "s1"
+          },
+          {
+            "text": " военную казнь осуждённого за массовое убийство на военной базе Форт-Худ."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "Perfekti",
+          "lemma": "on lykännyt",
+          "finnishFeature": "on lykännyt",
+          "mappings": {
+            "en": "has postponed",
+            "ru": "отложил"
+          },
+          "explanations": {
+            "en": "The perfect tense on lykännyt means 'has postponed'. English uses the present perfect, and Russian uses the past tense 'отложил'.",
+            "ru": "Перфект on lykännyt означает «отложил». В русском используется прошедшее время «отложил»."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c226754908af-sent-3",
+      "paragraphIndex": 1,
+      "fiSegments": [
+        {
+          "text": "Ampumalla suoritettava teloitus "
+        },
+        {
+          "text": "oli määrä panna täytäntöön",
+          "spanId": "s1"
+        },
+        {
+          "text": " torstaina."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The execution to be carried out by shooting "
+          },
+          {
+            "text": "was scheduled to be enforced",
+            "spanId": "s1"
+          },
+          {
+            "text": " on Thursday."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Казнь, которую должны были привести в исполнение через расстрел, "
+          },
+          {
+            "text": "должна была состояться",
+            "spanId": "s1"
+          },
+          {
+            "text": " в четверг."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "oli määrä + infinitiivi",
+          "lemma": "olla määrä panna täytäntöön",
+          "finnishFeature": "oli määrä panna täytäntöön",
+          "mappings": {
+            "en": "was scheduled to be enforced",
+            "ru": "должна была состояться"
+          },
+          "explanations": {
+            "en": "The phrase oli määrä panna täytäntöön means 'was scheduled to be enforced'. English uses 'was scheduled to be enforced', and Russian uses 'должна была состояться'.",
+            "ru": "Фраза oli määrä panna täytäntöön означает «должна была быть приведена в исполнение». В русском используется «должна была состояться»."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c226754908af-sent-4",
+      "paragraphIndex": 2,
+      "fiSegments": [
+        {
+          "text": "Tuomari "
+        },
+        {
+          "text": "lykkäsi",
+          "spanId": "s1"
+        },
+        {
+          "text": " teloitusta antaakseen entiselle Yhdysvaltain armeijan upseerille Nidal Hasanille mahdollisuuden hakea muutosta kuolemantuomioonsa."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The judge "
+          },
+          {
+            "text": "postponed",
+            "spanId": "s1"
+          },
+          {
+            "text": " the execution to give former US Army officer Nidal Hasan a chance to appeal his death sentence."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Судья "
+          },
+          {
+            "text": "отложил",
+            "spanId": "s1"
+          },
+          {
+            "text": " казнь, чтобы дать бывшему офицеру армии США Нидалю Хасану возможность обжаловать смертный приговор."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "lykätä-verbi",
+          "lemma": "lykätä",
+          "finnishFeature": "lykkäsi",
+          "mappings": {
+            "en": "postponed",
+            "ru": "отложил"
+          },
+          "explanations": {
+            "en": "The verb lykätä means 'to postpone'. English uses 'postponed', and Russian uses 'отложил'.",
+            "ru": "Глагол lykätä означает «откладывать». В русском используется «отложил»."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c226754908af-sent-5",
+      "paragraphIndex": 3,
+      "fiSegments": [
+        {
+          "text": "Armeijan psykiatrina työskennellyt Hasan "
+        },
+        {
+          "text": "tuomittiin",
+          "spanId": "s1"
+        },
+        {
+          "text": " kuolemaan sotilastukikohdassa Texasissa vuonna 2009 tehdystä joukkoampumisesta."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Hasan, who worked as an army psychiatrist, "
+          },
+          {
+            "text": "was sentenced",
+            "spanId": "s1"
+          },
+          {
+            "text": " to death for the mass shooting committed at a military base in Texas in 2009."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Хасан, работавший армейским психиатром, "
+          },
+          {
+            "text": "был приговорён",
+            "spanId": "s1"
+          },
+          {
+            "text": " к смертной казни за массовое убийство, совершённое на военной базе в Техасе в 2009 году."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "Passiivi",
+          "lemma": "tuomita",
+          "finnishFeature": "tuomittiin",
+          "mappings": {
+            "en": "was sentenced",
+            "ru": "был приговорён"
+          },
+          "explanations": {
+            "en": "The passive form tuomittiin means 'was sentenced'. English uses 'was sentenced', and Russian uses 'был приговорён'.",
+            "ru": "Пассивная форма tuomittiin означает «был приговорён». В русском используется «был приговорён»."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c226754908af-sent-6",
+      "paragraphIndex": 3,
+      "fiSegments": [
+        {
+          "text": "Hasan "
+        },
+        {
+          "text": "sai tuomion",
+          "spanId": "s1"
+        },
+        {
+          "text": " 13 ihmisen surmaamisesta vuonna 2013."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Hasan "
+          },
+          {
+            "text": "received his sentence",
+            "spanId": "s1"
+          },
+          {
+            "text": " for killing 13 people in 2013."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Хасан "
+          },
+          {
+            "text": "получил приговор",
+            "spanId": "s1"
+          },
+          {
+            "text": " за убийство 13 человек в 2013 году."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "saada tuomio",
+          "lemma": "saada tuomio",
+          "finnishFeature": "sai tuomion",
+          "mappings": {
+            "en": "received his sentence",
+            "ru": "получил приговор"
+          },
+          "explanations": {
+            "en": "The phrase saada tuomio means 'to receive a sentence'. English uses 'received his sentence', and Russian uses 'получил приговор'.",
+            "ru": "Фраза saada tuomio означает «получить приговор». В русском используется «получил приговор»."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c226754908af-sent-7",
+      "paragraphIndex": 4,
+      "fiSegments": [
+        {
+          "text": "Hasan "
+        },
+        {
+          "text": "pyysi",
+          "spanId": "s1"
+        },
+        {
+          "text": " viime viikolla liittovaltion tuomioistuimelta lisäaikaa osoittaakseen, että sotaoikeuden hänelle antama kuolemantuomio loukkasi hänen perustuslaillisia oikeuksiaan."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Hasan "
+          },
+          {
+            "text": "asked",
+            "spanId": "s1"
+          },
+          {
+            "text": " last week for additional time from the federal court to show that the death sentence given to him by the court-martial violated his constitutional rights."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Хасан "
+          },
+          {
+            "text": "попросил",
+            "spanId": "s1"
+          },
+          {
+            "text": " на прошлой неделе у федерального суда дополнительное время, чтобы доказать, что смертный приговор, вынесенный ему военным трибуналом, нарушил его конституционные права."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "pyytää-verbi",
+          "lemma": "pyytää",
+          "finnishFeature": "pyysi",
+          "mappings": {
+            "en": "asked",
+            "ru": "попросил"
+          },
+          "explanations": {
+            "en": "The verb pyytää means 'to ask for' or 'to request'. English uses 'asked for', and Russian uses 'попросил'.",
+            "ru": "Глагол pyytää означает «просить» или «запрашивать». В русском используется «попросил»."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c226754908af-sent-8",
+      "paragraphIndex": 4,
+      "fiSegments": [
+        {
+          "text": "Hasan "
+        },
+        {
+          "text": "toimii omana asianajajanaan",
+          "spanId": "s1"
+        },
+        {
+          "text": ", ja häntä avustavat yhdysvaltalainen kansalaisoikeusjärjestö ACLU:n (American Civil Liberties Union) kuolemanrangaistusohjelman lakimiehet."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Hasan "
+          },
+          {
+            "text": "acts as his own lawyer",
+            "spanId": "s1"
+          },
+          {
+            "text": ", and he is assisted by lawyers from the death penalty program of the American Civil Liberties Union (ACLU)."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Хасан "
+          },
+          {
+            "text": "выступает в качестве собственного адвоката",
+            "spanId": "s1"
+          },
+          {
+            "text": ", и ему помогают юристы программы по смертной казни американской организации по гражданским правам ACLU (American Civil Liberties Union)."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Essiivi",
+          "lemma": "oma asianajaja",
+          "finnishFeature": "toimii omana asianajajanaan",
+          "mappings": {
+            "en": "acts as his own lawyer",
+            "ru": "выступает в качестве собственного адвоката"
+          },
+          "explanations": {
+            "en": "The ending -na (essiivi) on asianajajanaan means 'as his lawyer'. English uses 'as his own lawyer', and Russian uses 'в качестве собственного адвоката'.",
+            "ru": "Окончание -na (essiivi) в слове asianajajanaan означает «в качестве его адвоката». В русском используется «в качестве собственного адвоката»."
+          }
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "c226754908af-vocab-0",
+      "lemma": "teloitus",
+      "formInArticle": "teloitus",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "nominatiivi",
+      "glosses": {
+        "en": "execution",
+        "ru": "казнь"
+      },
+      "contextFi": "Puolustusministeri Pete Hegseth kertoi syksyllä, että teloitus lähetettäisiin suorana videolähetyksenä.",
+      "contextTranslations": {
+        "en": "Defense Minister Pete Hegseth said in the autumn that the execution would be broadcast as a live video transmission.",
+        "ru": "Министр обороны Пит Хегсет сообщил осенью, что казнь будет показана в прямой видеотрансляции."
+      }
+    },
+    {
+      "id": "c226754908af-vocab-1",
+      "lemma": "perua",
+      "formInArticle": "perui",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "3. pers. yks. imperfekti",
+      "glosses": {
+        "en": "cancel, withdraw",
+        "ru": "отменять, аннулировать"
+      },
+      "contextFi": "Kiivaan vastustuksen jälkeen Trump perui suunnitelman.",
+      "contextTranslations": {
+        "en": "After fierce opposition, Trump canceled the plan.",
+        "ru": "После яростного сопротивления Трамп отменил план."
+      }
+    },
+    {
+      "id": "c226754908af-vocab-2",
+      "lemma": "lykätä",
+      "formInArticle": "on lykännyt",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "perfekti",
+      "glosses": {
+        "en": "postpone, delay",
+        "ru": "откладывать, задерживать"
+      },
+      "contextFi": "Yhdysvalloissa liittovaltion tuomari on lykännyt Fort Hoodin sotilastukikohdan joukkoampumisesta tuomitun sotilasteloitusta.",
+      "contextTranslations": {
+        "en": "In the United States, a federal judge has postponed the military execution of the person convicted of the mass shooting at the Fort Hood military base.",
+        "ru": "В США федеральный судья отложил военную казнь осуждённого за массовое убийство на военной базе Форт-Худ."
+      }
+    },
+    {
+      "id": "c226754908af-vocab-3",
+      "lemma": "panna täytäntöön",
+      "formInArticle": "panna täytäntöön",
+      "partOfSpeech": "verbi + adverbi",
+      "morphologyNote": "1. infinitiivi",
+      "glosses": {
+        "en": "enforce, carry out",
+        "ru": "приводить в исполнение"
+      },
+      "contextFi": "Ampumalla suoritettava teloitus oli määrä panna täytäntöön torstaina.",
+      "contextTranslations": {
+        "en": "The execution to be carried out by shooting was scheduled to be enforced on Thursday.",
+        "ru": "Казнь, которую должны были привести в исполнение через расстрел, должна была состояться в четверг."
+      }
+    },
+    {
+      "id": "c226754908af-vocab-4",
+      "lemma": "hakea muutosta",
+      "formInArticle": "hakea muutosta",
+      "partOfSpeech": "verbi + substantiivi",
+      "morphologyNote": "1. infinitiivi + partitiivi",
+      "glosses": {
+        "en": "appeal, seek change",
+        "ru": "обжаловать, добиваться изменения"
+      },
+      "contextFi": "Tuomari lykkäsi teloitusta antaakseen entiselle Yhdysvaltain armeijan upseerille Nidal Hasanille mahdollisuuden hakea muutosta kuolemantuomioonsa.",
+      "contextTranslations": {
+        "en": "The judge postponed the execution to give former US Army officer Nidal Hasan a chance to appeal his death sentence.",
+        "ru": "Судья отложил казнь, чтобы дать бывшему офицеру армии США Нидалю Хасану возможность обжаловать смертный приговор."
+      }
+    },
+    {
+      "id": "c226754908af-vocab-5",
+      "lemma": "tuomita",
+      "formInArticle": "tuomittiin",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "passiivi imperfekti",
+      "glosses": {
+        "en": "sentence, convict",
+        "ru": "приговаривать, осуждать"
+      },
+      "contextFi": "Armeijan psykiatrina työskennellyt Hasan tuomittiin kuolemaan sotilastukikohdassa Texasissa vuonna 2009 tehdystä joukkoampumisesta.",
+      "contextTranslations": {
+        "en": "Hasan, who worked as an army psychiatrist, was sentenced to death for the mass shooting committed at a military base in Texas in 2009.",
+        "ru": "Хасан, работавший армейским психиатром, был приговорён к смертной казни за массовое убийство, совершённое на военной базе в Техасе в 2009 году."
+      }
+    },
+    {
+      "id": "c226754908af-vocab-6",
+      "lemma": "loukata",
+      "formInArticle": "loukkasi",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "3. pers. yks. imperfekti",
+      "glosses": {
+        "en": "violate, offend",
+        "ru": "нарушать, оскорблять"
+      },
+      "contextFi": "Hasan pyysi viime viikolla liittovaltion tuomioistuimelta lisäaikaa osoittaakseen, että sotaoikeuden hänelle antama kuolemantuomio loukkasi hänen perustuslaillisia oikeuksiaan.",
+      "contextTranslations": {
+        "en": "Hasan asked last week for additional time from the federal court to show that the death sentence given to him by the court-martial violated his constitutional rights.",
+        "ru": "Хасан попросил на прошлой неделе у федерального суда дополнительное время, чтобы доказать, что смертный приговор, вынесенный ему военным трибуналом, нарушил его конституционные права."
+      }
+    },
+    {
+      "id": "c226754908af-vocab-7",
+      "lemma": "asianajaja",
+      "formInArticle": "asianajajanaan",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "essiivi + omistusliite",
+      "glosses": {
+        "en": "lawyer, attorney",
+        "ru": "адвокат, юрист"
+      },
+      "contextFi": "Hasan toimii omana asianajajanaan, ja häntä avustavat yhdysvaltalainen kansalaisoikeusjärjestö ACLU:n (American Civil Liberties Union) kuolemanrangaistusohjelman lakimiehet.",
+      "contextTranslations": {
+        "en": "Hasan acts as his own lawyer, and he is assisted by lawyers from the death penalty program of the American Civil Liberties Union (ACLU).",
+        "ru": "Хасан выступает в качестве собственного адвоката, и ему помогают юристы программы по смертной казни американской организации по гражданским правам ACLU (American Civil Liberties Union)."
+      }
+    }
+  ]
+}
