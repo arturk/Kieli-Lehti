@@ -1,0 +1,1448 @@
+{
+  "id": "00095991ac13",
+  "guid": "https://yle.fi/a/74-20260072",
+  "contentHash": "ffe14d25529066f7",
+  "languageSignature": "en,ru",
+  "source": "Yle Uutiset",
+  "section": "Työllisyys",
+  "titleFi": "Nuorisotyöttömyyden ratkaisemiseen vaaditaan kovempia keinoja – verohyvitys pk-yrityksille saa kannatusta",
+  "titleTranslations": {
+    "en": "Solving youth unemployment requires tougher measures – tax credit for SMEs gains support",
+    "ru": "Для решения проблемы молодёжной безработицы нужны более жёсткие меры – налоговый вычет для малых и средних предприятий получает поддержку"
+  },
+  "url": "https://yle.fi/a/74-20260072",
+  "publishedAt": "2026-12-01T20:34:40.000Z",
+  "analyzedAt": "2026-12-01T22:48:35.030Z",
+  "leadFi": "Nuoret kansanedustajat ruotivat A-studiossa Suomen kasvavaa nuorisotyöttömyyttä. Keskustan Oinas-Panuma ei ole vakuuttunut työllistymissetelin riittävyydestä.",
+  "leadTranslations": {
+    "en": "Young MPs discussed Finland's growing youth unemployment on A-studio. Oinas-Panuma of the Centre Party is not convinced that the employment voucher is sufficient.",
+    "ru": "Молодые депутаты обсуждали в A-studio растущую молодёжную безработицу в Финляндии. Ойнас-Панума из партии «Центр» не уверена, что трудоустройственного ваучера достаточно."
+  },
+  "readingMinutes": 2,
+  "sentences": [
+    {
+      "id": "00095991ac13-sent-0",
+      "paragraphIndex": 0,
+      "fiSegments": [
+        {
+          "text": "Nuoret kansanedustajat",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "ruotivat A-studiossa",
+          "spanId": "s2"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "Suomen kasvavaa nuorisotyöttömyyttä",
+          "spanId": "s3"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Young MPs",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "discussed on A-studio",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "Finland's growing youth unemployment",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Молодые депутаты",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "обсуждали в A-studio",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "растущую молодёжную безработицу в Финляндии",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "subject",
+          "label": "Monikon nominatiivi",
+          "lemma": "nuori kansanedustaja",
+          "finnishFeature": "Nuoret kansanedustajat",
+          "mappings": {
+            "en": "Young MPs",
+            "ru": "Молодые депутаты"
+          },
+          "explanations": {
+            "en": "The plural ending -t appears on both the adjective and the noun (monikon nominatiivi), marking the subject. English also uses a plural subject, but Finnish adds the marker to every word in the phrase.",
+            "ru": "Окончание множественного числа -t стоит и у прилагательного, и у существительного (monikon nominatiivi), обозначая подлежащее. В русском тоже множественное число, но в финском показатель добавляется к каждому слову."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "case",
+          "label": "Inessiivi",
+          "lemma": "ruotia + A-studiossa",
+          "finnishFeature": "ruotivat A-studiossa",
+          "mappings": {
+            "en": "discussed on A-studio",
+            "ru": "обсуждали в A-studio"
+          },
+          "explanations": {
+            "en": "The ending -ssa (inessiivi) on A-studiossa means 'in A-studio', the place where the discussion happened. English uses the preposition 'on' for TV programmes, while Finnish puts the location ending directly on the name.",
+            "ru": "Окончание -ssa (inessiivi) в слове A-studiossa означает «в A-studio» — место, где происходило обсуждение. В русском используется предлог «в», а в финском окончание места ставится прямо к названию."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "case",
+          "label": "Partitiivi",
+          "lemma": "nuorisotyöttömyys",
+          "finnishFeature": "Suomen kasvavaa nuorisotyöttömyyttä",
+          "mappings": {
+            "en": "Finland's growing youth unemployment",
+            "ru": "растущую молодёжную безработицу в Финляндии"
+          },
+          "explanations": {
+            "en": "The object ends in -a (partitiivi) because the discussion is about an ongoing, unbounded phenomenon. English uses a plain noun phrase, but Finnish marks this open-ended quantity with the partitive.",
+            "ru": "Объект оканчивается на -a (partitiivi), потому что речь идёт о длящемся, незавершённом явлении. В русском просто существительное, а финский обозначает эту незамкнутую величину партитивом."
+          }
+        }
+      ]
+    },
+    {
+      "id": "00095991ac13-sent-1",
+      "paragraphIndex": 0,
+      "fiSegments": [
+        {
+          "text": "Keskustan Oinas-Panuma",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "ei ole vakuuttunut",
+          "spanId": "s2"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "työllistymissetelin riittävyydestä",
+          "spanId": "s3"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Oinas-Panuma of the Centre Party",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "is not convinced",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "of the sufficiency of the employment voucher",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Ойнас-Панума из партии «Центр»",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "не убеждена",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "в достаточности трудоустройственного ваучера",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "subject",
+          "label": "Genetiivi + nimi",
+          "lemma": "Keskustan Oinas-Panuma",
+          "finnishFeature": "Keskustan Oinas-Panuma",
+          "mappings": {
+            "en": "Oinas-Panuma of the Centre Party",
+            "ru": "Ойнас-Панума из партии «Центр»"
+          },
+          "explanations": {
+            "en": "The party name Keskustan is in the genitive (-n), meaning 'of the Centre', and comes before the person's name. English uses 'of' or a possessive, while Finnish simply puts the owner in the genitive form first.",
+            "ru": "Название партии Keskustan стоит в генитиве (-n), означая «партии Центр», и идёт перед именем. В русском используется родительный падеж с предлогом или без, а в финском форма -n ставится перед определяемым словом."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "clause",
+          "label": "Kieltoverbi + partisiippi",
+          "lemma": "ei ole vakuuttunut",
+          "finnishFeature": "ei ole vakuuttunut",
+          "mappings": {
+            "en": "is not convinced",
+            "ru": "не убеждена"
+          },
+          "explanations": {
+            "en": "The negative word ei comes before the verb, and the participle vakuuttunut stays the same (negatiivinen perfekti). English uses 'is not convinced', while Finnish splits the negation into its own small word.",
+            "ru": "Отрицательное слово ei стоит перед глаголом, а причастие vakuuttunut не меняется (negatiivinen perfekti). В русском «не убеждена», а в финском отрицание — отдельное маленькое слово."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "rection",
+          "label": "Elatiivi-rektio",
+          "lemma": "vakuuttunut + elatiivi",
+          "finnishFeature": "työllistymissetelin riittävyydestä",
+          "mappings": {
+            "en": "of the sufficiency of the employment voucher",
+            "ru": "в достаточности трудоустройственного ваучера"
+          },
+          "explanations": {
+            "en": "The adjective vakuuttunut 'convinced' requires the -sta/-stä ending (elatiivi) on the thing one is convinced of. English uses 'of', and Russian uses 'в' with the prepositional case, but Finnish marks it with a case ending.",
+            "ru": "Прилагательное vakuuttunut «убеждённый» требует окончания -sta/-stä (elatiivi) у того, в чём убеждены. В русском «в» с предложным падежом, а в финском это выражается падежным окончанием."
+          }
+        }
+      ]
+    },
+    {
+      "id": "00095991ac13-sent-2",
+      "paragraphIndex": 1,
+      "fiSegments": [
+        {
+          "text": "Nuorten työttömyysaste",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "oli Suomessa",
+          "spanId": "s2"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "OECD-maiden korkeinta",
+          "spanId": "s3"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "syyskuussa",
+          "spanId": "s4"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The youth unemployment rate",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "was in Finland",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "the highest among OECD countries",
+            "spanId": "s3"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "in September",
+            "spanId": "s4"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Уровень молодёжной безработицы",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "был в Финляндии",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "самым высоким среди стран ОЭСР",
+            "spanId": "s3"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "в сентябре",
+            "spanId": "s4"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "subject",
+          "label": "Genetiivi + substantiivi",
+          "lemma": "nuorten työttömyysaste",
+          "finnishFeature": "Nuorten työttömyysaste",
+          "mappings": {
+            "en": "The youth unemployment rate",
+            "ru": "Уровень молодёжной безработицы"
+          },
+          "explanations": {
+            "en": "The word nuorten is in the genitive plural (-ten), meaning 'of the young', and modifies työttömyysaste. English uses 'youth' as a noun modifier, while Finnish puts the owner in the genitive case.",
+            "ru": "Слово nuorten стоит в генитиве множественного числа (-ten), означая «молодых», и определяет työttömyysaste. В русском «молодёжной», а в финском владелец ставится в генитив."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "case",
+          "label": "Inessiivi",
+          "lemma": "Suomessa",
+          "finnishFeature": "oli Suomessa",
+          "mappings": {
+            "en": "was in Finland",
+            "ru": "был в Финляндии"
+          },
+          "explanations": {
+            "en": "The ending -ssa (inessiivi) on Suomessa means 'in Finland'. English uses the preposition 'in', while Finnish attaches the location ending directly to the country name.",
+            "ru": "Окончание -ssa (inessiivi) в слове Suomessa означает «в Финляндии». В русском предлог «в», а в финском окончание места ставится прямо к названию страны."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "case",
+          "label": "Partitiivi (superlatiivi)",
+          "lemma": "korkein",
+          "finnishFeature": "OECD-maiden korkeinta",
+          "mappings": {
+            "en": "the highest among OECD countries",
+            "ru": "самым высоким среди стран ОЭСР"
+          },
+          "explanations": {
+            "en": "The superlative korkeinta ends in -a (partitiivi) because it is part of a comparison phrase with 'among'. English uses 'the highest', while Finnish marks the comparison with the partitive case.",
+            "ru": "Превосходная степень korkeinta оканчивается на -a (partitiivi), потому что это часть сравнительной конструкции «среди». В русском «самым высоким», а финский обозначает сравнение партитивом."
+          }
+        },
+        {
+          "spanId": "s4",
+          "category": "case",
+          "label": "Essiivi",
+          "lemma": "syyskuu",
+          "finnishFeature": "syyskuussa",
+          "mappings": {
+            "en": "in September",
+            "ru": "в сентябре"
+          },
+          "explanations": {
+            "en": "The ending -ssa on syyskuussa looks like inessiivi but here expresses time, 'in September'. English uses 'in' for months, and Finnish uses the same -ssa ending for both place and time.",
+            "ru": "Окончание -ssa в слове syyskuussa выглядит как инессив, но здесь выражает время «в сентябре». В русском «в» для месяцев, а финский использует то же окончание -ssa и для места, и для времени."
+          }
+        }
+      ]
+    },
+    {
+      "id": "00095991ac13-sent-3",
+      "paragraphIndex": 1,
+      "fiSegments": [
+        {
+          "text": "Tilastokeskuksen lokakuun työvoimatutkimuksesta",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "selviää, että",
+          "spanId": "s2"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "nuorisotyöttömyys on kasvanut Suomessa",
+          "spanId": "s3"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "enemmän kuin muu työttömyys",
+          "spanId": "s4"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "From Statistics Finland's October labour force survey",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "it becomes clear that",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "youth unemployment has grown in Finland",
+            "spanId": "s3"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "more than other unemployment",
+            "spanId": "s4"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Из октябрьского исследования рабочей силы Статистического центра",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "становится ясно, что",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "молодёжная безработица выросла в Финляндии",
+            "spanId": "s3"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "больше, чем остальная безработица",
+            "spanId": "s4"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Elatiivi",
+          "lemma": "työvoimatutkimus",
+          "finnishFeature": "Tilastokeskuksen lokakuun työvoimatutkimuksesta",
+          "mappings": {
+            "en": "From Statistics Finland's October labour force survey",
+            "ru": "Из октябрьского исследования рабочей силы Статистического центра"
+          },
+          "explanations": {
+            "en": "The ending -sta (elatiivi) on työvoimatutkimuksesta means 'from the survey', showing the source of information. English uses 'from', while Finnish attaches the source ending to the noun.",
+            "ru": "Окончание -sta (elatiivi) в слове työvoimatutkimuksesta означает «из исследования», указывая на источник информации. В русском предлог «из», а в финском окончание источника ставится к существительному."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "connector",
+          "label": "Että-lause",
+          "lemma": "selvitä, että",
+          "finnishFeature": "selviää, että",
+          "mappings": {
+            "en": "it becomes clear that",
+            "ru": "становится ясно, что"
+          },
+          "explanations": {
+            "en": "The word että 'that' introduces a subordinate clause after selviää 'becomes clear'. English also uses 'that', but Finnish requires että to link the two clauses.",
+            "ru": "Слово että «что» вводит придаточное предложение после selviää «становится ясно». В русском тоже «что», но в финском että обязательно связывает две части."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "clause",
+          "label": "Perfekti",
+          "lemma": "on kasvanut",
+          "finnishFeature": "nuorisotyöttömyys on kasvanut Suomessa",
+          "mappings": {
+            "en": "youth unemployment has grown in Finland",
+            "ru": "молодёжная безработица выросла в Финляндии"
+          },
+          "explanations": {
+            "en": "The perfect tense on kasvanut 'has grown' uses the auxiliary on plus the -nut participle. English also uses 'has grown', but Finnish builds it with the verb olla and a participle.",
+            "ru": "Перфект on kasvanut «выросла» образуется из вспомогательного on и причастия -nut. В русском прошедшее время, а в финском — вспомогательный глагол olla и причастие."
+          }
+        },
+        {
+          "spanId": "s4",
+          "category": "connector",
+          "label": "Vertailu: enemmän kuin",
+          "lemma": "enemmän kuin",
+          "finnishFeature": "enemmän kuin muu työttömyys",
+          "mappings": {
+            "en": "more than other unemployment",
+            "ru": "больше, чем остальная безработица"
+          },
+          "explanations": {
+            "en": "The phrase enemmän kuin 'more than' compares two things, with kuin acting like English 'than'. English uses 'more than', and Finnish uses the same pattern with enemmän and kuin.",
+            "ru": "Выражение enemmän kuin «больше, чем» сравнивает две вещи, где kuin соответствует русскому «чем». В русском «больше, чем», и в финском та же модель с enemmän и kuin."
+          }
+        }
+      ]
+    },
+    {
+      "id": "00095991ac13-sent-4",
+      "paragraphIndex": 2,
+      "fiSegments": [
+        {
+          "text": "– Tulevaisuuden suunnittelu",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "on vaikeaa,",
+          "spanId": "s2"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "jos on pätkätöissä",
+          "spanId": "s3"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "– Planning for the future",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "is difficult",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "if you are in short-term jobs",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "– Планировать будущее",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "трудно",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "если работаешь на краткосрочных работах",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "subject",
+          "label": "Genetiivi + substantiivi",
+          "lemma": "tulevaisuuden suunnittelu",
+          "finnishFeature": "– Tulevaisuuden suunnittelu",
+          "mappings": {
+            "en": "– Planning for the future",
+            "ru": "– Планировать будущее"
+          },
+          "explanations": {
+            "en": "The word tulevaisuuden is in the genitive (-n), meaning 'of the future', and modifies suunnittelu. English uses 'for the future', while Finnish puts the object of planning in the genitive.",
+            "ru": "Слово tulevaisuuden стоит в генитиве (-n), означая «будущего», и определяет suunnittelu. В русском «планировать будущее», а в финском объект планирования ставится в генитив."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "case",
+          "label": "Partitiivi (predikatiivi)",
+          "lemma": "vaikea",
+          "finnishFeature": "on vaikeaa,",
+          "mappings": {
+            "en": "is difficult",
+            "ru": "трудно"
+          },
+          "explanations": {
+            "en": "The adjective vaikeaa ends in -a (partitiivi) because it describes an ongoing, abstract activity. English uses 'difficult' without a case ending, but Finnish marks this kind of predicate with the partitive.",
+            "ru": "Прилагательное vaikeaa оканчивается на -a (partitiivi), потому что описывает длящуюся абстрактную деятельность. В русском «трудно» без падежного окончания, а финский ставит партитив в таком сказуемом."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "case",
+          "label": "Inessiivi (monikko)",
+          "lemma": "pätkätyö",
+          "finnishFeature": "jos on pätkätöissä",
+          "mappings": {
+            "en": "if you are in short-term jobs",
+            "ru": "если работаешь на краткосрочных работах"
+          },
+          "explanations": {
+            "en": "The plural inessive pätkätöissä means 'in short-term jobs', using the -ssa ending on a plural stem. English says 'in short-term jobs', and Finnish marks both plural and location in one ending.",
+            "ru": "Множественный инессив pätkätöissä означает «на краткосрочных работах», с окончанием -ssa у основы множественного числа. В русском «на работах», а финский объединяет множественность и место в одном окончании."
+          }
+        }
+      ]
+    },
+    {
+      "id": "00095991ac13-sent-5",
+      "paragraphIndex": 2,
+      "fiSegments": [
+        {
+          "text": "Oman kodin hankkimista ja perheen perustamista",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "jännitetään,",
+          "spanId": "s2"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "koska ei tiedetä,",
+          "spanId": "s3"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "onko työpaikkaa kahden kolmen vuoden kuluttua,",
+          "spanId": "s4"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "myöntää RKP:n 32-vuotias kansanedustaja Henrik Wikström tiistain A-studiossa",
+          "spanId": "s5"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Getting one's own home and starting a family",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "are anxiously awaited,",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "because no one knows",
+            "spanId": "s3"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "whether there will be a job in two or three years,",
+            "spanId": "s4"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "admits RKP's 32-year-old MP Henrik Wikström on Tuesday's A-studio",
+            "spanId": "s5"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Приобретение собственного жилья и создание семьи",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "воспринимаются с тревогой,",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "потому что не знают,",
+            "spanId": "s3"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "будет ли работа через два-три года,",
+            "spanId": "s4"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "признаёт 32-летний депутат от ШНП Хенрик Викстрём во вторничном A-studio",
+            "spanId": "s5"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Partitiivi (objekti)",
+          "lemma": "hankkia, perustaa",
+          "finnishFeature": "Oman kodin hankkimista ja perheen perustamista",
+          "mappings": {
+            "en": "Getting one's own home and starting a family",
+            "ru": "Приобретение собственного жилья и создание семьи"
+          },
+          "explanations": {
+            "en": "The objects hankkimista and perustamista end in -a (partitiivi) because they are ongoing actions being worried about. English uses gerunds 'getting' and 'starting', while Finnish uses the partitive of the verbal noun.",
+            "ru": "Объекты hankkimista и perustamista оканчиваются на -a (partitiivi), потому что это длящиеся действия, из-за которых тревожатся. В русском отглагольные существительные, а в финском партитив отглагольного имени."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "clause",
+          "label": "Passiivi",
+          "lemma": "jännittää",
+          "finnishFeature": "jännitetään,",
+          "mappings": {
+            "en": "are anxiously awaited,",
+            "ru": "воспринимаются с тревогой,"
+          },
+          "explanations": {
+            "en": "The passive jännitetään means 'people are anxiously waiting' without naming who. English uses an impersonal 'are awaited', while Finnish uses the passive form to keep the actor open.",
+            "ru": "Пассив jännitetään означает «с тревогой ждут», не называя действующего лица. В русском безличное «воспринимаются с тревогой», а финский использует пассив, чтобы не указывать исполнителя."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "connector",
+          "label": "Koska-lause",
+          "lemma": "koska",
+          "finnishFeature": "koska ei tiedetä,",
+          "mappings": {
+            "en": "because no one knows",
+            "ru": "потому что не знают,"
+          },
+          "explanations": {
+            "en": "The word koska 'because' introduces a reason clause. English uses 'because', and Finnish uses koska to link the cause to the main clause.",
+            "ru": "Слово koska «потому что» вводит придаточное причины. В русском «потому что», а в финском koska связывает причину с главным предложением."
+          }
+        },
+        {
+          "spanId": "s4",
+          "category": "clause",
+          "label": "Epäsuora kysymys: onko",
+          "lemma": "onko",
+          "finnishFeature": "onko työpaikkaa kahden kolmen vuoden kuluttua,",
+          "mappings": {
+            "en": "whether there will be a job in two or three years,",
+            "ru": "будет ли работа через два-три года,"
+          },
+          "explanations": {
+            "en": "The question word -ko is attached to on (onko) to form an indirect question 'whether there is'. English uses 'whether', while Finnish adds the question suffix -ko to the verb.",
+            "ru": "Вопросительная частица -ko присоединяется к on (onko), образуя косвенный вопрос «есть ли». В русском «ли», а в финском суффикс -ko добавляется к глаголу."
+          }
+        },
+        {
+          "spanId": "s5",
+          "category": "subject",
+          "label": "Genetiivi + nimi",
+          "lemma": "RKP:n kansanedustaja",
+          "finnishFeature": "myöntää RKP:n 32-vuotias kansanedustaja Henrik Wikström tiistain A-studiossa",
+          "mappings": {
+            "en": "admits RKP's 32-year-old MP Henrik Wikström on Tuesday's A-studio",
+            "ru": "признаёт 32-летний депутат от ШНП Хенрик Викстрём во вторничном A-studio"
+          },
+          "explanations": {
+            "en": "The party abbreviation RKP:n is in the genitive (-n), meaning 'of RKP', and modifies kansanedustaja. English uses 'RKP's', while Finnish marks the owner with the genitive ending.",
+            "ru": "Аббревиатура партии RKP:n стоит в генитиве (-n), означая «от ШНП», и определяет kansanedustaja. В русском «от ШНП», а в финском принадлежность выражается генитивом."
+          }
+        }
+      ]
+    },
+    {
+      "id": "00095991ac13-sent-6",
+      "paragraphIndex": 3,
+      "fiSegments": [
+        {
+          "text": "Hallitus",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "on pyrkinyt ratkaisemaan",
+          "spanId": "s2"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "nuorten työllistymisongelmaa",
+          "spanId": "s3"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "työllistymissetelillä, joka tuli voimaan tämän vuoden alussa",
+          "spanId": "s4"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The government",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "has sought to solve",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "the youth employment problem",
+            "spanId": "s3"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "with an employment voucher that came into force at the beginning of this year",
+            "spanId": "s4"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Правительство",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "пыталось решить",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "проблему трудоустройства молодёжи",
+            "spanId": "s3"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "с помощью трудоустройственного ваучера, который вступил в силу в начале этого года",
+            "spanId": "s4"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "subject",
+          "label": "Nominatiivi",
+          "lemma": "hallitus",
+          "finnishFeature": "Hallitus",
+          "mappings": {
+            "en": "The government",
+            "ru": "Правительство"
+          },
+          "explanations": {
+            "en": "The word hallitus is in the basic nominative form, marking it as the subject. English also uses a plain subject 'the government', so the structure is similar.",
+            "ru": "Слово hallitus стоит в базовом номинативе, обозначая подлежащее. В русском тоже простое подлежащее «правительство», так что структура похожа."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "clause",
+          "label": "Perfekti + infinitiivi",
+          "lemma": "on pyrkinyt ratkaisemaan",
+          "finnishFeature": "on pyrkinyt ratkaisemaan",
+          "mappings": {
+            "en": "has sought to solve",
+            "ru": "пыталось решить"
+          },
+          "explanations": {
+            "en": "The perfect on pyrkinyt 'has sought' is followed by the -maan infinitive ratkaisemaan 'to solve'. English uses 'has sought to solve', and Finnish links the two verbs with the -maan form.",
+            "ru": "Перфект on pyrkinyt «пыталось» сопровождается инфинитивом -maan ratkaisemaan «решить». В русском «пыталось решить», а финский связывает два глагола формой -maan."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "case",
+          "label": "Partitiivi (objekti)",
+          "lemma": "työllistymisongelma",
+          "finnishFeature": "nuorten työllistymisongelmaa",
+          "mappings": {
+            "en": "the youth employment problem",
+            "ru": "проблему трудоустройства молодёжи"
+          },
+          "explanations": {
+            "en": "The object työllistymisongelmaa ends in -a (partitiivi) because the solving is ongoing and not complete. English uses a plain object, while Finnish marks the unfinished action with the partitive.",
+            "ru": "Объект työllistymisongelmaa оканчивается на -a (partitiivi), потому что решение продолжается и не завершено. В русском обычный объект, а финский обозначает незавершённое действие партитивом."
+          }
+        },
+        {
+          "spanId": "s4",
+          "category": "case",
+          "label": "Adessiivi (väline)",
+          "lemma": "työllistymiseteeli",
+          "finnishFeature": "työllistymissetelillä, joka tuli voimaan tämän vuoden alussa",
+          "mappings": {
+            "en": "with an employment voucher that came into force at the beginning of this year",
+            "ru": "с помощью трудоустройственного ваучера, который вступил в силу в начале этого года"
+          },
+          "explanations": {
+            "en": "The ending -llä (adessiivi) on työllistymissetelillä means 'with/by means of the voucher'. English uses 'with', while Finnish marks the instrument with the adessive case.",
+            "ru": "Окончание -llä (adessiivi) в слове työllistymissetelillä означает «с помощью ваучера». В русском «с помощью», а финский обозначает инструмент адессивом."
+          }
+        }
+      ]
+    },
+    {
+      "id": "00095991ac13-sent-7",
+      "paragraphIndex": 3,
+      "fiSegments": [
+        {
+          "text": "Sen avulla",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "työnantaja voi saada avustusta",
+          "spanId": "s2"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "kattamaan jopa puolet nuoren palkasta",
+          "spanId": "s3"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "With it",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "an employer can receive a subsidy",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "to cover up to half of a young person's salary",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "С его помощью",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "работодатель может получить субсидию",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "на покрытие до половины зарплаты молодого работника",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Adessiivi + avulla",
+          "lemma": "sen avulla",
+          "finnishFeature": "Sen avulla",
+          "mappings": {
+            "en": "With it",
+            "ru": "С его помощью"
+          },
+          "explanations": {
+            "en": "The phrase sen avulla 'with its help' uses the genitive sen plus the postposition avulla. English uses 'with it', while Finnish puts the pronoun in the genitive before the postposition.",
+            "ru": "Выражение sen avulla «с его помощью» использует генитив sen и послелог avulla. В русском «с его помощью», а в финском местоимение стоит в генитиве перед послелогом."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "case",
+          "label": "Partitiivi (objekti)",
+          "lemma": "avustus",
+          "finnishFeature": "työnantaja voi saada avustusta",
+          "mappings": {
+            "en": "an employer can receive a subsidy",
+            "ru": "работодатель может получить субсидию"
+          },
+          "explanations": {
+            "en": "The object avustusta ends in -a (partitiivi) because the subsidy is an indefinite amount one can receive. English uses 'a subsidy', while Finnish marks the indefinite quantity with the partitive.",
+            "ru": "Объект avustusta оканчивается на -a (partitiivi), потому что субсидия — неопределённая сумма, которую можно получить. В русском «субсидию», а финский обозначает неопределённое количество партитивом."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "case",
+          "label": "Elatiivi",
+          "lemma": "palkka",
+          "finnishFeature": "kattamaan jopa puolet nuoren palkasta",
+          "mappings": {
+            "en": "to cover up to half of a young person's salary",
+            "ru": "на покрытие до половины зарплаты молодого работника"
+          },
+          "explanations": {
+            "en": "The ending -sta (elatiivi) on palkasta means 'of the salary', showing what part is covered. English uses 'of', while Finnish marks the whole from which a part is taken with the elative.",
+            "ru": "Окончание -sta (elatiivi) в слове palkasta означает «зарплаты», показывая, от чего берётся часть. В русском «зарплаты» в родительном, а финский обозначает целое, от которого берут часть, элативом."
+          }
+        }
+      ]
+    },
+    {
+      "id": "00095991ac13-sent-8",
+      "paragraphIndex": 4,
+      "fiSegments": [
+        {
+          "text": "Keskustan 27-vuotias kansanedustaja Olga Oinas-Panuma",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "vaatii radikaalimpia toimia",
+          "spanId": "s2"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "nuorisotyöttömyyden ratkaisemiseen",
+          "spanId": "s3"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The Centre Party's 27-year-old MP Olga Oinas-Panuma",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "demands more radical measures",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "to solve youth unemployment",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "27-летняя депутат от партии «Центр» Ольга Ойнас-Панума",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "требует более радикальных мер",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "для решения проблемы молодёжной безработицы",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "subject",
+          "label": "Genetiivi + nimi",
+          "lemma": "Keskustan kansanedustaja",
+          "finnishFeature": "Keskustan 27-vuotias kansanedustaja Olga Oinas-Panuma",
+          "mappings": {
+            "en": "The Centre Party's 27-year-old MP Olga Oinas-Panuma",
+            "ru": "27-летняя депутат от партии «Центр» Ольга Ойнас-Панума"
+          },
+          "explanations": {
+            "en": "The party name Keskustan is in the genitive (-n), meaning 'of the Centre', and comes before the person's name. English uses 'the Centre Party's', while Finnish marks the owner with the genitive ending.",
+            "ru": "Название партии Keskustan стоит в генитиве (-n), означая «партии Центр», и идёт перед именем. В русском «от партии «Центр»», а в финском принадлежность выражается генитивом."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "case",
+          "label": "Partitiivi (objekti)",
+          "lemma": "toimi",
+          "finnishFeature": "vaatii radikaalimpia toimia",
+          "mappings": {
+            "en": "demands more radical measures",
+            "ru": "требует более радикальных мер"
+          },
+          "explanations": {
+            "en": "The object toimia ends in -a (partitiivi) because demanding measures is an ongoing, open-ended action. English uses a plain plural object, while Finnish marks the incomplete action with the partitive.",
+            "ru": "Объект toimia оканчивается на -a (partitiivi), потому что требование мер — длящееся, незавершённое действие. В русском обычный объект, а финский обозначает незавершённость партитивом."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "case",
+          "label": "Illatiivi",
+          "lemma": "ratkaiseminen",
+          "finnishFeature": "nuorisotyöttömyyden ratkaisemiseen",
+          "mappings": {
+            "en": "to solve youth unemployment",
+            "ru": "для решения проблемы молодёжной безработицы"
+          },
+          "explanations": {
+            "en": "The ending -seen (illatiivi) on ratkaisemiseen means 'for solving', showing the purpose. English uses 'to solve', while Finnish uses the illative of the verbal noun to express purpose.",
+            "ru": "Окончание -seen (illatiivi) в слове ratkaisemiseen означает «для решения», указывая на цель. В русском «для решения», а финский использует иллатив отглагольного существительного для выражения цели."
+          }
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "00095991ac13-vocab-0",
+      "lemma": "kansanedustaja",
+      "formInArticle": "kansanedustajat",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "mon. nominatiivi kansanedustajat",
+      "glosses": {
+        "en": "member of parliament, MP",
+        "ru": "депутат парламента"
+      },
+      "contextFi": "Nuoret kansanedustajat ruotivat A-studiossa Suomen kasvavaa nuorisotyöttömyyttä.",
+      "contextTranslations": {
+        "en": "Young MPs discussed on A-studio Finland's growing youth unemployment.",
+        "ru": "Молодые депутаты обсуждали в A-studio растущую молодёжную безработицу в Финляндии."
+      }
+    },
+    {
+      "id": "00095991ac13-vocab-1",
+      "lemma": "työllistymiseteeli",
+      "formInArticle": "työllistymissetelin",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "genetiivi työllistymissetelin",
+      "glosses": {
+        "en": "employment voucher",
+        "ru": "трудоустройственный ваучер"
+      },
+      "contextFi": "Keskustan Oinas-Panuma ei ole vakuuttunut työllistymissetelin riittävyydestä.",
+      "contextTranslations": {
+        "en": "Oinas-Panuma of the Centre Party is not convinced of the sufficiency of the employment voucher.",
+        "ru": "Ойнас-Панума из партии «Центр» не убеждена в достаточности трудоустройственного ваучера."
+      }
+    },
+    {
+      "id": "00095991ac13-vocab-2",
+      "lemma": "työttömyysaste",
+      "formInArticle": "työttömyysaste",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "nominatiivi työttömyysaste",
+      "glosses": {
+        "en": "unemployment rate",
+        "ru": "уровень безработицы"
+      },
+      "contextFi": "Nuorten työttömyysaste oli Suomessa OECD-maiden korkeinta syyskuussa.",
+      "contextTranslations": {
+        "en": "The youth unemployment rate was in Finland the highest among OECD countries in September.",
+        "ru": "Уровень молодёжной безработицы был в Финляндии самым высоким среди стран ОЭСР в сентябре."
+      }
+    },
+    {
+      "id": "00095991ac13-vocab-3",
+      "lemma": "työvoimatutkimus",
+      "formInArticle": "työvoimatutkimuksesta",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "elatiivi työvoimatutkimuksesta",
+      "glosses": {
+        "en": "labour force survey",
+        "ru": "исследование рабочей силы"
+      },
+      "contextFi": "Tilastokeskuksen lokakuun työvoimatutkimuksesta selviää, että nuorisotyöttömyys on kasvanut Suomessa enemmän kuin muu työttömyys.",
+      "contextTranslations": {
+        "en": "From Statistics Finland's October labour force survey it becomes clear that youth unemployment has grown in Finland more than other unemployment.",
+        "ru": "Из октябрьского исследования рабочей силы Статистического центра становится ясно, что молодёжная безработица выросла в Финляндии больше, чем остальная безработица."
+      }
+    },
+    {
+      "id": "00095991ac13-vocab-4",
+      "lemma": "pätkätyö",
+      "formInArticle": "pätkätöissä",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "mon. inessiivi pätkätöissä",
+      "glosses": {
+        "en": "short-term job, gig work",
+        "ru": "краткосрочная работа"
+      },
+      "contextFi": "– Tulevaisuuden suunnittelu on vaikeaa, jos on pätkätöissä.",
+      "contextTranslations": {
+        "en": "– Planning for the future is difficult if you are in short-term jobs.",
+        "ru": "– Планировать будущее трудно если работаешь на краткосрочных работах."
+      }
+    },
+    {
+      "id": "00095991ac13-vocab-5",
+      "lemma": "jännittää",
+      "formInArticle": "jännitetään",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "passiivi jännitetään",
+      "glosses": {
+        "en": "to await anxiously, to be nervous about",
+        "ru": "с тревогой ждать, нервничать"
+      },
+      "contextFi": "Oman kodin hankkimista ja perheen perustamista jännitetään, koska ei tiedetä, onko työpaikkaa kahden kolmen vuoden kuluttua, myöntää RKP:n 32-vuotias kansanedustaja Henrik Wikström tiistain A-studiossa.",
+      "contextTranslations": {
+        "en": "Getting one's own home and starting a family are anxiously awaited, because no one knows whether there will be a job in two or three years, admits RKP's 32-year-old MP Henrik Wikström on Tuesday's A-studio.",
+        "ru": "Приобретение собственного жилья и создание семьи воспринимаются с тревогой, потому что не знают, будет ли работа через два-три года, признаёт 32-летний депутат от ШНП Хенрик Викстрём во вторничном A-studio."
+      }
+    },
+    {
+      "id": "00095991ac13-vocab-6",
+      "lemma": "pyrkiä",
+      "formInArticle": "on pyrkinyt",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "perfekti on pyrkinyt",
+      "glosses": {
+        "en": "to seek, to aim",
+        "ru": "стремиться, пытаться"
+      },
+      "contextFi": "Hallitus on pyrkinyt ratkaisemaan nuorten työllistymisongelmaa työllistymissetelillä, joka tuli voimaan tämän vuoden alussa.",
+      "contextTranslations": {
+        "en": "The government has sought to solve the youth employment problem with an employment voucher that came into force at the beginning of this year.",
+        "ru": "Правительство пыталось решить проблему трудоустройства молодёжи с помощью трудоустройственного ваучера, который вступил в силу в начале этого года."
+      }
+    },
+    {
+      "id": "00095991ac13-vocab-7",
+      "lemma": "avustus",
+      "formInArticle": "avustusta",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "partitiivi avustusta",
+      "glosses": {
+        "en": "subsidy, grant",
+        "ru": "субсидия, пособие"
+      },
+      "contextFi": "Sen avulla työnantaja voi saada avustusta kattamaan jopa puolet nuoren palkasta.",
+      "contextTranslations": {
+        "en": "With it an employer can receive a subsidy to cover up to half of a young person's salary.",
+        "ru": "С его помощью работодатель может получить субсидию на покрытие до половины зарплаты молодого работника."
+      }
+    },
+    {
+      "id": "00095991ac13-vocab-8",
+      "lemma": "vaatia",
+      "formInArticle": "vaatii",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "3. pers. yks. vaatii",
+      "glosses": {
+        "en": "to demand, to require",
+        "ru": "требовать"
+      },
+      "contextFi": "Keskustan 27-vuotias kansanedustaja Olga Oinas-Panuma vaatii radikaalimpia toimia nuorisotyöttömyyden ratkaisemiseen.",
+      "contextTranslations": {
+        "en": "The Centre Party's 27-year-old MP Olga Oinas-Panuma demands more radical measures to solve youth unemployment.",
+        "ru": "27-летняя депутат от партии «Центр» Ольга Ойнас-Панума требует более радикальных мер для решения проблемы молодёжной безработицы."
+      }
+    }
+  ]
+}

@@ -1,8 +1,92 @@
 {
-  "updatedAt": "2026-12-01T02:23:01.791Z",
+  "updatedAt": "2026-12-01T22:49:30.758Z",
   "retentionDays": 0,
   "languageSignature": "en,ru",
   "items": [
+    {
+      "id": "953dee12a4c2",
+      "guid": "is-2000012451057",
+      "file": "953dee12a4c2.json",
+      "languageSignature": "en,ru",
+      "source": "Ilta-Sanomat",
+      "section": "Politiikka",
+      "titleFi": "EU:n pakkausasetus on aiheuttanut harmaita hiuksia: nyt tulee helpotus",
+      "titleTranslations": {
+        "en": "The EU packaging regulation has caused grey hairs: now relief is coming",
+        "ru": "Регламент ЕС об упаковке вызвал головную боль: теперь будет облегчение"
+      },
+      "url": "https://www.is.fi/politiikka/art-2000012451057.html",
+      "publishedAt": "2026-12-01T22:27:00.000Z",
+      "analyzedAt": "2026-12-01T22:48:35.031Z",
+      "leadFi": "Etenkin pienyrittäjät voivat huokaista helpotuksesta.",
+      "readingMinutes": 2,
+      "sentenceCount": 8,
+      "annotationCount": 25,
+      "vocabularyCount": 8
+    },
+    {
+      "id": "071dba213e48",
+      "guid": "is-2000012450992",
+      "file": "071dba213e48.json",
+      "languageSignature": "en,ru",
+      "source": "Ilta-Sanomat",
+      "section": "Ulkomaat",
+      "titleFi": "Mielenosoitusten kieltämistä vastustava mielenosoitus kiellettiin Pietarissa",
+      "titleTranslations": {
+        "en": "A protest against the ban on protests was banned in St. Petersburg",
+        "ru": "Протест против запрета протестов запретили в Санкт-Петербурге"
+      },
+      "url": "https://www.is.fi/ulkomaat/art-2000012450992.html",
+      "publishedAt": "2026-12-01T21:59:00.000Z",
+      "analyzedAt": "2026-12-01T22:49:30.228Z",
+      "leadFi": "Poliittinen sorto saa kafkamaisia piirteitä Venäjän kulttuuripääkaupungissa.",
+      "readingMinutes": 2,
+      "sentenceCount": 7,
+      "annotationCount": 28,
+      "vocabularyCount": 9
+    },
+    {
+      "id": "00095991ac13",
+      "guid": "https://yle.fi/a/74-20260072",
+      "file": "00095991ac13.json",
+      "languageSignature": "en,ru",
+      "source": "Yle Uutiset",
+      "section": "Työllisyys",
+      "titleFi": "Nuorisotyöttömyyden ratkaisemiseen vaaditaan kovempia keinoja – verohyvitys pk-yrityksille saa kannatusta",
+      "titleTranslations": {
+        "en": "Solving youth unemployment requires tougher measures – tax credit for SMEs gains support",
+        "ru": "Для решения проблемы молодёжной безработицы нужны более жёсткие меры – налоговый вычет для малых и средних предприятий получает поддержку"
+      },
+      "url": "https://yle.fi/a/74-20260072",
+      "publishedAt": "2026-12-01T20:34:40.000Z",
+      "analyzedAt": "2026-12-01T22:48:35.030Z",
+      "leadFi": "Nuoret kansanedustajat ruotivat A-studiossa Suomen kasvavaa nuorisotyöttömyyttä. Keskustan Oinas-Panuma ei ole vakuuttunut työllistymissetelin riittävyydestä.",
+      "readingMinutes": 2,
+      "sentenceCount": 9,
+      "annotationCount": 32,
+      "vocabularyCount": 9
+    },
+    {
+      "id": "0bf6fcf076e6",
+      "guid": "https://yle.fi/a/74-20260066",
+      "file": "0bf6fcf076e6.json",
+      "languageSignature": "en,ru",
+      "source": "Yle Uutiset",
+      "section": "Rakennukset",
+      "titleFi": "Osa vantaalaisista on saanut kaupungilta ylisuuren hulevesilaskun – loppusummassa jopa satoja euroja liikaa",
+      "titleTranslations": {
+        "en": "Some Vantaa residents have received an oversized stormwater bill from the city – final sum up to hundreds of euros too much",
+        "ru": "Некоторые жители Вантаа получили от города завышенный счёт за ливневые стоки – итоговая сумма превышена на сотни евро"
+      },
+      "url": "https://yle.fi/a/74-20260066",
+      "publishedAt": "2026-12-01T19:52:03.000Z",
+      "analyzedAt": "2026-12-01T22:49:30.228Z",
+      "leadFi": "Erityisesti autotallien omistajien kannattaa tarkistaa laskun perusteet, jos hulevesimaksun suuruus ihmetyttää.",
+      "readingMinutes": 2,
+      "sentenceCount": 6,
+      "annotationCount": 23,
+      "vocabularyCount": 9
+    },
     {
       "id": "2464a9efa27f",
       "guid": "is-2000012438391",

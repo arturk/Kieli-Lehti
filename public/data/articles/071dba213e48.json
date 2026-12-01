@@ -1,0 +1,1252 @@
+{
+  "id": "071dba213e48",
+  "guid": "is-2000012450992",
+  "contentHash": "be25b85295d0beba",
+  "languageSignature": "en,ru",
+  "source": "Ilta-Sanomat",
+  "section": "Ulkomaat",
+  "titleFi": "Mielenosoitusten kieltämistä vastustava mielenosoitus kiellettiin Pietarissa",
+  "titleTranslations": {
+    "en": "A protest against the ban on protests was banned in St. Petersburg",
+    "ru": "Протест против запрета протестов запретили в Санкт-Петербурге"
+  },
+  "url": "https://www.is.fi/ulkomaat/art-2000012450992.html",
+  "publishedAt": "2026-12-01T21:59:00.000Z",
+  "analyzedAt": "2026-12-01T22:49:30.228Z",
+  "leadFi": "Poliittinen sorto saa kafkamaisia piirteitä Venäjän kulttuuripääkaupungissa.",
+  "leadTranslations": {
+    "en": "Political repression is taking on Kafkaesque features in Russia's cultural capital.",
+    "ru": "Политические репрессии приобретают кафкианские черты в культурной столице России."
+  },
+  "readingMinutes": 2,
+  "sentences": [
+    {
+      "id": "071dba213e48-sent-0",
+      "paragraphIndex": 0,
+      "fiSegments": [
+        {
+          "text": "Poliittinen sorto",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "saa",
+          "spanId": "s2"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "kafkamaisia piirteitä",
+          "spanId": "s3"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "Venäjän kulttuuripääkaupungissa",
+          "spanId": "s4"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Political repression",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "is taking on",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "Kafkaesque features",
+            "spanId": "s3"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "in Russia's cultural capital",
+            "spanId": "s4"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Политические репрессии",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "приобретают",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "кафкианские черты",
+            "spanId": "s3"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "в культурной столице России",
+            "spanId": "s4"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "subject",
+          "label": "Nominatiivi",
+          "lemma": "poliittinen sorto",
+          "finnishFeature": "Poliittinen sorto",
+          "mappings": {
+            "en": "Political repression",
+            "ru": "Политические репрессии"
+          },
+          "explanations": {
+            "en": "The subject 'political repression' is in the basic nominative form (nominatiivi) with no ending. English also uses the plain noun, and Finnish marks the adjective and noun as a matching pair.",
+            "ru": "Подлежащее «политические репрессии» стоит в основной форме номинатива (nominatiivi) без окончания. В русском тоже используется именительный падеж, и финский согласует прилагательное с существительным."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "rection",
+          "label": "Verbirektio",
+          "lemma": "saada + partitiivi",
+          "finnishFeature": "saa",
+          "mappings": {
+            "en": "is taking on",
+            "ru": "приобретают"
+          },
+          "explanations": {
+            "en": "The verb saa 'gets/takes on' is followed by an object in the partitive case (verbirektio). English says 'takes on features', while Finnish marks the object with the partitive ending.",
+            "ru": "Глагол saa «приобретает» требует дополнения в партитиве (verbirektio). В русском говорят «приобретает черты» с винительным падежом, а финский ставит дополнение в партитив."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "case",
+          "label": "Partitiivi (objekti)",
+          "lemma": "kafkamainen piirre",
+          "finnishFeature": "kafkamaisia piirteitä",
+          "mappings": {
+            "en": "Kafkaesque features",
+            "ru": "кафкианские черты"
+          },
+          "explanations": {
+            "en": "The object 'Kafkaesque features' is in the partitive plural (partitiivi) with the ending -itä. English uses the plain plural, while Finnish marks the object with the partitive ending.",
+            "ru": "Дополнение «кафкианские черты» стоит в партитиве множественного числа (partitiivi) с окончанием -itä. В русском используется винительный падеж, а финский показывает дополнение партитивом."
+          }
+        },
+        {
+          "spanId": "s4",
+          "category": "case",
+          "label": "Inessiivi",
+          "lemma": "Venäjän kulttuuripääkaupunki",
+          "finnishFeature": "Venäjän kulttuuripääkaupungissa",
+          "mappings": {
+            "en": "in Russia's cultural capital",
+            "ru": "в культурной столице России"
+          },
+          "explanations": {
+            "en": "The phrase 'in Russia's cultural capital' uses the -ssa inessive ending (inessiivi), meaning 'inside/in'. English uses the preposition 'in', while Finnish adds the ending to the word.",
+            "ru": "Выражение «в культурной столице России» использует окончание инессива -ssa (inessiivi), означающее «внутри/в». В русском используется предлог «в» с предложным падежом, а финский добавляет окончание к слову."
+          }
+        }
+      ]
+    },
+    {
+      "id": "071dba213e48-sent-1",
+      "paragraphIndex": 1,
+      "fiSegments": [
+        {
+          "text": "Venäjän viranomaiset",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "ovat kieltäneet",
+          "spanId": "s2"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "Jabloko-puolueen suunnitteleman kokoontumisvapautta puolustavan mielenosoituksen",
+          "spanId": "s3"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "Pietarissa",
+          "spanId": "s4"
+        },
+        {
+          "text": ", riippumaton Novaja Gazeta Europe uutisoi",
+          "spanId": "s5"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Russian authorities",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "have banned",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "the demonstration planned by the Yabloko party defending freedom of assembly",
+            "spanId": "s3"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "in St. Petersburg",
+            "spanId": "s4"
+          },
+          {
+            "text": ", the independent Novaya Gazeta Europe reports",
+            "spanId": "s5"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Российские власти",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "запретили",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "демонстрацию, запланированную партией «Яблоко» в защиту свободы собраний",
+            "spanId": "s3"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "в Санкт-Петербурге",
+            "spanId": "s4"
+          },
+          {
+            "text": ", сообщает независимое издание «Новая газета Европа»",
+            "spanId": "s5"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "subject",
+          "label": "Nominatiivi",
+          "lemma": "Venäjän viranomaiset",
+          "finnishFeature": "Venäjän viranomaiset",
+          "mappings": {
+            "en": "Russian authorities",
+            "ru": "Российские власти"
+          },
+          "explanations": {
+            "en": "The subject 'Russian authorities' is in the nominative plural (nominatiivi) with the -t ending. English also uses the plain plural, but Finnish marks the plural on the noun with -t.",
+            "ru": "Подлежащее «российские власти» стоит в номинативе множественного числа (nominatiivi) с окончанием -t. В русском тоже используется множественное число, но финский показывает его окончанием -t."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "clause",
+          "label": "Perfekti",
+          "lemma": "kieltää",
+          "finnishFeature": "ovat kieltäneet",
+          "mappings": {
+            "en": "have banned",
+            "ru": "запретили"
+          },
+          "explanations": {
+            "en": "The verb uses the perfect tense (perfekti): ovat + past participle kieltäneet, meaning a completed action with present relevance. English uses 'have banned', which is the same perfect idea.",
+            "ru": "Глагол стоит в перфекте (perfekti): ovat + причастие прошедшего времени kieltäneet, что означает завершённое действие с результатом в настоящем. В русском это передаётся прошедшим временем «запретили»."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "case",
+          "label": "Akkusatiivi (objekti)",
+          "lemma": "mielenosoitus",
+          "finnishFeature": "Jabloko-puolueen suunnitteleman kokoontumisvapautta puolustavan mielenosoituksen",
+          "mappings": {
+            "en": "the demonstration planned by the Yabloko party defending freedom of assembly",
+            "ru": "демонстрацию, запланированную партией «Яблоко» в защиту свободы собраний"
+          },
+          "explanations": {
+            "en": "The long object 'the demonstration planned by the Yabloko party...' is in the accusative (akkusatiivi), which for this noun looks like the genitive -n form. English marks the object by word order, while Finnish uses the case ending.",
+            "ru": "Длинное дополнение «демонстрацию, запланированную партией «Яблоко»...» стоит в аккузативе (akkusatiivi), который у этого существительного совпадает с формой генитива на -n. В русском роль дополнения понятна из порядка слов, а финский показывает её падежным окончанием."
+          }
+        },
+        {
+          "spanId": "s4",
+          "category": "case",
+          "label": "Inessiivi",
+          "lemma": "Pietari",
+          "finnishFeature": "Pietarissa",
+          "mappings": {
+            "en": "in St. Petersburg",
+            "ru": "в Санкт-Петербурге"
+          },
+          "explanations": {
+            "en": "The place name Pietarissa 'in St. Petersburg' uses the -ssa inessive ending (inessiivi), meaning 'inside/in'. English uses the preposition 'in', while Finnish adds the ending to the name.",
+            "ru": "Название Pietarissa «в Санкт-Петербурге» использует окончание инессива -ssa (inessiivi), означающее «внутри/в». В русском используется предлог «в» с предложным падежом, а финский добавляет окончание к названию."
+          }
+        },
+        {
+          "spanId": "s5",
+          "category": "clause",
+          "label": "Päälauseke (referointi)",
+          "lemma": "uutisoida",
+          "finnishFeature": ", riippumaton Novaja Gazeta Europe uutisoi",
+          "mappings": {
+            "en": ", the independent Novaya Gazeta Europe reports",
+            "ru": ", сообщает независимое издание «Новая газета Европа»"
+          },
+          "explanations": {
+            "en": "The reporting clause 'the independent Novaya Gazeta Europe reports' comes after the main statement and uses the present tense uutisoi. English also says 'reports', but Finnish often places the reporting verb at the end.",
+            "ru": "Вводное предложение «сообщает независимое издание «Новая газета Европа»» стоит после основного утверждения и использует настоящее время uutisoi. В русском тоже говорят «сообщает», но финский часто ставит глагол речи в конец."
+          }
+        }
+      ]
+    },
+    {
+      "id": "071dba213e48-sent-2",
+      "paragraphIndex": 2,
+      "fiSegments": [
+        {
+          "text": "Mielenosoitus",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "oli tarkoitus järjestää",
+          "spanId": "s2"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "Troitskaja-aukiolla Solovetskin kiven luona",
+          "spanId": "s3"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "10. joulukuuta eli kansainvälisenä ihmisoikeuksien päivänä",
+          "spanId": "s4"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The demonstration",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "was intended to be held",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "at Troitskaya Square by the Solovetsky Stone",
+            "spanId": "s3"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "on 10 December, that is, International Human Rights Day",
+            "spanId": "s4"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Демонстрацию",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "планировалось провести",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "на Троицкой площади у Соловецкого камня",
+            "spanId": "s3"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "10 декабря, то есть в Международный день прав человека",
+            "spanId": "s4"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "subject",
+          "label": "Nominatiivi",
+          "lemma": "mielenosoitus",
+          "finnishFeature": "Mielenosoitus",
+          "mappings": {
+            "en": "The demonstration",
+            "ru": "Демонстрацию"
+          },
+          "explanations": {
+            "en": "The word mielenosoitus 'demonstration' is in the basic nominative form (nominatiivi) and acts as the subject of the passive-like construction. English also uses the plain noun as the subject.",
+            "ru": "Слово mielenosoitus «демонстрация» стоит в основной форме номинатива (nominatiivi) и является подлежащим пассивной конструкции. В русском тоже используется именительный падеж как подлежащее."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "clause",
+          "label": "Passiivi + infinitiivi",
+          "lemma": "oli tarkoitus järjestää",
+          "finnishFeature": "oli tarkoitus järjestää",
+          "mappings": {
+            "en": "was intended to be held",
+            "ru": "планировалось провести"
+          },
+          "explanations": {
+            "en": "The phrase 'was intended to be held' uses the passive construction oli tarkoitus + infinitive järjestää. English uses 'was intended to be held', while Finnish expresses the same idea with a passive-like phrase.",
+            "ru": "Выражение «планировалось провести» использует пассивную конструкцию oli tarkoitus + инфинитив järjestää. В русском говорят «планировалось провести», и финский передаёт ту же идею пассивной конструкцией."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "case",
+          "label": "Adessiivi + luona",
+          "lemma": "Troitskaja-aukio + Solovetskin kivi",
+          "finnishFeature": "Troitskaja-aukiolla Solovetskin kiven luona",
+          "mappings": {
+            "en": "at Troitskaya Square by the Solovetsky Stone",
+            "ru": "на Троицкой площади у Соловецкого камня"
+          },
+          "explanations": {
+            "en": "The place phrase uses the -lla adessive ending (adessiivi) on 'square' and the postposition luona 'at/by' with the genitive 'stone'. English uses 'at ... by ...', while Finnish marks the location with case endings and a postposition.",
+            "ru": "Выражение места использует окончание адессива -lla (adessiivi) у слова «площадь» и послелог luona «у/возле» с генитивом «камня». В русском говорят «на ... у ...», а финский показывает место падежными окончаниями и послелогом."
+          }
+        },
+        {
+          "spanId": "s4",
+          "category": "case",
+          "label": "Essiivi",
+          "lemma": "kansainvälinen ihmisoikeuksien päivä",
+          "finnishFeature": "10. joulukuuta eli kansainvälisenä ihmisoikeuksien päivänä",
+          "mappings": {
+            "en": "on 10 December, that is, International Human Rights Day",
+            "ru": "10 декабря, то есть в Международный день прав человека"
+          },
+          "explanations": {
+            "en": "The phrase 'as International Human Rights Day' uses the -nä essive ending (essiivi), meaning 'as/being'. English uses 'as', while Finnish adds the essive ending to the word.",
+            "ru": "Выражение «в Международный день прав человека» использует окончание эссива -nä (essiivi), означающее «в качестве/будучи». В русском используется винительный падеж времени, а финский добавляет окончание эссива к слову."
+          }
+        }
+      ]
+    },
+    {
+      "id": "071dba213e48-sent-3",
+      "paragraphIndex": 2,
+      "fiSegments": [
+        {
+          "text": "Solovetskin kivi",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "on tunnettu",
+          "spanId": "s2"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "Neuvostoliiton vainojen muistomerkki",
+          "spanId": "s3"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The Solovetsky Stone",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "is known as",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "a monument to Soviet-era persecutions",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Соловецкий камень",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "известен как",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "памятник советским репрессиям",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "subject",
+          "label": "Nominatiivi",
+          "lemma": "Solovetskin kivi",
+          "finnishFeature": "Solovetskin kivi",
+          "mappings": {
+            "en": "The Solovetsky Stone",
+            "ru": "Соловецкий камень"
+          },
+          "explanations": {
+            "en": "The subject 'the Solovetsky Stone' is in the basic nominative form (nominatiivi) with no ending. English also uses the plain noun as the subject.",
+            "ru": "Подлежащее «Соловецкий камень» стоит в основной форме номинатива (nominatiivi) без окончания. В русском тоже используется именительный падеж как подлежащее."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "rection",
+          "label": "Verbirektio",
+          "lemma": "tunnettu + nominatiivi",
+          "finnishFeature": "on tunnettu",
+          "mappings": {
+            "en": "is known as",
+            "ru": "известен как"
+          },
+          "explanations": {
+            "en": "The phrase on tunnettu 'is known' is followed by a nominative complement muistomerkki 'monument'. English says 'is known as a monument', while Finnish uses the nominative without a preposition.",
+            "ru": "Выражение on tunnettu «известен» требует дополнения в номинативе muistomerkki «памятник». В русском говорят «известен как памятник», а финский использует номинатив без предлога."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "case",
+          "label": "Genetiivi",
+          "lemma": "Neuvostoliiton vainot + muistomerkki",
+          "finnishFeature": "Neuvostoliiton vainojen muistomerkki",
+          "mappings": {
+            "en": "a monument to Soviet-era persecutions",
+            "ru": "памятник советским репрессиям"
+          },
+          "explanations": {
+            "en": "The phrase 'a monument to Soviet-era persecutions' uses the genitive -n on 'Soviet Union' and 'persecutions' to show what the monument commemorates. English uses 'to', while Finnish links the nouns with the genitive.",
+            "ru": "Выражение «памятник советским репрессиям» использует генитив -n у слов «Советский Союз» и «репрессии», показывая, чему посвящён памятник. В русском используется дательный падеж, а финский связывает слова генитивом."
+          }
+        }
+      ]
+    },
+    {
+      "id": "071dba213e48-sent-4",
+      "paragraphIndex": 3,
+      "fiSegments": [
+        {
+          "text": "Viranomaiset",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "perustelevat kieltoa",
+          "spanId": "s2"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "Pietarin kuvernöörin Aleksandr Beglovin antamalla asetuksella",
+          "spanId": "s3"
+        },
+        {
+          "text": ", joka on ollut voimassa marraskuun puolivälistä alkaen",
+          "spanId": "s4"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The authorities",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "justify the ban",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "with a decree issued by St. Petersburg Governor Alexander Beglov",
+            "spanId": "s3"
+          },
+          {
+            "text": ", which has been in force since mid-November",
+            "spanId": "s4"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Власти",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "обосновывают запрет",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "указе, изданном губернатором Санкт-Петербурга Александром Бегловым",
+            "spanId": "s3"
+          },
+          {
+            "text": ", который действует с середины ноября",
+            "spanId": "s4"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "subject",
+          "label": "Nominatiivi",
+          "lemma": "viranomaiset",
+          "finnishFeature": "Viranomaiset",
+          "mappings": {
+            "en": "The authorities",
+            "ru": "Власти"
+          },
+          "explanations": {
+            "en": "The subject 'the authorities' is in the nominative plural (nominatiivi) with the -t ending. English also uses the plain plural, but Finnish marks the plural on the noun with -t.",
+            "ru": "Подлежащее «власти» стоит в номинативе множественного числа (nominatiivi) с окончанием -t. В русском тоже используется множественное число, но финский показывает его окончанием -t."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "rection",
+          "label": "Verbirektio",
+          "lemma": "perustella + partitiivi",
+          "finnishFeature": "perustelevat kieltoa",
+          "mappings": {
+            "en": "justify the ban",
+            "ru": "обосновывают запрет"
+          },
+          "explanations": {
+            "en": "The verb perustelevat 'justify' is followed by an object in the partitive case (verbirektio) kieltoa 'the ban'. English says 'justify the ban', while Finnish marks the object with the partitive ending.",
+            "ru": "Глагол perustelevat «обосновывают» требует дополнения в партитиве (verbirektio) kieltoa «запрет». В русском говорят «обосновывают запрет» с винительным падежом, а финский ставит дополнение в партитив."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "case",
+          "label": "Adessiivi",
+          "lemma": "asetus",
+          "finnishFeature": "Pietarin kuvernöörin Aleksandr Beglovin antamalla asetuksella",
+          "mappings": {
+            "en": "with a decree issued by St. Petersburg Governor Alexander Beglov",
+            "ru": "указе, изданном губернатором Санкт-Петербурга Александром Бегловым"
+          },
+          "explanations": {
+            "en": "The phrase 'with a decree' uses the -lla adessive ending (adessiivi), meaning 'by means of'. English uses the preposition 'with', while Finnish adds the ending to the word.",
+            "ru": "Выражение «указе» использует окончание адессива -lla (adessiivi), означающее «посредством». В русском используется творительный падеж, а финский добавляет окончание к слову."
+          }
+        },
+        {
+          "spanId": "s4",
+          "category": "clause",
+          "label": "Relatiivilause",
+          "lemma": "joka",
+          "finnishFeature": ", joka on ollut voimassa marraskuun puolivälistä alkaen",
+          "mappings": {
+            "en": ", which has been in force since mid-November",
+            "ru": ", который действует с середины ноября"
+          },
+          "explanations": {
+            "en": "The relative clause 'which has been in force' starts with joka 'which' and uses the perfect tense on ollut voimassa. English uses 'which', and Finnish uses joka to refer back to the decree.",
+            "ru": "Относительное придаточное «который действует» начинается с joka «который» и использует перфект on ollut voimassa. В русском используется «который», и финский применяет joka для отсылки к указу."
+          }
+        }
+      ]
+    },
+    {
+      "id": "071dba213e48-sent-5",
+      "paragraphIndex": 3,
+      "fiSegments": [
+        {
+          "text": "Asetuksella",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "rajoitetaan mielenosoitus- ja kokoontumisvapautta",
+          "spanId": "s2"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "Pietarissa",
+          "spanId": "s3"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "entistä enemmän",
+          "spanId": "s4"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "By the decree",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "freedom of demonstration and assembly is restricted",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "in St. Petersburg",
+            "spanId": "s3"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "even more than before",
+            "spanId": "s4"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Указом",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "ограничивается свобода демонстраций и собраний",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "в Санкт-Петербурге",
+            "spanId": "s3"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "ещё больше, чем раньше",
+            "spanId": "s4"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Adessiivi",
+          "lemma": "asetus",
+          "finnishFeature": "Asetuksella",
+          "mappings": {
+            "en": "By the decree",
+            "ru": "Указом"
+          },
+          "explanations": {
+            "en": "The word asetuksella 'by the decree' uses the -lla adessive ending (adessiivi), meaning 'by means of'. English uses 'by', while Finnish adds the ending to the word.",
+            "ru": "Слово asetuksella «указом» использует окончание адессива -lla (adessiivi), означающее «посредством». В русском используется творительный падеж, а финский добавляет окончание к слову."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "clause",
+          "label": "Passiivi",
+          "lemma": "rajoittaa",
+          "finnishFeature": "rajoitetaan mielenosoitus- ja kokoontumisvapautta",
+          "mappings": {
+            "en": "freedom of demonstration and assembly is restricted",
+            "ru": "ограничивается свобода демонстраций и собраний"
+          },
+          "explanations": {
+            "en": "The verb rajoitetaan 'is restricted' is in the passive voice (passiivi) with the -taan ending, focusing on the action rather than who does it. English uses the passive 'is restricted', and Finnish marks it with the passive ending.",
+            "ru": "Глагол rajoitetaan «ограничивается» стоит в пассиве (passiivi) с окончанием -taan, фокусируясь на действии, а не на том, кто его совершает. В русском используется возвратная форма «ограничивается», а финский показывает пассив окончанием."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "case",
+          "label": "Inessiivi",
+          "lemma": "Pietari",
+          "finnishFeature": "Pietarissa",
+          "mappings": {
+            "en": "in St. Petersburg",
+            "ru": "в Санкт-Петербурге"
+          },
+          "explanations": {
+            "en": "The place name Pietarissa 'in St. Petersburg' uses the -ssa inessive ending (inessiivi), meaning 'inside/in'. English uses the preposition 'in', while Finnish adds the ending to the name.",
+            "ru": "Название Pietarissa «в Санкт-Петербурге» использует окончание инессива -ssa (inessiivi), означающее «внутри/в». В русском используется предлог «в» с предложным падежом, а финский добавляет окончание к названию."
+          }
+        },
+        {
+          "spanId": "s4",
+          "category": "case",
+          "label": "Komparatiivi",
+          "lemma": "entistä enemmän",
+          "finnishFeature": "entistä enemmän",
+          "mappings": {
+            "en": "even more than before",
+            "ru": "ещё больше, чем раньше"
+          },
+          "explanations": {
+            "en": "The phrase 'even more than before' uses the comparative enemmän 'more' with entistä 'than before'. English uses 'even more', while Finnish marks the comparison with the comparative form and entistä.",
+            "ru": "Выражение «ещё больше, чем раньше» использует сравнительную степень enemmän «больше» с entistä «чем раньше». В русском говорят «ещё больше», а финский показывает сравнение формой компаратива и словом entistä."
+          }
+        }
+      ]
+    },
+    {
+      "id": "071dba213e48-sent-6",
+      "paragraphIndex": 4,
+      "fiSegments": [
+        {
+          "text": "Ironista on",
+          "spanId": "s1"
+        },
+        {
+          "text": ", että",
+          "spanId": "s2"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "juuri tätä asetusta vastaan",
+          "spanId": "s3"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "mielenosoittajien oli tarkoitus osoittaa mieltään",
+          "spanId": "s4"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "It is ironic",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "that",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "precisely against this decree",
+            "spanId": "s3"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "the protesters were intending to demonstrate",
+            "spanId": "s4"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Ирония в том",
+            "spanId": "s1"
+          },
+          {
+            "text": ", что",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "именно против этого указа",
+            "spanId": "s3"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "протестующие собирались протестовать",
+            "spanId": "s4"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "Päälauseke",
+          "lemma": "ironista on",
+          "finnishFeature": "Ironista on",
+          "mappings": {
+            "en": "It is ironic",
+            "ru": "Ирония в том"
+          },
+          "explanations": {
+            "en": "The phrase 'it is ironic' is a main clause with the adjective ironista in the partitive and the verb on. English uses 'it is ironic', while Finnish puts the adjective first for emphasis.",
+            "ru": "Выражение «ирония в том» — это главное предложение с прилагательным ironista в партитиве и глаголом on. В русском говорят «ирония в том», а финский ставит прилагательное на первое место для выразительности."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "connector",
+          "label": "Että-lause",
+          "lemma": "että",
+          "finnishFeature": ", että",
+          "mappings": {
+            "en": "that",
+            "ru": ", что"
+          },
+          "explanations": {
+            "en": "The word että 'that' introduces a subordinate clause. English uses 'that', and Finnish uses että in the same way to connect the two clauses.",
+            "ru": "Слово että «что» вводит придаточное предложение. В русском используется «что», и финский применяет että так же для связи двух предложений."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "case",
+          "label": "Partitiivi + vastaan",
+          "lemma": "asetus + vastaan",
+          "finnishFeature": "juuri tätä asetusta vastaan",
+          "mappings": {
+            "en": "precisely against this decree",
+            "ru": "именно против этого указа"
+          },
+          "explanations": {
+            "en": "The phrase 'against this decree' uses the partitive tätä asetusta (partitiivi) with the postposition vastaan 'against'. English uses the preposition 'against', while Finnish uses a postposition with the partitive.",
+            "ru": "Выражение «против этого указа» использует партитив tätä asetusta (partitiivi) с послелогом vastaan «против». В русском используется предлог «против» с родительным падежом, а финский — послелог с партитивом."
+          }
+        },
+        {
+          "spanId": "s4",
+          "category": "clause",
+          "label": "Passiivi + infinitiivi",
+          "lemma": "oli tarkoitus osoittaa mieltään",
+          "finnishFeature": "mielenosoittajien oli tarkoitus osoittaa mieltään",
+          "mappings": {
+            "en": "the protesters were intending to demonstrate",
+            "ru": "протестующие собирались протестовать"
+          },
+          "explanations": {
+            "en": "The phrase 'were intending to demonstrate' uses the passive construction oli tarkoitus + infinitive osoittaa mieltään. English uses 'were intending to', while Finnish expresses the same idea with a passive-like phrase.",
+            "ru": "Выражение «собирались протестовать» использует пассивную конструкцию oli tarkoitus + инфинитив osoittaa mieltään. В русском говорят «собирались протестовать», и финский передаёт ту же идею пассивной конструкцией."
+          }
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "071dba213e48-vocab-0",
+      "lemma": "sorto",
+      "formInArticle": "sorto",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "nom. sorto",
+      "glosses": {
+        "en": "repression, oppression",
+        "ru": "репрессии, угнетение"
+      },
+      "contextFi": "Poliittinen sorto saa kafkamaisia piirteitä Venäjän kulttuuripääkaupungissa.",
+      "contextTranslations": {
+        "en": "Political repression is taking on Kafkaesque features in Russia's cultural capital.",
+        "ru": "Политические репрессии приобретают кафкианские черты в культурной столице России."
+      }
+    },
+    {
+      "id": "071dba213e48-vocab-1",
+      "lemma": "piirre",
+      "formInArticle": "piirteitä",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "mon. part. piirteitä (partitiivi)",
+      "glosses": {
+        "en": "feature, trait",
+        "ru": "черта, особенность"
+      },
+      "contextFi": "Poliittinen sorto saa kafkamaisia piirteitä Venäjän kulttuuripääkaupungissa.",
+      "contextTranslations": {
+        "en": "Political repression is taking on Kafkaesque features in Russia's cultural capital.",
+        "ru": "Политические репрессии приобретают кафкианские черты в культурной столице России."
+      }
+    },
+    {
+      "id": "071dba213e48-vocab-2",
+      "lemma": "kieltää",
+      "formInArticle": "kieltäneet",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "perfekti, mon. partisiippi",
+      "glosses": {
+        "en": "to ban, to prohibit",
+        "ru": "запрещать"
+      },
+      "contextFi": "Venäjän viranomaiset ovat kieltäneet Jabloko-puolueen suunnitteleman kokoontumisvapautta puolustavan mielenosoituksen Pietarissa, riippumaton Novaja Gazeta Europe uutisoi.",
+      "contextTranslations": {
+        "en": "Russian authorities have banned the demonstration planned by the Yabloko party defending freedom of assembly in St. Petersburg, the independent Novaya Gazeta Europe reports.",
+        "ru": "Российские власти запретили демонстрацию, запланированную партией «Яблоко» в защиту свободы собраний в Санкт-Петербурге, сообщает независимое издание «Новая газета Европа»."
+      }
+    },
+    {
+      "id": "071dba213e48-vocab-3",
+      "lemma": "kokoontumisvapaus",
+      "formInArticle": "kokoontumisvapautta",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "part. kokoontumisvapautta (partitiivi)",
+      "glosses": {
+        "en": "freedom of assembly",
+        "ru": "свобода собраний"
+      },
+      "contextFi": "Venäjän viranomaiset ovat kieltäneet Jabloko-puolueen suunnitteleman kokoontumisvapautta puolustavan mielenosoituksen Pietarissa, riippumaton Novaja Gazeta Europe uutisoi.",
+      "contextTranslations": {
+        "en": "Russian authorities have banned the demonstration planned by the Yabloko party defending freedom of assembly in St. Petersburg, the independent Novaya Gazeta Europe reports.",
+        "ru": "Российские власти запретили демонстрацию, запланированную партией «Яблоко» в защиту свободы собраний в Санкт-Петербурге, сообщает независимое издание «Новая газета Европа»."
+      }
+    },
+    {
+      "id": "071dba213e48-vocab-4",
+      "lemma": "muistomerkki",
+      "formInArticle": "muistomerkki",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "nom. muistomerkki",
+      "glosses": {
+        "en": "monument, memorial",
+        "ru": "памятник"
+      },
+      "contextFi": "Mielenosoitus oli tarkoitus järjestää Troitskaja-aukiolla Solovetskin kiven luona 10. joulukuuta eli kansainvälisenä ihmisoikeuksien päivänä.",
+      "contextTranslations": {
+        "en": "The demonstration was intended to be held at Troitskaya Square by the Solovetsky Stone on 10 December, that is, International Human Rights Day.",
+        "ru": "Демонстрацию планировалось провести на Троицкой площади у Соловецкого камня 10 декабря, то есть в Международный день прав человека."
+      }
+    },
+    {
+      "id": "071dba213e48-vocab-5",
+      "lemma": "perustella",
+      "formInArticle": "perustelevat",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "3. pers. mon. preesens",
+      "glosses": {
+        "en": "to justify, to give reasons for",
+        "ru": "обосновывать"
+      },
+      "contextFi": "Viranomaiset perustelevat kieltoa Pietarin kuvernöörin Aleksandr Beglovin antamalla asetuksella, joka on ollut voimassa marraskuun puolivälistä alkaen.",
+      "contextTranslations": {
+        "en": "The authorities justify the ban with a decree issued by St. Petersburg Governor Alexander Beglov, which has been in force since mid-November.",
+        "ru": "Власти обосновывают запрет указе, изданном губернатором Санкт-Петербурга Александром Бегловым, который действует с середины ноября."
+      }
+    },
+    {
+      "id": "071dba213e48-vocab-6",
+      "lemma": "asetus",
+      "formInArticle": "asetuksella",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "adess. asetuksella (adessiivi)",
+      "glosses": {
+        "en": "decree, regulation",
+        "ru": "указ, постановление"
+      },
+      "contextFi": "Viranomaiset perustelevat kieltoa Pietarin kuvernöörin Aleksandr Beglovin antamalla asetuksella, joka on ollut voimassa marraskuun puolivälistä alkaen.",
+      "contextTranslations": {
+        "en": "The authorities justify the ban with a decree issued by St. Petersburg Governor Alexander Beglov, which has been in force since mid-November.",
+        "ru": "Власти обосновывают запрет указе, изданном губернатором Санкт-Петербурга Александром Бегловым, который действует с середины ноября."
+      }
+    },
+    {
+      "id": "071dba213e48-vocab-7",
+      "lemma": "rajoittaa",
+      "formInArticle": "rajoitetaan",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "passiivi, preesens",
+      "glosses": {
+        "en": "to restrict, to limit",
+        "ru": "ограничивать"
+      },
+      "contextFi": "Asetuksella rajoitetaan mielenosoitus- ja kokoontumisvapautta Pietarissa entistä enemmän.",
+      "contextTranslations": {
+        "en": "By the decree freedom of demonstration and assembly is restricted in St. Petersburg even more than before.",
+        "ru": "Указом ограничивается свобода демонстраций и собраний в Санкт-Петербурге ещё больше, чем раньше."
+      }
+    },
+    {
+      "id": "071dba213e48-vocab-8",
+      "lemma": "osoittaa mieltään",
+      "formInArticle": "osoittaa mieltään",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "infinitiivi + partitiivi",
+      "glosses": {
+        "en": "to demonstrate, to protest",
+        "ru": "протестовать, устраивать демонстрацию"
+      },
+      "contextFi": "Ironista on, että juuri tätä asetusta vastaan mielenosoittajien oli tarkoitus osoittaa mieltään.",
+      "contextTranslations": {
+        "en": "It is ironic that precisely against this decree the protesters were intending to demonstrate.",
+        "ru": "Ирония в том, что именно против этого указа протестующие собирались протестовать."
+      }
+    }
+  ]
+}
