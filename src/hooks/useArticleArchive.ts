@@ -6,6 +6,7 @@ import {
   type ArticleSummary,
   type EditionIndex,
 } from "../types/linguistics";
+import { sanitizeArticleDocument } from "../utils/articleSchema";
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
 const SAFE_ARTICLE_FILE_REGEX = /^[a-z0-9_-]{4,80}\.json$/;
@@ -81,7 +82,11 @@ export function useArticleArchive(selectedArticleId: string) {
           vars: { status: res.status },
         } satisfies ArchiveErrorDescriptor;
       }
-      return (await res.json()) as AnalyzedArticle;
+      const rawArticle = (await res.json()) as AnalyzedArticle;
+      if (rawArticle && Array.isArray(rawArticle.sentences)) {
+        return sanitizeArticleDocument(rawArticle).article;
+      }
+      return rawArticle;
     },
     []
   );

@@ -39,6 +39,56 @@ export type GrammarCategory =
   | "subject"
   | "connector";
 
+export type ArticleSchemaVersion = 1 | 2;
+
+export type AnalysisProvenance =
+  | "llm"
+  | "hybrid-verified"
+  | "rule-template";
+
+export type VerificationStatus =
+  | "verified"
+  | "ambiguous"
+  | "contradiction-repaired"
+  | "unverified";
+
+export interface TextSpan {
+  /** Half-open [start, end) UTF-16 code-unit start offset into reconstructed Finnish sentence */
+  start: number;
+  /** Half-open [start, end) UTF-16 code-unit end offset into reconstructed Finnish sentence */
+  end: number;
+}
+
+export interface MorphCandidate {
+  lemma: string;
+  partOfSpeech: string;
+  features: Record<string, string>;
+  confidence?: number;
+}
+
+export interface AnalyzedToken {
+  id: string;
+  text: string;
+  span: TextSpan;
+  candidates: MorphCandidate[];
+}
+
+export interface SentenceLinguisticAnalysis {
+  sentenceId: string;
+  tokens: AnalyzedToken[];
+}
+
+export interface AnalyzerMetadata {
+  id: string;
+  version: string;
+}
+
+export interface ArticleLinguisticAnalysis {
+  analyzer: AnalyzerMetadata;
+  ruleSetVersion: string;
+  sentences: SentenceLinguisticAnalysis[];
+}
+
 export interface TextSegment {
   text: string;
   spanId?: string;
@@ -52,6 +102,10 @@ export interface GrammarAnnotation {
   finnishFeature: string;
   mappings: Record<TargetLanguage, string>;
   explanations: Record<TargetLanguage, string>;
+  provenance?: AnalysisProvenance;
+  ruleId?: string;
+  ruleVersion?: string;
+  verificationStatus?: VerificationStatus;
 }
 
 export interface AlignedSentence {
@@ -71,9 +125,14 @@ export interface VocabEntry {
   glosses: Record<TargetLanguage, string>;
   contextFi: string;
   contextTranslations: Record<TargetLanguage, string>;
+  provenance?: AnalysisProvenance;
+  ruleId?: string;
+  ruleVersion?: string;
+  verificationStatus?: VerificationStatus;
 }
 
 export interface AnalyzedArticle {
+  schemaVersion?: ArticleSchemaVersion;
   id: string;
   guid: string;
   contentHash: string;
@@ -90,6 +149,7 @@ export interface AnalyzedArticle {
   readingMinutes: number;
   sentences: AlignedSentence[];
   vocabulary: VocabEntry[];
+  analysis?: ArticleLinguisticAnalysis;
 }
 
 export interface ArticleSummary {

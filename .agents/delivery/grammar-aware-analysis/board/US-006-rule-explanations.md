@@ -1,45 +1,50 @@
-# US-006: Rule-backed explanations with fallback
+# US-006: Plain-language static templates and pre-LLM grounding
 
 - **Status:** Planned
 - **Dependencies:** US-005
-- **Safe while user is away:** Yes
-- **User attention required:** None if explanation text stays static/precomputed and current display-language behavior is preserved.
-- **Context estimate:** 20k tokens
+- **Safe while user is away:** Yes (shadow-only; optional linguistic spot-check of template wording)
+- **User attention required:** Optional review of English and Russian 2-sentence explanation templates.
 
 ## User story
 
-As a Finnish learner, I want supported grammar notes to use versioned rule explanations so equivalent constructions receive consistent explanations.
+As a Finnish learner, I want unambiguous grammar matches rendered in consistent, plain-language two-sentence notes and pre-LLM morphological grounding hints passed to the translator so explanations and alignments are accurate and free of jargon.
 
-## Scope
+## Scope & implementation plan
 
-- Produce a static-compatible explanation from approved rule metadata/template and required sentence context.
-- Keep generated rule explanations as offline/shadow candidates; do not select them for saved article output or display them in the reader before US-008.
-- Keep stored `explanations.en` and `.ru` as fallback when no certain rule explanation is available.
-- Preserve current margin rail and cross-language span interaction.
-- Define cache identity by rule ID/version, language, proficiency, and context signature only when context affects wording.
+1. **Author reviewed 2-sentence static templates (`server/linguistics/templates/`)**:
+   - Create static template renderers for every approved `US-005` rule in both `en` and `ru`, strictly honoring Project Rule #3:
+     - **Sentence 1 (What happens)**: Describe the ending, word order, or verb pattern in everyday words and put the official Finnish grammar term in brackets, e.g., `(elatiivi)`, `(partitiivi)`, `(passiivi)`, `(postpositio + genetiivi)`.
+     - **Sentence 2 (Why & comparison)**: Explain in everyday words why Finnish uses this form here compared to English or Russian, with zero academic jargon.
+     - **Zero CEFR levels**: Template/cache keys use `(ruleId, ruleVersion, targetLanguage, contextSignature?)` only—never proficiency or CEFR levels.
+   - Include a structural validator ensuring every rendered template has 2 concise sentences in `en` and `ru` and omits empty placeholders.
+2. **Implement pre-LLM grounding prompt builder (`server/linguistics/groundingPrompt.ts`)**:
+   - Format a compact per-sentence morphological brief from `US-004` + `US-005` results (unambiguous token lemmas, POS, case/number/polarity/voice tags, and deterministic candidate phrases) to inject into `LinguisticAnalyzer` prompts.
+   - Keep grounding compact so it stays well within Gemini/DeepSeek prompt budgets and preserves `STATIC_ANALYSIS_SYSTEM_INSTRUCTION` cacheability.
+3. **Keep shadow-isolated before US-007/008**:
+   - Wire template rendering and grounding preparation as callable offline/shadow functions without changing default `EditionUpdater` output or `LinguisticMarginRail` rendering.
+   - Retain LLM-generated `explanations.{en,ru}` whenever a rule is `ambiguous`, `not_applicable`, or `unsupported`.
 
 ## Acceptance criteria
 
-- Legacy annotations continue to display stored explanations.
-- Rule-backed explanation candidates are produced only for supported matches and remain separate from user-visible article data until the US-008 rollout gate.
-- The reader continues to display existing stored text through this story, including for supported matches.
-- Ambiguous, unsupported, or failed template cases produce no candidate and retain the existing fallback.
-- GitHub Pages requires neither provider secrets nor a live LLM call.
+- Every `US-005` matched rule produces valid 2-sentence `en` and `ru` explanations with the official Finnish term in brackets and zero CEFR metadata.
+- Ambiguous, unsupported, or missing-template cases produce no override and cleanly retain the LLM fallback string.
+- Pre-LLM grounding payload formats deterministic token and candidate-phrase hints cleanly without breaking `STATIC_ANALYSIS_SYSTEM_INSTRUCTION` or requiring any browser-side calls.
+- Production article output, `LinguisticMarginRail`, and `LexiconView` remain unchanged in this story.
 
 ## Relevant paths
 
-`src/types/linguistics.ts`, `src/components/LinguisticMarginRail.tsx`, `src/hooks/useGrammarSelection.ts`, `server/ai/linguisticAnalyzer.ts`, new explanation module.
+- `server/linguistics/templates/` (new)
+- `server/linguistics/groundingPrompt.ts` (new)
+- `server/ai/linguisticAnalyzer.ts`
+- `src/components/LinguisticMarginRail.tsx` (unchanged display contract)
 
 ## Constraints and exclusions
 
-Do not delete old explanation strings, add a dynamic endpoint, or reuse context-sensitive text across unrelated sentences.
+- Never introduce CEFR levels (`B1`/`B2`/`C1`) in templates, types, or cache keys.
+- Never make live LLM calls from the browser or require a hosted explanation endpoint.
 
 ## Verification
 
-- Check supported, ambiguous, unsupported, missing-template, and legacy flows.
-- Confirm English/Russian selection and span interactions remain unchanged.
-- Confirm static build needs no provider credential/model call.
-
-## Bounded implementation brief
-
-Generate rule-backed candidates offline and keep current stored text as the visible fallback. Defer article/UI selection to US-008; keep generation/caching static-compatible.
+- Test template rendering across supported, ambiguous, unsupported, and missing-template cases in both `en` and `ru`, validating the 2-sentence plain-language rule.
+- Snapshot-test pre-LLM grounding prompt output on `US-001` sentences.
+- Run `npm run lint` and `npm run build`.

@@ -6,6 +6,7 @@ import {
   type ArticleSummary,
   type EditionIndex,
 } from "../../src/types/linguistics.ts";
+import { sanitizeArticleDocument } from "../../src/utils/articleSchema.ts";
 import { serverConfig } from "../config/env.ts";
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
@@ -118,7 +119,11 @@ export class EditionRepository {
       ) {
         return null;
       }
-      return parsed;
+      const { article, warnings } = sanitizeArticleDocument(parsed);
+      if (warnings.length > 0) {
+        console.warn(`[EditionRepository] ${fileName}: ${warnings.join("; ")}`);
+      }
+      return article;
     } catch {
       return null;
     }
@@ -132,9 +137,15 @@ export class EditionRepository {
   public async writeArticle(article: AnalyzedArticle): Promise<string> {
     await this.ensureDirs();
     const fileName = toArticleFileName(article.id);
+    const { article: sanitized, warnings } = sanitizeArticleDocument(article);
+    if (warnings.length > 0) {
+      console.warn(
+        `[EditionRepository] Sanitized ${fileName} before write: ${warnings.join("; ")}`
+      );
+    }
     const safePath = this.resolveConfinedArticlePath(fileName);
     const tempPath = `${safePath}.tmp`;
-    await fs.writeFile(tempPath, JSON.stringify(article, null, 2), "utf8");
+    await fs.writeFile(tempPath, JSON.stringify(sanitized, null, 2), "utf8");
     await fs.rename(tempPath, safePath);
     return fileName;
   }

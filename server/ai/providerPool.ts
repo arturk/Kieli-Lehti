@@ -149,12 +149,17 @@ class GeminiHydrogenProvider implements AiModelProvider {
     const ai = this.getClient();
     await this.paceForRateLimit();
     try {
+      const thinkingLevel =
+        request.task === "simplify-explanations"
+          ? ThinkingLevel.LOW
+          : ThinkingLevel.MEDIUM;
+
       const response = await ai.models.generateContent({
         model: this.model,
         contents: request.userPrompt,
         config: {
           systemInstruction: request.systemInstruction,
-          thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+          thinkingConfig: { thinkingLevel },
           responseMimeType: "application/json",
           responseSchema: request.responseSchema,
         },

@@ -11,6 +11,11 @@ on:
         required: false
         default: false
         type: boolean
+      reanalyze_sparse_count:
+        description: "Re-analyze N latest sparse articles with Gemini medium thinking (0 = off, e.g. 6)"
+        required: false
+        default: "0"
+        type: string
 
 permissions:
   contents: write
@@ -49,6 +54,24 @@ jobs:
             exit 1
           fi
           npm run simplify-explanations
+          sleep 15
+
+      - name: Re-analyze latest sparse articles (optional manual trigger)
+        if: github.event_name == 'workflow_dispatch' && inputs.reanalyze_sparse_count != '0' && inputs.reanalyze_sparse_count != ''
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ] && [ -z "$DEEPSEEK_API_KEY" ]; then
+            echo "Error: Configure at least GEMINI_API_KEY or DEEPSEEK_API_KEY in repository secrets." >&2
+            exit 1
+          fi
+          COUNT="${{ inputs.reanalyze_sparse_count }}"
+          if ! [[ "$COUNT" =~ ^[1-9][0-9]*$ ]]; then
+            echo "Error: reanalyze_sparse_count must be a positive integer." >&2
+            exit 1
+          fi
+          npm run reanalyze-sparse -- --limit="$COUNT"
           sleep 15
 
       - name: Fetch latest news and run linguistic analysis
