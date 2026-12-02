@@ -89,6 +89,8 @@ export const ruMessages: TranslationMessages = {
     howFormedLabel: "Как образуется",
     scopeComparisonLabel: "Формы в этой группе",
     activeRuleTag: "Текущее правило",
+    alsoInArticleLabel: "Ещё в этой статье ({{count}})",
+    jumpToExampleAria: "Перейти к примеру в статье: {{phrase}}",
     revealNote: "Показать заметку на английском и русском",
     hideNote: "Скрыть заметку на английском и русском",
     emptyHintAll:
@@ -100,7 +102,7 @@ export const ruMessages: TranslationMessages = {
     emptyHintNone:
       "Наведите курсор на любую выделенную финскую фразу, чтобы увидеть простое пояснение и начальную форму.",
     lockHint:
-      "Нажмите на фразу, чтобы зафиксировать заметку во время чтения правила.",
+      "Нажмите на фразу, чтобы зафиксировать заметку и подсветить похожие примеры в статье.",
   },
   lexicon: {
     kicker: "Контекстный глоссарий · Параллельная лексика",
@@ -146,6 +148,16 @@ export const ruMessages: TranslationMessages = {
     reviewNext: "Дальше",
     reviewMarkMastered: "Запомнил",
     reviewMastered: "Усвоено",
+    recallClozePrompt: "Выберите нужное окончание",
+    recallScopePrompt: "Какая конструкция здесь использована?",
+    recallTryAgain: "Не совсем — попробуйте другой вариант или переверните",
+    srsRatePrompt: "Когда повторить снова",
+    srsAgain: "Снова",
+    srsGood: "Хорошо",
+    srsEasy: "Легко",
+    srsNow: "сейчас",
+    srsDaysShort: "+{{days}} д",
+    srsDueLabel: "К повтору",
   },
   savedPopup: {
     topBarButton: "Колода ({{count}})",
@@ -155,8 +167,8 @@ export const ruMessages: TranslationMessages = {
     title: "Сохранённые слова и грамматика",
     closeAria: "Закрыть окно повторения",
     filterGroupAria: "Фильтр сохранённых карточек",
+    filterDue: "К повтору ({{count}})",
     filterAll: "Все ({{count}})",
-    filterUnmastered: "На повтор ({{count}})",
     filterMastered: "Усвоено ({{count}})",
     emptyTitle: "Сохранённых карточек пока нет",
     emptyHint:

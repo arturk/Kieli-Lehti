@@ -89,6 +89,8 @@ export const enMessages: TranslationMessages = {
     howFormedLabel: "How it is formed",
     scopeComparisonLabel: "Forms in this scope",
     activeRuleTag: "Active rule",
+    alsoInArticleLabel: "Also in this article ({{count}})",
+    jumpToExampleAria: "Jump to example in article: {{phrase}}",
     revealNote: "Reveal English & Russian note",
     hideNote: "Hide English & Russian note",
     emptyHintAll:
@@ -100,7 +102,7 @@ export const enMessages: TranslationMessages = {
     emptyHintNone:
       "Hover any highlighted Finnish phrase to inspect its grammar note and base form.",
     lockHint:
-      "Click a phrase to lock this note while you read the rule.",
+      "Click a phrase to lock this note and echo matching rules across the article.",
   },
   lexicon: {
     kicker: "Contextual Glossary · Parallel Vocabulary",
@@ -146,6 +148,16 @@ export const enMessages: TranslationMessages = {
     reviewNext: "Next",
     reviewMarkMastered: "Got it",
     reviewMastered: "Mastered",
+    recallClozePrompt: "Pick the matching ending",
+    recallScopePrompt: "Which pattern is used here?",
+    recallTryAgain: "Not quite — try another or flip",
+    srsRatePrompt: "Schedule next recall",
+    srsAgain: "Again",
+    srsGood: "Good",
+    srsEasy: "Easy",
+    srsNow: "now",
+    srsDaysShort: "+{{days}}d",
+    srsDueLabel: "Due",
   },
   savedPopup: {
     topBarButton: "Saved ({{count}})",
@@ -155,8 +167,8 @@ export const enMessages: TranslationMessages = {
     title: "Saved Words & Grammar",
     closeAria: "Close saved flashcards popup",
     filterGroupAria: "Filter saved flashcards",
+    filterDue: "Due ({{count}})",
     filterAll: "All ({{count}})",
-    filterUnmastered: "To review ({{count}})",
     filterMastered: "Mastered ({{count}})",
     emptyTitle: "No saved cards yet",
     emptyHint:

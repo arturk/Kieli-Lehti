@@ -1,5 +1,6 @@
 import { Fragment, type CSSProperties } from "react";
 import type { GrammarAnnotation, TextSegment } from "../../types/linguistics";
+import { getVisualSignatureForAnnotation } from "../../utils/grammarVisualSignature";
 
 interface WaveTextProps {
   text: string;
@@ -56,6 +57,7 @@ interface AnnotatedSegmentsProps {
   role: "source" | "counterpart";
   activeSpanKey: string | null;
   lockedSpanKey: string | null;
+  resonantSpanKeys?: ReadonlySet<string>;
   onHoverSpan: (sentenceId: string | null, spanId: string | null) => void;
   onToggleLockSpan: (sentenceId: string, spanId: string) => void;
 }
@@ -67,14 +69,16 @@ export function AnnotatedSegments({
   role,
   activeSpanKey,
   lockedSpanKey,
+  resonantSpanKeys,
   onHoverSpan,
   onToggleLockSpan,
 }: AnnotatedSegmentsProps) {
-  const slotBySpanId = new Map<string, number>();
-  let slotCounter = 0;
-  for (const spanId of annotationsById.keys()) {
-    slotBySpanId.set(spanId, slotCounter % 6);
-    slotCounter += 1;
+  const scopeClassBySpanId = new Map<string, string>();
+  for (const [spanId, ann] of annotationsById.entries()) {
+    scopeClassBySpanId.set(
+      spanId,
+      getVisualSignatureForAnnotation(ann).cssClass
+    );
   }
 
   return (
@@ -131,8 +135,14 @@ export function AnnotatedSegments({
         const key = `${sentenceId}::${seg.spanId}`;
         const isHovered = activeSpanKey === key;
         const isLocked = lockedSpanKey === key;
+        const isResonant =
+          role === "source" &&
+          !isHovered &&
+          !isLocked &&
+          Boolean(resonantSpanKeys?.has(key));
+        const isResonantLocked = isResonant && Boolean(lockedSpanKey);
         const shouldWave = role === "source" && isHovered && !isLocked;
-        const colorSlot = slotBySpanId.get(seg.spanId) ?? 0;
+        const scopeClass = scopeClassBySpanId.get(seg.spanId) ?? "grammar-slot-0";
 
         const roleClass =
           role === "source" ? "grammar-role-source" : "grammar-role-counterpart";
@@ -143,6 +153,7 @@ export function AnnotatedSegments({
             {leadingSpace}
             <button
               type="button"
+              data-span-key={role === "source" ? key : undefined}
               onMouseEnter={() => onHoverSpan(sentenceId, seg.spanId!)}
               onMouseLeave={() => onHoverSpan(null, null)}
               onFocus={() => onHoverSpan(sentenceId, seg.spanId!)}
@@ -151,9 +162,13 @@ export function AnnotatedSegments({
               aria-pressed={isLocked}
               aria-label={role === "source" ? coreText : undefined}
               title={`${ann.label}: ${ann.finnishFeature}`}
-              className={`grammar-span grammar-slot-${colorSlot} ${roleClass} inline text-left font-inherit leading-inherit ${
+              className={`grammar-span ${scopeClass} ${roleClass} inline text-left font-inherit leading-inherit ${
                 isHovered ? "is-active" : ""
-              } ${isLocked ? "is-locked" : ""} ${shouldWave ? "is-waving" : ""}`}
+              } ${isLocked ? "is-locked" : ""} ${
+                isResonant ? "is-resonant" : ""
+              } ${isResonantLocked ? "is-resonant-locked" : ""} ${
+                shouldWave ? "is-waving" : ""
+              }`}
             >
               {role === "source" ? <WaveText text={coreText} /> : coreText}
             </button>

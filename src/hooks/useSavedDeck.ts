@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import type { SavedDeckItem } from "../types/flashcards";
+import type { RecallRating, SavedDeckItem } from "../types/flashcards";
 import type {
   AnalyzedArticle,
   GrammarAnnotation,
@@ -7,6 +7,7 @@ import type {
   VocabEntry,
 } from "../types/linguistics";
 import {
+  applySrsRating,
   createGrammarSavedItem,
   createVocabSavedItem,
   makeGrammarDeckId,
@@ -91,9 +92,34 @@ export function useSavedDeck() {
   const toggleMastered = useCallback(
     (id: string) => {
       updateItems((prev) =>
-        prev.map((item) =>
-          item.id === id ? { ...item, mastered: !item.mastered } : item
-        )
+        prev.map((item) => {
+          if (item.id !== id) return item;
+          const nextMastered = !item.mastered;
+          const nowMs = Date.now();
+          const dayMs = 24 * 60 * 60 * 1000;
+          return {
+            ...item,
+            mastered: nextMastered,
+            srs: {
+              intervalDays: nextMastered ? 7 : 0,
+              reps: nextMastered ? Math.max(2, item.srs?.reps ?? 0) : 0,
+              lapses: item.srs?.lapses ?? 0,
+              dueAt: new Date(
+                nextMastered ? nowMs + 7 * dayMs : nowMs
+              ).toISOString(),
+              lastReviewedAt: new Date(nowMs).toISOString(),
+            },
+          };
+        })
+      );
+    },
+    [updateItems]
+  );
+
+  const rateCard = useCallback(
+    (id: string, rating: RecallRating) => {
+      updateItems((prev) =>
+        prev.map((item) => (item.id === id ? applySrsRating(item, rating) : item))
       );
     },
     [updateItems]
@@ -116,6 +142,7 @@ export function useSavedDeck() {
     toggleVocabEntry,
     toggleGrammarAnnotation,
     toggleMastered,
+    rateCard,
     removeItem,
     clearDeck,
   };

@@ -258,13 +258,22 @@ export function SavedDeckTable({
               <div className="font-serif-editorial text-base font-semibold text-[var(--ink-primary)]">
                 {row.promptFi}
               </div>
-              <div className="mt-0.5 text-xs text-[var(--ink-secondary)]">
+              <div
+                className={
+                  row.kind === "grammar" && row.scopeCssClass
+                    ? `mt-0.5 grammar-span ${row.scopeCssClass} grammar-swatch inline-block text-xs font-medium`
+                    : "mt-0.5 text-xs text-[var(--ink-secondary)]"
+                }
+              >
                 {row.subtitleFi}
               </div>
               <div className="mt-1 text-xs text-[var(--ink-muted)] font-mono-code">
                 {row.kind === "grammar"
                   ? messages.lexicon.kindGrammar
                   : messages.lexicon.kindVocabulary}
+                {row.srs && row.srs.intervalDays > 0 && (
+                  <span> · +{row.srs.intervalDays}d</span>
+                )}
               </div>
             </td>
             <td className="px-4 py-4 min-w-[175px] text-xs leading-relaxed text-[var(--ink-secondary)]">

@@ -1,9 +1,10 @@
 import { Trash2, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useI18n } from "../i18n/I18nContext";
-import type { SavedDeckItem } from "../types/flashcards";
+import type { RecallRating, SavedDeckItem } from "../types/flashcards";
 import type { TranslationMode } from "../types/linguistics";
 import { savedItemToReviewCard } from "../utils/flashcardMappers";
+import { isSavedItemDue } from "../utils/savedDeckStorage";
 import { FlashcardReviewSurface } from "./common/FlashcardReviewSurface";
 
 interface SavedDeckModalProps {
@@ -12,13 +13,14 @@ interface SavedDeckModalProps {
   items: SavedDeckItem[];
   translationMode: TranslationMode;
   onToggleMastered: (id: string) => void;
+  onRateCard: (id: string, rating: RecallRating) => void;
   onRemoveItem: (id: string) => void;
   onClearDeck: () => void;
   onOpenArticle: (articleId: string) => void;
   availableArticleIds?: ReadonlySet<string>;
 }
 
-type DeckFilter = "all" | "unmastered" | "mastered";
+type DeckFilter = "due" | "all" | "mastered";
 
 export function SavedDeckModal({
   isOpen,
@@ -26,6 +28,7 @@ export function SavedDeckModal({
   items,
   translationMode,
   onToggleMastered,
+  onRateCard,
   onRemoveItem,
   onClearDeck,
   onOpenArticle,
@@ -36,16 +39,19 @@ export function SavedDeckModal({
   const [cardIndex, setCardIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
 
-  const unmasteredCount = useMemo(
-    () => items.filter((item) => !item.mastered).length,
+  const dueCount = useMemo(
+    () => items.filter((item) => isSavedItemDue(item)).length,
     [items]
   );
-  const masteredCount = items.length - unmasteredCount;
+  const masteredCount = useMemo(
+    () => items.filter((item) => item.mastered).length,
+    [items]
+  );
 
   const filteredCards = useMemo(() => {
     const subset =
-      filter === "unmastered"
-        ? items.filter((item) => !item.mastered)
+      filter === "due"
+        ? items.filter((item) => isSavedItemDue(item))
         : filter === "mastered"
           ? items.filter((item) => item.mastered)
           : items;
@@ -153,15 +159,15 @@ export function SavedDeckModal({
                   {(
                     [
                       {
-                        id: "all" as const,
-                        label: t(messages.savedPopup.filterAll, {
-                          count: items.length,
+                        id: "due" as const,
+                        label: t(messages.savedPopup.filterDue, {
+                          count: dueCount,
                         }),
                       },
                       {
-                        id: "unmastered" as const,
-                        label: t(messages.savedPopup.filterUnmastered, {
-                          count: unmasteredCount,
+                        id: "all" as const,
+                        label: t(messages.savedPopup.filterAll, {
+                          count: items.length,
                         }),
                       },
                       {
@@ -231,6 +237,7 @@ export function SavedDeckModal({
                   }}
                   onToggleFlip={() => setIsFlipped((prev) => !prev)}
                   onToggleMastered={onToggleMastered}
+                  onRateCard={onRateCard}
                   onRemoveCard={(id) => {
                     onRemoveItem(id);
                     setIsFlipped(false);

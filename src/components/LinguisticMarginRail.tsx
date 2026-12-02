@@ -1,5 +1,6 @@
-import { Bookmark, BookmarkCheck, Unlock } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { Bookmark, BookmarkCheck, Check, Unlock } from "lucide-react";
+import { Fragment, useEffect, useMemo, useState } from "react";
+import type { ResonantExampleItem } from "../hooks/useGrammarSelection";
 import { useI18n } from "../i18n/I18nContext";
 import {
   getVisibleLanguages,
@@ -12,38 +13,84 @@ import {
   resolveGrammarScopesForAnnotation,
   type ResolvedGrammarRuleMatch,
 } from "../utils/grammarScopeResolver";
+import {
+  getMotionCueForRule,
+  getVisualSignatureForAnnotation,
+} from "../utils/grammarVisualSignature";
+import { splitPhraseIntoMorphemes } from "../utils/morphemeSplitter";
+import { buildRecallChallenge } from "../utils/recallChallengeBuilder";
 
 interface LinguisticMarginRailProps {
+  sentenceId?: string | null;
   activeAnnotation: GrammarAnnotation | null;
-  colorSlot?: number;
+  scopeCssClass?: string;
   translationMode: TranslationMode;
   isLocked: boolean;
+  resonantExamples?: ReadonlyArray<ResonantExampleItem>;
+  onJumpToSpan?: (sentenceId: string, spanId: string) => void;
   onClearLock: () => void;
   isActiveSaved?: boolean;
   onToggleSaveActive?: () => void;
 }
 
+function getMotionClassForCue(kind: string | undefined): string {
+  if (kind === "in" || kind === "onto") return "cue-motion-in";
+  if (kind === "out" || kind === "off") return "cue-motion-out";
+  return "cue-motion-default";
+}
+
 export function LinguisticMarginRail({
+  sentenceId,
   activeAnnotation,
-  colorSlot = 0,
+  scopeCssClass,
   translationMode,
   isLocked,
+  resonantExamples = [],
+  onJumpToSpan,
   onClearLock,
   isActiveSaved = false,
   onToggleSaveActive,
 }: LinguisticMarginRailProps) {
-  const { locale, messages } = useI18n();
+  const { locale, messages, t } = useI18n();
   const [revealInFiMode, setRevealInFiMode] = useState(false);
+  const [selectedChoice, setSelectedChoice] = useState<string | null>(null);
+  const [wrongChoice, setWrongChoice] = useState<string | null>(null);
 
   useEffect(() => {
     setRevealInFiMode(false);
-  }, [activeAnnotation?.spanId, activeAnnotation?.finnishFeature, translationMode]);
+    setSelectedChoice(null);
+    setWrongChoice(null);
+  }, [
+    sentenceId,
+    activeAnnotation?.spanId,
+    activeAnnotation?.finnishFeature,
+    translationMode,
+  ]);
 
   const resolvedMatches = useMemo(
     () =>
       activeAnnotation ? resolveGrammarScopesForAnnotation(activeAnnotation) : [],
     [activeAnnotation]
   );
+
+  const visualSignature = useMemo(
+    () =>
+      activeAnnotation
+        ? getVisualSignatureForAnnotation(activeAnnotation)
+        : null,
+    [activeAnnotation]
+  );
+
+  const effectiveScopeClass =
+    scopeCssClass ?? visualSignature?.cssClass ?? "grammar-slot-0";
+
+  const morphemeTokens = useMemo(() => {
+    if (!activeAnnotation) return [];
+    return splitPhraseIntoMorphemes(
+      activeAnnotation.finnishFeature,
+      visualSignature?.ruleIds ?? []
+    );
+  }, [activeAnnotation, visualSignature]);
 
   const groupedScopes = useMemo(() => {
     const groups: Array<{
@@ -75,6 +122,24 @@ export function LinguisticMarginRail({
     [resolvedMatches]
   );
 
+  const fiRecallChallenge = useMemo(() => {
+    if (
+      translationMode !== "none" ||
+      revealInFiMode ||
+      !activeAnnotation ||
+      !visualSignature
+    ) {
+      return null;
+    }
+    return buildRecallChallenge(
+      {
+        promptFi: activeAnnotation.finnishFeature,
+        ruleIds: visualSignature.ruleIds,
+      },
+      locale
+    );
+  }, [translationMode, revealInFiMode, activeAnnotation, visualSignature, locale]);
+
   const visibleLangs =
     translationMode === "none" && revealInFiMode
       ? [...TARGET_LANGUAGES]
@@ -88,6 +153,8 @@ export function LinguisticMarginRail({
         : translationMode === "none"
           ? messages.marginRail.emptyHintNone
           : messages.marginRail.emptyHintAll;
+
+  const spanAnimationKey = `${sentenceId ?? ""}::${activeAnnotation?.spanId ?? ""}`;
 
   return (
     <aside className="space-y-6 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:pr-1">
@@ -110,10 +177,10 @@ export function LinguisticMarginRail({
 
         {activeAnnotation ? (
           <div className="mt-4 space-y-4">
-            <div>
+            <div className={effectiveScopeClass}>
               <div className="flex items-center justify-between gap-2">
                 <span
-                  className={`grammar-span grammar-slot-${colorSlot} grammar-swatch inline-block text-xs font-medium`}
+                  className={`grammar-span ${effectiveScopeClass} grammar-swatch inline-block text-xs font-medium`}
                 >
                   {activeAnnotation.label}
                 </span>
@@ -140,9 +207,27 @@ export function LinguisticMarginRail({
                   </button>
                 )}
               </div>
-              <div className="mt-2.5 font-serif-editorial text-xl font-semibold text-[var(--ink-primary)]">
-                {activeAnnotation.finnishFeature}
+
+              <div
+                key={spanAnimationKey}
+                className="mt-2.5 font-serif-editorial text-xl font-semibold text-[var(--ink-primary)]"
+              >
+                {morphemeTokens.length > 0
+                  ? morphemeTokens.map((tok, idx) =>
+                      tok.isWhitespace ? (
+                        <Fragment key={idx}>{tok.rawToken}</Fragment>
+                      ) : tok.ending ? (
+                        <span key={idx} className="inline-block whitespace-nowrap">
+                          <span>{tok.stem}</span>
+                          <span className="morpheme-ending">{tok.ending}</span>
+                        </span>
+                      ) : (
+                        <Fragment key={idx}>{tok.rawToken}</Fragment>
+                      )
+                    )
+                  : activeAnnotation.finnishFeature}
               </div>
+
               <div className="mt-1 text-xs text-[var(--ink-muted)]">
                 {messages.marginRail.lemmaLabel}{" "}
                 <span className="font-mono-code text-[var(--ink-primary)]">
@@ -150,6 +235,36 @@ export function LinguisticMarginRail({
                 </span>
               </div>
             </div>
+
+            {resonantExamples.length > 0 && (
+              <div className="border-t border-[var(--hairline)] pt-3 space-y-1.5">
+                <div className="text-[11px] font-medium text-[var(--ink-muted)]">
+                  {t(messages.marginRail.alsoInArticleLabel, {
+                    count: resonantExamples.length,
+                  })}
+                </div>
+                <div className="flex flex-wrap gap-x-3 gap-y-1.5">
+                  {resonantExamples.slice(0, 6).map((ex) => (
+                    <button
+                      key={ex.key}
+                      type="button"
+                      onClick={() => onJumpToSpan?.(ex.sentenceId, ex.spanId)}
+                      aria-label={t(messages.marginRail.jumpToExampleAria, {
+                        phrase: ex.finnishFeature,
+                      })}
+                      className={`inline-flex items-baseline gap-1 text-xs text-left underline decoration-[var(--hairline)] underline-offset-4 hover:decoration-[var(--accent-lapis)] hover:text-[var(--accent-lapis)] transition-colors cursor-pointer ${effectiveScopeClass}`}
+                    >
+                      <span className="font-serif-editorial text-[var(--ink-primary)]">
+                        {ex.finnishFeature}
+                      </span>
+                      <span className="font-mono-code text-[10px] text-[var(--ink-muted)] tabular-nums">
+                        {ex.sentenceLabel}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {visibleLangs.length > 0 && (
               <>
@@ -190,7 +305,61 @@ export function LinguisticMarginRail({
             )}
 
             {translationMode === "none" && (
-              <div className="border-t border-[var(--hairline)] pt-3">
+              <div className="border-t border-[var(--hairline)] pt-3 space-y-3">
+                {fiRecallChallenge && (
+                  <div className="space-y-2">
+                    <div className="text-xs font-medium text-[var(--ink-muted)]">
+                      {fiRecallChallenge.mode === "cloze"
+                        ? messages.lexicon.recallClozePrompt
+                        : messages.lexicon.recallScopePrompt}
+                    </div>
+                    {fiRecallChallenge.mode === "cloze" && (
+                      <div className="font-serif-editorial text-sm font-semibold text-[var(--ink-primary)]">
+                        {fiRecallChallenge.maskedPrompt}
+                      </div>
+                    )}
+                    <div className="flex flex-wrap gap-1.5">
+                      {fiRecallChallenge.options.map((opt) => {
+                        const isPickedCorrect =
+                          selectedChoice === opt.ruleId && opt.isCorrect;
+                        const isPickedWrong = wrongChoice === opt.ruleId;
+                        return (
+                          <button
+                            key={opt.ruleId}
+                            type="button"
+                            onClick={() => {
+                              setSelectedChoice(opt.ruleId);
+                              if (opt.isCorrect) {
+                                setWrongChoice(null);
+                                setRevealInFiMode(true);
+                              } else {
+                                setWrongChoice(opt.ruleId);
+                              }
+                            }}
+                            className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                              isPickedCorrect
+                                ? "border-[#166534] bg-[var(--bg-surface)] text-[#166534]"
+                                : isPickedWrong
+                                  ? "recall-shake-feedback border-[#9a3412] bg-[var(--bg-card)] text-[#9a3412]"
+                                  : "border-[var(--hairline)] bg-[var(--bg-card)] text-[var(--ink-primary)] hover:bg-[var(--bg-surface)]"
+                            }`}
+                          >
+                            <span className="font-mono-code">{opt.label}</span>
+                            {isPickedCorrect && (
+                              <Check className="h-3 w-3" aria-hidden="true" />
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    {wrongChoice && (
+                      <p className="text-[11px] text-[#9a3412]">
+                        {messages.lexicon.recallTryAgain}
+                      </p>
+                    )}
+                  </div>
+                )}
+
                 <button
                   type="button"
                   onClick={() => setRevealInFiMode((prev) => !prev)}
@@ -229,43 +398,55 @@ export function LinguisticMarginRail({
                       </p>
                     </div>
 
-                    {rules.map((rule, ruleIdx) => (
-                      <div
-                        key={rule.id}
-                        className={
-                          ruleIdx > 0
-                            ? "border-t border-[var(--hairline)] pt-3 space-y-2"
-                            : "space-y-2 pt-0.5"
-                        }
-                      >
-                        <div className="flex flex-wrap items-baseline justify-between gap-2">
-                          <h3 className="text-[13px] font-semibold text-[var(--ink-primary)]">
-                            {rule.title[locale]}
-                          </h3>
-                          <span className="font-mono-code text-[11px] font-medium text-[var(--accent-lapis)]">
-                            {rule.pattern}
-                          </span>
-                        </div>
-
-                        <div className="space-y-1">
-                          <div className="text-[11px] font-medium text-[var(--ink-muted)]">
-                            {messages.marginRail.usedWhenLabel}
+                    {rules.map((rule, ruleIdx) => {
+                      const cue = getMotionCueForRule(rule.id);
+                      return (
+                        <div
+                          key={rule.id}
+                          className={
+                            ruleIdx > 0
+                              ? "border-t border-[var(--hairline)] pt-3 space-y-2"
+                              : "space-y-2 pt-0.5"
+                          }
+                        >
+                          <div className="flex flex-wrap items-baseline justify-between gap-2">
+                            <h3 className="text-[13px] font-semibold text-[var(--ink-primary)]">
+                              {rule.title[locale]}
+                            </h3>
+                            <span className="inline-flex items-center gap-1.5 font-mono-code text-[11px] font-medium text-[var(--accent-lapis)]">
+                              {cue && (
+                                <span
+                                  key={`${spanAnimationKey}::${rule.id}`}
+                                  aria-hidden="true"
+                                  className={getMotionClassForCue(cue.kind)}
+                                >
+                                  {cue.symbol}
+                                </span>
+                              )}
+                              <span>{rule.pattern}</span>
+                            </span>
                           </div>
-                          <p className="text-[13px] leading-relaxed text-[var(--ink-primary)]/90">
-                            {rule.whenUsed[locale]}
-                          </p>
-                        </div>
 
-                        <div className="space-y-1">
-                          <div className="text-[11px] font-medium text-[var(--ink-muted)]">
-                            {messages.marginRail.howFormedLabel}
+                          <div className="space-y-1">
+                            <div className="text-[11px] font-medium text-[var(--ink-muted)]">
+                              {messages.marginRail.usedWhenLabel}
+                            </div>
+                            <p className="text-[13px] leading-relaxed text-[var(--ink-primary)]/90">
+                              {rule.whenUsed[locale]}
+                            </p>
                           </div>
-                          <p className="text-[13px] leading-relaxed text-[var(--ink-secondary)]">
-                            {rule.howFormed[locale]}
-                          </p>
+
+                          <div className="space-y-1">
+                            <div className="text-[11px] font-medium text-[var(--ink-muted)]">
+                              {messages.marginRail.howFormedLabel}
+                            </div>
+                            <p className="text-[13px] leading-relaxed text-[var(--ink-secondary)]">
+                              {rule.howFormed[locale]}
+                            </p>
+                          </div>
                         </div>
-                      </div>
-                    ))}
+                      );
+                    })}
 
                     <div className="pt-1 space-y-1.5">
                       <div className="text-[11px] font-medium text-[var(--ink-muted)]">
@@ -274,6 +455,7 @@ export function LinguisticMarginRail({
                       <ul className="divide-y divide-[var(--hairline)] border-t border-[var(--hairline)]">
                         {scope.rules.map((sibling) => {
                           const isMatchedRule = matchedRuleIdSet.has(sibling.id);
+                          const siblingCue = getMotionCueForRule(sibling.id);
                           return (
                             <li
                               key={sibling.id}
@@ -291,6 +473,14 @@ export function LinguisticMarginRail({
                                       : "font-medium text-[var(--ink-primary)]/90"
                                   }
                                 >
+                                  {siblingCue && (
+                                    <span
+                                      aria-hidden="true"
+                                      className="mr-1.5 font-mono-code text-[11px] opacity-80"
+                                    >
+                                      {siblingCue.symbol}
+                                    </span>
+                                  )}
                                   {sibling.shortName[locale]}
                                 </span>
                                 <span className="font-mono-code text-[11px] text-[var(--ink-secondary)] shrink-0">

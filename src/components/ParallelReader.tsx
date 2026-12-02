@@ -27,6 +27,7 @@ interface ParallelReaderProps {
   onChangeTranslationMode: (mode: TranslationMode) => void;
   activeSpanKey: string | null;
   lockedSpanKey: string | null;
+  resonantSpanKeys?: ReadonlySet<string>;
   onHoverSpan: (sentenceId: string | null, spanId: string | null) => void;
   onToggleLockSpan: (sentenceId: string, spanId: string) => void;
   onOpenLexicon: () => void;
@@ -41,6 +42,7 @@ export function ParallelReader({
   onChangeTranslationMode,
   activeSpanKey,
   lockedSpanKey,
+  resonantSpanKeys,
   onHoverSpan,
   onToggleLockSpan,
   onOpenLexicon,
@@ -234,6 +236,7 @@ export function ParallelReader({
                           role="source"
                           activeSpanKey={activeSpanKey}
                           lockedSpanKey={lockedSpanKey}
+                          resonantSpanKeys={resonantSpanKeys}
                           onHoverSpan={onHoverSpan}
                           onToggleLockSpan={onToggleLockSpan}
                         />

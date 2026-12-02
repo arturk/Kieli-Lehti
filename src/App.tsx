@@ -182,6 +182,7 @@ export default function App() {
                         onChangeTranslationMode={handleChangeTranslationMode}
                         activeSpanKey={grammar.hoveredSpanKey}
                         lockedSpanKey={grammar.lockedSpanKey}
+                        resonantSpanKeys={grammar.resonantSpanKeys}
                         onHoverSpan={grammar.handleHoverSpan}
                         onToggleLockSpan={grammar.handleToggleLockSpan}
                         onOpenLexicon={() =>
@@ -191,12 +192,15 @@ export default function App() {
                     </div>
                     <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
                       <LinguisticMarginRail
+                        sentenceId={grammar.activeGrammarContext?.sentenceId}
                         activeAnnotation={
                           grammar.activeGrammarContext?.annotation ?? null
                         }
-                        colorSlot={grammar.activeGrammarContext?.colorSlot ?? 0}
+                        scopeCssClass={grammar.activeGrammarContext?.scopeCssClass}
                         translationMode={translationMode}
                         isLocked={Boolean(grammar.lockedSpanKey)}
+                        resonantExamples={grammar.resonantExamples}
+                        onJumpToSpan={grammar.jumpToSpan}
                         onClearLock={grammar.clearLock}
                         isActiveSaved={
                           grammar.activeGrammarContext
@@ -257,6 +261,7 @@ export default function App() {
                   isItemSaved={savedDeck.isSaved}
                   onToggleSaveVocab={savedDeck.toggleVocabEntry}
                   onToggleMastered={savedDeck.toggleMastered}
+                  onRateCard={savedDeck.rateCard}
                   onRemoveSavedItem={savedDeck.removeItem}
                   onClearSavedDeck={savedDeck.clearDeck}
                 />
@@ -281,6 +286,7 @@ export default function App() {
         items={savedDeck.items}
         translationMode={translationMode}
         onToggleMastered={savedDeck.toggleMastered}
+        onRateCard={savedDeck.rateCard}
         onRemoveItem={savedDeck.removeItem}
         onClearDeck={savedDeck.clearDeck}
         onOpenArticle={(articleId) => {

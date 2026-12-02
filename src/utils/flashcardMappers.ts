@@ -1,6 +1,8 @@
 import type { ReviewCardViewModel, SavedDeckItem } from "../types/flashcards";
 import type { AnalyzedArticle, VocabEntry } from "../types/linguistics";
-import { makeVocabDeckId } from "./savedDeckStorage";
+import { resolveGrammarScopesForAnnotation } from "./grammarScopeResolver";
+import { getScopeCssClass } from "./grammarVisualSignature";
+import { isSavedItemDue, makeVocabDeckId } from "./savedDeckStorage";
 
 interface MapperLabels {
   kindVocabulary: string;
@@ -12,8 +14,26 @@ export function savedItemToReviewCard(
   item: SavedDeckItem,
   labels: Pick<MapperLabels, "kindVocabulary" | "kindGrammar">
 ): ReviewCardViewModel {
+  let ruleIds = item.ruleIds;
+  let scopeCssClass = item.scopeCssClass;
+
+  if (item.kind === "grammar" && (!ruleIds || ruleIds.length === 0)) {
+    const resolved = resolveGrammarScopesForAnnotation({
+      category: "case",
+      label: item.subtitleFi,
+      finnishFeature: item.promptFi,
+      explanations: item.contextTranslations,
+      ruleIds: item.ruleIds,
+    });
+    if (resolved.length > 0) {
+      ruleIds = resolved.map((m) => m.rule.id);
+      scopeCssClass = getScopeCssClass(resolved[0].scope.id, "case");
+    }
+  }
+
   return {
     id: item.id,
+    kind: item.kind,
     articleId: item.articleId,
     articleTitleFi: item.articleTitleFi,
     source: item.source,
@@ -27,6 +47,10 @@ export function savedItemToReviewCard(
     contextTranslations: item.contextTranslations,
     canMarkMastered: true,
     mastered: item.mastered,
+    ruleIds,
+    scopeCssClass,
+    srs: item.srs,
+    isDue: isSavedItemDue(item),
   };
 }
 
@@ -37,6 +61,7 @@ export function vocabEntryToReviewCard(
 ): ReviewCardViewModel {
   return {
     id: makeVocabDeckId(entry),
+    kind: "vocabulary",
     articleId: article.id,
     articleTitleFi: article.titleFi,
     source: article.source,
@@ -52,5 +77,6 @@ export function vocabEntryToReviewCard(
     contextTranslations: entry.contextTranslations,
     canMarkMastered: false,
     mastered: false,
+    isDue: true,
   };
 }

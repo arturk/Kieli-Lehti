@@ -1,7 +1,11 @@
 import { BookOpen, Layers, List, Search, Trash2 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useI18n } from "../i18n/I18nContext";
-import type { ReviewCardViewModel, SavedDeckItem } from "../types/flashcards";
+import type {
+  RecallRating,
+  ReviewCardViewModel,
+  SavedDeckItem,
+} from "../types/flashcards";
 import {
   getVisibleLanguages,
   type AnalyzedArticle,
@@ -31,6 +35,7 @@ interface LexiconViewProps {
   isItemSaved: (id: string) => boolean;
   onToggleSaveVocab: (article: AnalyzedArticle, entry: VocabEntry) => void;
   onToggleMastered: (id: string) => void;
+  onRateCard: (id: string, rating: RecallRating) => void;
   onRemoveSavedItem: (id: string) => void;
   onClearSavedDeck: () => void;
 }
@@ -47,6 +52,7 @@ export function LexiconView({
   isItemSaved,
   onToggleSaveVocab,
   onToggleMastered,
+  onRateCard,
   onRemoveSavedItem,
   onClearSavedDeck,
 }: LexiconViewProps) {
@@ -287,6 +293,7 @@ export function LexiconView({
             }}
             onToggleFlip={() => setIsFlipped((prev) => !prev)}
             onToggleMastered={scope === "saved" ? onToggleMastered : undefined}
+            onRateCard={scope === "saved" ? onRateCard : undefined}
             minCardHeightClass="min-h-[156px]"
           />
         </section>

@@ -105,6 +105,8 @@ export interface TranslationMessages {
     howFormedLabel: string;
     scopeComparisonLabel: string;
     activeRuleTag: string;
+    alsoInArticleLabel: string;
+    jumpToExampleAria: string;
     revealNote: string;
     hideNote: string;
     emptyHintAll: string;
@@ -156,6 +158,16 @@ export interface TranslationMessages {
     reviewNext: string;
     reviewMarkMastered: string;
     reviewMastered: string;
+    recallClozePrompt: string;
+    recallScopePrompt: string;
+    recallTryAgain: string;
+    srsRatePrompt: string;
+    srsAgain: string;
+    srsGood: string;
+    srsEasy: string;
+    srsNow: string;
+    srsDaysShort: string;
+    srsDueLabel: string;
   };
   savedPopup: {
     topBarButton: string;
@@ -165,8 +177,8 @@ export interface TranslationMessages {
     title: string;
     closeAria: string;
     filterGroupAria: string;
+    filterDue: string;
     filterAll: string;
-    filterUnmastered: string;
     filterMastered: string;
     emptyTitle: string;
     emptyHint: string;

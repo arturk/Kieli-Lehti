@@ -92,6 +92,61 @@
   --grammar-line-style: solid;
 }
 
+/* Semantic grammar-scope visual signatures (invariant across sentences & views) */
+.grammar-scope-inner_location {
+  --grammar-ink-rest: #9a3412;
+  --grammar-ink-active: #c2410c;
+  --grammar-line-style: wavy;
+}
+
+.grammar-scope-outer_location {
+  --grammar-ink-rest: #92400e;
+  --grammar-ink-active: #b45309;
+  --grammar-line-style: dotted;
+}
+
+.grammar-scope-core_object_cases {
+  --grammar-ink-rest: #1e3a8a;
+  --grammar-ink-active: #1d4ed8;
+  --grammar-line-style: solid;
+}
+
+.grammar-scope-state_role_cases {
+  --grammar-ink-rest: #6b21a8;
+  --grammar-ink-active: #7e22ce;
+  --grammar-line-style: double;
+}
+
+.grammar-scope-verb_tenses {
+  --grammar-ink-rest: #166534;
+  --grammar-ink-active: #15803d;
+  --grammar-line-style: dashed;
+}
+
+.grammar-scope-voice_mood_negation {
+  --grammar-ink-rest: #0f766e;
+  --grammar-ink-active: #0d9488;
+  --grammar-line-style: double;
+}
+
+.grammar-scope-infinitives {
+  --grammar-ink-rest: #0369a1;
+  --grammar-ink-active: #0284c7;
+  --grammar-line-style: wavy;
+}
+
+.grammar-scope-rection_modifiers {
+  --grammar-ink-rest: #854d0e;
+  --grammar-ink-active: #a16207;
+  --grammar-line-style: dotted;
+}
+
+.grammar-scope-clauses_participles {
+  --grammar-ink-rest: #881337;
+  --grammar-ink-active: #be123c;
+  --grammar-line-style: dashed;
+}
+
 /* Finnish source phrases: subtle category ink & signature underline at rest */
 .grammar-role-source {
   color: var(--grammar-ink-rest);
@@ -101,9 +156,23 @@
   text-decoration-thickness: 1.25px;
   text-underline-offset: 4px;
   text-decoration-skip-ink: auto;
+  border-radius: 3px;
   transition:
     color 180ms cubic-bezier(0.22, 1, 0.36, 1),
-    text-decoration-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    text-decoration-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.grammar-role-source.is-resonant {
+  color: var(--grammar-ink-active);
+  text-decoration-color: color-mix(in srgb, var(--grammar-ink-active) 80%, transparent);
+  text-decoration-thickness: 1.5px;
+  background-color: color-mix(in srgb, var(--grammar-ink-active) 7%, transparent);
+}
+
+.grammar-role-source.is-resonant-locked {
+  background-color: color-mix(in srgb, var(--grammar-ink-active) 11%, transparent);
+  animation: grammar-resonant-settle 340ms cubic-bezier(0.16, 1, 0.3, 1) 1;
 }
 
 .grammar-role-source.is-active,
@@ -111,6 +180,25 @@
   color: var(--grammar-ink-active);
   text-decoration-color: var(--grammar-ink-active);
   text-decoration-thickness: 1.75px;
+}
+
+.grammar-role-source.is-locked {
+  background-color: color-mix(in srgb, var(--grammar-ink-active) 12%, transparent);
+}
+
+@keyframes grammar-resonant-settle {
+  0% {
+    transform: translateY(0);
+    opacity: 0.72;
+  }
+  45% {
+    transform: translateY(-1.5px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 /* Single-pass gentle per-character wave on hover/focus (stops when locked) */
@@ -136,6 +224,99 @@
 
 .grammar-role-source.is-waving .grammar-wave-char {
   animation: grammar-char-wave 380ms cubic-bezier(0.22, 1, 0.36, 1) var(--char-delay, 0ms) 1 both;
+}
+
+/* Morpheme split visual anchor inside Grammar Note & Recall surfaces */
+@keyframes morpheme-ending-snap {
+  0% {
+    opacity: 0.45;
+    transform: translateX(-4px) translateY(1px);
+  }
+  65% {
+    opacity: 1;
+    transform: translateX(1.5px) translateY(-1px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) translateY(0);
+  }
+}
+
+.morpheme-ending {
+  display: inline-block;
+  color: var(--grammar-ink-active, var(--accent-lapis));
+  text-decoration-line: underline;
+  text-decoration-style: var(--grammar-line-style, solid);
+  text-decoration-color: var(--grammar-ink-active, var(--accent-lapis));
+  text-decoration-thickness: 1.75px;
+  text-underline-offset: 4px;
+  margin-left: 1px;
+  animation: morpheme-ending-snap 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes cue-nudge-in {
+  0% {
+    opacity: 0.5;
+    transform: translateX(-4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes cue-nudge-out {
+  0% {
+    opacity: 0.5;
+    transform: translateX(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes cue-nudge-rise {
+  0% {
+    opacity: 0.5;
+    transform: translateY(2px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.cue-motion-in {
+  display: inline-block;
+  animation: cue-nudge-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.cue-motion-out {
+  display: inline-block;
+  animation: cue-nudge-out 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.cue-motion-default {
+  display: inline-block;
+  animation: cue-nudge-rise 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes recall-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+.recall-shake-feedback {
+  animation: recall-shake 220ms cubic-bezier(0.16, 1, 0.3, 1) 1;
 }
 
 /* English & Russian counterparts: unhighlighted prose at rest, sliding underline sweep + muted background rise + ink shift on hover/lock */
@@ -228,7 +409,13 @@
     transition: none;
   }
 
-  .grammar-role-source.is-waving .grammar-wave-char {
+  .grammar-role-source.is-waving .grammar-wave-char,
+  .grammar-role-source.is-resonant-locked,
+  .morpheme-ending,
+  .cue-motion-in,
+  .cue-motion-out,
+  .cue-motion-default,
+  .recall-shake-feedback {
     animation: none;
     transform: none;
   }

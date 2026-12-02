@@ -89,6 +89,8 @@ export const fiMessages: TranslationMessages = {
     howFormedLabel: "Miten muodostetaan",
     scopeComparisonLabel: "Saman ryhmän muodot",
     activeRuleTag: "Aktiivinen sääntö",
+    alsoInArticleLabel: "Myös tässä artikkelissa ({{count}})",
+    jumpToExampleAria: "Siirry esimerkkiin artikkelissa: {{phrase}}",
     revealNote: "Näytä englannin- ja venäjänkielinen huomio",
     hideNote: "Piilota englannin- ja venäjänkielinen huomio",
     emptyHintAll:
@@ -100,7 +102,7 @@ export const fiMessages: TranslationMessages = {
     emptyHintNone:
       "Vie osoitin minkä tahansa korostetun suomenkielisen ilmauksen päälle nähdäksesi sen kielioppihuomion ja perusmuodon.",
     lockHint:
-      "Napsauta ilmausta lukitaksesi tämän huomion tarkastelun ajaksi.",
+      "Napsauta ilmausta lukitaksesi huomion ja korostaaksesi samat säännöt artikkelissa.",
   },
   lexicon: {
     kicker: "Kontekstisanasto · Keskeinen ja vertaileva sanasto",
@@ -146,6 +148,16 @@ export const fiMessages: TranslationMessages = {
     reviewNext: "Seuraava",
     reviewMarkMastered: "Osaan tämän",
     reviewMastered: "Hallussa",
+    recallClozePrompt: "Valitse sopiva pääte",
+    recallScopePrompt: "Mitä rakennetta tässä käytetään?",
+    recallTryAgain: "Ei aivan — kokeile toista tai käännä",
+    srsRatePrompt: "Ajoita seuraava kertaus",
+    srsAgain: "Uudelleen",
+    srsGood: "Hyvä",
+    srsEasy: "Helppo",
+    srsNow: "nyt",
+    srsDaysShort: "+{{days}} pv",
+    srsDueLabel: "Kerrattava",
   },
   savedPopup: {
     topBarButton: "Tallennetut ({{count}})",
@@ -155,8 +167,8 @@ export const fiMessages: TranslationMessages = {
     title: "Tallennetut sanat ja kielioppi",
     closeAria: "Sulje tallennettujen korttien ikkuna",
     filterGroupAria: "Suodata tallennettuja kortteja",
+    filterDue: "Ajankohtaiset ({{count}})",
     filterAll: "Kaikki ({{count}})",
-    filterUnmastered: "Kerrattavat ({{count}})",
     filterMastered: "Hallussa ({{count}})",
     emptyTitle: "Ei vielä tallennettuja kortteja",
     emptyHint:
