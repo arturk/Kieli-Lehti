@@ -51,6 +51,9 @@ export async function fetchPublisherText(
         "Accept-Language": "fi-FI,fi;q=0.9,en;q=0.8",
       },
     });
+    if (res.url) {
+      assertAllowedPublisherUrl(res.url);
+    }
     if (!res.ok) {
       throw new Error(`HTTP ${res.status} fetching ${safeUrl.hostname}`);
     }

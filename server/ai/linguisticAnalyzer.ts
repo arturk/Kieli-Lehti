@@ -10,6 +10,16 @@ import {
   type TextSegment,
   type VocabEntry,
 } from "../../src/types/linguistics.ts";
+import { serverConfig, type HybridAnalysisMode } from "../config/env.ts";
+import {
+  createFinnishMorphAnalyzer,
+  type BatchSentenceMorphResult,
+  type FinnishMorphAnalyzer,
+} from "../linguistics/analyzers/index.ts";
+import {
+  applyHybridModeToArticles,
+  prepareBatchMorphGrounding,
+} from "../linguistics/hybridPipeline.ts";
 import type { RawNewsArticle } from "../sources/types.ts";
 import {
   normalizeWhitespace,
@@ -41,6 +51,16 @@ interface SimplifyBurstPayload {
     en: string;
     ru: string;
   }>;
+}
+
+export interface ArticleAnalysisOptions {
+  /** Optional pre-LLM morphological grounding block (keyed by article guid for batches). */
+  groundingBlock?: string;
+  groundingBlocksByGuid?: ReadonlyMap<string, string>;
+  /** Override HYBRID_ANALYSIS_MODE ("off" | "shadow" | "selective") per call. */
+  hybridMode?: HybridAnalysisMode;
+  /** Override FinnishMorphAnalyzer instance per call (e.g., offline evaluation/tests). */
+  morphAnalyzer?: FinnishMorphAnalyzer;
 }
 
 export class ArticleValidationError extends Error {
@@ -532,22 +552,66 @@ export class LinguisticAnalyzer {
 
   public analyzeArticle(
     raw: RawNewsArticle,
-    onLog?: (msg: string) => void
+    onLog?: (msg: string) => void,
+    options?: ArticleAnalysisOptions
   ): Promise<AnalyzedArticle> {
-    const jobKey = `${raw.guid}::${raw.contentHash}::${LANGUAGE_SIGNATURE}`;
+    const hybridMode = options?.hybridMode ?? serverConfig.hybridAnalysisMode;
+    const explicitGroundingBlock =
+      options?.groundingBlock ?? options?.groundingBlocksByGuid?.get(raw.guid);
+    const hasCustomMorph = Boolean(options?.morphAnalyzer);
+    const jobKey = `${raw.guid}::${raw.contentHash}::${LANGUAGE_SIGNATURE}::${hybridMode}::${explicitGroundingBlock ? "grounded" : "auto"}::${hasCustomMorph ? "custom" : "cfg"}`;
     const existing = this.inflightJobs.get(jobKey);
     if (existing) {
       return existing;
     }
 
     const promise = (async () => {
-      const article = await this.runSingleAnalysis(raw, undefined, onLog);
+      const morphAnalyzer =
+        options?.morphAnalyzer ?? createFinnishMorphAnalyzer();
+      let groundingBlock = explicitGroundingBlock;
+      let preloadedMorph: BatchSentenceMorphResult | undefined;
+
+      if (hybridMode === "selective") {
+        const prepared = await prepareBatchMorphGrounding(
+          [raw],
+          morphAnalyzer,
+          onLog
+        );
+        preloadedMorph = prepared.morphBatch;
+        if (!groundingBlock) {
+          groundingBlock = prepared.groundingBlocksByGuid.get(raw.guid);
+        }
+      }
+
+      const effectiveOptions: ArticleAnalysisOptions | undefined = groundingBlock
+        ? { ...options, groundingBlock }
+        : options;
+
+      const article = await this.runSingleAnalysis(
+        raw,
+        undefined,
+        onLog,
+        groundingBlock
+      );
       const [checked] = await this.runDecisionsQaAndTargetedRepair(
         [article],
         [raw],
+        onLog,
+        effectiveOptions
+      );
+
+      if (hybridMode === "off") {
+        return checked;
+      }
+
+      const [finalized] = await applyHybridModeToArticles(
+        [checked],
+        hybridMode,
+        morphAnalyzer,
+        preloadedMorph,
         onLog
       );
-      return checked;
+      return finalized;
     })().finally(() => {
       this.inflightJobs.delete(jobKey);
     });
@@ -558,24 +622,77 @@ export class LinguisticAnalyzer {
 
   public async analyzeArticleBatch(
     rawArticles: RawNewsArticle[],
-    onLog?: (msg: string) => void
+    onLog?: (msg: string) => void,
+    options?: ArticleAnalysisOptions
   ): Promise<AnalyzedArticle[]> {
-    const analyzed = await this.analyzeArticleBatchInternal(rawArticles, onLog);
-    return this.runDecisionsQaAndTargetedRepair(analyzed, rawArticles, onLog);
+    const hybridMode = options?.hybridMode ?? serverConfig.hybridAnalysisMode;
+    const morphAnalyzer =
+      options?.morphAnalyzer ?? createFinnishMorphAnalyzer();
+
+    let effectiveOptions = options;
+    let preloadedMorph: BatchSentenceMorphResult | undefined;
+
+    if (hybridMode === "selective" && rawArticles.length > 0) {
+      const prepared = await prepareBatchMorphGrounding(
+        rawArticles,
+        morphAnalyzer,
+        onLog
+      );
+      preloadedMorph = prepared.morphBatch;
+
+      const mergedGrounding = new Map(prepared.groundingBlocksByGuid);
+      if (options?.groundingBlocksByGuid) {
+        for (const [guid, block] of options.groundingBlocksByGuid.entries()) {
+          mergedGrounding.set(guid, block);
+        }
+      }
+      effectiveOptions = {
+        ...options,
+        groundingBlocksByGuid: mergedGrounding,
+      };
+    }
+
+    const analyzed = await this.analyzeArticleBatchInternal(
+      rawArticles,
+      onLog,
+      effectiveOptions
+    );
+    const qaChecked = await this.runDecisionsQaAndTargetedRepair(
+      analyzed,
+      rawArticles,
+      onLog,
+      effectiveOptions
+    );
+
+    if (hybridMode === "off") {
+      return qaChecked;
+    }
+
+    return applyHybridModeToArticles(
+      qaChecked,
+      hybridMode,
+      morphAnalyzer,
+      preloadedMorph,
+      onLog
+    );
   }
 
   private async analyzeArticleBatchInternal(
     rawArticles: RawNewsArticle[],
-    onLog?: (msg: string) => void
+    onLog?: (msg: string) => void,
+    options?: ArticleAnalysisOptions
   ): Promise<AnalyzedArticle[]> {
     if (rawArticles.length === 0) return [];
     if (rawArticles.length === 1) {
-      return [await this.runSingleAnalysis(rawArticles[0], undefined, onLog)];
+      const only = rawArticles[0];
+      const groundingBlock =
+        options?.groundingBlock ?? options?.groundingBlocksByGuid?.get(only.guid);
+      return [await this.runSingleAnalysis(only, undefined, onLog, groundingBlock)];
     }
 
     const effectiveBatchSize = this.pool.getEffectiveBatchSize(rawArticles.length);
     if (effectiveBatchSize <= 1) {
-      return this.runArticlesIndividually(rawArticles, onLog);
+      return this.runArticlesIndividually(rawArticles, onLog, false, options);
     }
 
     const inputSentencesByArticle = rawArticles.map((raw) =>
@@ -586,7 +703,8 @@ export class LinguisticAnalyzer {
       const payloadsByIndex = await this.runBatchCall(
         rawArticles,
         inputSentencesByArticle,
-        onLog
+        onLog,
+        options
       );
       const results: AnalyzedArticle[] = [];
       const needsRetry: RawNewsArticle[] = [];
@@ -622,7 +740,8 @@ export class LinguisticAnalyzer {
         const recovered = await this.runArticlesIndividually(
           needsRetry,
           onLog,
-          results.length > 0
+          results.length > 0,
+          options
         );
         results.push(...recovered);
       }
@@ -639,7 +758,7 @@ export class LinguisticAnalyzer {
         onLog?.(
           `Batch of ${rawArticles.length} hit output/parse limit (${msg}); switching remaining articles to 1-by-1 mode.`
         );
-        return this.runArticlesIndividually(rawArticles, onLog);
+        return this.runArticlesIndividually(rawArticles, onLog, false, options);
       }
 
       const mid = Math.ceil(rawArticles.length / 2);
@@ -649,7 +768,8 @@ export class LinguisticAnalyzer {
       return this.runSplitSubbatchesSafely(
         rawArticles.slice(0, mid),
         rawArticles.slice(mid),
-        onLog
+        onLog,
+        options
       );
     }
   }
@@ -657,14 +777,15 @@ export class LinguisticAnalyzer {
   private async runSplitSubbatchesSafely(
     leftArticles: RawNewsArticle[],
     rightArticles: RawNewsArticle[],
-    onLog?: (msg: string) => void
+    onLog?: (msg: string) => void,
+    options?: ArticleAnalysisOptions
   ): Promise<AnalyzedArticle[]> {
     const collected: AnalyzedArticle[] = [];
     let lastValidationError: ArticleValidationError | null = null;
 
     for (const subset of [leftArticles, rightArticles]) {
       try {
-        const subsetResults = await this.analyzeArticleBatchInternal(subset, onLog);
+        const subsetResults = await this.analyzeArticleBatchInternal(subset, onLog, options);
         collected.push(...subsetResults);
       } catch (err) {
         if (err instanceof ArticleValidationError) {
@@ -685,14 +806,17 @@ export class LinguisticAnalyzer {
   private async runArticlesIndividually(
     rawArticles: RawNewsArticle[],
     onLog?: (msg: string) => void,
-    hasPriorResults = false
+    hasPriorResults = false,
+    options?: ArticleAnalysisOptions
   ): Promise<AnalyzedArticle[]> {
     const results: AnalyzedArticle[] = [];
     let lastValidationError: ArticleValidationError | null = null;
 
     for (const raw of rawArticles) {
       try {
-        const analyzed = await this.runSingleAnalysis(raw, undefined, onLog);
+        const groundingBlock =
+          options?.groundingBlock ?? options?.groundingBlocksByGuid?.get(raw.guid);
+        const analyzed = await this.runSingleAnalysis(raw, undefined, onLog, groundingBlock);
         results.push(analyzed);
       } catch (err) {
         if (err instanceof ArticleValidationError) {
@@ -715,7 +839,8 @@ export class LinguisticAnalyzer {
   private async runDecisionsQaAndTargetedRepair(
     articles: AnalyzedArticle[],
     rawArticles: RawNewsArticle[],
-    onLog?: (msg: string) => void
+    onLog?: (msg: string) => void,
+    options?: ArticleAnalysisOptions
   ): Promise<AnalyzedArticle[]> {
     if (articles.length === 0) return articles;
 
@@ -753,7 +878,9 @@ export class LinguisticAnalyzer {
         const qaHint = `Focus carefully on sentence(s) ${check.flaggedSentenceIndices
           .map((idx) => `[S${idx}]`)
           .join(", ")}: verify accurate case/direction translation in English and Russian and ensure every spanId phrase matches grammatically across all three languages.`;
-        const repaired = await this.runSingleAnalysis(raw, qaHint, onLog);
+        const groundingBlock =
+          options?.groundingBlock ?? options?.groundingBlocksByGuid?.get(raw.guid);
+        const repaired = await this.runSingleAnalysis(raw, qaHint, onLog, groundingBlock);
 
         if (!qa.isDisabled()) {
           const recheckMap = await qa.evaluateArticles([repaired], onLog);
@@ -887,10 +1014,11 @@ ${JSON.stringify(compactItems)}`;
     return result;
   }
 
-  private formatArticleForPrompt(
+  public formatArticleForPrompt(
     raw: RawNewsArticle,
     sentences: SplitFinnishSentence[],
-    articleIndex?: number
+    articleIndex?: number,
+    groundingBlock?: string
   ): string {
     const header =
       typeof articleIndex === "number"
@@ -899,23 +1027,30 @@ ${JSON.stringify(compactItems)}`;
     const numberedSentences = sentences
       .map((s) => `[S${s.sentenceIndex}]: ${s.text}`)
       .join("\n");
+    const trimmedGrounding = groundingBlock?.trim();
 
     return `${header}
 Source: ${raw.source} (${raw.section})
 Headline (FI): ${raw.titleFi}
 Lead (FI): ${raw.leadFi}
 Sentences (return exact sentenceIndex S0..S${Math.max(0, sentences.length - 1)}):
-${numberedSentences}`;
+${numberedSentences}${trimmedGrounding ? `\n\n${trimmedGrounding}` : ""}`;
   }
 
   private async runBatchCall(
     rawArticles: RawNewsArticle[],
     inputSentencesByArticle: SplitFinnishSentence[][],
-    onLog?: (msg: string) => void
+    onLog?: (msg: string) => void,
+    options?: ArticleAnalysisOptions
   ): Promise<Map<number, GeminiAnalysisPayload>> {
     const articlesPrompt = rawArticles
       .map((raw, idx) =>
-        this.formatArticleForPrompt(raw, inputSentencesByArticle[idx], idx)
+        this.formatArticleForPrompt(
+          raw,
+          inputSentencesByArticle[idx],
+          idx,
+          options?.groundingBlocksByGuid?.get(raw.guid)
+        )
       )
       .join("\n\n");
 
@@ -962,10 +1097,16 @@ ${articlesPrompt}`;
   private async runSingleAnalysis(
     raw: RawNewsArticle,
     qaHint?: string,
-    onLog?: (msg: string) => void
+    onLog?: (msg: string) => void,
+    groundingBlock?: string
   ): Promise<AnalyzedArticle> {
     const expectedSentences = splitArticleParagraphs(raw.paragraphs, raw.leadFi);
-    const articleBlock = this.formatArticleForPrompt(raw, expectedSentences);
+    const articleBlock = this.formatArticleForPrompt(
+      raw,
+      expectedSentences,
+      undefined,
+      groundingBlock
+    );
     const hintBlock = qaHint ? `\nQuality review note: ${qaHint}\n` : "";
     const shortId = crypto
       .createHash("md5")

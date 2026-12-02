@@ -18,7 +18,7 @@ on:
         type: string
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: "news-archive"
@@ -28,8 +28,57 @@ env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 jobs:
-  ingest:
+  morph-grounding:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository (read-only, no credentials persisted)
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Install signed Ubuntu Voikko morphological analyzer
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libvoikko1 voikko-fi libvoikko-dev
+          voikkospell --version || true
+
+      - name: Fetch unseen RSS and precompute Finnish morphology bundle
+        env:
+          FINNISH_ANALYZER_MODE: voikko-cli
+          REANALYZE_SPARSE_COUNT: ${{ github.event_name == 'workflow_dispatch' && inputs.reanalyze_sparse_count || '0' }}
+        run: |
+          if [ -n "$REANALYZE_SPARSE_COUNT" ] && [ "$REANALYZE_SPARSE_COUNT" != "0" ] && ! [[ "$REANALYZE_SPARSE_COUNT" =~ ^[1-9][0-9]*$ ]]; then
+            echo "Error: reanalyze_sparse_count must be 0 or a positive integer." >&2
+            exit 1
+          fi
+          npm run precompute-morph -- --out-dir=.cache/ci --reanalyze-sparse="${REANALYZE_SPARSE_COUNT:-0}"
+
+      - name: Upload plain JSON grounding artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-morph-grounding
+          path: |
+            .cache/ci/raw-articles.json
+            .cache/ci/morph-bundle.json
+          if-no-files-found: ignore
+          retention-days: 1
+
+  llm-analyze:
+    needs: morph-grounding
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout repository
@@ -42,6 +91,13 @@ jobs:
 
       - name: Install dependencies
         run: npm install
+
+      - name: Download precomputed morphology JSON artifact
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: ci-morph-grounding
+          path: .cache/ci
 
       - name: Simplify existing archived grammar notes (optional single burst)
         if: github.event_name == 'workflow_dispatch' && inputs.simplify_existing_explanations
@@ -62,6 +118,9 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           REANALYZE_SPARSE_COUNT: ${{ inputs.reanalyze_sparse_count }}
+          HYBRID_ANALYSIS_MODE: selective
+          FINNISH_ANALYZER_MODE: precomputed
+          PRECOMPUTED_MORPH_FILE: .cache/ci/morph-bundle.json
         run: |
           if [ -z "$GEMINI_API_KEY" ] && [ -z "$DEEPSEEK_API_KEY" ]; then
             echo "Error: Configure at least GEMINI_API_KEY or DEEPSEEK_API_KEY in repository secrets." >&2
@@ -74,10 +133,14 @@ jobs:
           npm run reanalyze-sparse -- --limit="$REANALYZE_SPARSE_COUNT"
           sleep 15
 
-      - name: Fetch latest news and run linguistic analysis
+      - name: Fetch latest news and run selective hybrid linguistic analysis
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          HYBRID_ANALYSIS_MODE: selective
+          FINNISH_ANALYZER_MODE: precomputed
+          PRECOMPUTED_MORPH_FILE: .cache/ci/morph-bundle.json
+          PREFETCHED_RAW_ARTICLES_FILE: .cache/ci/raw-articles.json
         run: |
           if [ -z "$GEMINI_API_KEY" ] && [ -z "$DEEPSEEK_API_KEY" ]; then
             echo "Error: Configure at least GEMINI_API_KEY or DEEPSEEK_API_KEY in repository secrets." >&2

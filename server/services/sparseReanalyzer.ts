@@ -54,7 +54,7 @@ export function computeArticleSpanCoverage(article: AnalyzedArticle): number {
   return taggedNonSpaceChars / totalNonSpaceChars;
 }
 
-function reconstructRawArticle(article: AnalyzedArticle): RawNewsArticle {
+export function reconstructRawArticle(article: AnalyzedArticle): RawNewsArticle {
   const byParagraph = new Map<number, string[]>();
   for (const sent of article.sentences) {
     const text = sent.fiSegments.map((s) => s.text).join("").trim();
@@ -212,6 +212,16 @@ export class SparseReanalyzer {
         }
 
         // Preserve canonical identifiers from the archived article
+        const sentenceIdRemap = new Map<string, string>();
+        const stabilizedSentences = next.sentences.map((s, idx) => {
+          const targetId = candidate.article.sentences[idx]?.id ?? s.id;
+          sentenceIdRemap.set(s.id, targetId);
+          return {
+            ...s,
+            id: targetId,
+          };
+        });
+
         const stabilized: AnalyzedArticle = {
           ...next,
           id: candidate.article.id,
@@ -223,10 +233,18 @@ export class SparseReanalyzer {
           url: candidate.article.url,
           publishedAt: candidate.article.publishedAt,
           leadFi: candidate.article.leadFi,
-          sentences: next.sentences.map((s, idx) => ({
-            ...s,
-            id: candidate.article.sentences[idx]?.id ?? s.id,
-          })),
+          sentences: stabilizedSentences,
+          ...(next.analysis
+            ? {
+                analysis: {
+                  ...next.analysis,
+                  sentences: next.analysis.sentences.map((sa) => ({
+                    ...sa,
+                    sentenceId: sentenceIdRemap.get(sa.sentenceId) ?? sa.sentenceId,
+                  })),
+                },
+              }
+            : {}),
         };
 
         await this.repository.writeArticle(stabilized);
