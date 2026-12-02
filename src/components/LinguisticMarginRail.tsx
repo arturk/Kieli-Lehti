@@ -1,5 +1,5 @@
 import { Bookmark, BookmarkCheck, Unlock } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useI18n } from "../i18n/I18nContext";
 import {
   getVisibleLanguages,
@@ -8,6 +8,10 @@ import {
   type GrammarAnnotation,
   type TranslationMode,
 } from "../types/linguistics";
+import {
+  resolveGrammarScopesForAnnotation,
+  type ResolvedGrammarRuleMatch,
+} from "../utils/grammarScopeResolver";
 
 interface LinguisticMarginRailProps {
   activeAnnotation: GrammarAnnotation | null;
@@ -28,12 +32,48 @@ export function LinguisticMarginRail({
   isActiveSaved = false,
   onToggleSaveActive,
 }: LinguisticMarginRailProps) {
-  const { messages } = useI18n();
+  const { locale, messages } = useI18n();
   const [revealInFiMode, setRevealInFiMode] = useState(false);
 
   useEffect(() => {
     setRevealInFiMode(false);
   }, [activeAnnotation?.spanId, activeAnnotation?.finnishFeature, translationMode]);
+
+  const resolvedMatches = useMemo(
+    () =>
+      activeAnnotation ? resolveGrammarScopesForAnnotation(activeAnnotation) : [],
+    [activeAnnotation]
+  );
+
+  const groupedScopes = useMemo(() => {
+    const groups: Array<{
+      scope: ResolvedGrammarRuleMatch["scope"];
+      rules: Array<ResolvedGrammarRuleMatch["rule"]>;
+    }> = [];
+    const byScopeId = new Map<string, number>();
+
+    for (const match of resolvedMatches) {
+      const existingIdx = byScopeId.get(match.scope.id);
+      if (existingIdx === undefined) {
+        byScopeId.set(match.scope.id, groups.length);
+        groups.push({
+          scope: match.scope,
+          rules: [match.rule],
+        });
+      } else if (
+        !groups[existingIdx].rules.some((r) => r.id === match.rule.id)
+      ) {
+        groups[existingIdx].rules.push(match.rule);
+      }
+    }
+
+    return groups;
+  }, [resolvedMatches]);
+
+  const matchedRuleIdSet = useMemo(
+    () => new Set(resolvedMatches.map((m) => m.rule.id)),
+    [resolvedMatches]
+  );
 
   const visibleLangs =
     translationMode === "none" && revealInFiMode
@@ -161,6 +201,120 @@ export function LinguisticMarginRail({
                     : messages.marginRail.revealNote}
                 </button>
               </div>
+            )}
+
+            {groupedScopes.length > 0 && (
+              <section
+                aria-label={messages.marginRail.grammarScopeSection}
+                className="border-t border-[var(--hairline)] pt-3.5 space-y-5"
+              >
+                {groupedScopes.map(({ scope, rules }, groupIdx) => (
+                  <div
+                    key={scope.id}
+                    className={
+                      groupIdx > 0
+                        ? "border-t border-[var(--hairline)] pt-4 space-y-3"
+                        : "space-y-3"
+                    }
+                  >
+                    <div className="space-y-1.5">
+                      <div className="text-[11px] font-semibold tracking-wide text-[var(--ink-muted)] uppercase">
+                        {messages.marginRail.grammarScopeSection} ·{" "}
+                        <span className="text-[var(--ink-secondary)]">
+                          {scope.title[locale]}
+                        </span>
+                      </div>
+                      <p className="text-xs leading-relaxed text-[var(--ink-secondary)]">
+                        {scope.overview[locale]}
+                      </p>
+                    </div>
+
+                    {rules.map((rule, ruleIdx) => (
+                      <div
+                        key={rule.id}
+                        className={
+                          ruleIdx > 0
+                            ? "border-t border-[var(--hairline)] pt-3 space-y-2"
+                            : "space-y-2 pt-0.5"
+                        }
+                      >
+                        <div className="flex flex-wrap items-baseline justify-between gap-2">
+                          <h3 className="text-[13px] font-semibold text-[var(--ink-primary)]">
+                            {rule.title[locale]}
+                          </h3>
+                          <span className="font-mono-code text-[11px] font-medium text-[var(--accent-lapis)]">
+                            {rule.pattern}
+                          </span>
+                        </div>
+
+                        <div className="space-y-1">
+                          <div className="text-[11px] font-medium text-[var(--ink-muted)]">
+                            {messages.marginRail.usedWhenLabel}
+                          </div>
+                          <p className="text-[13px] leading-relaxed text-[var(--ink-primary)]/90">
+                            {rule.whenUsed[locale]}
+                          </p>
+                        </div>
+
+                        <div className="space-y-1">
+                          <div className="text-[11px] font-medium text-[var(--ink-muted)]">
+                            {messages.marginRail.howFormedLabel}
+                          </div>
+                          <p className="text-[13px] leading-relaxed text-[var(--ink-secondary)]">
+                            {rule.howFormed[locale]}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
+
+                    <div className="pt-1 space-y-1.5">
+                      <div className="text-[11px] font-medium text-[var(--ink-muted)]">
+                        {messages.marginRail.scopeComparisonLabel}
+                      </div>
+                      <ul className="divide-y divide-[var(--hairline)] border-t border-[var(--hairline)]">
+                        {scope.rules.map((sibling) => {
+                          const isMatchedRule = matchedRuleIdSet.has(sibling.id);
+                          return (
+                            <li
+                              key={sibling.id}
+                              className={`py-2 text-xs transition-colors ${
+                                isMatchedRule
+                                  ? "bg-[var(--bg-surface)] px-2.5 rounded"
+                                  : "px-1"
+                              }`}
+                            >
+                              <div className="flex items-baseline justify-between gap-2">
+                                <span
+                                  className={
+                                    isMatchedRule
+                                      ? "font-semibold text-[var(--accent-lapis)]"
+                                      : "font-medium text-[var(--ink-primary)]/90"
+                                  }
+                                >
+                                  {sibling.shortName[locale]}
+                                </span>
+                                <span className="font-mono-code text-[11px] text-[var(--ink-secondary)] shrink-0">
+                                  {sibling.pattern}
+                                </span>
+                              </div>
+                              <div className="mt-0.5 flex items-baseline justify-between gap-2 text-[11px]">
+                                <span className="text-[var(--ink-secondary)]">
+                                  {sibling.shortContrast[locale]}
+                                </span>
+                                {isMatchedRule && (
+                                  <span className="font-medium text-[var(--accent-lapis)] shrink-0">
+                                    {messages.marginRail.activeRuleTag}
+                                  </span>
+                                )}
+                              </div>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  </div>
+                ))}
+              </section>
             )}
           </div>
         ) : (

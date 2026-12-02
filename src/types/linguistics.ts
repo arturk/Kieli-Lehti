@@ -104,6 +104,7 @@ export interface GrammarAnnotation {
   explanations: Record<TargetLanguage, string>;
   provenance?: AnalysisProvenance;
   ruleId?: string;
+  ruleIds?: string[];
   ruleVersion?: string;
   verificationStatus?: VerificationStatus;
 }

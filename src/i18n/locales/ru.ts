@@ -84,6 +84,11 @@ export const ruMessages: TranslationMessages = {
     lemmaLabel: "Начальная форма:",
     parallelCorrespondence: "В переводах",
     linguisticExplanation: "Как это работает",
+    grammarScopeSection: "Общие правила темы",
+    usedWhenLabel: "Когда используется",
+    howFormedLabel: "Как образуется",
+    scopeComparisonLabel: "Формы в этой группе",
+    activeRuleTag: "Текущее правило",
     revealNote: "Показать заметку на английском и русском",
     hideNote: "Скрыть заметку на английском и русском",
     emptyHintAll:

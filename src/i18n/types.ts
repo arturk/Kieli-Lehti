@@ -100,6 +100,11 @@ export interface TranslationMessages {
     lemmaLabel: string;
     parallelCorrespondence: string;
     linguisticExplanation: string;
+    grammarScopeSection: string;
+    usedWhenLabel: string;
+    howFormedLabel: string;
+    scopeComparisonLabel: string;
+    activeRuleTag: string;
     revealNote: string;
     hideNote: string;
     emptyHintAll: string;

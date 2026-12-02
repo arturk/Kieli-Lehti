@@ -1,0 +1,272 @@
+import assert from "node:assert/strict";
+import { GRAMMAR_SCOPE_FAMILIES } from "../../src/data/grammarScopeRules.ts";
+import {
+  LANGUAGE_SIGNATURE,
+  type AnalyzedArticle,
+} from "../../src/types/linguistics.ts";
+import {
+  getArticleSchemaVersion,
+  sanitizeArticleDocument,
+  validateArticleAnalysis,
+} from "../../src/utils/articleSchema.ts";
+import { resolveGrammarScopesForAnnotation } from "../../src/utils/grammarScopeResolver.ts";
+import { applyStaticGrammarChecks } from "../ai/staticGrammarValidator.ts";
+import { EditionRepository } from "../repositories/editionRepository.ts";
+
+const CEFR_RE = /\b(?:CEFR|A1|A2|B1|B2|C1|C2)\b/;
+const JARGON_RE =
+  /genitive-accusative|morphological realization|syntactic valence|clitic particle|participial modifier|генитив-аккузатив|тотальный объект|препозиционное управление/i;
+
+function verifyCatalogHygiene(): void {
+  const seenIds = new Set<string>();
+  let totalRules = 0;
+
+  for (const family of GRAMMAR_SCOPE_FAMILIES) {
+    assert.ok(family.id.length > 0);
+    for (const loc of ["fi", "en", "ru"] as const) {
+      assert.ok(family.title[loc].trim().length > 0);
+      assert.ok(family.overview[loc].trim().length > 0);
+      assert.equal(CEFR_RE.test(family.title[loc]), false);
+      assert.equal(CEFR_RE.test(family.overview[loc]), false);
+      assert.equal(JARGON_RE.test(family.overview[loc]), false);
+    }
+
+    assert.ok(
+      family.rules.length >= 2 && family.rules.length <= 5,
+      `Scope ${family.id} should stay concise (2-5 rules), got ${family.rules.length}`
+    );
+
+    for (const rule of family.rules) {
+      totalRules += 1;
+      assert.equal(rule.scopeId, family.id);
+      assert.equal(seenIds.has(rule.id), false, `Duplicate rule id ${rule.id}`);
+      seenIds.add(rule.id);
+      assert.ok(rule.pattern.trim().length > 0);
+
+      for (const loc of ["fi", "en", "ru"] as const) {
+        for (const field of [
+          rule.shortName[loc],
+          rule.title[loc],
+          rule.whenUsed[loc],
+          rule.howFormed[loc],
+          rule.shortContrast[loc],
+        ]) {
+          assert.ok(field.trim().length > 0, `Empty localized field on ${rule.id}.${loc}`);
+          assert.equal(CEFR_RE.test(field), false, `CEFR leaked in ${rule.id}.${loc}`);
+          assert.equal(JARGON_RE.test(field), false, `Jargon leaked in ${rule.id}.${loc}`);
+        }
+      }
+    }
+  }
+
+  console.log(
+    `Catalog check passed: ${GRAMMAR_SCOPE_FAMILIES.length} scopes, ${totalRules} trilingual rules (0 CEFR/jargon issues).`
+  );
+}
+
+function verifyCompoundAndTrapResolver(): void {
+  // 1. Screenshot case: "Perfekti + infinitiivi" on "on pyrkinyt ratkaisemaan"
+  const compoundMatches = resolveGrammarScopesForAnnotation({
+    category: "clause",
+    label: "Perfekti + infinitiivi",
+    finnishFeature: "on pyrkinyt ratkaisemaan",
+    explanations: {
+      en: "The perfect on pyrkinyt 'has sought' is followed by the -maan infinitive ratkaisemaan 'to solve'. English uses 'has sought to solve', and Finnish links the two verbs with the -maan form.",
+      ru: "Перфект on pyrkinyt сочетается с инфинитивом на -maan ratkaisemaan.",
+    },
+  });
+  const compoundIds = compoundMatches.map((m) => m.rule.id);
+  assert.deepEqual(compoundIds, ["perfekti", "ma-infinitiivi-illatiivi"]);
+
+  // 2. Progressive 3rd infinitive -massa/-mässä
+  const progMatches = resolveGrammarScopesForAnnotation({
+    category: "clause",
+    label: "Olla + 3. infinitiivin inessiivi",
+    finnishFeature: "on palaamassa",
+    explanations: { en: "", ru: "" },
+  });
+  assert.deepEqual(
+    progMatches.map((m) => m.rule.id),
+    ["ma-infinitiivi-inessiivi"]
+  );
+
+  // 3. v2 ruleId compatibility
+  const v2Matches = resolveGrammarScopesForAnnotation({
+    category: "case",
+    label: "Elatiivi",
+    finnishFeature: "tilanteesta",
+    explanations: { en: "", ru: "" },
+    ruleId: "fi.case.elatiivi.v1",
+  });
+  assert.deepEqual(
+    v2Matches.map((m) => m.rule.id),
+    ["elatiivi"]
+  );
+
+  // 4. Static grammar checks on ingested article
+  const syntheticArticle: AnalyzedArticle = {
+    schemaVersion: 2,
+    id: "static-check-test",
+    guid: "urn:test:static-check",
+    contentHash: "hash",
+    languageSignature: LANGUAGE_SIGNATURE,
+    source: "Yle Uutiset",
+    section: "Kotimaa",
+    titleFi: "Testi",
+    titleTranslations: { en: "Test", ru: "Тест" },
+    url: "https://yle.fi/a/test",
+    publishedAt: "2026-12-01T08:00:00.000Z",
+    leadFi: "Raja ei avaudu, eikä päätöksensä muutu.",
+    leadTranslations: { en: "Border does not open.", ru: "Граница не откроется." },
+    readingMinutes: 1,
+    sentences: [
+      {
+        id: "static-check-test-sent-0",
+        paragraphIndex: 0,
+        fiSegments: [
+          { text: "Raja " },
+          { text: "ei avaudu", spanId: "s1" },
+          { text: ", ja hän on pyrkinyt " },
+          { text: "ratkaisemaan", spanId: "s2" },
+          { text: " " },
+          { text: "aggressionsa", spanId: "s3" },
+          { text: "." },
+        ],
+        translations: {
+          en: [
+            { text: "The border " },
+            { text: "does not open", spanId: "s1" },
+            { text: ", and he has sought " },
+            { text: "to solve", spanId: "s2" },
+            { text: " " },
+            { text: "his aggression", spanId: "s3" },
+            { text: "." },
+          ],
+          ru: [
+            { text: "Граница " },
+            { text: "не откроется", spanId: "s1" },
+            { text: ", и он стремился " },
+            { text: "решить", spanId: "s2" },
+            { text: " " },
+            { text: "свою агрессию", spanId: "s3" },
+            { text: "." },
+          ],
+        },
+        grammarAnnotations: [
+          {
+            spanId: "s1",
+            category: "clause",
+            label: "Passiivi",
+            ruleIds: ["passiivi"],
+            lemma: "ei avautua",
+            finnishFeature: "ei avaudu",
+            mappings: { en: "does not open", ru: "не откроется" },
+            explanations: {
+              en: "Uses active negation (kieltolause) at B1 level.",
+              ru: "Используется отрицание (kieltolause).",
+            },
+          },
+          {
+            spanId: "s2",
+            category: "clause",
+            label: "Perfekti + infinitiivi",
+            lemma: "pyrkiä ratkaisemaan",
+            finnishFeature: "on pyrkinyt ratkaisemaan",
+            mappings: { en: "has sought to solve", ru: "стремился решить" },
+            explanations: {
+              en: "Uses -maan infinitive.",
+              ru: "Используется инфинитив на -maan.",
+            },
+          },
+          {
+            spanId: "s3",
+            category: "case",
+            label: "Partitiivi",
+            ruleIds: ["partitiivi"],
+            lemma: "aggressio",
+            finnishFeature: "aggressionsa",
+            mappings: { en: "his aggression", ru: "свою агрессию" },
+            explanations: {
+              en: "Has a possessive suffix.",
+              ru: "Имеет притяжательный суффикс.",
+            },
+          },
+        ],
+      },
+    ],
+    vocabulary: [],
+  };
+
+  const checked = applyStaticGrammarChecks(syntheticArticle);
+  assert.equal(checked.summary.guardsAdjusted, 2);
+  const anns = checked.article.sentences[0].grammarAnnotations;
+  assert.deepEqual(anns[0].ruleIds, ["kieltolause"]);
+  assert.equal(CEFR_RE.test(anns[0].explanations.en), false);
+  assert.deepEqual(anns[1].ruleIds, ["perfekti", "ma-infinitiivi-illatiivi"]);
+  assert.deepEqual(anns[2].ruleIds, ["omistusliite"]);
+
+  const sanitized = sanitizeArticleDocument(checked.article);
+  assert.equal(sanitized.warnings.length, 0);
+}
+
+async function verifyLiveArchiveCoverage(): Promise<void> {
+  const repo = new EditionRepository();
+  const files = await repo.listArticleFiles();
+  assert.ok(files.length > 0, "Expected archived articles in public/data/articles/");
+
+  let totalAnnotations = 0;
+  let matchedAnnotations = 0;
+  let multiRuleAnnotations = 0;
+
+  for (const fileName of files) {
+    const article = await repo.readArticleFile(fileName);
+    assert.ok(article, `Failed to load ${fileName}`);
+    const schemaVersion = getArticleSchemaVersion(article);
+    assert.ok(schemaVersion === 1 || schemaVersion === 2);
+
+    const validation = validateArticleAnalysis(article);
+    assert.equal(validation.valid, true, `Validation failed on ${fileName}`);
+    const sanitized = sanitizeArticleDocument(article);
+    assert.equal(
+      sanitized.warnings.length,
+      0,
+      `Sanitize warnings on ${fileName}: ${sanitized.warnings.join("; ")}`
+    );
+
+    for (const sent of article.sentences) {
+      for (const ann of sent.grammarAnnotations) {
+        totalAnnotations += 1;
+        const matches = resolveGrammarScopesForAnnotation(ann);
+        if (matches.length > 0) matchedAnnotations += 1;
+        if (matches.length > 1) multiRuleAnnotations += 1;
+      }
+    }
+  }
+
+  const index = await repo.readIndex();
+  assert.ok(index && index.items.length > 0, "Expected valid index.json");
+
+  const coveragePct =
+    totalAnnotations > 0
+      ? ((matchedAnnotations / totalAnnotations) * 100).toFixed(1)
+      : "0.0";
+  assert.ok(
+    matchedAnnotations / Math.max(1, totalAnnotations) >= 0.85,
+    `Expected >=85% archive static-rule coverage, got ${coveragePct}%`
+  );
+
+  console.log(
+    `Archive verification passed: ${files.length} articles, ${matchedAnnotations}/${totalAnnotations} (${coveragePct}%) annotations mapped to static scope rules (${multiRuleAnnotations} multi-rule compound entries).`
+  );
+}
+
+async function main(): Promise<void> {
+  verifyCatalogHygiene();
+  verifyCompoundAndTrapResolver();
+  await verifyLiveArchiveCoverage();
+}
+
+main().catch((err) => {
+  console.error("Archive & static rule verification failed:", err);
+  process.exit(1);
+});

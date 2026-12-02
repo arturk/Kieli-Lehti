@@ -135,7 +135,13 @@ function buildArticleAnalysisObjectSchema(
                 label: {
                   type: Type.STRING,
                   description:
-                    "Short Finnish grammar tag for reference, e.g. 'Partitiivi', 'Elatiivi', 'Passiivi', 'Verbirektio'.",
+                    "Short Finnish grammar tag for reference, e.g. 'Partitiivi', 'Elatiivi', 'Passiivi', 'Perfekti + infinitiivi'.",
+                },
+                ruleIds: {
+                  type: Type.ARRAY,
+                  description:
+                    "1 to 3 canonical rule IDs from the allowed list matching every grammar rule active in this phrase (e.g. ['perfekti', 'ma-infinitiivi-illatiivi'] or ['elatiivi']).",
+                  items: { type: Type.STRING },
                 },
                 lemma: {
                   type: Type.STRING,
@@ -144,10 +150,10 @@ function buildArticleAnalysisObjectSchema(
                 explanations: buildLanguageStringMapSchema(
                   strategies,
                   (lang) =>
-                    `Exactly two short, plain sentences in ${lang.name} for someone with no linguistics training: Sentence 1 explains what ending or word pattern Finnish uses (putting the official Finnish term in brackets, e.g. '(partitiivi)'); Sentence 2 explains in everyday words why Finnish chooses it here and how ${lang.name} says the same idea.`
+                    `Exactly two concise, plain sentences in ${lang.name} explaining ONLY how this phrase works in THIS sentence (the static UI card already covers general rules): Sentence 1 names the form/ending in simple words with the Finnish term in brackets; Sentence 2 contrasts the meaning in ${lang.name}.`
                 ),
               },
-              required: ["spanId", "category", "label", "lemma", "explanations"],
+              required: ["spanId", "category", "label", "ruleIds", "lemma", "explanations"],
             },
           },
         },

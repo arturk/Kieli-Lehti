@@ -1,4 +1,3 @@
-import fs from "node:fs/promises";
 import {
   LANGUAGE_SIGNATURE,
   type AnalyzedArticle,
@@ -26,57 +25,6 @@ export interface UpdateSummary {
   totalCount: number;
 }
 
-function isValidRawNewsArticle(value: unknown): value is RawNewsArticle {
-  if (typeof value !== "object" || value === null || Array.isArray(value)) {
-    return false;
-  }
-  const v = value as Record<string, unknown>;
-  return (
-    typeof v.guid === "string" &&
-    v.guid.length > 0 &&
-    typeof v.contentHash === "string" &&
-    (v.sourceId === "yle" || v.sourceId === "iltasanomat") &&
-    typeof v.source === "string" &&
-    typeof v.section === "string" &&
-    typeof v.titleFi === "string" &&
-    typeof v.url === "string" &&
-    typeof v.publishedAt === "string" &&
-    typeof v.leadFi === "string" &&
-    Array.isArray(v.paragraphs) &&
-    v.paragraphs.every((p) => typeof p === "string")
-  );
-}
-
-async function tryLoadPrefetchedRawArticles(
-  filePath: string,
-  knownGuids: Set<string>,
-  onLog: (msg: string) => void
-): Promise<RawNewsArticle[] | null> {
-  if (!filePath.trim()) return null;
-  try {
-    const rawJson = await fs.readFile(filePath, "utf8");
-    const parsed = JSON.parse(rawJson) as { articles?: unknown };
-    if (!parsed || !Array.isArray(parsed.articles)) {
-      onLog(
-        `[EditionUpdater] Ignoring malformed prefetched raw articles bundle at ${filePath}; falling back to live RSS.`
-      );
-      return null;
-    }
-    const valid = parsed.articles
-      .filter(isValidRawNewsArticle)
-      .filter((a) => !knownGuids.has(a.guid));
-    onLog(
-      `Loaded ${valid.length} unseen pre-fetched raw article(s) from ${filePath}.`
-    );
-    return valid;
-  } catch {
-    onLog(
-      `[EditionUpdater] Prefetched raw articles file unavailable at ${filePath}; fetching live RSS feeds.`
-    );
-    return null;
-  }
-}
-
 export class EditionUpdater {
   private readonly repository: EditionRepository;
 
@@ -90,12 +38,6 @@ export class EditionUpdater {
   }): Promise<{ index: EditionIndex; summary: UpdateSummary }> {
     const limit = options?.perSourceLimit ?? serverConfig.articlesPerSource;
     const log = options?.onProgress ?? (() => {});
-
-    if (serverConfig.hybridAnalysisMode !== "off") {
-      log(
-        `Hybrid analysis pipeline active: HYBRID_ANALYSIS_MODE=${serverConfig.hybridAnalysisMode}, FINNISH_ANALYZER_MODE=${serverConfig.finnishAnalyzerMode}.`
-      );
-    }
 
     await this.repository.ensureDirs();
     const existingFiles = await this.repository.listArticleFiles();
@@ -123,14 +65,8 @@ export class EditionUpdater {
         : `Loaded ${retainedByGuid.size} article file(s) from folder (accumulating archive; pruning disabled).`
     );
 
-    const prefetched = await tryLoadPrefetchedRawArticles(
-      serverConfig.prefetchedRawArticlesFile,
-      knownGuids,
-      log
-    );
     const unseenRaw: RawNewsArticle[] =
-      prefetched ??
-      (await NewsSourceFactory.fetchNewFromAllSources(limit, knownGuids));
+      await NewsSourceFactory.fetchNewFromAllSources(limit, knownGuids);
 
     log(`Found ${unseenRaw.length} new article(s) to analyze across Yle and Ilta-Sanomat.`);
 

@@ -10,16 +10,6 @@ import {
   type TextSegment,
   type VocabEntry,
 } from "../../src/types/linguistics.ts";
-import { serverConfig, type HybridAnalysisMode } from "../config/env.ts";
-import {
-  createFinnishMorphAnalyzer,
-  type BatchSentenceMorphResult,
-  type FinnishMorphAnalyzer,
-} from "../linguistics/analyzers/index.ts";
-import {
-  applyHybridModeToArticles,
-  prepareBatchMorphGrounding,
-} from "../linguistics/hybridPipeline.ts";
 import type { RawNewsArticle } from "../sources/types.ts";
 import {
   normalizeWhitespace,
@@ -32,8 +22,11 @@ import {
   buildSimplifyExplanationsSchema,
   getTargetLanguageStrategies,
 } from "./languageStrategy.ts";
-import { DecisionQaValidator } from "./decisionQaValidator.ts";
 import { AiProviderPool, ProviderExecutionError } from "./providerPool.ts";
+import {
+  applyStaticGrammarChecks,
+  getCanonicalRuleIdPromptList,
+} from "./staticGrammarValidator.ts";
 
 export interface ExplanationRewriteInput {
   idx: number;
@@ -51,16 +44,6 @@ interface SimplifyBurstPayload {
     en: string;
     ru: string;
   }>;
-}
-
-export interface ArticleAnalysisOptions {
-  /** Optional pre-LLM morphological grounding block (keyed by article guid for batches). */
-  groundingBlock?: string;
-  groundingBlocksByGuid?: ReadonlyMap<string, string>;
-  /** Override HYBRID_ANALYSIS_MODE ("off" | "shadow" | "selective") per call. */
-  hybridMode?: HybridAnalysisMode;
-  /** Override FinnishMorphAnalyzer instance per call (e.g., offline evaluation/tests). */
-  morphAnalyzer?: FinnishMorphAnalyzer;
 }
 
 export class ArticleValidationError extends Error {
@@ -82,6 +65,7 @@ interface RawGrammarAnnotationPayload {
   spanId: string;
   category: GrammarCategory;
   label: string;
+  ruleIds?: string[];
   lemma: string;
   explanations: Record<TargetLanguage, string>;
 }
@@ -145,20 +129,22 @@ const STATIC_CACHEABLE_EXAMPLE = `{
           "spanId": "s1",
           "category": "subject",
           "label": "Monikon nominatiivi",
+          "ruleIds": ["nominatiivi"],
           "lemma": "moni matkustaja",
           "explanations": {
-            "en": "Both words carry the -t plural ending (monikon nominatiivi) to mark a plural subject. Unlike English, Finnish adds the plural marker to both the quantifier and the noun.",
-            "ru": "Оба слова стоят во множественном числе с окончанием -t (monikon nominatiivi), обозначая подлежащее. В отличие от русского, здесь и слово «многие», и существительное согласуются в именительном множественном."
+            "en": "Both words carry the -t plural ending (monikon nominatiivi) as the plural subject. English marks plural only on 'passengers', while Finnish marks both words.",
+            "ru": "Оба слова стоят с окончанием множественного числа -t (monikon nominatiivi) в роли подлежащего. В русском «многие пассажиры» также согласуются по числу."
           }
         },
         {
           "spanId": "s2",
           "category": "rection",
-          "label": "Partitiivirektio",
+          "label": "Verbirektio (partitiivi)",
+          "ruleIds": ["verbirektio", "partitiivi"],
           "lemma": "odottaa + partitiivi",
           "explanations": {
-            "en": "The verb odottaa pairs with the -a/-ja partitive ending (partitiivirektio) on the thing you wait for. English uses the preposition 'for', whereas Finnish marks that relationship directly on the object.",
-            "ru": "Глагол odottaa требует от объекта окончания партитива -a/-ja (partitiivirektio). В русском «ждать» управляет родительным падежом, а в финском эту роль выполняет партитив."
+            "en": "The verb odottaa governs the -a/-ja partitive ending (verbirektio) on uusia vuoroja. English uses 'waiting for', whereas Finnish marks the link on the noun ending.",
+            "ru": "Глагол odottaa требует от объекта uusia vuoroja партитива на -a/-ja (verbirektio). В русском «ждать» управляет родительным падежом, а в финском используется партитив."
           }
         }
       ]
@@ -198,11 +184,13 @@ CRITICAL INSTRUCTIONS FOR TRILINGUAL ALIGNMENT (apply to every article):
    - When Finnish word order packs words together in one block while English/Russian splits them around another clause (for example, a pre-nominal Finnish participle \`[Jokereista lähtöpassit saanut](s1) [Maxime Fortier on palaamassa](s2)\` vs. English \`[Maxime Fortier](s2), [who got his marching orders from Jokerit](s1), [is returning](s2)\`), or vice versa (such as Finnish split negation \`[ei](s1) ollut ... [kuullut](s1)\`), reuse the SAME \`spanId\` on each separated piece instead of swallowing unrelated words into another span.
    - Do NOT output \`finnishFeature\` or \`mappings\`; the caller computes those directly from your \`spanId\` segments (joining split pieces with \`...\`).
 3. For \`category\`, strictly use one of: "case", "rection", "clause", "subject", "connector".
-4. In \`grammarAnnotations\`, write \`explanations.en\` and \`explanations.ru\` for regular readers with NO linguistics education:
-   - Write exactly two short, plain sentences in everyday language while keeping the rule accurate.
-   - Sentence 1 (What happens): Describe in simple words what ending, form, or word pattern Finnish uses here, and put the official Finnish term in brackets for reference—for example \`(partitiivi)\`, \`(elatiivi)\`, \`(passiivi)\`, \`(verbirektio)\`.
-   - Sentence 2 (Why & comparison): Explain in simple everyday words why Finnish chooses that form in this meaning and how English/Russian expresses the same idea, avoiding heavy academic jargon.
-5. Extract 7–9 useful Finnish vocabulary items in \`vocabulary\` with \`sentenceIndex\` pointing to the \`[S{N}]\` sentence where \`formInArticle\` appears, plus \`glosses.en\` and \`glosses.ru\`. Do NOT repeat context sentences; the caller copies them from \`sentences[sentenceIndex]\`.
+4. For \`ruleIds\`, output 1 to 3 canonical IDs from this exact list matching every grammar rule active in the phrase (for example \`["perfekti", "ma-infinitiivi-illatiivi"]\` for \`on pyrkinyt ratkaisemaan\`):
+   ${getCanonicalRuleIdPromptList()}
+5. In \`grammarAnnotations\`, keep \`explanations.en\` and \`explanations.ru\` crisp, concise, and focused ONLY on how the specific words in THIS sentence work (the UI already shows general textbook rules separately):
+   - Write exactly two short, plain sentences in everyday language (never academic jargon or CEFR tags like A1/B1/C1).
+   - Sentence 1 (This phrase): State clearly what form/ending appears on these specific Finnish words, putting the official Finnish term in brackets—for example \`(partitiivi)\`, \`(elatiivi)\`, \`(passiivi)\`.
+   - Sentence 2 (Comparison): Briefly show how English/Russian expresses this exact phrase here.
+6. Extract 7–9 useful Finnish vocabulary items in \`vocabulary\` with \`sentenceIndex\` pointing to the \`[S{N}]\` sentence where \`formInArticle\` appears, plus \`glosses.en\` and \`glosses.ru\`. Do NOT repeat context sentences; the caller copies them from \`sentences[sentenceIndex]\`.
 
 Reference example of the exact output structure:
 ${STATIC_CACHEABLE_EXAMPLE}`;
@@ -227,7 +215,7 @@ const SINGLE_ARTICLE_JSON_CONTRACT = `Top-level JSON object keys:
 {
   "titleTranslations": { "en": string, "ru": string },
   "leadTranslations": { "en": string, "ru": string },
-  "sentences": [{ "sentenceIndex": integer, "fiSegments": [{ "text": string, "spanId"?: string }], "translations": { "en": [{ "text": string, "spanId"?: string }], "ru": [{ "text": string, "spanId"?: string }] }, "grammarAnnotations": [{ "spanId": string, "category": "case"|"rection"|"clause"|"subject"|"connector", "label": string, "lemma": string, "explanations": { "en": string, "ru": string } }] }],
+  "sentences": [{ "sentenceIndex": integer, "fiSegments": [{ "text": string, "spanId"?: string }], "translations": { "en": [{ "text": string, "spanId"?: string }], "ru": [{ "text": string, "spanId"?: string }] }, "grammarAnnotations": [{ "spanId": string, "category": "case"|"rection"|"clause"|"subject"|"connector", "label": string, "ruleIds": string[], "lemma": string, "explanations": { "en": string, "ru": string } }] }],
   "vocabulary": [{ "sentenceIndex": integer, "lemma": string, "formInArticle": string, "partOfSpeech": string, "morphologyNote": string, "glosses": { "en": string, "ru": string } }]
 }`;
 
@@ -552,66 +540,23 @@ export class LinguisticAnalyzer {
 
   public analyzeArticle(
     raw: RawNewsArticle,
-    onLog?: (msg: string) => void,
-    options?: ArticleAnalysisOptions
+    onLog?: (msg: string) => void
   ): Promise<AnalyzedArticle> {
-    const hybridMode = options?.hybridMode ?? serverConfig.hybridAnalysisMode;
-    const explicitGroundingBlock =
-      options?.groundingBlock ?? options?.groundingBlocksByGuid?.get(raw.guid);
-    const hasCustomMorph = Boolean(options?.morphAnalyzer);
-    const jobKey = `${raw.guid}::${raw.contentHash}::${LANGUAGE_SIGNATURE}::${hybridMode}::${explicitGroundingBlock ? "grounded" : "auto"}::${hasCustomMorph ? "custom" : "cfg"}`;
+    const jobKey = `${raw.guid}::${raw.contentHash}::${LANGUAGE_SIGNATURE}`;
     const existing = this.inflightJobs.get(jobKey);
     if (existing) {
       return existing;
     }
 
     const promise = (async () => {
-      const morphAnalyzer =
-        options?.morphAnalyzer ?? createFinnishMorphAnalyzer();
-      let groundingBlock = explicitGroundingBlock;
-      let preloadedMorph: BatchSentenceMorphResult | undefined;
-
-      if (hybridMode === "selective") {
-        const prepared = await prepareBatchMorphGrounding(
-          [raw],
-          morphAnalyzer,
-          onLog
+      const article = await this.runSingleAnalysis(raw, onLog);
+      const checked = applyStaticGrammarChecks(article);
+      if (checked.summary.guardsAdjusted > 0) {
+        onLog?.(
+          `[Static Check] ${checked.article.id}: attached ruleIds on ${checked.summary.ruleIdsAttached}/${checked.summary.annotationsChecked} note(s), repaired ${checked.summary.guardsAdjusted} morphology trap(s).`
         );
-        preloadedMorph = prepared.morphBatch;
-        if (!groundingBlock) {
-          groundingBlock = prepared.groundingBlocksByGuid.get(raw.guid);
-        }
       }
-
-      const effectiveOptions: ArticleAnalysisOptions | undefined = groundingBlock
-        ? { ...options, groundingBlock }
-        : options;
-
-      const article = await this.runSingleAnalysis(
-        raw,
-        undefined,
-        onLog,
-        groundingBlock
-      );
-      const [checked] = await this.runDecisionsQaAndTargetedRepair(
-        [article],
-        [raw],
-        onLog,
-        effectiveOptions
-      );
-
-      if (hybridMode === "off") {
-        return checked;
-      }
-
-      const [finalized] = await applyHybridModeToArticles(
-        [checked],
-        hybridMode,
-        morphAnalyzer,
-        preloadedMorph,
-        onLog
-      );
-      return finalized;
+      return checked.article;
     })().finally(() => {
       this.inflightJobs.delete(jobKey);
     });
@@ -622,77 +567,34 @@ export class LinguisticAnalyzer {
 
   public async analyzeArticleBatch(
     rawArticles: RawNewsArticle[],
-    onLog?: (msg: string) => void,
-    options?: ArticleAnalysisOptions
+    onLog?: (msg: string) => void
   ): Promise<AnalyzedArticle[]> {
-    const hybridMode = options?.hybridMode ?? serverConfig.hybridAnalysisMode;
-    const morphAnalyzer =
-      options?.morphAnalyzer ?? createFinnishMorphAnalyzer();
-
-    let effectiveOptions = options;
-    let preloadedMorph: BatchSentenceMorphResult | undefined;
-
-    if (hybridMode === "selective" && rawArticles.length > 0) {
-      const prepared = await prepareBatchMorphGrounding(
-        rawArticles,
-        morphAnalyzer,
-        onLog
+    const analyzed = await this.analyzeArticleBatchInternal(rawArticles, onLog);
+    return analyzed.map((article) => {
+      const checked = applyStaticGrammarChecks(article);
+      onLog?.(
+        `[Static Check] ${checked.article.id}: attached ruleIds on ${checked.summary.ruleIdsAttached}/${checked.summary.annotationsChecked} note(s)${
+          checked.summary.guardsAdjusted > 0
+            ? `, adjusted ${checked.summary.guardsAdjusted} trap(s)`
+            : ""
+        }.`
       );
-      preloadedMorph = prepared.morphBatch;
-
-      const mergedGrounding = new Map(prepared.groundingBlocksByGuid);
-      if (options?.groundingBlocksByGuid) {
-        for (const [guid, block] of options.groundingBlocksByGuid.entries()) {
-          mergedGrounding.set(guid, block);
-        }
-      }
-      effectiveOptions = {
-        ...options,
-        groundingBlocksByGuid: mergedGrounding,
-      };
-    }
-
-    const analyzed = await this.analyzeArticleBatchInternal(
-      rawArticles,
-      onLog,
-      effectiveOptions
-    );
-    const qaChecked = await this.runDecisionsQaAndTargetedRepair(
-      analyzed,
-      rawArticles,
-      onLog,
-      effectiveOptions
-    );
-
-    if (hybridMode === "off") {
-      return qaChecked;
-    }
-
-    return applyHybridModeToArticles(
-      qaChecked,
-      hybridMode,
-      morphAnalyzer,
-      preloadedMorph,
-      onLog
-    );
+      return checked.article;
+    });
   }
 
   private async analyzeArticleBatchInternal(
     rawArticles: RawNewsArticle[],
-    onLog?: (msg: string) => void,
-    options?: ArticleAnalysisOptions
+    onLog?: (msg: string) => void
   ): Promise<AnalyzedArticle[]> {
     if (rawArticles.length === 0) return [];
     if (rawArticles.length === 1) {
-      const only = rawArticles[0];
-      const groundingBlock =
-        options?.groundingBlock ?? options?.groundingBlocksByGuid?.get(only.guid);
-      return [await this.runSingleAnalysis(only, undefined, onLog, groundingBlock)];
+      return [await this.runSingleAnalysis(rawArticles[0], onLog)];
     }
 
     const effectiveBatchSize = this.pool.getEffectiveBatchSize(rawArticles.length);
     if (effectiveBatchSize <= 1) {
-      return this.runArticlesIndividually(rawArticles, onLog, false, options);
+      return this.runArticlesIndividually(rawArticles, onLog, false);
     }
 
     const inputSentencesByArticle = rawArticles.map((raw) =>
@@ -703,8 +605,7 @@ export class LinguisticAnalyzer {
       const payloadsByIndex = await this.runBatchCall(
         rawArticles,
         inputSentencesByArticle,
-        onLog,
-        options
+        onLog
       );
       const results: AnalyzedArticle[] = [];
       const needsRetry: RawNewsArticle[] = [];
@@ -740,8 +641,7 @@ export class LinguisticAnalyzer {
         const recovered = await this.runArticlesIndividually(
           needsRetry,
           onLog,
-          results.length > 0,
-          options
+          results.length > 0
         );
         results.push(...recovered);
       }
@@ -758,7 +658,7 @@ export class LinguisticAnalyzer {
         onLog?.(
           `Batch of ${rawArticles.length} hit output/parse limit (${msg}); switching remaining articles to 1-by-1 mode.`
         );
-        return this.runArticlesIndividually(rawArticles, onLog, false, options);
+        return this.runArticlesIndividually(rawArticles, onLog, false);
       }
 
       const mid = Math.ceil(rawArticles.length / 2);
@@ -768,8 +668,7 @@ export class LinguisticAnalyzer {
       return this.runSplitSubbatchesSafely(
         rawArticles.slice(0, mid),
         rawArticles.slice(mid),
-        onLog,
-        options
+        onLog
       );
     }
   }
@@ -777,15 +676,14 @@ export class LinguisticAnalyzer {
   private async runSplitSubbatchesSafely(
     leftArticles: RawNewsArticle[],
     rightArticles: RawNewsArticle[],
-    onLog?: (msg: string) => void,
-    options?: ArticleAnalysisOptions
+    onLog?: (msg: string) => void
   ): Promise<AnalyzedArticle[]> {
     const collected: AnalyzedArticle[] = [];
     let lastValidationError: ArticleValidationError | null = null;
 
     for (const subset of [leftArticles, rightArticles]) {
       try {
-        const subsetResults = await this.analyzeArticleBatchInternal(subset, onLog, options);
+        const subsetResults = await this.analyzeArticleBatchInternal(subset, onLog);
         collected.push(...subsetResults);
       } catch (err) {
         if (err instanceof ArticleValidationError) {
@@ -806,17 +704,14 @@ export class LinguisticAnalyzer {
   private async runArticlesIndividually(
     rawArticles: RawNewsArticle[],
     onLog?: (msg: string) => void,
-    hasPriorResults = false,
-    options?: ArticleAnalysisOptions
+    hasPriorResults = false
   ): Promise<AnalyzedArticle[]> {
     const results: AnalyzedArticle[] = [];
     let lastValidationError: ArticleValidationError | null = null;
 
     for (const raw of rawArticles) {
       try {
-        const groundingBlock =
-          options?.groundingBlock ?? options?.groundingBlocksByGuid?.get(raw.guid);
-        const analyzed = await this.runSingleAnalysis(raw, undefined, onLog, groundingBlock);
+        const analyzed = await this.runSingleAnalysis(raw, onLog);
         results.push(analyzed);
       } catch (err) {
         if (err instanceof ArticleValidationError) {
@@ -834,79 +729,6 @@ export class LinguisticAnalyzer {
       throw lastValidationError;
     }
     return results;
-  }
-
-  private async runDecisionsQaAndTargetedRepair(
-    articles: AnalyzedArticle[],
-    rawArticles: RawNewsArticle[],
-    onLog?: (msg: string) => void,
-    options?: ArticleAnalysisOptions
-  ): Promise<AnalyzedArticle[]> {
-    if (articles.length === 0) return articles;
-
-    const qa = DecisionQaValidator.getInstance();
-    if (qa.isDisabled()) {
-      return articles;
-    }
-
-    const qaResults = await qa.evaluateArticles(articles, onLog);
-    if (qaResults.size === 0) {
-      return articles;
-    }
-
-    const rawByGuid = new Map(rawArticles.map((raw) => [raw.guid, raw]));
-    const updatedArticles: AnalyzedArticle[] = [];
-
-    for (const article of articles) {
-      const check = qaResults.get(article.id);
-      if (!check || check.passed) {
-        updatedArticles.push(article);
-        continue;
-      }
-
-      const raw = rawByGuid.get(article.guid);
-      if (!raw) {
-        updatedArticles.push(article);
-        continue;
-      }
-
-      onLog?.(
-        `[Decisions QA] Flagged "${article.titleFi}": ${check.issues.join(", ")}. Running 1 targeted repair.`
-      );
-
-      try {
-        const qaHint = `Focus carefully on sentence(s) ${check.flaggedSentenceIndices
-          .map((idx) => `[S${idx}]`)
-          .join(", ")}: verify accurate case/direction translation in English and Russian and ensure every spanId phrase matches grammatically across all three languages.`;
-        const groundingBlock =
-          options?.groundingBlock ?? options?.groundingBlocksByGuid?.get(raw.guid);
-        const repaired = await this.runSingleAnalysis(raw, qaHint, onLog, groundingBlock);
-
-        if (!qa.isDisabled()) {
-          const recheckMap = await qa.evaluateArticles([repaired], onLog);
-          const recheck = recheckMap.get(repaired.id);
-          if (recheck && !recheck.passed && recheck.averageScore < check.averageScore) {
-            onLog?.(
-              `[Decisions QA] Kept original "${article.titleFi}" (score ${check.averageScore.toFixed(2)} >= repair ${recheck.averageScore.toFixed(2)}).`
-            );
-            updatedArticles.push(article);
-            continue;
-          }
-        }
-
-        onLog?.(`[Decisions QA] Applied repaired analysis for "${article.titleFi}".`);
-        updatedArticles.push(repaired);
-      } catch (repairErr) {
-        const msg =
-          repairErr instanceof Error ? repairErr.message : String(repairErr);
-        onLog?.(
-          `[Decisions QA] Repair skipped (${msg}); keeping structurally validated article "${article.titleFi}".`
-        );
-        updatedArticles.push(article);
-      }
-    }
-
-    return updatedArticles;
   }
 
   public async simplifyExplanationsBurst(
@@ -1017,8 +839,7 @@ ${JSON.stringify(compactItems)}`;
   public formatArticleForPrompt(
     raw: RawNewsArticle,
     sentences: SplitFinnishSentence[],
-    articleIndex?: number,
-    groundingBlock?: string
+    articleIndex?: number
   ): string {
     const header =
       typeof articleIndex === "number"
@@ -1027,30 +848,23 @@ ${JSON.stringify(compactItems)}`;
     const numberedSentences = sentences
       .map((s) => `[S${s.sentenceIndex}]: ${s.text}`)
       .join("\n");
-    const trimmedGrounding = groundingBlock?.trim();
 
     return `${header}
 Source: ${raw.source} (${raw.section})
 Headline (FI): ${raw.titleFi}
 Lead (FI): ${raw.leadFi}
 Sentences (return exact sentenceIndex S0..S${Math.max(0, sentences.length - 1)}):
-${numberedSentences}${trimmedGrounding ? `\n\n${trimmedGrounding}` : ""}`;
+${numberedSentences}`;
   }
 
   private async runBatchCall(
     rawArticles: RawNewsArticle[],
     inputSentencesByArticle: SplitFinnishSentence[][],
-    onLog?: (msg: string) => void,
-    options?: ArticleAnalysisOptions
+    onLog?: (msg: string) => void
   ): Promise<Map<number, GeminiAnalysisPayload>> {
     const articlesPrompt = rawArticles
       .map((raw, idx) =>
-        this.formatArticleForPrompt(
-          raw,
-          inputSentencesByArticle[idx],
-          idx,
-          options?.groundingBlocksByGuid?.get(raw.guid)
-        )
+        this.formatArticleForPrompt(raw, inputSentencesByArticle[idx], idx)
       )
       .join("\n\n");
 
@@ -1096,18 +910,10 @@ ${articlesPrompt}`;
 
   private async runSingleAnalysis(
     raw: RawNewsArticle,
-    qaHint?: string,
-    onLog?: (msg: string) => void,
-    groundingBlock?: string
+    onLog?: (msg: string) => void
   ): Promise<AnalyzedArticle> {
     const expectedSentences = splitArticleParagraphs(raw.paragraphs, raw.leadFi);
-    const articleBlock = this.formatArticleForPrompt(
-      raw,
-      expectedSentences,
-      undefined,
-      groundingBlock
-    );
-    const hintBlock = qaHint ? `\nQuality review note: ${qaHint}\n` : "";
+    const articleBlock = this.formatArticleForPrompt(raw, expectedSentences);
     const shortId = crypto
       .createHash("md5")
       .update(raw.guid)
@@ -1115,19 +921,18 @@ ${articlesPrompt}`;
       .slice(0, 8);
 
     const prompt = `Analyze the single Finnish news article below and return one complete JSON object containing every pre-split \`[S{N}]\` sentence in full.
-${hintBlock}
+
 Article to analyze:
 ${articleBlock}`;
 
     const { result } = await this.pool.executeJson(
       {
         task: "single-article",
-        label: qaHint ? `qa-repair-${shortId}` : `single-${shortId}`,
+        label: `single-${shortId}`,
         systemInstruction: STATIC_ANALYSIS_SYSTEM_INSTRUCTION,
         userPrompt: prompt,
         responseSchema: this.singleSchema,
         jsonContractHint: SINGLE_ARTICLE_JSON_CONTRACT,
-        maxAttempts: qaHint ? 1 : undefined,
       },
       (jsonText) => {
         const payload = JSON.parse(jsonText) as GeminiAnalysisPayload;
@@ -1219,6 +1024,7 @@ ${articleBlock}`;
           spanId: ann.spanId,
           category,
           label: (ann.label ?? "").trim(),
+          ...(Array.isArray(ann.ruleIds) ? { ruleIds: ann.ruleIds } : {}),
           lemma: (ann.lemma ?? "").trim(),
           finnishFeature,
           mappings: {

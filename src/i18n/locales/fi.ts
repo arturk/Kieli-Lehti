@@ -84,6 +84,11 @@ export const fiMessages: TranslationMessages = {
     lemmaLabel: "Perusmuoto:",
     parallelCorrespondence: "Käännöksissä",
     linguisticExplanation: "Miten tämä toimii",
+    grammarScopeSection: "Kielioppialueen yleissääntö",
+    usedWhenLabel: "Milloin käytetään",
+    howFormedLabel: "Miten muodostetaan",
+    scopeComparisonLabel: "Saman ryhmän muodot",
+    activeRuleTag: "Aktiivinen sääntö",
     revealNote: "Näytä englannin- ja venäjänkielinen huomio",
     hideNote: "Piilota englannin- ja venäjänkielinen huomio",
     emptyHintAll:

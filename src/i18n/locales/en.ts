@@ -84,6 +84,11 @@ export const enMessages: TranslationMessages = {
     lemmaLabel: "Base form:",
     parallelCorrespondence: "In translations",
     linguisticExplanation: "How it works",
+    grammarScopeSection: "In this grammar scope",
+    usedWhenLabel: "When used",
+    howFormedLabel: "How it is formed",
+    scopeComparisonLabel: "Forms in this scope",
+    activeRuleTag: "Active rule",
     revealNote: "Reveal English & Russian note",
     hideNote: "Hide English & Russian note",
     emptyHintAll:

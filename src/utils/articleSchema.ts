@@ -244,7 +244,7 @@ function sanitizeOptionalProvenance<
   T extends Pick<
     GrammarAnnotation | VocabEntry,
     "provenance" | "ruleId" | "ruleVersion" | "verificationStatus"
-  >,
+  > & { ruleIds?: unknown },
 >(item: T, label: string, warnings: string[]): T {
   let changed = false;
   const copy = { ...item };
@@ -273,6 +273,17 @@ function sanitizeOptionalProvenance<
     warnings.push(`${label}: stripped non-string ruleId.`);
     delete copy.ruleId;
     changed = true;
+  }
+
+  if (copy.ruleIds !== undefined) {
+    if (
+      !Array.isArray(copy.ruleIds) ||
+      copy.ruleIds.some((id) => typeof id !== "string" || id.trim().length === 0)
+    ) {
+      warnings.push(`${label}: stripped malformed ruleIds.`);
+      delete copy.ruleIds;
+      changed = true;
+    }
   }
 
   if (copy.ruleVersion !== undefined && typeof copy.ruleVersion !== "string") {
