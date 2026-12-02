@@ -6,13 +6,15 @@ import {
   RotateCw,
   Trash2,
 } from "lucide-react";
-import { Fragment, useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import { useI18n } from "../../i18n/I18nContext";
 import type { RecallRating, ReviewCardViewModel } from "../../types/flashcards";
 import { getRevealTargetLanguages } from "../../types/linguistics";
 import { splitPhraseIntoMorphemes } from "../../utils/morphemeSplitter";
 import { buildRecallChallenge } from "../../utils/recallChallengeBuilder";
 import { previewSrsIntervalDays } from "../../utils/savedDeckStorage";
+import { MorphemePhraseDisplay } from "./MorphemePhraseDisplay";
+import { RecallChallengeWidget } from "./RecallChallengeWidget";
 
 interface FlashcardReviewSurfaceProps {
   cards: ReviewCardViewModel[];
@@ -44,17 +46,10 @@ export function FlashcardReviewSurface({
   minCardHeightClass = "min-h-[168px]",
 }: FlashcardReviewSurfaceProps) {
   const { locale, messages, t } = useI18n();
-  const [selectedRuleId, setSelectedRuleId] = useState<string | null>(null);
-  const [wrongRuleId, setWrongRuleId] = useState<string | null>(null);
 
   const safeIndex =
     cards.length === 0 ? 0 : Math.min(Math.max(0, currentIndex), cards.length - 1);
   const currentCard = cards[safeIndex] ?? null;
-
-  useEffect(() => {
-    setSelectedRuleId(null);
-    setWrongRuleId(null);
-  }, [currentCard?.id, safeIndex]);
 
   const recallChallenge = useMemo(() => {
     if (!currentCard || currentCard.kind !== "grammar") return null;
@@ -177,20 +172,14 @@ export function FlashcardReviewSurface({
           className="block w-full text-left focus-visible:outline-2 focus-visible:outline-[var(--accent-lapis)] cursor-pointer"
         >
           <div className="font-serif-editorial text-2xl font-semibold text-[var(--ink-primary)] [text-wrap:balance]">
-            {isFlipped && morphemeTokens.length > 0
-              ? morphemeTokens.map((tok, idx) =>
-                  tok.isWhitespace ? (
-                    <Fragment key={idx}>{tok.rawToken}</Fragment>
-                  ) : tok.ending ? (
-                    <span key={idx} className="inline-block whitespace-nowrap">
-                      <span>{tok.stem}</span>
-                      <span className="morpheme-ending">{tok.ending}</span>
-                    </span>
-                  ) : (
-                    <Fragment key={idx}>{tok.rawToken}</Fragment>
-                  )
-                )
-              : promptDisplayText}
+            {isFlipped ? (
+              <MorphemePhraseDisplay
+                tokens={morphemeTokens}
+                fallback={promptDisplayText}
+              />
+            ) : (
+              promptDisplayText
+            )}
           </div>
 
           {currentCard.kind === "grammar" ? (
@@ -215,13 +204,11 @@ export function FlashcardReviewSurface({
         </button>
 
         {!isFlipped && recallChallenge && (
-          <div className="border-t border-[var(--hairline)]/80 pt-4 space-y-2.5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-medium text-[var(--ink-muted)]">
-                {recallChallenge.mode === "cloze"
-                  ? messages.lexicon.recallClozePrompt
-                  : messages.lexicon.recallScopePrompt}
-              </span>
+          <RecallChallengeWidget
+            challenge={recallChallenge}
+            resetKey={`${currentCard.id}::${safeIndex}`}
+            variant="grid"
+            headerAction={
               <button
                 type="button"
                 onClick={onToggleFlip}
@@ -229,51 +216,11 @@ export function FlashcardReviewSurface({
               >
                 {messages.lexicon.reviewFlipToReveal}
               </button>
-            </div>
-
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              {recallChallenge.options.map((opt) => {
-                const isPickedCorrect =
-                  selectedRuleId === opt.ruleId && opt.isCorrect;
-                const isPickedWrong = wrongRuleId === opt.ruleId;
-                return (
-                  <button
-                    key={opt.ruleId}
-                    type="button"
-                    onClick={() => {
-                      setSelectedRuleId(opt.ruleId);
-                      if (opt.isCorrect) {
-                        setWrongRuleId(null);
-                        if (!isFlipped) onToggleFlip();
-                      } else {
-                        setWrongRuleId(opt.ruleId);
-                      }
-                    }}
-                    className={`flex items-baseline justify-between gap-2 rounded-md border px-3 py-2 text-left text-xs transition-colors cursor-pointer ${
-                      isPickedCorrect
-                        ? "border-[#166534] bg-[var(--bg-surface)] text-[#166534]"
-                        : isPickedWrong
-                          ? "recall-shake-feedback border-[#9a3412] bg-[var(--bg-card)] text-[#9a3412]"
-                          : "border-[var(--hairline)] bg-[var(--bg-card)] text-[var(--ink-primary)] hover:bg-[var(--bg-surface)]"
-                    }`}
-                  >
-                    <span className="font-mono-code font-semibold">
-                      {opt.label}
-                    </span>
-                    <span className="text-[11px] text-[var(--ink-secondary)] truncate">
-                      {opt.hint}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {wrongRuleId && (
-              <p className="text-[11px] text-[#9a3412]">
-                {messages.lexicon.recallTryAgain}
-              </p>
-            )}
-          </div>
+            }
+            onSolved={() => {
+              if (!isFlipped) onToggleFlip();
+            }}
+          />
         )}
 
         {isFlipped && (

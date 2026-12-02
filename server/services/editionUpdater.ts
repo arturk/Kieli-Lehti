@@ -1,7 +1,6 @@
 import {
   LANGUAGE_SIGNATURE,
   type AnalyzedArticle,
-  type ArticleSummary,
   type EditionIndex,
 } from "../../src/types/linguistics.ts";
 import {
@@ -10,10 +9,9 @@ import {
 } from "../ai/linguisticAnalyzer.ts";
 import { serverConfig } from "../config/env.ts";
 import {
+  buildEditionIndex,
   EditionRepository,
   isArticleExpired,
-  toArticleFileName,
-  toArticleSummary,
 } from "../repositories/editionRepository.ts";
 import { NewsSourceFactory } from "../sources/newsSourceFactory.ts";
 import type { RawNewsArticle } from "../sources/types.ts";
@@ -75,22 +73,10 @@ export class EditionUpdater {
     const batchSize = Math.max(1, serverConfig.maxArticlesPerBatch);
 
     const persistIndex = async (): Promise<EditionIndex> => {
-      const summaries: ArticleSummary[] = Array.from(retainedByGuid.values())
-        .map(({ article, file }) =>
-          toArticleSummary(article, file || toArticleFileName(article.id))
-        )
-        .sort((a, b) => {
-          const tA = Date.parse(a.publishedAt || a.analyzedAt || "") || 0;
-          const tB = Date.parse(b.publishedAt || b.analyzedAt || "") || 0;
-          return tB - tA;
-        });
-
-      const nextIndex: EditionIndex = {
-        updatedAt: new Date().toISOString(),
-        retentionDays: serverConfig.retentionDays,
-        languageSignature: LANGUAGE_SIGNATURE,
-        items: summaries,
-      };
+      const nextIndex = buildEditionIndex(
+        retainedByGuid.values(),
+        serverConfig.retentionDays
+      );
       await this.repository.writeIndex(nextIndex);
       return nextIndex;
     };

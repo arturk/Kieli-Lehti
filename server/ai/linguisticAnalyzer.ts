@@ -1,42 +1,42 @@
 import crypto from "node:crypto";
 import {
   LANGUAGE_SIGNATURE,
-  TARGET_LANGUAGES,
-  type AlignedSentence,
   type AnalyzedArticle,
-  type GrammarAnnotation,
-  type GrammarCategory,
   type TargetLanguage,
-  type TextSegment,
-  type VocabEntry,
 } from "../../src/types/linguistics.ts";
 import type { RawNewsArticle } from "../sources/types.ts";
 import {
-  normalizeWhitespace,
   splitArticleParagraphs,
   type SplitFinnishSentence,
 } from "../utils/finnishSentences.ts";
 import {
+  ArticleValidationError,
+  materializeArticle,
+  validateMaterializedArticle,
+  type GeminiAnalysisPayload,
+  type GeminiBatchPayload,
+} from "./articleMaterializer.ts";
+import {
   buildBatchLinguisticResponseSchema,
   buildLinguisticResponseSchema,
   buildSimplifyExplanationsSchema,
-  getTargetLanguageStrategies,
 } from "./languageStrategy.ts";
-import { AiProviderPool, ProviderExecutionError } from "./providerPool.ts";
 import {
-  applyStaticGrammarChecks,
-  getCanonicalRuleIdPromptList,
-} from "./staticGrammarValidator.ts";
+  BATCH_ARTICLES_JSON_CONTRACT,
+  buildBatchArticlesPrompt,
+  buildSimplifyExplanationsPrompt,
+  buildSingleArticlePrompt,
+  formatArticleForPrompt,
+  SIMPLIFY_JSON_CONTRACT,
+  SINGLE_ARTICLE_JSON_CONTRACT,
+  STATIC_ANALYSIS_SYSTEM_INSTRUCTION,
+  STATIC_SIMPLIFY_SYSTEM_INSTRUCTION,
+  type ExplanationRewriteInput,
+} from "./promptTemplates.ts";
+import { AiProviderPool, ProviderExecutionError } from "./providerPool.ts";
+import { applyStaticGrammarChecks } from "./staticGrammarValidator.ts";
 
-export interface ExplanationRewriteInput {
-  idx: number;
-  finnishFeature: string;
-  label: string;
-  lemma: string;
-  sentenceFi: string;
-  mappings: Record<TargetLanguage, string>;
-  currentExplanations: Record<TargetLanguage, string>;
-}
+export { ArticleValidationError, type ExplanationRewriteInput };
 
 interface SimplifyBurstPayload {
   items: Array<{
@@ -44,446 +44,6 @@ interface SimplifyBurstPayload {
     en: string;
     ru: string;
   }>;
-}
-
-export class ArticleValidationError extends Error {
-  public constructor(message: string) {
-    super(message);
-    this.name = "ArticleValidationError";
-  }
-}
-
-const VALID_CATEGORIES = new Set<GrammarCategory>([
-  "case",
-  "rection",
-  "clause",
-  "subject",
-  "connector",
-]);
-
-interface RawGrammarAnnotationPayload {
-  spanId: string;
-  category: GrammarCategory;
-  label: string;
-  ruleIds?: string[];
-  lemma: string;
-  explanations: Record<TargetLanguage, string>;
-}
-
-interface RawSentencePayload {
-  sentenceIndex: number;
-  fiSegments: TextSegment[];
-  translations: Record<TargetLanguage, TextSegment[]>;
-  grammarAnnotations: RawGrammarAnnotationPayload[];
-}
-
-interface RawVocabPayload {
-  sentenceIndex: number;
-  lemma: string;
-  formInArticle: string;
-  partOfSpeech: string;
-  morphologyNote: string;
-  glosses: Record<TargetLanguage, string>;
-}
-
-interface GeminiAnalysisPayload {
-  articleIndex?: number;
-  titleTranslations: Record<TargetLanguage, string>;
-  leadTranslations: Record<TargetLanguage, string>;
-  sentences: RawSentencePayload[];
-  vocabulary: RawVocabPayload[];
-}
-
-interface GeminiBatchPayload {
-  articles: GeminiAnalysisPayload[];
-}
-
-const STATIC_CACHEABLE_EXAMPLE = `{
-  "titleTranslations": { "en": "Finland adds new winter trains", "ru": "Финляндия запускает новые зимние поезда" },
-  "leadTranslations": { "en": "Rail connections to Lapland are increasing in December.", "ru": "Железнодорожное сообщение с Лапландией расширяется в декабре." },
-  "sentences": [
-    {
-      "sentenceIndex": 0,
-      "fiSegments": [
-        { "text": "Monet matkustajat ", "spanId": "s1" },
-        { "text": "odottavat ", "spanId": "s2" },
-        { "text": "uusia vuoroja", "spanId": "s2" },
-        { "text": "." }
-      ],
-      "translations": {
-        "en": [
-          { "text": "Many passengers ", "spanId": "s1" },
-          { "text": "are waiting for ", "spanId": "s2" },
-          { "text": "new departures", "spanId": "s2" },
-          { "text": "." }
-        ],
-        "ru": [
-          { "text": "Многие пассажиры ", "spanId": "s1" },
-          { "text": "ждут ", "spanId": "s2" },
-          { "text": "новых рейсов", "spanId": "s2" },
-          { "text": "." }
-        ]
-      },
-      "grammarAnnotations": [
-        {
-          "spanId": "s1",
-          "category": "subject",
-          "label": "Monikon nominatiivi",
-          "ruleIds": ["nominatiivi"],
-          "lemma": "moni matkustaja",
-          "explanations": {
-            "en": "Both words carry the -t plural ending (monikon nominatiivi) as the plural subject. English marks plural only on 'passengers', while Finnish marks both words.",
-            "ru": "Оба слова стоят с окончанием множественного числа -t (monikon nominatiivi) в роли подлежащего. В русском «многие пассажиры» также согласуются по числу."
-          }
-        },
-        {
-          "spanId": "s2",
-          "category": "rection",
-          "label": "Verbirektio (partitiivi)",
-          "ruleIds": ["verbirektio", "partitiivi"],
-          "lemma": "odottaa + partitiivi",
-          "explanations": {
-            "en": "The verb odottaa governs the -a/-ja partitive ending (verbirektio) on uusia vuoroja. English uses 'waiting for', whereas Finnish marks the link on the noun ending.",
-            "ru": "Глагол odottaa требует от объекта uusia vuoroja партитива на -a/-ja (verbirektio). В русском «ждать» управляет родительным падежом, а в финском используется партитив."
-          }
-        }
-      ]
-    }
-  ],
-  "vocabulary": [
-    {
-      "sentenceIndex": 0,
-      "lemma": "vuoro",
-      "formInArticle": "vuoroja",
-      "partOfSpeech": "substantiivi",
-      "morphologyNote": "gen. vuoron, mon. part. vuoroja (partitiivi)",
-      "glosses": { "en": "scheduled departure, service", "ru": "рейс, отправление" }
-    }
-  ]
-}`;
-
-function buildStaticAnalysisSystemInstruction(): string {
-  const strategies = getTargetLanguageStrategies(TARGET_LANGUAGES);
-  const languageBrief = strategies
-    .map((s) => `- ${s.code} (${s.name}): ${s.promptGuidance}`)
-    .join("\n");
-
-  return `You are a friendly Finnish language tutor helping everyday learners with no linguistics background understand real Finnish news in English and Russian. Return strictly valid JSON matching the response schema.
-
-Target translation languages (in order):
-${languageBrief}
-
-CRITICAL INSTRUCTIONS FOR TRILINGUAL ALIGNMENT (apply to every article):
-1. Sentences are already split and numbered [S0], [S1], ... in reading order. Return one entry in \`sentences\` for EVERY input \`[S{N}]\` with matching \`sentenceIndex: N\`. Do NOT omit, merge, or skip any sentence.
-2. For each sentence:
-   - Concatenating \`fiSegments.map(s => s.text).join("")\` MUST reconstruct the exact original Finnish sentence \`[S{N}]\` character-for-character (including spaces and punctuation). Keep leading/trailing spaces as plain un-tagged segments (\`{ "text": " " }\`) when possible, and do NOT tag terminal sentence punctuation (\`.\`, \`!\`, \`?\`) with a phrase's \`spanId\`.
-   - Concatenating \`translations.en.map(s => s.text).join("")\` and \`translations.ru.map(s => s.text).join("")\` MUST produce natural, accurate English and Russian translations.
-   - Partition almost the entire sentence into 2 to 4 meaningful, non-overlapping grammatical phrases (subject noun phrase, verb + governed noun/infinitive/complement, local case or postposition phrase, subordinate clause), leaving only bare punctuation or ungrouped glue spaces untagged. Never tag a lone verb (e.g. "kurkistaa" or "joutuvat") without the governed case noun or infinitive it pairs with.
-   - Tag each selected grammatical phrase with a short \`spanId\` (e.g. "s1", "s2", "s3", "s4").
-   - Every \`spanId\` used in \`fiSegments\` MUST also tag the corresponding phrase in BOTH \`translations.en\` AND \`translations.ru\`, AND have a matching entry in \`grammarAnnotations\`.
-   - When Finnish word order packs words together in one block while English/Russian splits them around another clause (for example, a pre-nominal Finnish participle \`[Jokereista lähtöpassit saanut](s1) [Maxime Fortier on palaamassa](s2)\` vs. English \`[Maxime Fortier](s2), [who got his marching orders from Jokerit](s1), [is returning](s2)\`), or vice versa (such as Finnish split negation \`[ei](s1) ollut ... [kuullut](s1)\`), reuse the SAME \`spanId\` on each separated piece instead of swallowing unrelated words into another span.
-   - Do NOT output \`finnishFeature\` or \`mappings\`; the caller computes those directly from your \`spanId\` segments (joining split pieces with \`...\`).
-3. For \`category\`, strictly use one of: "case", "rection", "clause", "subject", "connector".
-4. For \`ruleIds\`, output 1 to 3 canonical IDs from this exact list matching every grammar rule active in the phrase (for example \`["perfekti", "ma-infinitiivi-illatiivi"]\` for \`on pyrkinyt ratkaisemaan\`):
-   ${getCanonicalRuleIdPromptList()}
-5. In \`grammarAnnotations\`, keep \`explanations.en\` and \`explanations.ru\` crisp, concise, and focused ONLY on how the specific words in THIS sentence work (the UI already shows general textbook rules separately):
-   - Write exactly two short, plain sentences in everyday language (never academic jargon or CEFR tags like A1/B1/C1).
-   - Sentence 1 (This phrase): State clearly what form/ending appears on these specific Finnish words, putting the official Finnish term in brackets—for example \`(partitiivi)\`, \`(elatiivi)\`, \`(passiivi)\`.
-   - Sentence 2 (Comparison): Briefly show how English/Russian expresses this exact phrase here.
-6. Extract 7–9 useful Finnish vocabulary items in \`vocabulary\` with \`sentenceIndex\` pointing to the \`[S{N}]\` sentence where \`formInArticle\` appears, plus \`glosses.en\` and \`glosses.ru\`. Do NOT repeat context sentences; the caller copies them from \`sentences[sentenceIndex]\`.
-
-Reference example of the exact output structure:
-${STATIC_CACHEABLE_EXAMPLE}`;
-}
-
-const STATIC_ANALYSIS_SYSTEM_INSTRUCTION = buildStaticAnalysisSystemInstruction();
-
-const STATIC_SIMPLIFY_SYSTEM_INSTRUCTION = `You are a friendly Finnish language tutor translating academic grammar notes into clear, accurate everyday English and Russian for learners without linguistic training. Return strictly valid JSON matching the requested schema.
-
-Example JSON output:
-{
-  "items": [
-    {
-      "idx": 0,
-      "en": "The noun takes the -a ending (partitiivi) after the negative verb. Unlike English, Finnish switches objects to this partial form whenever a sentence says something did not happen.",
-      "ru": "Существительное получает окончание -а (partitiivi) после отрицательного глагола. Как и родительный падеж при отрицании в русском, партитив показывает, что действие не состоялось."
-    }
-  ]
-}`;
-
-const SINGLE_ARTICLE_JSON_CONTRACT = `Top-level JSON object keys:
-{
-  "titleTranslations": { "en": string, "ru": string },
-  "leadTranslations": { "en": string, "ru": string },
-  "sentences": [{ "sentenceIndex": integer, "fiSegments": [{ "text": string, "spanId"?: string }], "translations": { "en": [{ "text": string, "spanId"?: string }], "ru": [{ "text": string, "spanId"?: string }] }, "grammarAnnotations": [{ "spanId": string, "category": "case"|"rection"|"clause"|"subject"|"connector", "label": string, "ruleIds": string[], "lemma": string, "explanations": { "en": string, "ru": string } }] }],
-  "vocabulary": [{ "sentenceIndex": integer, "lemma": string, "formInArticle": string, "partOfSpeech": string, "morphologyNote": string, "glosses": { "en": string, "ru": string } }]
-}`;
-
-const BATCH_ARTICLES_JSON_CONTRACT = `Top-level JSON object key:
-{
-  "articles": [
-    {
-      "articleIndex": integer,
-      "titleTranslations": { "en": string, "ru": string },
-      "leadTranslations": { "en": string, "ru": string },
-      "sentences": [...],
-      "vocabulary": [...]
-    }
-  ]
-}`;
-
-const SIMPLIFY_JSON_CONTRACT = `Top-level JSON object key:
-{
-  "items": [{ "idx": integer, "en": string, "ru": string }]
-}`;
-
-function canonicalizeFinnishForComparison(text: string): string {
-  return normalizeWhitespace(
-    text
-      .replace(/[”″„«»]/g, '"')
-      .replace(/[’‘‚]/g, "'")
-      .replace(/[–—]/g, "-")
-  );
-}
-
-function splitBoundarySpacesOutsideSpans(
-  segments: TextSegment[]
-): TextSegment[] {
-  const result: TextSegment[] = [];
-
-  for (const seg of segments) {
-    if (!seg.text) continue;
-    if (!seg.spanId) {
-      const prev = result[result.length - 1];
-      if (prev && !prev.spanId) {
-        prev.text += seg.text;
-      } else {
-        result.push({ text: seg.text });
-      }
-      continue;
-    }
-
-    const leadingMatch = seg.text.match(/^\s+/);
-    const trailingMatch = seg.text.match(/\s+$/);
-    const leading = leadingMatch ? leadingMatch[0] : "";
-    const trailing =
-      trailingMatch && trailingMatch[0].length < seg.text.length
-        ? trailingMatch[0]
-        : "";
-    const core = seg.text.slice(leading.length, seg.text.length - trailing.length);
-
-    if (!core) {
-      const prev = result[result.length - 1];
-      if (prev && !prev.spanId) {
-        prev.text += seg.text;
-      } else {
-        result.push({ text: seg.text });
-      }
-      continue;
-    }
-
-    if (leading) {
-      const prev = result[result.length - 1];
-      if (prev && !prev.spanId) {
-        prev.text += leading;
-      } else {
-        result.push({ text: leading });
-      }
-    }
-
-    result.push({ text: core, spanId: seg.spanId });
-
-    if (trailing) {
-      result.push({ text: trailing });
-    }
-  }
-
-  return result;
-}
-
-function repairSegmentJoinSpacing(
-  segments: TextSegment[],
-  expectedFi: string
-): TextSegment[] {
-  const nonEmpty = segments.filter((seg) => seg.text.length > 0);
-  const expectedNorm = normalizeWhitespace(expectedFi);
-  const expectedCanon = canonicalizeFinnishForComparison(expectedNorm);
-  const joinedCanon = canonicalizeFinnishForComparison(
-    normalizeWhitespace(nonEmpty.map((s) => s.text).join(""))
-  );
-
-  if (joinedCanon === expectedCanon) {
-    return splitBoundarySpacesOutsideSpans(nonEmpty);
-  }
-  if (joinedCanon.replace(/\s+/g, "") !== expectedCanon.replace(/\s+/g, "")) {
-    return splitBoundarySpacesOutsideSpans(nonEmpty);
-  }
-
-  const repaired: TextSegment[] = [];
-  let expPos = 0;
-
-  for (let i = 0; i < nonEmpty.length; i += 1) {
-    const seg = nonEmpty[i];
-    const segNonSpaceLen = canonicalizeFinnishForComparison(seg.text).replace(
-      /\s+/g,
-      ""
-    ).length;
-
-    let sawWhitespaceBeforeSeg = false;
-    while (expPos < expectedNorm.length && /\s/.test(expectedNorm[expPos])) {
-      sawWhitespaceBeforeSeg = true;
-      expPos += 1;
-    }
-
-    if (i > 0 && sawWhitespaceBeforeSeg) {
-      const prev = repaired[repaired.length - 1];
-      if (prev && !/\s$/.test(prev.text) && !/^\s/.test(seg.text)) {
-        repaired.push({ text: " " });
-      }
-    }
-
-    const sliceStart = expPos;
-    let matched = 0;
-    while (expPos < expectedNorm.length && matched < segNonSpaceLen) {
-      if (!/\s/.test(expectedNorm[expPos])) {
-        matched += 1;
-      }
-      expPos += 1;
-    }
-    const expectedSlice = expectedNorm.slice(sliceStart, expPos);
-    const segTextNorm = normalizeWhitespace(seg.text);
-    const needsInternalSpaceFix =
-      expectedSlice.length > 0 &&
-      canonicalizeFinnishForComparison(segTextNorm) !==
-        canonicalizeFinnishForComparison(expectedSlice);
-
-    repaired.push(
-      seg.spanId
-        ? {
-            text: needsInternalSpaceFix ? expectedSlice : seg.text,
-            spanId: seg.spanId,
-          }
-        : { text: needsInternalSpaceFix ? expectedSlice : seg.text }
-    );
-  }
-
-  return splitBoundarySpacesOutsideSpans(repaired);
-}
-
-function repairTranslationJoinSpacing(segments: TextSegment[]): TextSegment[] {
-  const nonEmpty = segments.filter((seg) => seg.text.length > 0);
-  const repaired: TextSegment[] = [];
-
-  for (let i = 0; i < nonEmpty.length; i += 1) {
-    const seg = nonEmpty[i];
-    if (i > 0) {
-      const prev = repaired[repaired.length - 1];
-      if (
-        prev &&
-        !/\s$/.test(prev.text) &&
-        !/^\s/.test(seg.text) &&
-        !/^[,.;:!?%)\]"'’”»\-–—/]/.test(seg.text) &&
-        !/[(\["'‘“«\-–—/]$/.test(prev.text)
-      ) {
-        repaired.push({ text: " " });
-      }
-    }
-    repaired.push(seg);
-  }
-
-  return splitBoundarySpacesOutsideSpans(repaired);
-}
-
-function sanitizeSegments(
-  segments: TextSegment[],
-  validSpanIds: Set<string>
-): TextSegment[] {
-  const mapped = segments
-    .filter((seg) => typeof seg.text === "string" && seg.text.length > 0)
-    .map((seg) => {
-      if (seg.spanId && validSpanIds.has(seg.spanId)) {
-        return { text: seg.text, spanId: seg.spanId };
-      }
-      return { text: seg.text };
-    });
-
-  const nonPunctSpanIds = new Set<string>();
-  for (const seg of mapped) {
-    if (seg.spanId && !/^[.!?]+$/.test(seg.text.trim())) {
-      nonPunctSpanIds.add(seg.spanId);
-    }
-  }
-
-  return mapped.map((seg, idx) => {
-    if (
-      idx === mapped.length - 1 &&
-      seg.spanId &&
-      /^[.!?]+$/.test(seg.text.trim()) &&
-      nonPunctSpanIds.has(seg.spanId)
-    ) {
-      return { text: seg.text };
-    }
-    return seg;
-  });
-}
-
-function extractSpanPhrase(segments: TextSegment[], spanId: string): string {
-  const runs: string[] = [];
-  let currentRun = "";
-
-  for (const seg of segments) {
-    if (seg.spanId === spanId) {
-      currentRun += seg.text;
-    } else if (currentRun.trim().length > 0) {
-      runs.push(currentRun.trim());
-      currentRun = "";
-    } else {
-      currentRun = "";
-    }
-  }
-
-  if (currentRun.trim().length > 0) {
-    runs.push(currentRun.trim());
-  }
-
-  return normalizeWhitespace(runs.join(" ... "));
-}
-
-function resolveSentenceForVocab(
-  vocabItem: RawVocabPayload,
-  sentences: AlignedSentence[],
-  sentenceTextCache: string[]
-): AlignedSentence | undefined {
-  if (
-    Number.isInteger(vocabItem.sentenceIndex) &&
-    vocabItem.sentenceIndex >= 0 &&
-    vocabItem.sentenceIndex < sentences.length
-  ) {
-    return sentences[vocabItem.sentenceIndex];
-  }
-
-  const formNeedle = (vocabItem.formInArticle ?? "").trim().toLowerCase();
-  if (formNeedle) {
-    const matchedIdx = sentenceTextCache.findIndex((text) =>
-      text.toLowerCase().includes(formNeedle)
-    );
-    if (matchedIdx >= 0) {
-      return sentences[matchedIdx];
-    }
-  }
-
-  const lemmaNeedle = (vocabItem.lemma ?? "").trim().toLowerCase();
-  if (lemmaNeedle.length >= 4) {
-    const stem = lemmaNeedle.slice(0, Math.min(lemmaNeedle.length, 5));
-    const matchedIdx = sentenceTextCache.findIndex((text) =>
-      text.toLowerCase().includes(stem)
-    );
-    if (matchedIdx >= 0) {
-      return sentences[matchedIdx];
-    }
-  }
-
-  return sentences[0];
 }
 
 function isSplittableBatchError(err: unknown, msg: string): boolean {
@@ -621,15 +181,17 @@ export class LinguisticAnalyzer {
         }
 
         try {
-          const analyzed = this.materializeArticle(raw, payload, expectedSentences);
-          this.validateMaterializedArticle(raw, analyzed, expectedSentences);
+          const analyzed = materializeArticle(raw, payload, expectedSentences);
+          validateMaterializedArticle(raw, analyzed, expectedSentences);
           results.push(analyzed);
         } catch (validationErr) {
           const reason =
             validationErr instanceof Error
               ? validationErr.message
               : String(validationErr);
-          onLog?.(`Article "${raw.titleFi}" failed quality gate (${reason}); retrying separately.`);
+          onLog?.(
+            `Article "${raw.titleFi}" failed quality gate (${reason}); retrying separately.`
+          );
           needsRetry.push(raw);
         }
       }
@@ -790,30 +352,7 @@ export class LinguisticAnalyzer {
     items: ExplanationRewriteInput[],
     onLog?: (msg: string) => void
   ): Promise<SimplifyBurstPayload> {
-    const compactItems = items.map((item) => ({
-      idx: item.idx,
-      phrase: item.finnishFeature,
-      term: item.label,
-      base: item.lemma,
-      sentence: item.sentenceFi,
-      enMatch: item.mappings.en,
-      ruMatch: item.mappings.ru,
-      oldEn: item.currentExplanations.en,
-      oldRu: item.currentExplanations.ru,
-    }));
-
-    const prompt = `Rewrite ALL ${items.length} Finnish grammar explanations below so regular readers with NO linguistics education can understand them effortlessly, while still teaching the real Finnish rule accurately.
-
-Rules for EVERY item (both \`en\` and \`ru\`):
-1. Write exactly TWO short, plain sentences in everyday language.
-2. Sentence 1 (What happens): Explain clearly what ending, word form, or pattern Finnish uses for \`phrase\`, and place the official Finnish grammar term in brackets for reference—for example \`(partitiivi)\`, \`(elatiivi)\`, \`(passiivi)\`, \`(verbirektio)\`.
-3. Sentence 2 (Why & comparison): Explain in everyday words WHY Finnish uses that form in this sentence and how English/Russian expresses the same idea.
-4. Avoid heavy linguistics jargon (such as "genitive-accusative", "morphological realization", "syntactic valence", "clitic particle", "participial modifier", "генитив-аккузатив", "тотальный объект", "препозиционное управление") unless explained in simple everyday terms.
-5. Return a JSON object with \`items\` containing one entry for every input \`idx\`.
-
-Input annotations JSON:
-${JSON.stringify(compactItems)}`;
-
+    const prompt = buildSimplifyExplanationsPrompt(items);
     const { result } = await this.pool.executeJson(
       {
         task: "simplify-explanations",
@@ -841,20 +380,7 @@ ${JSON.stringify(compactItems)}`;
     sentences: SplitFinnishSentence[],
     articleIndex?: number
   ): string {
-    const header =
-      typeof articleIndex === "number"
-        ? `=== [Article ${articleIndex}] ===`
-        : "=== [Article] ===";
-    const numberedSentences = sentences
-      .map((s) => `[S${s.sentenceIndex}]: ${s.text}`)
-      .join("\n");
-
-    return `${header}
-Source: ${raw.source} (${raw.section})
-Headline (FI): ${raw.titleFi}
-Lead (FI): ${raw.leadFi}
-Sentences (return exact sentenceIndex S0..S${Math.max(0, sentences.length - 1)}):
-${numberedSentences}`;
+    return formatArticleForPrompt(raw, sentences, articleIndex);
   }
 
   private async runBatchCall(
@@ -862,16 +388,7 @@ ${numberedSentences}`;
     inputSentencesByArticle: SplitFinnishSentence[][],
     onLog?: (msg: string) => void
   ): Promise<Map<number, GeminiAnalysisPayload>> {
-    const articlesPrompt = rawArticles
-      .map((raw, idx) =>
-        this.formatArticleForPrompt(raw, inputSentencesByArticle[idx], idx)
-      )
-      .join("\n\n");
-
-    const prompt = `Analyze ALL ${rawArticles.length} Finnish news articles below. Return a JSON object with an \`articles\` array containing one complete entry for every \`[Article N]\` (setting \`articleIndex\` to \`N\` from 0 to ${rawArticles.length - 1}) and every pre-split \`[S{N}]\` sentence included in full.
-
-Articles to analyze:
-${articlesPrompt}`;
+    const prompt = buildBatchArticlesPrompt(rawArticles, inputSentencesByArticle);
 
     const { result: batchPayload } = await this.pool.executeJson(
       {
@@ -913,17 +430,12 @@ ${articlesPrompt}`;
     onLog?: (msg: string) => void
   ): Promise<AnalyzedArticle> {
     const expectedSentences = splitArticleParagraphs(raw.paragraphs, raw.leadFi);
-    const articleBlock = this.formatArticleForPrompt(raw, expectedSentences);
     const shortId = crypto
       .createHash("md5")
       .update(raw.guid)
       .digest("hex")
       .slice(0, 8);
-
-    const prompt = `Analyze the single Finnish news article below and return one complete JSON object containing every pre-split \`[S{N}]\` sentence in full.
-
-Article to analyze:
-${articleBlock}`;
+    const prompt = buildSingleArticlePrompt(raw, expectedSentences);
 
     const { result } = await this.pool.executeJson(
       {
@@ -936,304 +448,13 @@ ${articleBlock}`;
       },
       (jsonText) => {
         const payload = JSON.parse(jsonText) as GeminiAnalysisPayload;
-        const analyzed = this.materializeArticle(raw, payload, expectedSentences);
-        this.validateMaterializedArticle(raw, analyzed, expectedSentences);
+        const analyzed = materializeArticle(raw, payload, expectedSentences);
+        validateMaterializedArticle(raw, analyzed, expectedSentences);
         return analyzed;
       },
       onLog
     );
 
     return result;
-  }
-
-  private materializeArticle(
-    raw: RawNewsArticle,
-    payload: GeminiAnalysisPayload,
-    expectedSentences: SplitFinnishSentence[]
-  ): AnalyzedArticle {
-    const articleId = crypto.createHash("md5").update(raw.guid).digest("hex").slice(0, 12);
-
-    const rawSentencesByIndex = new Map<number, RawSentencePayload>();
-    (payload.sentences ?? []).forEach((sent, fallbackIdx) => {
-      const idx =
-        typeof sent.sentenceIndex === "number" && Number.isInteger(sent.sentenceIndex)
-          ? sent.sentenceIndex
-          : fallbackIdx;
-      if (!rawSentencesByIndex.has(idx)) {
-        rawSentencesByIndex.set(idx, sent);
-      }
-    });
-
-    const orderedPayloads: Array<{
-      expected: SplitFinnishSentence;
-      sent: RawSentencePayload;
-    }> = [];
-
-    for (const expected of expectedSentences) {
-      const matched = rawSentencesByIndex.get(expected.sentenceIndex);
-      if (matched) {
-        orderedPayloads.push({ expected, sent: matched });
-      }
-    }
-
-    const sentences: AlignedSentence[] = orderedPayloads.map(({ expected, sent }) => {
-      const fiSegmentsRaw = sent.fiSegments ?? [];
-      const enSegmentsRaw = sent.translations?.en ?? [];
-      const ruSegmentsRaw = sent.translations?.ru ?? [];
-
-      const fiSpanIds = new Set(
-        fiSegmentsRaw.map((s) => s.spanId).filter((id): id is string => Boolean(id))
-      );
-      const enSpanIds = new Set(
-        enSegmentsRaw.map((s) => s.spanId).filter((id): id is string => Boolean(id))
-      );
-      const ruSpanIds = new Set(
-        ruSegmentsRaw.map((s) => s.spanId).filter((id): id is string => Boolean(id))
-      );
-
-      const candidateSpanIds = new Set<string>();
-      for (const ann of sent.grammarAnnotations ?? []) {
-        if (
-          ann.spanId &&
-          fiSpanIds.has(ann.spanId) &&
-          enSpanIds.has(ann.spanId) &&
-          ruSpanIds.has(ann.spanId)
-        ) {
-          candidateSpanIds.add(ann.spanId);
-        }
-      }
-
-      const sanitizedFi = sanitizeSegments(fiSegmentsRaw, candidateSpanIds);
-      const sanitizedEn = sanitizeSegments(enSegmentsRaw, candidateSpanIds);
-      const sanitizedRu = sanitizeSegments(ruSegmentsRaw, candidateSpanIds);
-
-      const annotationsMap = new Map<string, GrammarAnnotation>();
-      for (const ann of sent.grammarAnnotations ?? []) {
-        if (!candidateSpanIds.has(ann.spanId)) continue;
-
-        const finnishFeature = extractSpanPhrase(sanitizedFi, ann.spanId);
-        const enMapping = extractSpanPhrase(sanitizedEn, ann.spanId);
-        const ruMapping = extractSpanPhrase(sanitizedRu, ann.spanId);
-        if (!finnishFeature || !enMapping || !ruMapping) continue;
-
-        const category: GrammarCategory = VALID_CATEGORIES.has(ann.category)
-          ? ann.category
-          : "case";
-
-        annotationsMap.set(ann.spanId, {
-          spanId: ann.spanId,
-          category,
-          label: (ann.label ?? "").trim(),
-          ...(Array.isArray(ann.ruleIds) ? { ruleIds: ann.ruleIds } : {}),
-          lemma: (ann.lemma ?? "").trim(),
-          finnishFeature,
-          mappings: {
-            en: enMapping,
-            ru: ruMapping,
-          },
-          explanations: {
-            en: (ann.explanations?.en ?? "").trim(),
-            ru: (ann.explanations?.ru ?? "").trim(),
-          },
-        });
-      }
-
-      const validSpanIds = new Set(annotationsMap.keys());
-      const finalFiSegments = repairSegmentJoinSpacing(
-        sanitizeSegments(sanitizedFi, validSpanIds),
-        expected.text
-      );
-      const finalEnSegments = repairTranslationJoinSpacing(
-        sanitizeSegments(sanitizedEn, validSpanIds)
-      );
-      const finalRuSegments = repairTranslationJoinSpacing(
-        sanitizeSegments(sanitizedRu, validSpanIds)
-      );
-      return {
-        id: `${articleId}-sent-${expected.sentenceIndex}`,
-        paragraphIndex: expected.paragraphIndex,
-        fiSegments: finalFiSegments,
-        translations: {
-          en: finalEnSegments,
-          ru: finalRuSegments,
-        },
-        grammarAnnotations: Array.from(annotationsMap.values()),
-      };
-    });
-
-    const sentenceFiTexts = sentences.map((s) =>
-      s.fiSegments.map((seg) => seg.text).join("")
-    );
-
-    const vocabulary: VocabEntry[] = (payload.vocabulary ?? []).map((item, idx) => {
-      const contextSent = resolveSentenceForVocab(item, sentences, sentenceFiTexts);
-      const contextFi = contextSent
-        ? contextSent.fiSegments.map((seg) => seg.text).join("").trim()
-        : "";
-      const contextEn = contextSent
-        ? contextSent.translations.en.map((seg) => seg.text).join("").trim()
-        : "";
-      const contextRu = contextSent
-        ? contextSent.translations.ru.map((seg) => seg.text).join("").trim()
-        : "";
-
-      return {
-        id: `${articleId}-vocab-${idx}`,
-        lemma: (item.lemma ?? "").trim(),
-        formInArticle: (item.formInArticle ?? "").trim(),
-        partOfSpeech: (item.partOfSpeech ?? "").trim(),
-        morphologyNote: (item.morphologyNote ?? "").trim(),
-        glosses: {
-          en: (item.glosses?.en ?? "").trim(),
-          ru: (item.glosses?.ru ?? "").trim(),
-        },
-        contextFi,
-        contextTranslations: {
-          en: contextEn,
-          ru: contextRu,
-        },
-      };
-    });
-
-    const wordCount = raw.paragraphs.join(" ").split(/\s+/).filter(Boolean).length;
-    const readingMinutes = Math.max(2, Math.round(wordCount / 95));
-
-    return {
-      id: articleId,
-      guid: raw.guid,
-      contentHash: raw.contentHash,
-      languageSignature: LANGUAGE_SIGNATURE,
-      source: raw.source,
-      section: raw.section,
-      titleFi: raw.titleFi,
-      titleTranslations: {
-        en: (payload.titleTranslations?.en ?? "").trim(),
-        ru: (payload.titleTranslations?.ru ?? "").trim(),
-      },
-      url: raw.url,
-      publishedAt: raw.publishedAt,
-      analyzedAt: new Date().toISOString(),
-      leadFi: raw.leadFi,
-      leadTranslations: {
-        en: (payload.leadTranslations?.en ?? "").trim(),
-        ru: (payload.leadTranslations?.ru ?? "").trim(),
-      },
-      readingMinutes,
-      sentences,
-      vocabulary,
-    };
-  }
-
-  private validateMaterializedArticle(
-    raw: RawNewsArticle,
-    article: AnalyzedArticle,
-    expectedSentences: SplitFinnishSentence[]
-  ): void {
-    if (!article.titleTranslations.en || !article.titleTranslations.ru) {
-      throw new ArticleValidationError("Missing headline translation(s).");
-    }
-
-    if (
-      raw.leadFi.trim().length > 0 &&
-      (!article.leadTranslations.en || !article.leadTranslations.ru)
-    ) {
-      throw new ArticleValidationError("Missing lead translation(s).");
-    }
-
-    if (expectedSentences.length === 0) {
-      throw new ArticleValidationError("Article has no split input sentences.");
-    }
-
-    if (article.sentences.length !== expectedSentences.length) {
-      throw new ArticleValidationError(
-        `Sentence count mismatch: expected ${expectedSentences.length}, got ${article.sentences.length}.`
-      );
-    }
-
-    let annotatedSentenceCount = 0;
-
-    for (let i = 0; i < article.sentences.length; i += 1) {
-      const sent = article.sentences[i];
-      const expected = expectedSentences[i];
-
-      const reconstructedCanon = canonicalizeFinnishForComparison(
-        sent.fiSegments.map((s) => s.text).join("")
-      );
-      const expectedCanon = canonicalizeFinnishForComparison(expected.text);
-
-      if (
-        reconstructedCanon !== expectedCanon &&
-        reconstructedCanon.replace(/\s+/g, "") !== expectedCanon.replace(/\s+/g, "")
-      ) {
-        throw new ArticleValidationError(
-          `Sentence S${expected.sentenceIndex} Finnish text mismatch.`
-        );
-      }
-
-      const enText = normalizeWhitespace(
-        sent.translations.en.map((s) => s.text).join("")
-      );
-      const ruText = normalizeWhitespace(
-        sent.translations.ru.map((s) => s.text).join("")
-      );
-      if (!enText || !ruText) {
-        throw new ArticleValidationError(
-          `Sentence S${expected.sentenceIndex} missing English or Russian translation.`
-        );
-      }
-
-      for (const ann of sent.grammarAnnotations) {
-        if (
-          !ann.label ||
-          !ann.lemma ||
-          !ann.finnishFeature ||
-          !ann.mappings.en ||
-          !ann.mappings.ru ||
-          !ann.explanations.en ||
-          !ann.explanations.ru
-        ) {
-          throw new ArticleValidationError(
-            `Sentence S${expected.sentenceIndex} has incomplete grammar annotation (${ann.spanId}).`
-          );
-        }
-      }
-
-      if (sent.grammarAnnotations.length > 0) {
-        annotatedSentenceCount += 1;
-      }
-    }
-
-    const minAnnotatedSentences = Math.max(
-      1,
-      Math.floor(article.sentences.length * 0.6)
-    );
-    if (annotatedSentenceCount < minAnnotatedSentences) {
-      throw new ArticleValidationError(
-        `Insufficient aligned grammar annotations: ${annotatedSentenceCount}/${article.sentences.length} sentences annotated.`
-      );
-    }
-
-    const minVocab = Math.min(5, Math.max(3, article.sentences.length));
-    if (article.vocabulary.length < minVocab) {
-      throw new ArticleValidationError(
-        `Too few vocabulary items: ${article.vocabulary.length} < ${minVocab}.`
-      );
-    }
-
-    for (const vocab of article.vocabulary) {
-      if (
-        !vocab.lemma ||
-        !vocab.formInArticle ||
-        !vocab.glosses.en ||
-        !vocab.glosses.ru ||
-        !vocab.contextFi ||
-        !vocab.contextTranslations.en ||
-        !vocab.contextTranslations.ru
-      ) {
-        throw new ArticleValidationError(
-          `Incomplete vocabulary entry (${vocab.lemma || "unknown"}).`
-        );
-      }
-    }
   }
 }

@@ -79,6 +79,14 @@ export function getMotionCueForRule(
   return RULE_MOTION_CUE[ruleId] ?? null;
 }
 
+export function getMotionClassForCue(
+  kind: GrammarMotionCueKind | undefined
+): string {
+  if (kind === "in" || kind === "onto") return "cue-motion-in";
+  if (kind === "out" || kind === "off") return "cue-motion-out";
+  return "cue-motion-default";
+}
+
 export function getVisualSignatureForAnnotation(
   annotation: Pick<
     GrammarAnnotation,

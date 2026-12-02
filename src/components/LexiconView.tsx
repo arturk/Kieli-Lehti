@@ -15,10 +15,15 @@ import {
   type VocabEntry,
 } from "../types/linguistics";
 import {
+  filterSavedDeckItems,
+  filterVocabEntries,
+} from "../utils/articleFiltering";
+import {
   savedItemToReviewCard,
   vocabEntryToReviewCard,
 } from "../utils/flashcardMappers";
 import { buildUrlForRoute } from "../utils/urlSync";
+import { ArticleSelect } from "./common/ArticleSelect";
 import { CopyLinkButton } from "./common/CopyLinkButton";
 import { FlashcardReviewSurface } from "./common/FlashcardReviewSurface";
 import { TranslationToggle } from "./common/TranslationToggle";
@@ -77,39 +82,15 @@ export function LexiconView({
     setIsFlipped(false);
   }, [activeArticle.id, scope]);
 
-  const articleRows: VocabEntry[] = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return activeArticle.vocabulary;
-    return activeArticle.vocabulary.filter((r) => {
-      const glossMatch = targetLang
-        ? r.glosses[targetLang].toLowerCase().includes(q)
-        : r.glosses.en.toLowerCase().includes(q) ||
-          r.glosses.ru.toLowerCase().includes(q);
-      return (
-        r.lemma.toLowerCase().includes(q) ||
-        r.formInArticle.toLowerCase().includes(q) ||
-        glossMatch ||
-        r.partOfSpeech.toLowerCase().includes(q)
-      );
-    });
-  }, [activeArticle, query, targetLang]);
+  const articleRows: VocabEntry[] = useMemo(
+    () => filterVocabEntries(activeArticle.vocabulary, query, targetLang),
+    [activeArticle.vocabulary, query, targetLang]
+  );
 
-  const savedRows: SavedDeckItem[] = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return savedDeckItems;
-    return savedDeckItems.filter((r) => {
-      const glossMatch = targetLang
-        ? r.glosses[targetLang].toLowerCase().includes(q)
-        : r.glosses.en.toLowerCase().includes(q) ||
-          r.glosses.ru.toLowerCase().includes(q);
-      return (
-        r.promptFi.toLowerCase().includes(q) ||
-        r.subtitleFi.toLowerCase().includes(q) ||
-        glossMatch ||
-        r.articleTitleFi.toLowerCase().includes(q)
-      );
-    });
-  }, [savedDeckItems, query, targetLang]);
+  const savedRows: SavedDeckItem[] = useMemo(
+    () => filterSavedDeckItems(savedDeckItems, query, targetLang),
+    [savedDeckItems, query, targetLang]
+  );
 
   const reviewCards: ReviewCardViewModel[] = useMemo(() => {
     if (scope === "saved") {
@@ -220,18 +201,13 @@ export function LexiconView({
             </div>
 
             {scope === "article" && (
-              <select
-                aria-label={messages.lexicon.selectArticleAria}
+              <ArticleSelect
+                items={items}
                 value={activeArticle.id}
-                onChange={(e) => onSelectArticle(e.target.value)}
+                ariaLabel={messages.lexicon.selectArticleAria}
+                onChange={onSelectArticle}
                 className="min-w-0 max-w-[340px] w-full sm:w-auto rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-3 py-1.5 text-xs text-[var(--ink-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent-lapis)]"
-              >
-                {items.map((a, idx) => (
-                  <option key={a.id} value={a.id}>
-                    {String(idx + 1).padStart(2, "0")}. {a.source} — {a.titleFi}
-                  </option>
-                ))}
-              </select>
+              />
             )}
           </div>
 

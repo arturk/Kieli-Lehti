@@ -8,6 +8,7 @@ import {
   type EditionIndex,
   type NewsSource,
 } from "../types/linguistics";
+import { filterEditionItems } from "../utils/articleFiltering";
 import { paginateItems } from "../utils/pagination";
 import { PaginationBar } from "./common/PaginationBar";
 import { TranslationToggle } from "./common/TranslationToggle";
@@ -69,24 +70,10 @@ export function EditionView({
     }
   };
 
-  const filteredItems = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return index.items.filter((item) => {
-      if (sourceFilter !== "all" && item.source !== sourceFilter) {
-        return false;
-      }
-      if (!q) return true;
-      const translationMatch = targetLang
-        ? item.titleTranslations[targetLang].toLowerCase().includes(q)
-        : item.titleTranslations.en.toLowerCase().includes(q) ||
-          item.titleTranslations.ru.toLowerCase().includes(q);
-      return (
-        item.titleFi.toLowerCase().includes(q) ||
-        translationMatch ||
-        item.section.toLowerCase().includes(q)
-      );
-    });
-  }, [index.items, sourceFilter, query, targetLang]);
+  const filteredItems = useMemo(
+    () => filterEditionItems(index.items, sourceFilter, query, targetLang),
+    [index.items, sourceFilter, query, targetLang]
+  );
 
   const pagination = useMemo(
     () => paginateItems(filteredItems, currentPage, STORIES_PER_PAGE),

@@ -1,21 +1,20 @@
 import { ChevronLeft, ChevronRight, ExternalLink, List } from "lucide-react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useI18n } from "../i18n/I18nContext";
-import { buildUrlForRoute } from "../utils/urlSync";
 import {
   getRevealTargetLanguages,
   getVisibleTargetLanguages,
-  LANGUAGE_LABELS,
   toSafeExternalUrl,
   type AlignedSentence,
   type AnalyzedArticle,
   type ArticleSummary,
-  type GrammarAnnotation,
   type TargetLanguage,
 } from "../types/linguistics";
+import { buildUrlForRoute } from "../utils/urlSync";
+import { ArticleSelect } from "./common/ArticleSelect";
 import { CopyLinkButton } from "./common/CopyLinkButton";
 import { TranslationToggle } from "./common/TranslationToggle";
-import { AnnotatedSegments } from "./reader/SegmentRenderer";
+import { ReaderSentenceItem } from "./reader/ReaderSentenceItem";
 
 interface ParallelReaderProps {
   items: ArticleSummary[];
@@ -47,7 +46,9 @@ export function ParallelReader({
   onOpenLexicon,
 }: ParallelReaderProps) {
   const { locale, messages, t } = useI18n();
-  const [revealedSentenceIds, setRevealedSentenceIds] = useState<Record<string, boolean>>({});
+  const [revealedSentenceIds, setRevealedSentenceIds] = useState<
+    Record<string, boolean>
+  >({});
   const headerLangs = getVisibleTargetLanguages(locale, showTranslations);
   const revealLangs = getRevealTargetLanguages(locale);
   const isFiOnlyActive = headerLangs.length === 0;
@@ -66,15 +67,24 @@ export function ParallelReader({
     }));
   };
 
-  const paragraphGroups: Array<{ paragraphIndex: number; sentences: AlignedSentence[] }> = [];
-  for (const sent of article.sentences) {
-    const lastGroup = paragraphGroups[paragraphGroups.length - 1];
-    if (lastGroup && lastGroup.paragraphIndex === sent.paragraphIndex) {
-      lastGroup.sentences.push(sent);
-    } else {
-      paragraphGroups.push({ paragraphIndex: sent.paragraphIndex, sentences: [sent] });
+  const paragraphGroups = useMemo(() => {
+    const groups: Array<{
+      paragraphIndex: number;
+      sentences: AlignedSentence[];
+    }> = [];
+    for (const sent of article.sentences) {
+      const lastGroup = groups[groups.length - 1];
+      if (lastGroup && lastGroup.paragraphIndex === sent.paragraphIndex) {
+        lastGroup.sentences.push(sent);
+      } else {
+        groups.push({
+          paragraphIndex: sent.paragraphIndex,
+          sentences: [sent],
+        });
+      }
     }
-  }
+    return groups;
+  }, [article.sentences]);
 
   const visibleLanguagesForSentence = (sentenceId: string): TargetLanguage[] => {
     if (!isFiOnlyActive) return headerLangs;
@@ -94,18 +104,13 @@ export function ParallelReader({
             <span>{messages.reader.allArticles}</span>
           </button>
 
-          <select
-            aria-label={messages.reader.chooseArticleAria}
+          <ArticleSelect
+            items={items}
             value={article.id}
-            onChange={(e) => onSelectArticle(e.target.value)}
+            ariaLabel={messages.reader.chooseArticleAria}
+            onChange={onSelectArticle}
             className="min-w-0 flex-1 max-w-[340px] rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-3 py-1.5 text-xs text-[var(--ink-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent-lapis)]"
-          >
-            {items.map((item, idx) => (
-              <option key={item.id} value={item.id}>
-                {String(idx + 1).padStart(2, "0")}. {item.source} — {item.titleFi}
-              </option>
-            ))}
-          </select>
+          />
         </div>
 
         <div className="flex items-center gap-2 shrink-0 sm:justify-end">
@@ -136,7 +141,9 @@ export function ParallelReader({
 
       <header className="max-w-[72ch] border-b border-[var(--hairline)] pb-6">
         <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--ink-muted)]">
-          <span className="font-medium text-[var(--ink-secondary)]">{article.source}</span>
+          <span className="font-medium text-[var(--ink-secondary)]">
+            {article.source}
+          </span>
           <span aria-hidden="true">·</span>
           <span>{article.section}</span>
           <span aria-hidden="true">·</span>
@@ -206,75 +213,22 @@ export function ParallelReader({
       <div className="mt-8 max-w-[72ch] space-y-10">
         {paragraphGroups.map((group, pIdx) => (
           <section key={group.paragraphIndex} className="space-y-7">
-            {group.sentences.map((sent, sIdx) => {
-              const annotationsById = new Map<string, GrammarAnnotation>(
-                sent.grammarAnnotations.map((a) => [a.spanId, a])
-              );
-              const visibleLangs = visibleLanguagesForSentence(sent.id);
-
-              return (
-                <div
-                  key={sent.id}
-                  className="border-b border-[var(--hairline)]/80 pb-6 last:border-b-0"
-                >
-                  <div className="flex items-start gap-3">
-                    <span className="font-mono-code mt-1.5 text-[11px] text-[var(--ink-muted)] select-none shrink-0">
-                      {String(pIdx + 1).padStart(2, "0")}.{sIdx + 1}
-                    </span>
-
-                    <div className="min-w-0 flex-1 space-y-2.5">
-                      <p className="font-serif-editorial text-[18px] leading-[1.78] text-[var(--ink-primary)]">
-                        <AnnotatedSegments
-                          sentenceId={sent.id}
-                          segments={sent.fiSegments}
-                          annotationsById={annotationsById}
-                          role="source"
-                          activeSpanKey={activeSpanKey}
-                          lockedSpanKey={lockedSpanKey}
-                          resonantSpanKeys={resonantSpanKeys}
-                          onHoverSpan={onHoverSpan}
-                          onToggleLockSpan={onToggleLockSpan}
-                        />
-                      </p>
-
-                      {visibleLangs.map((lang) => (
-                        <div key={lang} className="flex items-baseline gap-2.5">
-                          <span className="font-mono-code text-[10px] font-medium text-[var(--ink-muted)] select-none shrink-0 w-5">
-                            {LANGUAGE_LABELS[lang].code}
-                          </span>
-                          <p className="font-serif-editorial text-[15.5px] leading-[1.68] text-[var(--ink-primary)]/85">
-                            <AnnotatedSegments
-                              sentenceId={sent.id}
-                              segments={sent.translations[lang]}
-                              annotationsById={annotationsById}
-                              role="counterpart"
-                              activeSpanKey={activeSpanKey}
-                              lockedSpanKey={lockedSpanKey}
-                              onHoverSpan={onHoverSpan}
-                              onToggleLockSpan={onToggleLockSpan}
-                            />
-                          </p>
-                        </div>
-                      ))}
-
-                      {isFiOnlyActive && (
-                        <div>
-                          <button
-                            type="button"
-                            onClick={() => toggleSentenceReveal(sent.id)}
-                            className="text-xs font-medium text-[var(--accent-lapis)] hover:underline cursor-pointer"
-                          >
-                            {revealedSentenceIds[sent.id]
-                              ? messages.reader.hideTranslations
-                              : messages.reader.revealTranslations}
-                          </button>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
+            {group.sentences.map((sent, sIdx) => (
+              <ReaderSentenceItem
+                key={sent.id}
+                sentence={sent}
+                sentenceNumberLabel={`${String(pIdx + 1).padStart(2, "0")}.${sIdx + 1}`}
+                visibleLangs={visibleLanguagesForSentence(sent.id)}
+                isFiOnlyActive={isFiOnlyActive}
+                isRevealed={Boolean(revealedSentenceIds[sent.id])}
+                onToggleReveal={toggleSentenceReveal}
+                activeSpanKey={activeSpanKey}
+                lockedSpanKey={lockedSpanKey}
+                resonantSpanKeys={resonantSpanKeys}
+                onHoverSpan={onHoverSpan}
+                onToggleLockSpan={onToggleLockSpan}
+              />
+            ))}
           </section>
         ))}
       </div>

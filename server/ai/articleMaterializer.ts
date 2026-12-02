@@ -1,0 +1,407 @@
+import crypto from "node:crypto";
+import {
+  LANGUAGE_SIGNATURE,
+  type AlignedSentence,
+  type AnalyzedArticle,
+  type GrammarAnnotation,
+  type GrammarCategory,
+  type TargetLanguage,
+  type TextSegment,
+  type VocabEntry,
+} from "../../src/types/linguistics.ts";
+import type { RawNewsArticle } from "../sources/types.ts";
+import {
+  normalizeWhitespace,
+  type SplitFinnishSentence,
+} from "../utils/finnishSentences.ts";
+import {
+  canonicalizeFinnishForComparison,
+  extractSpanPhrase,
+  repairSegmentJoinSpacing,
+  repairTranslationJoinSpacing,
+  sanitizeSegments,
+} from "./segmentAlignment.ts";
+
+export class ArticleValidationError extends Error {
+  public constructor(message: string) {
+    super(message);
+    this.name = "ArticleValidationError";
+  }
+}
+
+const VALID_CATEGORIES = new Set<GrammarCategory>([
+  "case",
+  "rection",
+  "clause",
+  "subject",
+  "connector",
+]);
+
+export interface RawGrammarAnnotationPayload {
+  spanId: string;
+  category: GrammarCategory;
+  label: string;
+  ruleIds?: string[];
+  lemma: string;
+  explanations: Record<TargetLanguage, string>;
+}
+
+export interface RawSentencePayload {
+  sentenceIndex: number;
+  fiSegments: TextSegment[];
+  translations: Record<TargetLanguage, TextSegment[]>;
+  grammarAnnotations: RawGrammarAnnotationPayload[];
+}
+
+export interface RawVocabPayload {
+  sentenceIndex: number;
+  lemma: string;
+  formInArticle: string;
+  partOfSpeech: string;
+  morphologyNote: string;
+  glosses: Record<TargetLanguage, string>;
+}
+
+export interface GeminiAnalysisPayload {
+  articleIndex?: number;
+  titleTranslations: Record<TargetLanguage, string>;
+  leadTranslations: Record<TargetLanguage, string>;
+  sentences: RawSentencePayload[];
+  vocabulary: RawVocabPayload[];
+}
+
+export interface GeminiBatchPayload {
+  articles: GeminiAnalysisPayload[];
+}
+
+export function resolveSentenceForVocab(
+  vocabItem: RawVocabPayload,
+  sentences: AlignedSentence[],
+  sentenceTextCache: string[]
+): AlignedSentence | undefined {
+  if (
+    Number.isInteger(vocabItem.sentenceIndex) &&
+    vocabItem.sentenceIndex >= 0 &&
+    vocabItem.sentenceIndex < sentences.length
+  ) {
+    return sentences[vocabItem.sentenceIndex];
+  }
+
+  const formNeedle = (vocabItem.formInArticle ?? "").trim().toLowerCase();
+  if (formNeedle) {
+    const matchedIdx = sentenceTextCache.findIndex((text) =>
+      text.toLowerCase().includes(formNeedle)
+    );
+    if (matchedIdx >= 0) {
+      return sentences[matchedIdx];
+    }
+  }
+
+  const lemmaNeedle = (vocabItem.lemma ?? "").trim().toLowerCase();
+  if (lemmaNeedle.length >= 4) {
+    const stem = lemmaNeedle.slice(0, Math.min(lemmaNeedle.length, 5));
+    const matchedIdx = sentenceTextCache.findIndex((text) =>
+      text.toLowerCase().includes(stem)
+    );
+    if (matchedIdx >= 0) {
+      return sentences[matchedIdx];
+    }
+  }
+
+  return sentences[0];
+}
+
+export function materializeArticle(
+  raw: RawNewsArticle,
+  payload: GeminiAnalysisPayload,
+  expectedSentences: SplitFinnishSentence[]
+): AnalyzedArticle {
+  const articleId = crypto
+    .createHash("md5")
+    .update(raw.guid)
+    .digest("hex")
+    .slice(0, 12);
+
+  const rawSentencesByIndex = new Map<number, RawSentencePayload>();
+  (payload.sentences ?? []).forEach((sent, fallbackIdx) => {
+    const idx =
+      typeof sent.sentenceIndex === "number" && Number.isInteger(sent.sentenceIndex)
+        ? sent.sentenceIndex
+        : fallbackIdx;
+    if (!rawSentencesByIndex.has(idx)) {
+      rawSentencesByIndex.set(idx, sent);
+    }
+  });
+
+  const orderedPayloads: Array<{
+    expected: SplitFinnishSentence;
+    sent: RawSentencePayload;
+  }> = [];
+
+  for (const expected of expectedSentences) {
+    const matched = rawSentencesByIndex.get(expected.sentenceIndex);
+    if (matched) {
+      orderedPayloads.push({ expected, sent: matched });
+    }
+  }
+
+  const sentences: AlignedSentence[] = orderedPayloads.map(({ expected, sent }) => {
+    const fiSegmentsRaw = sent.fiSegments ?? [];
+    const enSegmentsRaw = sent.translations?.en ?? [];
+    const ruSegmentsRaw = sent.translations?.ru ?? [];
+
+    const fiSpanIds = new Set(
+      fiSegmentsRaw.map((s) => s.spanId).filter((id): id is string => Boolean(id))
+    );
+    const enSpanIds = new Set(
+      enSegmentsRaw.map((s) => s.spanId).filter((id): id is string => Boolean(id))
+    );
+    const ruSpanIds = new Set(
+      ruSegmentsRaw.map((s) => s.spanId).filter((id): id is string => Boolean(id))
+    );
+
+    const candidateSpanIds = new Set<string>();
+    for (const ann of sent.grammarAnnotations ?? []) {
+      if (
+        ann.spanId &&
+        fiSpanIds.has(ann.spanId) &&
+        enSpanIds.has(ann.spanId) &&
+        ruSpanIds.has(ann.spanId)
+      ) {
+        candidateSpanIds.add(ann.spanId);
+      }
+    }
+
+    const sanitizedFi = sanitizeSegments(fiSegmentsRaw, candidateSpanIds);
+    const sanitizedEn = sanitizeSegments(enSegmentsRaw, candidateSpanIds);
+    const sanitizedRu = sanitizeSegments(ruSegmentsRaw, candidateSpanIds);
+
+    const annotationsMap = new Map<string, GrammarAnnotation>();
+    for (const ann of sent.grammarAnnotations ?? []) {
+      if (!candidateSpanIds.has(ann.spanId)) continue;
+
+      const finnishFeature = extractSpanPhrase(sanitizedFi, ann.spanId);
+      const enMapping = extractSpanPhrase(sanitizedEn, ann.spanId);
+      const ruMapping = extractSpanPhrase(sanitizedRu, ann.spanId);
+      if (!finnishFeature || !enMapping || !ruMapping) continue;
+
+      const category: GrammarCategory = VALID_CATEGORIES.has(ann.category)
+        ? ann.category
+        : "case";
+
+      annotationsMap.set(ann.spanId, {
+        spanId: ann.spanId,
+        category,
+        label: (ann.label ?? "").trim(),
+        ...(Array.isArray(ann.ruleIds) ? { ruleIds: ann.ruleIds } : {}),
+        lemma: (ann.lemma ?? "").trim(),
+        finnishFeature,
+        mappings: {
+          en: enMapping,
+          ru: ruMapping,
+        },
+        explanations: {
+          en: (ann.explanations?.en ?? "").trim(),
+          ru: (ann.explanations?.ru ?? "").trim(),
+        },
+      });
+    }
+
+    const validSpanIds = new Set(annotationsMap.keys());
+    const finalFiSegments = repairSegmentJoinSpacing(
+      sanitizeSegments(sanitizedFi, validSpanIds),
+      expected.text
+    );
+    const finalEnSegments = repairTranslationJoinSpacing(
+      sanitizeSegments(sanitizedEn, validSpanIds)
+    );
+    const finalRuSegments = repairTranslationJoinSpacing(
+      sanitizeSegments(sanitizedRu, validSpanIds)
+    );
+    return {
+      id: `${articleId}-sent-${expected.sentenceIndex}`,
+      paragraphIndex: expected.paragraphIndex,
+      fiSegments: finalFiSegments,
+      translations: {
+        en: finalEnSegments,
+        ru: finalRuSegments,
+      },
+      grammarAnnotations: Array.from(annotationsMap.values()),
+    };
+  });
+
+  const sentenceFiTexts = sentences.map((s) =>
+    s.fiSegments.map((seg) => seg.text).join("")
+  );
+
+  const vocabulary: VocabEntry[] = (payload.vocabulary ?? []).map((item, idx) => {
+    const contextSent = resolveSentenceForVocab(item, sentences, sentenceFiTexts);
+    const contextFi = contextSent
+      ? contextSent.fiSegments.map((seg) => seg.text).join("").trim()
+      : "";
+    const contextEn = contextSent
+      ? contextSent.translations.en.map((seg) => seg.text).join("").trim()
+      : "";
+    const contextRu = contextSent
+      ? contextSent.translations.ru.map((seg) => seg.text).join("").trim()
+      : "";
+
+    return {
+      id: `${articleId}-vocab-${idx}`,
+      lemma: (item.lemma ?? "").trim(),
+      formInArticle: (item.formInArticle ?? "").trim(),
+      partOfSpeech: (item.partOfSpeech ?? "").trim(),
+      morphologyNote: (item.morphologyNote ?? "").trim(),
+      glosses: {
+        en: (item.glosses?.en ?? "").trim(),
+        ru: (item.glosses?.ru ?? "").trim(),
+      },
+      contextFi,
+      contextTranslations: {
+        en: contextEn,
+        ru: contextRu,
+      },
+    };
+  });
+
+  const wordCount = raw.paragraphs.join(" ").split(/\s+/).filter(Boolean).length;
+  const readingMinutes = Math.max(2, Math.round(wordCount / 95));
+
+  return {
+    id: articleId,
+    guid: raw.guid,
+    contentHash: raw.contentHash,
+    languageSignature: LANGUAGE_SIGNATURE,
+    source: raw.source,
+    section: raw.section,
+    titleFi: raw.titleFi,
+    titleTranslations: {
+      en: (payload.titleTranslations?.en ?? "").trim(),
+      ru: (payload.titleTranslations?.ru ?? "").trim(),
+    },
+    url: raw.url,
+    publishedAt: raw.publishedAt,
+    analyzedAt: new Date().toISOString(),
+    leadFi: raw.leadFi,
+    leadTranslations: {
+      en: (payload.leadTranslations?.en ?? "").trim(),
+      ru: (payload.leadTranslations?.ru ?? "").trim(),
+    },
+    readingMinutes,
+    sentences,
+    vocabulary,
+  };
+}
+
+export function validateMaterializedArticle(
+  raw: RawNewsArticle,
+  article: AnalyzedArticle,
+  expectedSentences: SplitFinnishSentence[]
+): void {
+  if (!article.titleTranslations.en || !article.titleTranslations.ru) {
+    throw new ArticleValidationError("Missing headline translation(s).");
+  }
+
+  if (
+    raw.leadFi.trim().length > 0 &&
+    (!article.leadTranslations.en || !article.leadTranslations.ru)
+  ) {
+    throw new ArticleValidationError("Missing lead translation(s).");
+  }
+
+  if (expectedSentences.length === 0) {
+    throw new ArticleValidationError("Article has no split input sentences.");
+  }
+
+  if (article.sentences.length !== expectedSentences.length) {
+    throw new ArticleValidationError(
+      `Sentence count mismatch: expected ${expectedSentences.length}, got ${article.sentences.length}.`
+    );
+  }
+
+  let annotatedSentenceCount = 0;
+
+  for (let i = 0; i < article.sentences.length; i += 1) {
+    const sent = article.sentences[i];
+    const expected = expectedSentences[i];
+
+    const reconstructedCanon = canonicalizeFinnishForComparison(
+      sent.fiSegments.map((s) => s.text).join("")
+    );
+    const expectedCanon = canonicalizeFinnishForComparison(expected.text);
+
+    if (
+      reconstructedCanon !== expectedCanon &&
+      reconstructedCanon.replace(/\s+/g, "") !== expectedCanon.replace(/\s+/g, "")
+    ) {
+      throw new ArticleValidationError(
+        `Sentence S${expected.sentenceIndex} Finnish text mismatch.`
+      );
+    }
+
+    const enText = normalizeWhitespace(
+      sent.translations.en.map((s) => s.text).join("")
+    );
+    const ruText = normalizeWhitespace(
+      sent.translations.ru.map((s) => s.text).join("")
+    );
+    if (!enText || !ruText) {
+      throw new ArticleValidationError(
+        `Sentence S${expected.sentenceIndex} missing English or Russian translation.`
+      );
+    }
+
+    for (const ann of sent.grammarAnnotations) {
+      if (
+        !ann.label ||
+        !ann.lemma ||
+        !ann.finnishFeature ||
+        !ann.mappings.en ||
+        !ann.mappings.ru ||
+        !ann.explanations.en ||
+        !ann.explanations.ru
+      ) {
+        throw new ArticleValidationError(
+          `Sentence S${expected.sentenceIndex} has incomplete grammar annotation (${ann.spanId}).`
+        );
+      }
+    }
+
+    if (sent.grammarAnnotations.length > 0) {
+      annotatedSentenceCount += 1;
+    }
+  }
+
+  const minAnnotatedSentences = Math.max(
+    1,
+    Math.floor(article.sentences.length * 0.6)
+  );
+  if (annotatedSentenceCount < minAnnotatedSentences) {
+    throw new ArticleValidationError(
+      `Insufficient aligned grammar annotations: ${annotatedSentenceCount}/${article.sentences.length} sentences annotated.`
+    );
+  }
+
+  const minVocab = Math.min(5, Math.max(3, article.sentences.length));
+  if (article.vocabulary.length < minVocab) {
+    throw new ArticleValidationError(
+      `Too few vocabulary items: ${article.vocabulary.length} < ${minVocab}.`
+    );
+  }
+
+  for (const vocab of article.vocabulary) {
+    if (
+      !vocab.lemma ||
+      !vocab.formInArticle ||
+      !vocab.glosses.en ||
+      !vocab.glosses.ru ||
+      !vocab.contextFi ||
+      !vocab.contextTranslations.en ||
+      !vocab.contextTranslations.ru
+    ) {
+      throw new ArticleValidationError(
+        `Incomplete vocabulary entry (${vocab.lemma || "unknown"}).`
+      );
+    }
+  }
+}

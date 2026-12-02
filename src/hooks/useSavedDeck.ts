@@ -7,40 +7,35 @@ import type {
   VocabEntry,
 } from "../types/linguistics";
 import {
+  applyMasteredToggle,
   applySrsRating,
   createGrammarSavedItem,
   createVocabSavedItem,
+  localSavedDeckAdapter,
   makeGrammarDeckId,
   makeVocabDeckId,
-  readSavedDeckFromStorage,
-  SAVED_DECK_STORAGE_KEY,
-  writeSavedDeckToStorage,
+  type SavedDeckStorageAdapter,
 } from "../utils/savedDeckStorage";
 
-export function useSavedDeck() {
-  const [items, setItems] = useState<SavedDeckItem[]>(() =>
-    readSavedDeckFromStorage()
-  );
+export function useSavedDeck(
+  adapter: SavedDeckStorageAdapter = localSavedDeckAdapter
+) {
+  const [items, setItems] = useState<SavedDeckItem[]>(() => adapter.load());
 
   useEffect(() => {
-    const handleStorage = (event: StorageEvent) => {
-      if (event.key === SAVED_DECK_STORAGE_KEY) {
-        setItems(readSavedDeckFromStorage());
-      }
-    };
-    window.addEventListener("storage", handleStorage);
-    return () => window.removeEventListener("storage", handleStorage);
-  }, []);
+    if (!adapter.subscribe) return;
+    return adapter.subscribe(() => setItems(adapter.load()));
+  }, [adapter]);
 
   const updateItems = useCallback(
     (updater: (prev: SavedDeckItem[]) => SavedDeckItem[]) => {
       setItems((prev) => {
         const next = updater(prev);
-        writeSavedDeckToStorage(next);
+        adapter.save(next);
         return next;
       });
     },
-    []
+    [adapter]
   );
 
   const isSaved = useCallback(
@@ -92,25 +87,7 @@ export function useSavedDeck() {
   const toggleMastered = useCallback(
     (id: string) => {
       updateItems((prev) =>
-        prev.map((item) => {
-          if (item.id !== id) return item;
-          const nextMastered = !item.mastered;
-          const nowMs = Date.now();
-          const dayMs = 24 * 60 * 60 * 1000;
-          return {
-            ...item,
-            mastered: nextMastered,
-            srs: {
-              intervalDays: nextMastered ? 7 : 0,
-              reps: nextMastered ? Math.max(2, item.srs?.reps ?? 0) : 0,
-              lapses: item.srs?.lapses ?? 0,
-              dueAt: new Date(
-                nextMastered ? nowMs + 7 * dayMs : nowMs
-              ).toISOString(),
-              lastReviewedAt: new Date(nowMs).toISOString(),
-            },
-          };
-        })
+        prev.map((item) => (item.id === id ? applyMasteredToggle(item) : item))
       );
     },
     [updateItems]

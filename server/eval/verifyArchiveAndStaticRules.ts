@@ -8,6 +8,10 @@ import {
   type AnalyzedArticle,
 } from "../../src/types/linguistics.ts";
 import {
+  filterEditionItems,
+  filterVocabEntries,
+} from "../../src/utils/articleFiltering.ts";
+import {
   getArticleSchemaVersion,
   sanitizeArticleDocument,
   validateArticleAnalysis,
@@ -16,7 +20,12 @@ import { resolveGrammarScopesForAnnotation } from "../../src/utils/grammarScopeR
 import { getVisualSignatureForAnnotation } from "../../src/utils/grammarVisualSignature.ts";
 import { splitPhraseIntoMorphemes } from "../../src/utils/morphemeSplitter.ts";
 import { buildRecallChallenge } from "../../src/utils/recallChallengeBuilder.ts";
-import { applySrsRating, isSavedItemDue } from "../../src/utils/savedDeckStorage.ts";
+import {
+  applyMasteredToggle,
+  applySrsRating,
+  isSavedItemDue,
+} from "../../src/utils/savedDeckStorage.ts";
+import { repairTranslationJoinSpacing } from "../ai/segmentAlignment.ts";
 import { applyStaticGrammarChecks } from "../ai/staticGrammarValidator.ts";
 import { EditionRepository } from "../repositories/editionRepository.ts";
 
@@ -170,6 +179,61 @@ function verifyCompoundAndTrapResolver(): void {
     isSavedItemDue(scheduled, Date.UTC(2026, 11, 3, 12, 0, 0)),
     true
   );
+
+  const toggledMastered = applyMasteredToggle(scheduled);
+  assert.equal(toggledMastered.mastered, true);
+  assert.equal(applyMasteredToggle(toggledMastered).mastered, false);
+
+  const filteredSummaries = filterEditionItems(
+    [
+      {
+        id: "a1",
+        guid: "g1",
+        file: "a1.json",
+        languageSignature: LANGUAGE_SIGNATURE,
+        source: "Yle Uutiset",
+        section: "Kotimaa",
+        titleFi: "Talvijunat",
+        titleTranslations: { en: "Winter trains", ru: "Зимние поезда" },
+        url: "https://yle.fi/a/1",
+        publishedAt: "2026-12-01T08:00:00.000Z",
+        leadFi: "Lead",
+        readingMinutes: 2,
+        sentenceCount: 1,
+        annotationCount: 1,
+        vocabularyCount: 1,
+      },
+    ],
+    "Yle Uutiset",
+    "trains",
+    "en"
+  );
+  assert.equal(filteredSummaries.length, 1);
+
+  const filteredVocab = filterVocabEntries(
+    [
+      {
+        id: "v1",
+        lemma: "vuoro",
+        formInArticle: "vuoroja",
+        partOfSpeech: "substantiivi",
+        morphologyNote: "part.",
+        glosses: { en: "service", ru: "рейс" },
+        contextFi: "Uusia vuoroja.",
+        contextTranslations: { en: "New services.", ru: "Новые рейсы." },
+      },
+    ],
+    "рейс",
+    "ru"
+  );
+  assert.equal(filteredVocab.length, 1);
+
+  const repairedSegs = repairTranslationJoinSpacing([
+    { text: "Many passengers", spanId: "s1" },
+    { text: "wait", spanId: "s2" },
+    { text: "." },
+  ]);
+  assert.equal(repairedSegs.map((s) => s.text).join(""), "Many passengers wait.");
 
   // 3c. Unified site & translation language mapping
   assert.equal(getTargetLanguageForLocale("en"), "en");

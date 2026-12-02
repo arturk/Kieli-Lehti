@@ -68,6 +68,32 @@ export function toArticleSummary(
   };
 }
 
+export function sortArticleSummariesNewestFirst(
+  summaries: ArticleSummary[]
+): ArticleSummary[] {
+  return [...summaries].sort((a, b) => {
+    const tA = Date.parse(a.publishedAt || a.analyzedAt || "") || 0;
+    const tB = Date.parse(b.publishedAt || b.analyzedAt || "") || 0;
+    return tB - tA;
+  });
+}
+
+export function buildEditionIndex(
+  entries: Iterable<{ article: AnalyzedArticle; file: string }>,
+  retentionDays = serverConfig.retentionDays
+): EditionIndex {
+  const summaries: ArticleSummary[] = [];
+  for (const { article, file } of entries) {
+    summaries.push(toArticleSummary(article, file || toArticleFileName(article.id)));
+  }
+  return {
+    updatedAt: new Date().toISOString(),
+    retentionDays,
+    languageSignature: LANGUAGE_SIGNATURE,
+    items: sortArticleSummariesNewestFirst(summaries),
+  };
+}
+
 export class EditionRepository {
   private readonly articlesDir: string;
   private readonly indexFile: string;

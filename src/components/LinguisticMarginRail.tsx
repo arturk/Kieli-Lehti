@@ -1,5 +1,5 @@
-import { Bookmark, BookmarkCheck, Check, Unlock } from "lucide-react";
-import { Fragment, useEffect, useMemo, useState } from "react";
+import { Bookmark, BookmarkCheck, Unlock } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
 import type { ResonantExampleItem } from "../hooks/useGrammarSelection";
 import { useI18n } from "../i18n/I18nContext";
 import {
@@ -12,12 +12,12 @@ import {
   resolveGrammarScopesForAnnotation,
   type ResolvedGrammarRuleMatch,
 } from "../utils/grammarScopeResolver";
-import {
-  getMotionCueForRule,
-  getVisualSignatureForAnnotation,
-} from "../utils/grammarVisualSignature";
+import { getVisualSignatureForAnnotation } from "../utils/grammarVisualSignature";
 import { splitPhraseIntoMorphemes } from "../utils/morphemeSplitter";
 import { buildRecallChallenge } from "../utils/recallChallengeBuilder";
+import { MorphemePhraseDisplay } from "./common/MorphemePhraseDisplay";
+import { RecallChallengeWidget } from "./common/RecallChallengeWidget";
+import { GrammarScopeCard } from "./margin/GrammarScopeCard";
 
 interface LinguisticMarginRailProps {
   sentenceId?: string | null;
@@ -30,12 +30,6 @@ interface LinguisticMarginRailProps {
   onClearLock: () => void;
   isActiveSaved?: boolean;
   onToggleSaveActive?: () => void;
-}
-
-function getMotionClassForCue(kind: string | undefined): string {
-  if (kind === "in" || kind === "onto") return "cue-motion-in";
-  if (kind === "out" || kind === "off") return "cue-motion-out";
-  return "cue-motion-default";
 }
 
 export function LinguisticMarginRail({
@@ -52,13 +46,11 @@ export function LinguisticMarginRail({
 }: LinguisticMarginRailProps) {
   const { locale, messages, t } = useI18n();
   const [revealInFiMode, setRevealInFiMode] = useState(false);
-  const [selectedChoice, setSelectedChoice] = useState<string | null>(null);
-  const [wrongChoice, setWrongChoice] = useState<string | null>(null);
+
+  const spanAnimationKey = `${sentenceId ?? ""}::${activeAnnotation?.spanId ?? ""}`;
 
   useEffect(() => {
     setRevealInFiMode(false);
-    setSelectedChoice(null);
-    setWrongChoice(null);
   }, [
     sentenceId,
     activeAnnotation?.spanId,
@@ -148,8 +140,6 @@ export function LinguisticMarginRail({
     ? messages.marginRail.emptyHintFiOnly
     : messages.marginRail.emptyHintTranslated;
 
-  const spanAnimationKey = `${sentenceId ?? ""}::${activeAnnotation?.spanId ?? ""}`;
-
   return (
     <aside className="space-y-6 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:pr-1">
       <div className="rounded-lg border border-[var(--hairline)] bg-[var(--bg-card)] p-6">
@@ -206,20 +196,10 @@ export function LinguisticMarginRail({
                 key={spanAnimationKey}
                 className="mt-2.5 font-serif-editorial text-xl font-semibold text-[var(--ink-primary)]"
               >
-                {morphemeTokens.length > 0
-                  ? morphemeTokens.map((tok, idx) =>
-                      tok.isWhitespace ? (
-                        <Fragment key={idx}>{tok.rawToken}</Fragment>
-                      ) : tok.ending ? (
-                        <span key={idx} className="inline-block whitespace-nowrap">
-                          <span>{tok.stem}</span>
-                          <span className="morpheme-ending">{tok.ending}</span>
-                        </span>
-                      ) : (
-                        <Fragment key={idx}>{tok.rawToken}</Fragment>
-                      )
-                    )
-                  : activeAnnotation.finnishFeature}
+                <MorphemePhraseDisplay
+                  tokens={morphemeTokens}
+                  fallback={activeAnnotation.finnishFeature}
+                />
               </div>
 
               <div className="mt-1 text-xs text-[var(--ink-muted)]">
@@ -301,57 +281,12 @@ export function LinguisticMarginRail({
             {isFiOnly && (
               <div className="border-t border-[var(--hairline)] pt-3 space-y-3">
                 {fiRecallChallenge && (
-                  <div className="space-y-2">
-                    <div className="text-xs font-medium text-[var(--ink-muted)]">
-                      {fiRecallChallenge.mode === "cloze"
-                        ? messages.lexicon.recallClozePrompt
-                        : messages.lexicon.recallScopePrompt}
-                    </div>
-                    {fiRecallChallenge.mode === "cloze" && (
-                      <div className="font-serif-editorial text-sm font-semibold text-[var(--ink-primary)]">
-                        {fiRecallChallenge.maskedPrompt}
-                      </div>
-                    )}
-                    <div className="flex flex-wrap gap-1.5">
-                      {fiRecallChallenge.options.map((opt) => {
-                        const isPickedCorrect =
-                          selectedChoice === opt.ruleId && opt.isCorrect;
-                        const isPickedWrong = wrongChoice === opt.ruleId;
-                        return (
-                          <button
-                            key={opt.ruleId}
-                            type="button"
-                            onClick={() => {
-                              setSelectedChoice(opt.ruleId);
-                              if (opt.isCorrect) {
-                                setWrongChoice(null);
-                                setRevealInFiMode(true);
-                              } else {
-                                setWrongChoice(opt.ruleId);
-                              }
-                            }}
-                            className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
-                              isPickedCorrect
-                                ? "border-[#166534] bg-[var(--bg-surface)] text-[#166534]"
-                                : isPickedWrong
-                                  ? "recall-shake-feedback border-[#9a3412] bg-[var(--bg-card)] text-[#9a3412]"
-                                  : "border-[var(--hairline)] bg-[var(--bg-card)] text-[var(--ink-primary)] hover:bg-[var(--bg-surface)]"
-                            }`}
-                          >
-                            <span className="font-mono-code">{opt.label}</span>
-                            {isPickedCorrect && (
-                              <Check className="h-3 w-3" aria-hidden="true" />
-                            )}
-                          </button>
-                        );
-                      })}
-                    </div>
-                    {wrongChoice && (
-                      <p className="text-[11px] text-[#9a3412]">
-                        {messages.lexicon.recallTryAgain}
-                      </p>
-                    )}
-                  </div>
+                  <RecallChallengeWidget
+                    challenge={fiRecallChallenge}
+                    resetKey={`${spanAnimationKey}::${locale}::${String(showTranslations)}`}
+                    variant="compact"
+                    onSolved={() => setRevealInFiMode(true)}
+                  />
                 )}
 
                 <button
@@ -372,131 +307,14 @@ export function LinguisticMarginRail({
                 className="border-t border-[var(--hairline)] pt-3.5 space-y-5"
               >
                 {groupedScopes.map(({ scope, rules }, groupIdx) => (
-                  <div
+                  <GrammarScopeCard
                     key={scope.id}
-                    className={
-                      groupIdx > 0
-                        ? "border-t border-[var(--hairline)] pt-4 space-y-3"
-                        : "space-y-3"
-                    }
-                  >
-                    <div className="space-y-1.5">
-                      <div className="text-[11px] font-semibold tracking-wide text-[var(--ink-muted)] uppercase">
-                        {messages.marginRail.grammarScopeSection} ·{" "}
-                        <span className="text-[var(--ink-secondary)]">
-                          {scope.title[locale]}
-                        </span>
-                      </div>
-                      <p className="text-xs leading-relaxed text-[var(--ink-secondary)]">
-                        {scope.overview[locale]}
-                      </p>
-                    </div>
-
-                    {rules.map((rule, ruleIdx) => {
-                      const cue = getMotionCueForRule(rule.id);
-                      return (
-                        <div
-                          key={rule.id}
-                          className={
-                            ruleIdx > 0
-                              ? "border-t border-[var(--hairline)] pt-3 space-y-2"
-                              : "space-y-2 pt-0.5"
-                          }
-                        >
-                          <div className="flex flex-wrap items-baseline justify-between gap-2">
-                            <h3 className="text-[13px] font-semibold text-[var(--ink-primary)]">
-                              {rule.title[locale]}
-                            </h3>
-                            <span className="inline-flex items-center gap-1.5 font-mono-code text-[11px] font-medium text-[var(--accent-lapis)]">
-                              {cue && (
-                                <span
-                                  key={`${spanAnimationKey}::${rule.id}`}
-                                  aria-hidden="true"
-                                  className={getMotionClassForCue(cue.kind)}
-                                >
-                                  {cue.symbol}
-                                </span>
-                              )}
-                              <span>{rule.pattern}</span>
-                            </span>
-                          </div>
-
-                          <div className="space-y-1">
-                            <div className="text-[11px] font-medium text-[var(--ink-muted)]">
-                              {messages.marginRail.usedWhenLabel}
-                            </div>
-                            <p className="text-[13px] leading-relaxed text-[var(--ink-primary)]/90">
-                              {rule.whenUsed[locale]}
-                            </p>
-                          </div>
-
-                          <div className="space-y-1">
-                            <div className="text-[11px] font-medium text-[var(--ink-muted)]">
-                              {messages.marginRail.howFormedLabel}
-                            </div>
-                            <p className="text-[13px] leading-relaxed text-[var(--ink-secondary)]">
-                              {rule.howFormed[locale]}
-                            </p>
-                          </div>
-                        </div>
-                      );
-                    })}
-
-                    <div className="pt-1 space-y-1.5">
-                      <div className="text-[11px] font-medium text-[var(--ink-muted)]">
-                        {messages.marginRail.scopeComparisonLabel}
-                      </div>
-                      <ul className="divide-y divide-[var(--hairline)] border-t border-[var(--hairline)]">
-                        {scope.rules.map((sibling) => {
-                          const isMatchedRule = matchedRuleIdSet.has(sibling.id);
-                          const siblingCue = getMotionCueForRule(sibling.id);
-                          return (
-                            <li
-                              key={sibling.id}
-                              className={`py-2 text-xs transition-colors ${
-                                isMatchedRule
-                                  ? "bg-[var(--bg-surface)] px-2.5 rounded"
-                                  : "px-1"
-                              }`}
-                            >
-                              <div className="flex items-baseline justify-between gap-2">
-                                <span
-                                  className={
-                                    isMatchedRule
-                                      ? "font-semibold text-[var(--accent-lapis)]"
-                                      : "font-medium text-[var(--ink-primary)]/90"
-                                  }
-                                >
-                                  {siblingCue && (
-                                    <span
-                                      aria-hidden="true"
-                                      className="mr-1.5 font-mono-code text-[11px] opacity-80"
-                                    >
-                                      {siblingCue.symbol}
-                                    </span>
-                                  )}
-                                  {sibling.shortName[locale]}
-                                </span>
-                                <span className="font-mono-code text-[11px] text-[var(--ink-secondary)] shrink-0">
-                                  {sibling.pattern}
-                                </span>
-                              </div>
-                              <div className="mt-0.5 flex items-baseline justify-between gap-2 text-[11px]">
-                                <span className="text-[var(--ink-secondary)]">
-                                  {sibling.shortContrast[locale]}
-                                </span>
-                                {isMatchedRule && (
-                                  <span className="font-medium text-[var(--accent-lapis)] shrink-0">
-                                    {messages.marginRail.activeRuleTag}
-                                  </span>
-                                )}
-                              </div>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    </div>
-                  </div>
+                    scope={scope}
+                    rules={rules}
+                    matchedRuleIdSet={matchedRuleIdSet}
+                    spanAnimationKey={spanAnimationKey}
+                    showDivider={groupIdx > 0}
+                  />
                 ))}
               </section>
             )}

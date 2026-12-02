@@ -1,15 +1,9 @@
-import {
-  LANGUAGE_SIGNATURE,
-  type AnalyzedArticle,
-  type ArticleSummary,
-  type EditionIndex,
-} from "../../src/types/linguistics.ts";
+import type { AnalyzedArticle } from "../../src/types/linguistics.ts";
 import { LinguisticAnalyzer } from "../ai/linguisticAnalyzer.ts";
 import { serverConfig } from "../config/env.ts";
 import {
+  buildEditionIndex,
   EditionRepository,
-  toArticleFileName,
-  toArticleSummary,
 } from "../repositories/editionRepository.ts";
 import type { RawNewsArticle } from "../sources/types.ts";
 
@@ -254,22 +248,13 @@ export class SparseReanalyzer {
     }
 
     if (articlesUpdated > 0) {
-      const summaries: ArticleSummary[] = Array.from(allArticlesByFile.entries())
-        .map(([fileName, article]) =>
-          toArticleSummary(article, fileName || toArticleFileName(article.id))
-        )
-        .sort((a, b) => {
-          const tA = Date.parse(a.publishedAt || a.analyzedAt || "") || 0;
-          const tB = Date.parse(b.publishedAt || b.analyzedAt || "") || 0;
-          return tB - tA;
-        });
-
-      const nextIndex: EditionIndex = {
-        updatedAt: new Date().toISOString(),
-        retentionDays: serverConfig.retentionDays,
-        languageSignature: LANGUAGE_SIGNATURE,
-        items: summaries,
-      };
+      const nextIndex = buildEditionIndex(
+        Array.from(allArticlesByFile.entries(), ([file, article]) => ({
+          file,
+          article,
+        })),
+        serverConfig.retentionDays
+      );
       await this.repository.writeIndex(nextIndex);
     }
 

@@ -16,45 +16,13 @@ import {
   type SupportedLocale,
   type TranslationMessages,
 } from "./types";
-
-const LOCALE_STORAGE_KEY = "kieli-lehti-ui-locale";
+import { readInitialLocale, saveLocale } from "../utils/userPreferences";
 
 const MESSAGE_CATALOG: Record<SupportedLocale, TranslationMessages> = {
   en: enMessages,
   fi: fiMessages,
   ru: ruMessages,
 };
-
-function isSupportedLocale(value: string | null | undefined): value is SupportedLocale {
-  return value === "en" || value === "fi" || value === "ru";
-}
-
-function detectInitialLocale(): SupportedLocale {
-  try {
-    const saved = window.localStorage.getItem(LOCALE_STORAGE_KEY);
-    if (isSupportedLocale(saved)) {
-      return saved;
-    }
-  } catch {
-    // Ignore storage access restrictions
-  }
-
-  if (typeof navigator !== "undefined") {
-    const candidates =
-      Array.isArray(navigator.languages) && navigator.languages.length > 0
-        ? navigator.languages
-        : [navigator.language];
-    for (const lang of candidates) {
-      if (!lang) continue;
-      const prefix = lang.toLowerCase().split("-")[0];
-      if (isSupportedLocale(prefix)) {
-        return prefix;
-      }
-    }
-  }
-
-  return "en";
-}
 
 export function interpolate(
   template: string,
@@ -96,16 +64,12 @@ const I18nContext = createContext<I18nContextValue | null>(null);
 
 export function I18nProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<SupportedLocale>(() =>
-    detectInitialLocale()
+    readInitialLocale()
   );
 
   const setLocale = useCallback((next: SupportedLocale) => {
     setLocaleState(next);
-    try {
-      window.localStorage.setItem(LOCALE_STORAGE_KEY, next);
-    } catch {
-      // Ignore storage access restrictions
-    }
+    saveLocale(next);
   }, []);
 
   const messages = MESSAGE_CATALOG[locale];

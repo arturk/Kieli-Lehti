@@ -8,6 +8,20 @@ export interface MorphemeTokenSplit {
   matchedRuleId: CanonicalGrammarRuleId | null;
 }
 
+interface MorphemeSplitContext {
+  word: string;
+  lower: string;
+  hasRule: (id: CanonicalGrammarRuleId) => boolean;
+  hasPostpositionNeighbor: boolean;
+}
+
+interface MorphemeSplitRule {
+  when: (ctx: MorphemeSplitContext) => boolean;
+  match: (
+    ctx: MorphemeSplitContext
+  ) => { stem: string; ending: string; matchedRuleId: CanonicalGrammarRuleId } | null;
+}
+
 const POSTPOSITION_WORDS = new Set([
   "mukaan",
   "mukana",
@@ -40,7 +54,173 @@ const POSTPOSITION_WORDS = new Set([
 const AUXILIARY_OLLA_RE = /^(?:olen|olet|on|olemme|olette|ovat|olin|olit|oli|olimme|olitte|olivat|ei|en|et|emme|ette|eivät)$/i;
 const NEGATION_WORD_RE = /^(?:en|et|ei|eikä|emme|ette|eivät)$/i;
 const NON_TRANSLATIVE_WORDS = new Set(["yksi", "kaksi", "miksi", "siksi", "täksi"]);
-const NON_NOMINATIVE_T_WORDS = new Set(["että", "nyt", "mutta", "vaikka", "kun", "jos", "oli", "ovat", "olivat"]);
+const NON_NOMINATIVE_T_WORDS = new Set([
+  "että",
+  "nyt",
+  "mutta",
+  "vaikka",
+  "kun",
+  "jos",
+  "oli",
+  "ovat",
+  "olivat",
+]);
+
+function regexSplitRule(
+  ruleId: CanonicalGrammarRuleId,
+  pattern: RegExp,
+  guard?: (ctx: MorphemeSplitContext) => boolean
+): MorphemeSplitRule {
+  return {
+    when: (ctx) => ctx.hasRule(ruleId) && (!guard || guard(ctx)),
+    match: (ctx) => {
+      const m = ctx.word.match(pattern);
+      return m ? { stem: m[1], ending: m[2], matchedRuleId: ruleId } : null;
+    },
+  };
+}
+
+/**
+ * Ordered declarative morpheme-splitting rules.
+ * Earlier rules take precedence (e.g. 3rd infinitive -maan/-massa/-masta before local cases).
+ */
+const MORPHEME_SPLIT_RULES: ReadonlyArray<MorphemeSplitRule> = [
+  // 1. Negation verb itself
+  {
+    when: (ctx) => ctx.hasRule("kieltolause") && NEGATION_WORD_RE.test(ctx.lower),
+    match: (ctx) => ({ stem: "", ending: ctx.word, matchedRuleId: "kieltolause" }),
+  },
+
+  // 2. 3rd infinitive suffixes (must run before inner location cases)
+  regexSplitRule("ma-infinitiivi-illatiivi", /^([a-zäöåA-ZÄÖÅ]{3,})(maan|mään)$/),
+  regexSplitRule("ma-infinitiivi-inessiivi", /^([a-zäöåA-ZÄÖÅ]{3,})(massa|mässä)$/),
+  regexSplitRule("ma-infinitiivi-elatiivi", /^([a-zäöåA-ZÄÖÅ]{3,})(masta|mästä)$/),
+
+  // 3. Perfect / pluperfect participles (active or passive)
+  {
+    when: (ctx) =>
+      (ctx.hasRule("perfekti") || ctx.hasRule("pluskvamperfekti")) &&
+      !AUXILIARY_OLLA_RE.test(ctx.lower),
+    match: (ctx) => {
+      const m = ctx.word.match(/^([a-zäöåA-ZÄÖÅ]{2,})(neet|nut|nyt|ttu|tty|tu|ty)$/);
+      if (!m) return null;
+      return {
+        stem: m[1],
+        ending: m[2],
+        matchedRuleId: ctx.hasRule("pluskvamperfekti")
+          ? "pluskvamperfekti"
+          : "perfekti",
+      };
+    },
+  },
+
+  // 4. Passive verb forms
+  regexSplitRule(
+    "passiivi",
+    /^([a-zäöåA-ZÄÖÅ]{2,})(taan|tään|daan|dään|laan|lään|naan|nään|raan|rään|ttiin|tiin|ttu|tty)$/
+  ),
+
+  // 5. Conditional -isi-
+  regexSplitRule(
+    "konditionaali",
+    /^([a-zäöåA-ZÄÖÅ]{2,})(isi(?:n|t|mme|tte|vat|vät)?)$/
+  ),
+
+  // 6. Inner & outer local cases
+  regexSplitRule("inessiivi", /^([a-zäöåA-ZÄÖÅ]{2,})(ssa|ssä)$/),
+  regexSplitRule("elatiivi", /^([a-zäöåA-ZÄÖÅ]{2,})(sta|stä)$/),
+  {
+    when: (ctx) => ctx.hasRule("illatiivi"),
+    match: (ctx) => {
+      const m = ctx.word.match(/^([a-zäöåA-ZÄÖÅ]{2,})(seen|siin|h[aeiouyäö]n)$/);
+      if (m) return { stem: m[1], ending: m[2], matchedRuleId: "illatiivi" };
+      const dbl = ctx.word.match(/^([a-zäöåA-ZÄÖÅ]{2,}[aeiouyäö])([aeiouyäö]n)$/);
+      if (
+        dbl &&
+        dbl[1].slice(-1).toLowerCase() === dbl[2].slice(0, 1).toLowerCase()
+      ) {
+        return { stem: dbl[1], ending: dbl[2], matchedRuleId: "illatiivi" };
+      }
+      return null;
+    },
+  },
+  regexSplitRule("adessiivi", /^([a-zäöåA-ZÄÖÅ]{2,})(lla|llä)$/),
+  regexSplitRule("ablatiivi", /^([a-zäöåA-ZÄÖÅ]{2,})(lta|ltä)$/),
+  regexSplitRule("allatiivi", /^([a-zäöåA-ZÄÖÅ]{2,})(lle)$/),
+
+  // 7. State / role cases
+  regexSplitRule(
+    "translatiivi",
+    /^([a-zäöåA-ZÄÖÅ]{3,})(ksi)$/,
+    (ctx) => !NON_TRANSLATIVE_WORDS.has(ctx.lower)
+  ),
+  regexSplitRule(
+    "essiivi",
+    /^([a-zäöåA-ZÄÖÅ]{3,})(na|nä)$/,
+    (ctx) => !POSTPOSITION_WORDS.has(ctx.lower)
+  ),
+
+  // 8. E-infinitive
+  regexSplitRule("e-infinitiivi", /^([a-zäöåA-ZÄÖÅ]{3,})(essa|essä|en)$/),
+
+  // 9. Possessive suffix
+  regexSplitRule(
+    "omistusliite",
+    /^([a-zäöåA-ZÄÖÅ]{3,})(nsa|nsä|mme|nne|ni|si)$/
+  ),
+
+  // 10. Partitive / numeral + partitive
+  {
+    when: (ctx) =>
+      ctx.hasRule("partitiivi") || ctx.hasRule("lukusana-partitiivi"),
+    match: (ctx) => {
+      const pRule: CanonicalGrammarRuleId = ctx.hasRule("lukusana-partitiivi")
+        ? "lukusana-partitiivi"
+        : "partitiivi";
+      const mLong = ctx.word.match(/^([a-zäöåA-ZÄÖÅ]{3,})(tta|ttä|ta|tä)$/);
+      if (mLong) return { stem: mLong[1], ending: mLong[2], matchedRuleId: pRule };
+      const mShort = ctx.word.match(/^([a-zäöåA-ZÄÖÅ]{3,}[aeiouyäöij])(a|ä)$/);
+      if (mShort && !AUXILIARY_OLLA_RE.test(ctx.lower)) {
+        return { stem: mShort[1], ending: mShort[2], matchedRuleId: pRule };
+      }
+      return null;
+    },
+  },
+
+  // 11. Genitive / postposition + genitive
+  {
+    when: (ctx) =>
+      (ctx.hasRule("genetiivi") || ctx.hasRule("postpositio-genetiivi")) &&
+      !AUXILIARY_OLLA_RE.test(ctx.lower) &&
+      !POSTPOSITION_WORDS.has(ctx.lower),
+    match: (ctx) => {
+      const m = ctx.word.match(/^([a-zäöåA-ZÄÖÅ]{2,})(den|tten|n)$/);
+      if (!m) return null;
+      return {
+        stem: m[1],
+        ending: m[2],
+        matchedRuleId: ctx.hasRule("postpositio-genetiivi")
+          ? "postpositio-genetiivi"
+          : "genetiivi",
+      };
+    },
+  },
+
+  // 12. Plural nominative -t
+  regexSplitRule(
+    "nominatiivi",
+    /^([a-zäöåA-ZÄÖÅ]{3,})(t)$/,
+    (ctx) =>
+      !NON_NOMINATIVE_T_WORDS.has(ctx.lower) && !AUXILIARY_OLLA_RE.test(ctx.lower)
+  ),
+
+  // 13. Verb imperfect -i- / -si-
+  regexSplitRule(
+    "imperfekti",
+    /^([a-zäöåA-ZÄÖÅ]{2,})(si(?:n|t|mme|tte|vat|vät)?)$/,
+    (ctx) => !AUXILIARY_OLLA_RE.test(ctx.lower)
+  ),
+];
 
 function stripPunctuationEdge(token: string): {
   leading: string;
@@ -66,151 +246,17 @@ function trySplitWordEnding(
   const lower = word.toLowerCase();
   if (lower.length < 2) return null;
 
-  const hasRule = (id: CanonicalGrammarRuleId) => ruleIds.includes(id);
+  const ctx: MorphemeSplitContext = {
+    word,
+    lower,
+    hasRule: (id) => ruleIds.includes(id),
+    hasPostpositionNeighbor,
+  };
 
-  // 1. Negation verb itself
-  if (hasRule("kieltolause") && NEGATION_WORD_RE.test(lower)) {
-    return { stem: "", ending: word, matchedRuleId: "kieltolause" };
-  }
-
-  // 2. 3rd infinitive suffixes (must run before inner location cases)
-  if (hasRule("ma-infinitiivi-illatiivi")) {
-    const m = word.match(/^([a-zäöåA-ZÄÖÅ]{3,})(maan|mään)$/);
-    if (m) return { stem: m[1], ending: m[2], matchedRuleId: "ma-infinitiivi-illatiivi" };
-  }
-  if (hasRule("ma-infinitiivi-inessiivi")) {
-    const m = word.match(/^([a-zäöåA-ZÄÖÅ]{3,})(massa|mässä)$/);
-    if (m) return { stem: m[1], ending: m[2], matchedRuleId: "ma-infinitiivi-inessiivi" };
-  }
-  if (hasRule("ma-infinitiivi-elatiivi")) {
-    const m = word.match(/^([a-zäöåA-ZÄÖÅ]{3,})(masta|mästä)$/);
-    if (m) return { stem: m[1], ending: m[2], matchedRuleId: "ma-infinitiivi-elatiivi" };
-  }
-
-  // 3. Perfect / pluperfect participles (active or passive)
-  if (hasRule("perfekti") || hasRule("pluskvamperfekti")) {
-    const activeRule: CanonicalGrammarRuleId = hasRule("pluskvamperfekti")
-      ? "pluskvamperfekti"
-      : "perfekti";
-    const m = word.match(/^([a-zäöåA-ZÄÖÅ]{2,})(neet|nut|nyt|ttu|tty|tu|ty)$/);
-    if (m && !AUXILIARY_OLLA_RE.test(lower)) {
-      return { stem: m[1], ending: m[2], matchedRuleId: activeRule };
-    }
-  }
-
-  // 4. Passive verb forms
-  if (hasRule("passiivi")) {
-    const m = word.match(
-      /^([a-zäöåA-ZÄÖÅ]{2,})(taan|tään|daan|dään|laan|lään|naan|nään|raan|rään|ttiin|tiin|ttu|tty)$/
-    );
-    if (m) return { stem: m[1], ending: m[2], matchedRuleId: "passiivi" };
-  }
-
-  // 5. Conditional -isi-
-  if (hasRule("konditionaali")) {
-    const m = word.match(/^([a-zäöåA-ZÄÖÅ]{2,})(isi(?:n|t|mme|tte|vat|vät)?)$/);
-    if (m) return { stem: m[1], ending: m[2], matchedRuleId: "konditionaali" };
-  }
-
-  // 6. Inner & outer local cases
-  if (hasRule("inessiivi")) {
-    const m = word.match(/^([a-zäöåA-ZÄÖÅ]{2,})(ssa|ssä)$/);
-    if (m) return { stem: m[1], ending: m[2], matchedRuleId: "inessiivi" };
-  }
-  if (hasRule("elatiivi")) {
-    const m = word.match(/^([a-zäöåA-ZÄÖÅ]{2,})(sta|stä)$/);
-    if (m) return { stem: m[1], ending: m[2], matchedRuleId: "elatiivi" };
-  }
-  if (hasRule("illatiivi")) {
-    const m = word.match(
-      /^([a-zäöåA-ZÄÖÅ]{2,})(seen|siin|h[aeiouyäö]n)$/
-    );
-    if (m) return { stem: m[1], ending: m[2], matchedRuleId: "illatiivi" };
-    const dbl = word.match(
-      /^([a-zäöåA-ZÄÖÅ]{2,}[aeiouyäö])([aeiouyäö]n)$/
-    );
-    if (
-      dbl &&
-      dbl[1].slice(-1).toLowerCase() === dbl[2].slice(0, 1).toLowerCase()
-    ) {
-      return { stem: dbl[1], ending: dbl[2], matchedRuleId: "illatiivi" };
-    }
-  }
-  if (hasRule("adessiivi")) {
-    const m = word.match(/^([a-zäöåA-ZÄÖÅ]{2,})(lla|llä)$/);
-    if (m) return { stem: m[1], ending: m[2], matchedRuleId: "adessiivi" };
-  }
-  if (hasRule("ablatiivi")) {
-    const m = word.match(/^([a-zäöåA-ZÄÖÅ]{2,})(lta|ltä)$/);
-    if (m) return { stem: m[1], ending: m[2], matchedRuleId: "ablatiivi" };
-  }
-  if (hasRule("allatiivi")) {
-    const m = word.match(/^([a-zäöåA-ZÄÖÅ]{2,})(lle)$/);
-    if (m) return { stem: m[1], ending: m[2], matchedRuleId: "allatiivi" };
-  }
-
-  // 7. State / role cases
-  if (hasRule("translatiivi") && !NON_TRANSLATIVE_WORDS.has(lower)) {
-    const m = word.match(/^([a-zäöåA-ZÄÖÅ]{3,})(ksi)$/);
-    if (m) return { stem: m[1], ending: m[2], matchedRuleId: "translatiivi" };
-  }
-  if (hasRule("essiivi")) {
-    const m = word.match(/^([a-zäöåA-ZÄÖÅ]{3,})(na|nä)$/);
-    if (m && !POSTPOSITION_WORDS.has(lower)) {
-      return { stem: m[1], ending: m[2], matchedRuleId: "essiivi" };
-    }
-  }
-
-  // 8. E-infinitive
-  if (hasRule("e-infinitiivi")) {
-    const m = word.match(/^([a-zäöåA-ZÄÖÅ]{3,})(essa|essä|en)$/);
-    if (m) return { stem: m[1], ending: m[2], matchedRuleId: "e-infinitiivi" };
-  }
-
-  // 9. Possessive suffix
-  if (hasRule("omistusliite")) {
-    const m = word.match(/^([a-zäöåA-ZÄÖÅ]{3,})(nsa|nsä|mme|nne|ni|si)$/);
-    if (m) return { stem: m[1], ending: m[2], matchedRuleId: "omistusliite" };
-  }
-
-  // 10. Partitive / numeral + partitive
-  if (hasRule("partitiivi") || hasRule("lukusana-partitiivi")) {
-    const pRule: CanonicalGrammarRuleId = hasRule("lukusana-partitiivi")
-      ? "lukusana-partitiivi"
-      : "partitiivi";
-    const mLong = word.match(/^([a-zäöåA-ZÄÖÅ]{3,})(tta|ttä|ta|tä)$/);
-    if (mLong) return { stem: mLong[1], ending: mLong[2], matchedRuleId: pRule };
-    const mShort = word.match(/^([a-zäöåA-ZÄÖÅ]{3,}[aeiouyäöij])(a|ä)$/);
-    if (mShort && !AUXILIARY_OLLA_RE.test(lower)) {
-      return { stem: mShort[1], ending: mShort[2], matchedRuleId: pRule };
-    }
-  }
-
-  // 11. Genitive / postposition + genitive
-  if (hasRule("genetiivi") || hasRule("postpositio-genetiivi")) {
-    const gRule: CanonicalGrammarRuleId = hasRule("postpositio-genetiivi")
-      ? "postpositio-genetiivi"
-      : "genetiivi";
-    if (!POSTPOSITION_WORDS.has(lower) || !hasPostpositionNeighbor) {
-      const m = word.match(/^([a-zäöåA-ZÄÖÅ]{2,})(den|tten|n)$/);
-      if (m && !AUXILIARY_OLLA_RE.test(lower) && !POSTPOSITION_WORDS.has(lower)) {
-        return { stem: m[1], ending: m[2], matchedRuleId: gRule };
-      }
-    }
-  }
-
-  // 12. Plural nominative -t
-  if (hasRule("nominatiivi") && !NON_NOMINATIVE_T_WORDS.has(lower)) {
-    const m = word.match(/^([a-zäöåA-ZÄÖÅ]{3,})(t)$/);
-    if (m && !AUXILIARY_OLLA_RE.test(lower)) {
-      return { stem: m[1], ending: m[2], matchedRuleId: "nominatiivi" };
-    }
-  }
-
-  // 13. Verb imperfect -i- / -si-
-  if (hasRule("imperfekti") && !AUXILIARY_OLLA_RE.test(lower)) {
-    const m = word.match(/^([a-zäöåA-ZÄÖÅ]{2,})(si(?:n|t|mme|tte|vat|vät)?)$/);
-    if (m) return { stem: m[1], ending: m[2], matchedRuleId: "imperfekti" };
+  for (const rule of MORPHEME_SPLIT_RULES) {
+    if (!rule.when(ctx)) continue;
+    const hit = rule.match(ctx);
+    if (hit) return hit;
   }
 
   return null;

@@ -14,6 +14,12 @@ import { getVisualSignatureForAnnotation } from "./grammarVisualSignature";
 export const SAVED_DECK_STORAGE_KEY = "kieli-lehti-saved-deck-v1";
 const DAY_MS = 24 * 60 * 60 * 1000;
 
+export interface SavedDeckStorageAdapter {
+  load(): SavedDeckItem[];
+  save(items: SavedDeckItem[]): void;
+  subscribe?(onExternalChange: () => void): () => void;
+}
+
 export function makeVocabDeckId(entry: VocabEntry): string {
   return `vocab::${entry.id}`;
 }
@@ -50,7 +56,6 @@ export function previewSrsIntervalDays(
     if (reps === 1 || prevInterval < 3) return 3;
     return Math.min(45, Math.max(prevInterval + 2, Math.round(prevInterval * 2.1)));
   }
-  // "easy"
   if (reps <= 0 || prevInterval < 1) return 3;
   return Math.min(60, Math.max(7, Math.round(prevInterval * 2.6)));
 }
@@ -75,6 +80,24 @@ export function applySrsRating(
       reps: nextReps,
       lapses: nextLapses,
       dueAt: new Date(dueMs).toISOString(),
+      lastReviewedAt: new Date(nowMs).toISOString(),
+    },
+  };
+}
+
+export function applyMasteredToggle(
+  item: SavedDeckItem,
+  nowMs = Date.now()
+): SavedDeckItem {
+  const nextMastered = !item.mastered;
+  return {
+    ...item,
+    mastered: nextMastered,
+    srs: {
+      intervalDays: nextMastered ? 7 : 0,
+      reps: nextMastered ? Math.max(2, item.srs?.reps ?? 0) : 0,
+      lapses: item.srs?.lapses ?? 0,
+      dueAt: new Date(nextMastered ? nowMs + 7 * DAY_MS : nowMs).toISOString(),
       lastReviewedAt: new Date(nowMs).toISOString(),
     },
   };
@@ -107,6 +130,21 @@ export function writeSavedDeckToStorage(items: SavedDeckItem[]): void {
     // Ignore storage quota or private browsing restrictions
   }
 }
+
+export const localSavedDeckAdapter: SavedDeckStorageAdapter = {
+  load: readSavedDeckFromStorage,
+  save: writeSavedDeckToStorage,
+  subscribe(onExternalChange) {
+    if (typeof window === "undefined") return () => {};
+    const handleStorage = (event: StorageEvent) => {
+      if (event.key === SAVED_DECK_STORAGE_KEY) {
+        onExternalChange();
+      }
+    };
+    window.addEventListener("storage", handleStorage);
+    return () => window.removeEventListener("storage", handleStorage);
+  },
+};
 
 export function createVocabSavedItem(
   article: AnalyzedArticle,
