@@ -4,23 +4,31 @@ export type NewsSourceId = "yle" | "iltasanomat";
 
 export type TargetLanguage = "en" | "ru";
 
-export type TranslationMode = "all" | "en" | "ru" | "none";
+export type SiteLocale = "fi" | "en" | "ru";
 
 export const TARGET_LANGUAGES: ReadonlyArray<TargetLanguage> = ["en", "ru"];
 
-export function getVisibleLanguages(mode: TranslationMode): TargetLanguage[] {
-  if (mode === "all") return [...TARGET_LANGUAGES];
-  if (mode === "en") return ["en"];
-  if (mode === "ru") return ["ru"];
-  return [];
+export function getTargetLanguageForLocale(
+  locale: SiteLocale
+): TargetLanguage | null {
+  if (locale === "en") return "en";
+  if (locale === "ru") return "ru";
+  return null;
 }
 
-export const TRANSLATION_MODES: ReadonlyArray<TranslationMode> = [
-  "all",
-  "en",
-  "ru",
-  "none",
-];
+export function getVisibleTargetLanguages(
+  locale: SiteLocale,
+  showTranslations: boolean
+): TargetLanguage[] {
+  if (!showTranslations) return [];
+  const target = getTargetLanguageForLocale(locale);
+  return target ? [target] : [];
+}
+
+export function getRevealTargetLanguages(locale: SiteLocale): TargetLanguage[] {
+  const target = getTargetLanguageForLocale(locale);
+  return target ? [target] : [...TARGET_LANGUAGES];
+}
 
 export const LANGUAGE_SIGNATURE = TARGET_LANGUAGES.join(",");
 

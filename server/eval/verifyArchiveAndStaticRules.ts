@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import { GRAMMAR_SCOPE_FAMILIES } from "../../src/data/grammarScopeRules.ts";
 import {
+  getRevealTargetLanguages,
+  getTargetLanguageForLocale,
+  getVisibleTargetLanguages,
   LANGUAGE_SIGNATURE,
   type AnalyzedArticle,
 } from "../../src/types/linguistics.ts";
@@ -167,6 +170,19 @@ function verifyCompoundAndTrapResolver(): void {
     isSavedItemDue(scheduled, Date.UTC(2026, 11, 3, 12, 0, 0)),
     true
   );
+
+  // 3c. Unified site & translation language mapping
+  assert.equal(getTargetLanguageForLocale("en"), "en");
+  assert.equal(getTargetLanguageForLocale("ru"), "ru");
+  assert.equal(getTargetLanguageForLocale("fi"), null);
+  assert.deepEqual(getVisibleTargetLanguages("en", true), ["en"]);
+  assert.deepEqual(getVisibleTargetLanguages("ru", true), ["ru"]);
+  assert.deepEqual(getVisibleTargetLanguages("fi", true), []);
+  assert.deepEqual(getVisibleTargetLanguages("en", false), []);
+  assert.deepEqual(getVisibleTargetLanguages("ru", false), []);
+  assert.deepEqual(getRevealTargetLanguages("en"), ["en"]);
+  assert.deepEqual(getRevealTargetLanguages("ru"), ["ru"]);
+  assert.deepEqual(getRevealTargetLanguages("fi"), ["en", "ru"]);
 
   // 4. Static grammar checks on ingested article
   const syntheticArticle: AnalyzedArticle = {

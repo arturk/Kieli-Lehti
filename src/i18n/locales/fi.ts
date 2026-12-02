@@ -2,23 +2,22 @@ import type { TranslationMessages } from "../types";
 
 export const fiMessages: TranslationMessages = {
   meta: {
-    pageTitle: "Kieli & Lehti — Kolmikielinen uutis- ja kielioppilukija",
-    uiLanguageLabel: "Käyttöliittymän kieli",
-    uiLanguageShortLabel: "Käyttöliittymä:",
-    switchLanguageAria: "Valitse käyttöliittymän kieli",
+    pageTitle: "Kieli & Lehti — Suomenkielinen uutis- ja kielioppilukija",
+    uiLanguageLabel: "Sivuston ja käännösten kieli",
+    uiLanguageShortLabel: "Kieli:",
+    switchLanguageAria: "Valitse sivuston ja käännösten kieli",
   },
-  translationModes: {
-    all: "FI + EN + RU",
-    en: "FI + EN",
-    ru: "FI + RU",
-    none: "Vain FI",
+  translationToggle: {
+    label: "Käännös:",
+    groupAria: "Näytä tai piilota käännökset",
+    onLabel: "Päällä ({{lang}})",
+    fiOnlyLabel: "Vain FI",
+    fiLocaleNotice: "Alkuperäinen suomi — valitse yläpalkista English tai Русский nähdäksesi käännökset",
   },
-  translationModeLabel: "Käännökset:",
-  translationModeGroupAria: "Käännösten näyttötapa",
   loading: {
     broadsheetKicker: "Ladataan lukemistoa",
     broadsheetTitle: "Haetaan artikkeleita, käännöksiä ja kielioppihuomioita...",
-    broadsheetSubtitle: "Avataan kolmikielinen suomenkielinen uutisarkisto.",
+    broadsheetSubtitle: "Avataan analysoitu suomenkielinen uutisarkisto.",
     articleAnalysis: "Ladataan artikkelianalyysia...",
   },
   errors: {
@@ -37,7 +36,7 @@ export const fiMessages: TranslationMessages = {
     noArticlesHintSuffix: "",
   },
   edition: {
-    kicker: "Kolmikielinen lukuarkisto · Suomi · Englanti · Venäjä",
+    kicker: "Suomenkielinen uutis- ja kielioppiarkisto · Yle · Ilta-Sanomat",
     title: "Analysoidut suomenkieliset artikkelit",
     summaryStats: "{{count}} {{unit}}{{pastDays}} · {{updated}}",
     pastDaysSegment: " · viime {{count}} {{unit}}",
@@ -73,7 +72,7 @@ export const fiMessages: TranslationMessages = {
     copyLink: "Kopioi linkki",
     copiedLink: "Kopioitu",
     copyLinkAria: "Kopioi jaettava linkki tähän artikkeliin",
-    revealTranslations: "Näytä englanti ja venäjä",
+    revealTranslations: "Näytä käännökset",
     hideTranslations: "Piilota käännökset",
   },
   marginRail: {
@@ -82,7 +81,7 @@ export const fiMessages: TranslationMessages = {
     saveToDeck: "Tallenna pakkaan",
     savedToDeck: "Tallennettu",
     lemmaLabel: "Perusmuoto:",
-    parallelCorrespondence: "Käännöksissä",
+    parallelCorrespondence: "Käännöksessä",
     linguisticExplanation: "Miten tämä toimii",
     grammarScopeSection: "Kielioppialueen yleissääntö",
     usedWhenLabel: "Milloin käytetään",
@@ -91,15 +90,11 @@ export const fiMessages: TranslationMessages = {
     activeRuleTag: "Aktiivinen sääntö",
     alsoInArticleLabel: "Myös tässä artikkelissa ({{count}})",
     jumpToExampleAria: "Siirry esimerkkiin artikkelissa: {{phrase}}",
-    revealNote: "Näytä englannin- ja venäjänkielinen huomio",
-    hideNote: "Piilota englannin- ja venäjänkielinen huomio",
-    emptyHintAll:
-      "Vie osoitin minkä tahansa korostetun suomen-, englannin- tai venäjänkielisen ilmauksen päälle nähdäksesi sen vastineet kaikilla kolmella rivillä.",
-    emptyHintEn:
-      "Vie osoitin minkä tahansa korostetun suomen- tai englanninkielisen ilmauksen päälle nähdäksesi sen vastineet.",
-    emptyHintRu:
-      "Vie osoitin minkä tahansa korostetun suomen- tai venäjänkielisen ilmauksen päälle nähdäksesi sen vastineet.",
-    emptyHintNone:
+    revealNote: "Näytä käännös ja huomio",
+    hideNote: "Piilota käännös ja huomio",
+    emptyHintTranslated:
+      "Vie osoitin minkä tahansa korostetun suomen- tai käännösilmauksen päälle nähdäksesi sen vastineen.",
+    emptyHintFiOnly:
       "Vie osoitin minkä tahansa korostetun suomenkielisen ilmauksen päälle nähdäksesi sen kielioppihuomion ja perusmuodon.",
     lockHint:
       "Napsauta ilmausta lukitaksesi huomion ja korostaaksesi samat säännöt artikkelissa.",
@@ -127,9 +122,7 @@ export const fiMessages: TranslationMessages = {
     colNumber: "#",
     colLemmaForm: "Perusmuoto ja tekstiasu",
     colMorphology: "Morfologia",
-    colGlossEn: "Englanninkielinen vastine",
-    colGlossRu: "Venäjänkielinen vastine",
-    colGlossBoth: "Englannin ja venäjän vastineet",
+    colGloss: "Vastineet (EN / RU)",
     colContext: "Esiintymä tekstissä",
     colDeck: "Pakka",
     inTextLabel: "Tekstissä:",
@@ -197,16 +190,16 @@ export const fiMessages: TranslationMessages = {
     dismissButton: "Selvä, piilota ohje",
     steps: [
       {
-        title: "Valitse näytettävät käännökset",
-        body: "Valitse Käännökset-riviltä FI + EN, FI + RU, kaikki kolme kieltä tai pelkkä suomi. Yläpalkin Käyttöliittymä-valinta vaihtaa sivuston valikot.",
+        title: "Yksi kielivalinta sivustolle ja käännöksille",
+        body: "Yläpalkin kielivalinta (Suomi, English, Русский) määrittää sekä valikot että uutisten käännöskielen. Suomi-tilassa luet suoraan suomeksi; EN- ja RU-tiloissa voit myös piilottaa käännökset Vain FI -kytkimellä ja kurkata tarvittaessa yksittäisen virkkeen käännöksen.",
       },
       {
-        title: "Osoita tai napsauta suomen ilmauksia",
-        body: "Vie artikkelissa osoitin alleviivatun ilmauksen päälle nähdäksesi käännösvastineet, tai napsauta ilmausta lukitaksesi kielioppiselityksen marginaaliin.",
+        title: "Tutki suomen ilmauksia ja rakenteita",
+        body: "Vie osoitin alleviivatun ilmauksen päälle nähdäksesi sen vastineen tai napsauta ilmausta lukitaksesi marginaalin kielioppihuomion, sanavartalon ja päätteen jaon, yleissäännöt sekä artikkelin muut vastaavat esiintymät.",
       },
       {
-        title: "Tallenna kortteja ja kertaa milloin vain",
-        body: "Lisää hyödyllisiä sanoja tai kielioppihuomioita selaimesi pakkaan ja avaa yläpalkin Tallennetut-ikkuna kertaamista varten.",
+        title: "Tallenna kortteja ja harjoittele aktiivisesti",
+        body: "Lisää sanoja artikkelin sanastosta tai kielioppihuomioita marginaalista selaimesi pakkaan. Avaa yläpalkista Tallennetut harjoitellaksesi päätteitä ja ajastettua kertausta.",
       },
     ],
   },

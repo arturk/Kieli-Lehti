@@ -2,23 +2,22 @@ import type { TranslationMessages } from "../types";
 
 export const ruMessages: TranslationMessages = {
   meta: {
-    pageTitle: "Kieli & Lehti — Трёхъязычный разбор финских новостей",
-    uiLanguageLabel: "Язык интерфейса",
-    uiLanguageShortLabel: "Язык сайта:",
-    switchLanguageAria: "Выбрать язык интерфейса сайта",
+    pageTitle: "Kieli & Lehti — Разбор финских новостей и грамматики",
+    uiLanguageLabel: "Язык сайта и перевода",
+    uiLanguageShortLabel: "Язык:",
+    switchLanguageAria: "Выбрать язык сайта и перевода",
   },
-  translationModes: {
-    all: "FI + EN + RU",
-    en: "FI + EN",
-    ru: "FI + RU",
-    none: "Только FI",
+  translationToggle: {
+    label: "Перевод:",
+    groupAria: "Показать или скрыть перевод",
+    onLabel: "Вкл ({{lang}})",
+    fiOnlyLabel: "Только FI",
+    fiLocaleNotice: "Оригинал на финском — выберите English или Русский вверху для перевода",
   },
-  translationModeLabel: "Переводы:",
-  translationModeGroupAria: "Режим отображения переводов",
   loading: {
     broadsheetKicker: "Загрузка выпуска",
     broadsheetTitle: "Загружаем финские статьи, переводы и грамматические заметки...",
-    broadsheetSubtitle: "Открываем подготовленный трёхъязычный новостной архив.",
+    broadsheetSubtitle: "Открываем подготовленный новостной архив с разбором.",
     articleAnalysis: "Загрузка разбора статьи...",
   },
   errors: {
@@ -37,7 +36,7 @@ export const ruMessages: TranslationMessages = {
     noArticlesHintSuffix: "",
   },
   edition: {
-    kicker: "Трёхъязычный архив · Финский · Английский · Русский",
+    kicker: "Архив финских новостей и грамматики · Yle · Ilta-Sanomat",
     title: "Разобранные финские статьи",
     summaryStats: "{{count}} {{unit}}{{pastDays}} · {{updated}}",
     pastDaysSegment: " · за {{count}} {{unit}}",
@@ -73,8 +72,8 @@ export const ruMessages: TranslationMessages = {
     copyLink: "Копировать ссылку",
     copiedLink: "Скопировано",
     copyLinkAria: "Скопировать ссылку на эту статью",
-    revealTranslations: "Показать английский и русский",
-    hideTranslations: "Скрыть переводы",
+    revealTranslations: "Показать перевод",
+    hideTranslations: "Скрыть перевод",
   },
   marginRail: {
     title: "Грамматическая заметка",
@@ -82,7 +81,7 @@ export const ruMessages: TranslationMessages = {
     saveToDeck: "В колоду",
     savedToDeck: "В колоде",
     lemmaLabel: "Начальная форма:",
-    parallelCorrespondence: "В переводах",
+    parallelCorrespondence: "В переводе",
     linguisticExplanation: "Как это работает",
     grammarScopeSection: "Общие правила темы",
     usedWhenLabel: "Когда используется",
@@ -91,16 +90,12 @@ export const ruMessages: TranslationMessages = {
     activeRuleTag: "Текущее правило",
     alsoInArticleLabel: "Ещё в этой статье ({{count}})",
     jumpToExampleAria: "Перейти к примеру в статье: {{phrase}}",
-    revealNote: "Показать заметку на английском и русском",
-    hideNote: "Скрыть заметку на английском и русском",
-    emptyHintAll:
-      "Наведите курсор на любую выделенную финскую, английскую или русскую фразу, чтобы подсветить её соответствия во всех трёх строках.",
-    emptyHintEn:
-      "Наведите курсор на любую выделенную финскую или английскую фразу, чтобы увидеть её соответствие.",
-    emptyHintRu:
-      "Наведите курсор на любую выделенную финскую или русскую фразу, чтобы увидеть её соответствие.",
-    emptyHintNone:
-      "Наведите курсор на любую выделенную финскую фразу, чтобы увидеть простое пояснение и начальную форму.",
+    revealNote: "Показать перевод и заметку",
+    hideNote: "Скрыть перевод и заметку",
+    emptyHintTranslated:
+      "Наведите курсор на любую выделенную финскую или переведённую фразу, чтобы подсветить её соответствие.",
+    emptyHintFiOnly:
+      "Наведите курсор на любую выделенную финскую фразу, чтобы увидеть грамматическую заметку и начальную форму.",
     lockHint:
       "Нажмите на фразу, чтобы зафиксировать заметку и подсветить похожие примеры в статье.",
   },
@@ -127,9 +122,7 @@ export const ruMessages: TranslationMessages = {
     colNumber: "№",
     colLemmaForm: "Лемма и форма в тексте",
     colMorphology: "Морфология",
-    colGlossEn: "Английский перевод",
-    colGlossRu: "Русский перевод",
-    colGlossBoth: "Английский и русский переводы",
+    colGloss: "Русский перевод",
     colContext: "Контекст",
     colDeck: "Колода",
     inTextLabel: "В тексте:",
@@ -140,7 +133,7 @@ export const ruMessages: TranslationMessages = {
     savedCard: "В колоде",
     removeCard: "Удалить",
     revealGlossAndTranslation: "Показать перевод и пример",
-    hideTranslations: "Скрыть переводы",
+    hideTranslations: "Скрыть перевод",
     reviewProgress: "Карточка {{current}} / {{total}}",
     reviewFlipToReveal: "Показать ответ",
     reviewFlipToPrompt: "Показать финский",
@@ -197,16 +190,16 @@ export const ruMessages: TranslationMessages = {
     dismissButton: "Понятно, скрыть",
     steps: [
       {
-        title: "Выберите языки перевода",
-        body: "Настройте строку Переводы: FI + EN, FI + RU, все три языка или только финский. Переключатель Язык сайта вверху меняет только меню и кнопки.",
+        title: "Один язык для сайта и переводов",
+        body: "Переключатель языка вверху (Suomi, English, Русский) задаёт язык меню и переводов новостей. В любой момент переключите «Перевод» в режим «Только FI», чтобы читать без подсказок, и открывайте перевод у отдельного предложения при необходимости.",
       },
       {
-        title: "Наводите и нажимайте на финские фразы",
-        body: "Наведите курсор на подчёркнутое выражение в статье, чтобы подсветить перевод, или нажмите на фразу, чтобы закрепить грамматическую заметку на полях.",
+        title: "Разбирайте финские фразы и конструкции",
+        body: "Наведите курсор на подчёркнутую фразу, чтобы подсветить её соответствие в переводе, или нажмите, чтобы закрепить заметку на полях — с разбором основы и окончания, правилами темы и похожими примерами в статье.",
       },
       {
-        title: "Сохраняйте карточки для повторения",
-        body: "Добавляйте нужные слова и грамматические заметки в браузерную колоду и открывайте её в любой момент кнопкой в верхней панели.",
+        title: "Сохраняйте карточки и тренируйте память",
+        body: "Добавляйте слова из словаря статьи или грамматические заметки в браузерную колоду. Откройте «Колода» в верхней панели, чтобы угадывать окончания и повторять карточки по интервалам.",
       },
     ],
   },

@@ -3,11 +3,10 @@ import { Fragment, useEffect, useMemo, useState } from "react";
 import type { ResonantExampleItem } from "../hooks/useGrammarSelection";
 import { useI18n } from "../i18n/I18nContext";
 import {
-  getVisibleLanguages,
+  getRevealTargetLanguages,
+  getVisibleTargetLanguages,
   LANGUAGE_LABELS,
-  TARGET_LANGUAGES,
   type GrammarAnnotation,
-  type TranslationMode,
 } from "../types/linguistics";
 import {
   resolveGrammarScopesForAnnotation,
@@ -24,7 +23,7 @@ interface LinguisticMarginRailProps {
   sentenceId?: string | null;
   activeAnnotation: GrammarAnnotation | null;
   scopeCssClass?: string;
-  translationMode: TranslationMode;
+  showTranslations: boolean;
   isLocked: boolean;
   resonantExamples?: ReadonlyArray<ResonantExampleItem>;
   onJumpToSpan?: (sentenceId: string, spanId: string) => void;
@@ -43,7 +42,7 @@ export function LinguisticMarginRail({
   sentenceId,
   activeAnnotation,
   scopeCssClass,
-  translationMode,
+  showTranslations,
   isLocked,
   resonantExamples = [],
   onJumpToSpan,
@@ -64,7 +63,8 @@ export function LinguisticMarginRail({
     sentenceId,
     activeAnnotation?.spanId,
     activeAnnotation?.finnishFeature,
-    translationMode,
+    showTranslations,
+    locale,
   ]);
 
   const resolvedMatches = useMemo(
@@ -122,13 +122,11 @@ export function LinguisticMarginRail({
     [resolvedMatches]
   );
 
+  const baseLangs = getVisibleTargetLanguages(locale, showTranslations);
+  const isFiOnly = baseLangs.length === 0;
+
   const fiRecallChallenge = useMemo(() => {
-    if (
-      translationMode !== "none" ||
-      revealInFiMode ||
-      !activeAnnotation ||
-      !visualSignature
-    ) {
+    if (!isFiOnly || revealInFiMode || !activeAnnotation || !visualSignature) {
       return null;
     }
     return buildRecallChallenge(
@@ -138,21 +136,17 @@ export function LinguisticMarginRail({
       },
       locale
     );
-  }, [translationMode, revealInFiMode, activeAnnotation, visualSignature, locale]);
+  }, [isFiOnly, revealInFiMode, activeAnnotation, visualSignature, locale]);
 
-  const visibleLangs =
-    translationMode === "none" && revealInFiMode
-      ? [...TARGET_LANGUAGES]
-      : getVisibleLanguages(translationMode);
+  const visibleLangs = isFiOnly
+    ? revealInFiMode
+      ? getRevealTargetLanguages(locale)
+      : []
+    : baseLangs;
 
-  const emptyHint =
-    translationMode === "en"
-      ? messages.marginRail.emptyHintEn
-      : translationMode === "ru"
-        ? messages.marginRail.emptyHintRu
-        : translationMode === "none"
-          ? messages.marginRail.emptyHintNone
-          : messages.marginRail.emptyHintAll;
+  const emptyHint = isFiOnly
+    ? messages.marginRail.emptyHintFiOnly
+    : messages.marginRail.emptyHintTranslated;
 
   const spanAnimationKey = `${sentenceId ?? ""}::${activeAnnotation?.spanId ?? ""}`;
 
@@ -304,7 +298,7 @@ export function LinguisticMarginRail({
               </>
             )}
 
-            {translationMode === "none" && (
+            {isFiOnly && (
               <div className="border-t border-[var(--hairline)] pt-3 space-y-3">
                 {fiRecallChallenge && (
                   <div className="space-y-2">

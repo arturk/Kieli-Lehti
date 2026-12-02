@@ -9,11 +9,7 @@ import {
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { useI18n } from "../../i18n/I18nContext";
 import type { RecallRating, ReviewCardViewModel } from "../../types/flashcards";
-import {
-  getVisibleLanguages,
-  type TargetLanguage,
-  type TranslationMode,
-} from "../../types/linguistics";
+import { getRevealTargetLanguages } from "../../types/linguistics";
 import { splitPhraseIntoMorphemes } from "../../utils/morphemeSplitter";
 import { buildRecallChallenge } from "../../utils/recallChallengeBuilder";
 import { previewSrsIntervalDays } from "../../utils/savedDeckStorage";
@@ -22,7 +18,6 @@ interface FlashcardReviewSurfaceProps {
   cards: ReviewCardViewModel[];
   currentIndex: number;
   isFlipped: boolean;
-  translationMode: TranslationMode;
   onChangeIndex: (nextIndex: number) => void;
   onToggleFlip: () => void;
   onToggleMastered?: (id: string) => void;
@@ -38,7 +33,6 @@ export function FlashcardReviewSurface({
   cards,
   currentIndex,
   isFlipped,
-  translationMode,
   onChangeIndex,
   onToggleFlip,
   onToggleMastered,
@@ -82,9 +76,7 @@ export function FlashcardReviewSurface({
 
   if (!currentCard) return null;
 
-  const visibleLangs = getVisibleLanguages(translationMode);
-  const answerLangs: TargetLanguage[] =
-    visibleLangs.length > 0 ? visibleLangs : ["en", "ru"];
+  const answerLangs = getRevealTargetLanguages(locale);
 
   const promptDisplayText =
     !isFlipped && recallChallenge?.mode === "cloze"

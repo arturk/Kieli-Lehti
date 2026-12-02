@@ -12,19 +12,18 @@ import { useArticleArchive } from "./hooks/useArticleArchive";
 import { useGrammarSelection } from "./hooks/useGrammarSelection";
 import { useSavedDeck } from "./hooks/useSavedDeck";
 import { useI18n } from "./i18n/I18nContext";
-import type { TranslationMode } from "./types/linguistics";
 import { makeGrammarDeckId } from "./utils/savedDeckStorage";
 import {
-  readInitialTranslationMode,
+  readInitialShowTranslations,
   readOnboardingDismissed,
   saveOnboardingDismissed,
-  saveTranslationMode,
+  saveShowTranslations,
 } from "./utils/userPreferences";
 
 export default function App() {
   const { messages, t } = useI18n();
-  const [translationMode, setTranslationMode] = useState<TranslationMode>(() =>
-    readInitialTranslationMode()
+  const [showTranslations, setShowTranslations] = useState<boolean>(() =>
+    readInitialShowTranslations()
   );
   const [editionPage, setEditionPage] = useState(1);
   const [isSavedModalOpen, setIsSavedModalOpen] = useState(false);
@@ -33,9 +32,9 @@ export default function App() {
     () => !readOnboardingDismissed()
   );
 
-  const handleChangeTranslationMode = (mode: TranslationMode) => {
-    setTranslationMode(mode);
-    saveTranslationMode(mode);
+  const handleChangeShowTranslations = (show: boolean) => {
+    setShowTranslations(show);
+    saveShowTranslations(show);
   };
 
   const handleDismissOnboarding = () => {
@@ -157,8 +156,8 @@ export default function App() {
                 selectedArticleId={route.selectedArticleId}
                 currentPage={editionPage}
                 onChangePage={setEditionPage}
-                translationMode={translationMode}
-                onChangeTranslationMode={handleChangeTranslationMode}
+                showTranslations={showTranslations}
+                onChangeShowTranslations={handleChangeShowTranslations}
                 onOpenArticle={(id) => route.navigateTo("reader", id)}
                 onOpenLexicon={(id) => route.navigateTo("lexicon", id)}
                 showOnboarding={showOnboarding}
@@ -178,8 +177,8 @@ export default function App() {
                         onBackToList={() =>
                           route.navigateTo("edition", archive.activeArticle!.id)
                         }
-                        translationMode={translationMode}
-                        onChangeTranslationMode={handleChangeTranslationMode}
+                        showTranslations={showTranslations}
+                        onChangeShowTranslations={handleChangeShowTranslations}
                         activeSpanKey={grammar.hoveredSpanKey}
                         lockedSpanKey={grammar.lockedSpanKey}
                         resonantSpanKeys={grammar.resonantSpanKeys}
@@ -197,7 +196,7 @@ export default function App() {
                           grammar.activeGrammarContext?.annotation ?? null
                         }
                         scopeCssClass={grammar.activeGrammarContext?.scopeCssClass}
-                        translationMode={translationMode}
+                        showTranslations={showTranslations}
                         isLocked={Boolean(grammar.lockedSpanKey)}
                         resonantExamples={grammar.resonantExamples}
                         onJumpToSpan={grammar.jumpToSpan}
@@ -248,8 +247,8 @@ export default function App() {
                 <LexiconView
                   items={archive.index.items}
                   activeArticle={archive.activeArticle}
-                  translationMode={translationMode}
-                  onChangeTranslationMode={handleChangeTranslationMode}
+                  showTranslations={showTranslations}
+                  onChangeShowTranslations={handleChangeShowTranslations}
                   onSelectArticle={route.selectArticle}
                   onBackToList={() =>
                     route.navigateTo("edition", archive.activeArticle!.id)
@@ -284,7 +283,6 @@ export default function App() {
         isOpen={isSavedModalOpen}
         onClose={() => setIsSavedModalOpen(false)}
         items={savedDeck.items}
-        translationMode={translationMode}
         onToggleMastered={savedDeck.toggleMastered}
         onRateCard={savedDeck.rateCard}
         onRemoveItem={savedDeck.removeItem}

@@ -1,5 +1,3 @@
-import type { TranslationMode } from "../types/linguistics";
-
 export type SupportedLocale = "en" | "fi" | "ru";
 
 export interface LocaleMeta {
@@ -28,9 +26,13 @@ export interface TranslationMessages {
     uiLanguageShortLabel: string;
     switchLanguageAria: string;
   };
-  translationModes: Record<TranslationMode, string>;
-  translationModeLabel: string;
-  translationModeGroupAria: string;
+  translationToggle: {
+    label: string;
+    groupAria: string;
+    onLabel: string;
+    fiOnlyLabel: string;
+    fiLocaleNotice: string;
+  };
   loading: {
     broadsheetKicker: string;
     broadsheetTitle: string;
@@ -109,10 +111,8 @@ export interface TranslationMessages {
     jumpToExampleAria: string;
     revealNote: string;
     hideNote: string;
-    emptyHintAll: string;
-    emptyHintEn: string;
-    emptyHintRu: string;
-    emptyHintNone: string;
+    emptyHintTranslated: string;
+    emptyHintFiOnly: string;
     lockHint: string;
   };
   lexicon: {
@@ -137,9 +137,7 @@ export interface TranslationMessages {
     colNumber: string;
     colLemmaForm: string;
     colMorphology: string;
-    colGlossEn: string;
-    colGlossRu: string;
-    colGlossBoth: string;
+    colGloss: string;
     colContext: string;
     colDeck: string;
     inTextLabel: string;

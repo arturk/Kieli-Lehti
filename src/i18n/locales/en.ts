@@ -2,23 +2,22 @@ import type { TranslationMessages } from "../types";
 
 export const enMessages: TranslationMessages = {
   meta: {
-    pageTitle: "Kieli & Lehti — Trilingual Finnish News & Grammar Reader",
-    uiLanguageLabel: "Interface language",
-    uiLanguageShortLabel: "Interface:",
-    switchLanguageAria: "Select website interface language",
+    pageTitle: "Kieli & Lehti — Finnish News & Grammar Reader",
+    uiLanguageLabel: "Site & translation language",
+    uiLanguageShortLabel: "Language:",
+    switchLanguageAria: "Select site and translation language",
   },
-  translationModes: {
-    all: "FI + EN + RU",
-    en: "FI + EN",
-    ru: "FI + RU",
-    none: "FI Only",
+  translationToggle: {
+    label: "Translation:",
+    groupAria: "Toggle article translations",
+    onLabel: "On ({{lang}})",
+    fiOnlyLabel: "FI Only",
+    fiLocaleNotice: "Finnish edition — choose English or Russian in the top bar for translations",
   },
-  translationModeLabel: "Translations:",
-  translationModeGroupAria: "Translation display mode",
   loading: {
     broadsheetKicker: "Loading Prepared Broadsheet",
     broadsheetTitle: "Loading Finnish articles, translations, and linguistic notes...",
-    broadsheetSubtitle: "Reading prepared trilingual Finnish news archive.",
+    broadsheetSubtitle: "Reading prepared Finnish news archive with aligned translations.",
     articleAnalysis: "Loading article analysis...",
   },
   errors: {
@@ -37,7 +36,7 @@ export const enMessages: TranslationMessages = {
     noArticlesHintSuffix: "",
   },
   edition: {
-    kicker: "Trilingual Reading Archive · Finnish · English · Russian",
+    kicker: "Finnish News & Grammar Archive · Yle · Ilta-Sanomat",
     title: "Prepared Finnish Articles",
     summaryStats: "{{count}} {{unit}}{{pastDays}} · {{updated}}",
     pastDaysSegment: " · past {{count}} {{unit}}",
@@ -73,8 +72,8 @@ export const enMessages: TranslationMessages = {
     copyLink: "Copy link",
     copiedLink: "Copied",
     copyLinkAria: "Copy shareable link to this article",
-    revealTranslations: "Reveal English & Russian",
-    hideTranslations: "Hide translations",
+    revealTranslations: "Reveal translation",
+    hideTranslations: "Hide translation",
   },
   marginRail: {
     title: "Grammar Note",
@@ -82,7 +81,7 @@ export const enMessages: TranslationMessages = {
     saveToDeck: "Save to deck",
     savedToDeck: "Saved",
     lemmaLabel: "Base form:",
-    parallelCorrespondence: "In translations",
+    parallelCorrespondence: "In translation",
     linguisticExplanation: "How it works",
     grammarScopeSection: "In this grammar scope",
     usedWhenLabel: "When used",
@@ -91,15 +90,11 @@ export const enMessages: TranslationMessages = {
     activeRuleTag: "Active rule",
     alsoInArticleLabel: "Also in this article ({{count}})",
     jumpToExampleAria: "Jump to example in article: {{phrase}}",
-    revealNote: "Reveal English & Russian note",
-    hideNote: "Hide English & Russian note",
-    emptyHintAll:
-      "Hover any highlighted Finnish, English, or Russian phrase to illuminate its matching counterparts across all three lines.",
-    emptyHintEn:
-      "Hover any highlighted Finnish or English phrase to illuminate its matching counterparts.",
-    emptyHintRu:
-      "Hover any highlighted Finnish or Russian phrase to illuminate its matching counterparts.",
-    emptyHintNone:
+    revealNote: "Reveal translation & note",
+    hideNote: "Hide translation & note",
+    emptyHintTranslated:
+      "Hover any highlighted Finnish or translated phrase to illuminate its matching counterpart.",
+    emptyHintFiOnly:
       "Hover any highlighted Finnish phrase to inspect its grammar note and base form.",
     lockHint:
       "Click a phrase to lock this note and echo matching rules across the article.",
@@ -127,9 +122,7 @@ export const enMessages: TranslationMessages = {
     colNumber: "#",
     colLemmaForm: "Lemma & Article Form",
     colMorphology: "Morphology",
-    colGlossEn: "English Gloss",
-    colGlossRu: "Russian Gloss",
-    colGlossBoth: "English & Russian Glosses",
+    colGloss: "English Gloss",
     colContext: "Context",
     colDeck: "Deck",
     inTextLabel: "In text:",
@@ -140,7 +133,7 @@ export const enMessages: TranslationMessages = {
     savedCard: "Saved",
     removeCard: "Remove",
     revealGlossAndTranslation: "Reveal gloss & translation",
-    hideTranslations: "Hide translations",
+    hideTranslations: "Hide translation",
     reviewProgress: "Card {{current}} / {{total}}",
     reviewFlipToReveal: "Reveal answer",
     reviewFlipToPrompt: "Show Finnish",
@@ -197,16 +190,16 @@ export const enMessages: TranslationMessages = {
     dismissButton: "Got it, hide guide",
     steps: [
       {
-        title: "Choose your translation lines",
-        body: "Use Translations to display FI + EN, FI + RU, all three languages, or Finnish only. Use Interface in the top bar to switch site menus.",
+        title: "One language for site & translations",
+        body: "Use the top bar language switcher (Suomi, English, Русский) to set both site menus and news translations. Switch Translation to FI Only anytime to read pure Finnish, and click Reveal on any single sentence or note if you need a hint.",
       },
       {
-        title: "Hover or click Finnish phrases",
-        body: "Inside any story, hover underlined Finnish words to illuminate matching translations, or click a phrase to lock the grammar explanation in the margin.",
+        title: "Inspect Finnish phrases & patterns",
+        body: "Hover an underlined Finnish phrase to illuminate its translation counterpart, or click to lock the Grammar Note in the margin—showing stem/ending splits, general scope rules, and matching patterns elsewhere in the article.",
       },
       {
-        title: "Save words and review anytime",
-        body: "Bookmark useful vocabulary or grammar notes into your browser storage and open Saved in the top bar whenever you want to practice.",
+        title: "Save cards & practice active recall",
+        body: "Bookmark vocabulary from the Article Lexicon or grammar notes from the margin into your browser deck. Open Saved in the top bar anytime to drill endings and schedule spaced-repetition reviews.",
       },
     ],
   },

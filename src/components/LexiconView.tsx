@@ -7,10 +7,11 @@ import type {
   SavedDeckItem,
 } from "../types/flashcards";
 import {
-  getVisibleLanguages,
+  getRevealTargetLanguages,
+  getTargetLanguageForLocale,
+  getVisibleTargetLanguages,
   type AnalyzedArticle,
   type ArticleSummary,
-  type TranslationMode,
   type VocabEntry,
 } from "../types/linguistics";
 import {
@@ -20,14 +21,14 @@ import {
 import { buildUrlForRoute } from "../utils/urlSync";
 import { CopyLinkButton } from "./common/CopyLinkButton";
 import { FlashcardReviewSurface } from "./common/FlashcardReviewSurface";
-import { TranslationModeToggle } from "./common/TranslationModeToggle";
+import { TranslationToggle } from "./common/TranslationToggle";
 import { ArticleLexiconTable, SavedDeckTable } from "./lexicon/LexiconTables";
 
 interface LexiconViewProps {
   items: ArticleSummary[];
   activeArticle: AnalyzedArticle;
-  translationMode: TranslationMode;
-  onChangeTranslationMode: (mode: TranslationMode) => void;
+  showTranslations: boolean;
+  onChangeShowTranslations: (show: boolean) => void;
   onSelectArticle: (id: string) => void;
   onBackToList: () => void;
   onOpenReader: () => void;
@@ -43,8 +44,8 @@ interface LexiconViewProps {
 export function LexiconView({
   items,
   activeArticle,
-  translationMode,
-  onChangeTranslationMode,
+  showTranslations,
+  onChangeShowTranslations,
   onSelectArticle,
   onBackToList,
   onOpenReader,
@@ -56,7 +57,7 @@ export function LexiconView({
   onRemoveSavedItem,
   onClearSavedDeck,
 }: LexiconViewProps) {
-  const { messages, t } = useI18n();
+  const { locale, messages, t } = useI18n();
   const [scope, setScope] = useState<"article" | "saved">("article");
   const [query, setQuery] = useState("");
   const [revealedRowIds, setRevealedRowIds] = useState<Record<string, boolean>>(
@@ -66,7 +67,10 @@ export function LexiconView({
   const [reviewIndex, setReviewIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
 
-  const visibleLangs = getVisibleLanguages(translationMode);
+  const targetLang = getTargetLanguageForLocale(locale);
+  const visibleLangs = getVisibleTargetLanguages(locale, showTranslations);
+  const revealLangs = getRevealTargetLanguages(locale);
+  const isFiOnly = visibleLangs.length === 0;
 
   useEffect(() => {
     setReviewIndex(0);
@@ -76,28 +80,36 @@ export function LexiconView({
   const articleRows: VocabEntry[] = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return activeArticle.vocabulary;
-    return activeArticle.vocabulary.filter(
-      (r) =>
+    return activeArticle.vocabulary.filter((r) => {
+      const glossMatch = targetLang
+        ? r.glosses[targetLang].toLowerCase().includes(q)
+        : r.glosses.en.toLowerCase().includes(q) ||
+          r.glosses.ru.toLowerCase().includes(q);
+      return (
         r.lemma.toLowerCase().includes(q) ||
         r.formInArticle.toLowerCase().includes(q) ||
-        r.glosses.en.toLowerCase().includes(q) ||
-        r.glosses.ru.toLowerCase().includes(q) ||
+        glossMatch ||
         r.partOfSpeech.toLowerCase().includes(q)
-    );
-  }, [activeArticle, query]);
+      );
+    });
+  }, [activeArticle, query, targetLang]);
 
   const savedRows: SavedDeckItem[] = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return savedDeckItems;
-    return savedDeckItems.filter(
-      (r) =>
+    return savedDeckItems.filter((r) => {
+      const glossMatch = targetLang
+        ? r.glosses[targetLang].toLowerCase().includes(q)
+        : r.glosses.en.toLowerCase().includes(q) ||
+          r.glosses.ru.toLowerCase().includes(q);
+      return (
         r.promptFi.toLowerCase().includes(q) ||
         r.subtitleFi.toLowerCase().includes(q) ||
-        r.glosses.en.toLowerCase().includes(q) ||
-        r.glosses.ru.toLowerCase().includes(q) ||
+        glossMatch ||
         r.articleTitleFi.toLowerCase().includes(q)
-    );
-  }, [savedDeckItems, query]);
+      );
+    });
+  }, [savedDeckItems, query, targetLang]);
 
   const reviewCards: ReviewCardViewModel[] = useMemo(() => {
     if (scope === "saved") {
@@ -239,9 +251,9 @@ export function LexiconView({
         </div>
 
         <div className="grid grid-cols-1 gap-3 lg:grid-cols-[auto_auto] lg:items-center lg:justify-between">
-          <TranslationModeToggle
-            value={translationMode}
-            onChange={onChangeTranslationMode}
+          <TranslationToggle
+            showTranslations={showTranslations}
+            onChange={onChangeShowTranslations}
           />
 
           <div className="flex flex-wrap items-center gap-2.5">
@@ -286,7 +298,6 @@ export function LexiconView({
             cards={reviewCards}
             currentIndex={reviewIndex}
             isFlipped={isFlipped}
-            translationMode={translationMode}
             onChangeIndex={(nextIndex) => {
               setReviewIndex(nextIndex);
               setIsFlipped(false);
@@ -325,8 +336,9 @@ export function LexiconView({
         ) : (
           <SavedDeckTable
             rows={savedRows}
-            translationMode={translationMode}
+            isFiOnly={isFiOnly}
             visibleLangs={visibleLangs}
+            revealLangs={revealLangs}
             revealedRowIds={revealedRowIds}
             onToggleReveal={toggleRowReveal}
             onToggleMastered={onToggleMastered}
@@ -340,8 +352,9 @@ export function LexiconView({
       ) : (
         <ArticleLexiconTable
           rows={articleRows}
-          translationMode={translationMode}
+          isFiOnly={isFiOnly}
           visibleLangs={visibleLangs}
+          revealLangs={revealLangs}
           revealedRowIds={revealedRowIds}
           onToggleReveal={toggleRowReveal}
           isItemSaved={isItemSaved}

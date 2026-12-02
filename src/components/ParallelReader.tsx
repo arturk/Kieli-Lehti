@@ -3,19 +3,18 @@ import { useState } from "react";
 import { useI18n } from "../i18n/I18nContext";
 import { buildUrlForRoute } from "../utils/urlSync";
 import {
-  getVisibleLanguages,
+  getRevealTargetLanguages,
+  getVisibleTargetLanguages,
   LANGUAGE_LABELS,
-  TARGET_LANGUAGES,
   toSafeExternalUrl,
   type AlignedSentence,
   type AnalyzedArticle,
   type ArticleSummary,
   type GrammarAnnotation,
   type TargetLanguage,
-  type TranslationMode,
 } from "../types/linguistics";
 import { CopyLinkButton } from "./common/CopyLinkButton";
-import { TranslationModeToggle } from "./common/TranslationModeToggle";
+import { TranslationToggle } from "./common/TranslationToggle";
 import { AnnotatedSegments } from "./reader/SegmentRenderer";
 
 interface ParallelReaderProps {
@@ -23,8 +22,8 @@ interface ParallelReaderProps {
   article: AnalyzedArticle;
   onSelectArticle: (id: string) => void;
   onBackToList: () => void;
-  translationMode: TranslationMode;
-  onChangeTranslationMode: (mode: TranslationMode) => void;
+  showTranslations: boolean;
+  onChangeShowTranslations: (show: boolean) => void;
   activeSpanKey: string | null;
   lockedSpanKey: string | null;
   resonantSpanKeys?: ReadonlySet<string>;
@@ -38,8 +37,8 @@ export function ParallelReader({
   article,
   onSelectArticle,
   onBackToList,
-  translationMode,
-  onChangeTranslationMode,
+  showTranslations,
+  onChangeShowTranslations,
   activeSpanKey,
   lockedSpanKey,
   resonantSpanKeys,
@@ -47,9 +46,11 @@ export function ParallelReader({
   onToggleLockSpan,
   onOpenLexicon,
 }: ParallelReaderProps) {
-  const { messages, t } = useI18n();
+  const { locale, messages, t } = useI18n();
   const [revealedSentenceIds, setRevealedSentenceIds] = useState<Record<string, boolean>>({});
-  const headerLangs = getVisibleLanguages(translationMode);
+  const headerLangs = getVisibleTargetLanguages(locale, showTranslations);
+  const revealLangs = getRevealTargetLanguages(locale);
+  const isFiOnlyActive = headerLangs.length === 0;
 
   const currentIndex = items.findIndex((a) => a.id === article.id);
   const prevItem = currentIndex > 0 ? items[currentIndex - 1] : null;
@@ -76,12 +77,8 @@ export function ParallelReader({
   }
 
   const visibleLanguagesForSentence = (sentenceId: string): TargetLanguage[] => {
-    if (translationMode === "all" || revealedSentenceIds[sentenceId]) {
-      return [...TARGET_LANGUAGES];
-    }
-    if (translationMode === "en") return ["en"];
-    if (translationMode === "ru") return ["ru"];
-    return [];
+    if (!isFiOnlyActive) return headerLangs;
+    return revealedSentenceIds[sentenceId] ? revealLangs : [];
   };
 
   return (
@@ -169,16 +166,14 @@ export function ParallelReader({
         <h1 className="mt-3 font-serif-editorial text-3xl sm:text-[2.25rem] font-semibold leading-[1.2] tracking-tight text-[var(--ink-primary)] [text-wrap:balance]">
           {article.titleFi}
         </h1>
-        {headerLangs.includes("en") && (
-          <p className="mt-2 font-serif-editorial text-base text-[var(--ink-primary)]/85 leading-relaxed">
-            {article.titleTranslations.en}
+        {headerLangs.map((lang) => (
+          <p
+            key={lang}
+            className="mt-2 font-serif-editorial text-base text-[var(--ink-primary)]/85 leading-relaxed"
+          >
+            {article.titleTranslations[lang]}
           </p>
-        )}
-        {headerLangs.includes("ru") && (
-          <p className="mt-1 font-serif-editorial text-[15px] text-[var(--ink-secondary)] leading-relaxed">
-            {article.titleTranslations.ru}
-          </p>
-        )}
+        ))}
 
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <button
@@ -202,9 +197,9 @@ export function ParallelReader({
       </header>
 
       <div className="mt-6 border-b border-[var(--hairline)] pb-4">
-        <TranslationModeToggle
-          value={translationMode}
-          onChange={onChangeTranslationMode}
+        <TranslationToggle
+          showTranslations={showTranslations}
+          onChange={onChangeShowTranslations}
         />
       </div>
 
@@ -247,13 +242,7 @@ export function ParallelReader({
                           <span className="font-mono-code text-[10px] font-medium text-[var(--ink-muted)] select-none shrink-0 w-5">
                             {LANGUAGE_LABELS[lang].code}
                           </span>
-                          <p
-                            className={`font-serif-editorial leading-[1.68] ${
-                              lang === "en"
-                                ? "text-[15.5px] text-[var(--ink-primary)]/85"
-                                : "text-[15px] text-[var(--ink-secondary)]"
-                            }`}
-                          >
+                          <p className="font-serif-editorial text-[15.5px] leading-[1.68] text-[var(--ink-primary)]/85">
                             <AnnotatedSegments
                               sentenceId={sent.id}
                               segments={sent.translations[lang]}
@@ -268,7 +257,7 @@ export function ParallelReader({
                         </div>
                       ))}
 
-                      {translationMode === "none" && (
+                      {isFiOnlyActive && (
                         <div>
                           <button
                             type="button"

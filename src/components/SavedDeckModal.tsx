@@ -2,7 +2,6 @@ import { Trash2, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useI18n } from "../i18n/I18nContext";
 import type { RecallRating, SavedDeckItem } from "../types/flashcards";
-import type { TranslationMode } from "../types/linguistics";
 import { savedItemToReviewCard } from "../utils/flashcardMappers";
 import { isSavedItemDue } from "../utils/savedDeckStorage";
 import { FlashcardReviewSurface } from "./common/FlashcardReviewSurface";
@@ -11,7 +10,6 @@ interface SavedDeckModalProps {
   isOpen: boolean;
   onClose: () => void;
   items: SavedDeckItem[];
-  translationMode: TranslationMode;
   onToggleMastered: (id: string) => void;
   onRateCard: (id: string, rating: RecallRating) => void;
   onRemoveItem: (id: string) => void;
@@ -26,7 +24,6 @@ export function SavedDeckModal({
   isOpen,
   onClose,
   items,
-  translationMode,
   onToggleMastered,
   onRateCard,
   onRemoveItem,
@@ -230,7 +227,6 @@ export function SavedDeckModal({
                   cards={filteredCards}
                   currentIndex={cardIndex}
                   isFlipped={isFlipped}
-                  translationMode={translationMode}
                   onChangeIndex={(nextIndex) => {
                     setCardIndex(nextIndex);
                     setIsFlipped(false);

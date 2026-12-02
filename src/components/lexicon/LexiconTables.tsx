@@ -2,11 +2,7 @@ import { Bookmark, BookmarkCheck, Check, Trash2 } from "lucide-react";
 import type { ReactNode } from "react";
 import { useI18n } from "../../i18n/I18nContext";
 import type { SavedDeckItem } from "../../types/flashcards";
-import type {
-  TargetLanguage,
-  TranslationMode,
-  VocabEntry,
-} from "../../types/linguistics";
+import type { TargetLanguage, VocabEntry } from "../../types/linguistics";
 import { makeVocabDeckId } from "../../utils/savedDeckStorage";
 
 interface GlossaryTranslationsCellProps {
@@ -94,13 +90,7 @@ function GlossaryRowCells({
   );
 }
 
-function LexiconTableFrame({
-  translationMode,
-  children,
-}: {
-  translationMode: TranslationMode;
-  children: ReactNode;
-}) {
+function LexiconTableFrame({ children }: { children: ReactNode }) {
   const { messages } = useI18n();
 
   return (
@@ -113,13 +103,7 @@ function LexiconTableFrame({
             </th>
             <th className="px-4 py-3">{messages.lexicon.colLemmaForm}</th>
             <th className="px-4 py-3">{messages.lexicon.colMorphology}</th>
-            <th className="px-4 py-3">
-              {translationMode === "en"
-                ? messages.lexicon.colGlossEn
-                : translationMode === "ru"
-                  ? messages.lexicon.colGlossRu
-                  : messages.lexicon.colGlossBoth}
-            </th>
+            <th className="px-4 py-3">{messages.lexicon.colGloss}</th>
             <th className="px-4 py-3">{messages.lexicon.colContext}</th>
             <th className="px-4 py-3 text-right">{messages.lexicon.colDeck}</th>
           </tr>
@@ -134,8 +118,9 @@ function LexiconTableFrame({
 
 interface ArticleLexiconTableProps {
   rows: VocabEntry[];
-  translationMode: TranslationMode;
+  isFiOnly: boolean;
   visibleLangs: ReadonlyArray<TargetLanguage>;
+  revealLangs: ReadonlyArray<TargetLanguage>;
   revealedRowIds: Record<string, boolean>;
   onToggleReveal: (rowId: string) => void;
   isItemSaved: (id: string) => boolean;
@@ -144,8 +129,9 @@ interface ArticleLexiconTableProps {
 
 export function ArticleLexiconTable({
   rows,
-  translationMode,
+  isFiOnly,
   visibleLangs,
+  revealLangs,
   revealedRowIds,
   onToggleReveal,
   isItemSaved,
@@ -154,11 +140,10 @@ export function ArticleLexiconTable({
   const { messages } = useI18n();
 
   return (
-    <LexiconTableFrame translationMode={translationMode}>
+    <LexiconTableFrame>
       {rows.map((row, idx) => {
-        const isFiOnlyRevealed =
-          translationMode === "none" && Boolean(revealedRowIds[row.id]);
-        const rowLangs = isFiOnlyRevealed ? (["en", "ru"] as const) : visibleLangs;
+        const isFiOnlyRevealed = isFiOnly && Boolean(revealedRowIds[row.id]);
+        const rowLangs = isFiOnlyRevealed ? revealLangs : visibleLangs;
         const saved = isItemSaved(makeVocabDeckId(row));
 
         return (
@@ -223,8 +208,9 @@ export function ArticleLexiconTable({
 
 interface SavedDeckTableProps {
   rows: SavedDeckItem[];
-  translationMode: TranslationMode;
+  isFiOnly: boolean;
   visibleLangs: ReadonlyArray<TargetLanguage>;
+  revealLangs: ReadonlyArray<TargetLanguage>;
   revealedRowIds: Record<string, boolean>;
   onToggleReveal: (rowId: string) => void;
   onToggleMastered: (id: string) => void;
@@ -233,8 +219,9 @@ interface SavedDeckTableProps {
 
 export function SavedDeckTable({
   rows,
-  translationMode,
+  isFiOnly,
   visibleLangs,
+  revealLangs,
   revealedRowIds,
   onToggleReveal,
   onToggleMastered,
@@ -243,11 +230,10 @@ export function SavedDeckTable({
   const { messages } = useI18n();
 
   return (
-    <LexiconTableFrame translationMode={translationMode}>
+    <LexiconTableFrame>
       {rows.map((row, idx) => {
-        const isFiOnlyRevealed =
-          translationMode === "none" && Boolean(revealedRowIds[row.id]);
-        const rowLangs = isFiOnlyRevealed ? (["en", "ru"] as const) : visibleLangs;
+        const isFiOnlyRevealed = isFiOnly && Boolean(revealedRowIds[row.id]);
+        const rowLangs = isFiOnlyRevealed ? revealLangs : visibleLangs;
 
         return (
           <tr key={row.id} className="align-top hover:bg-[var(--bg-canvas)]/70">

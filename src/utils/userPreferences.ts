@@ -1,49 +1,39 @@
-import type { TranslationMode } from "../types/linguistics";
-
-const TRANSLATION_MODE_STORAGE_KEY = "kieli-lehti-translation-mode";
+const SHOW_TRANSLATIONS_STORAGE_KEY = "kieli-lehti-show-translations";
+const LEGACY_TRANSLATION_MODE_STORAGE_KEY = "kieli-lehti-translation-mode";
 const ONBOARDING_DISMISSED_KEY = "kieli-lehti-onboarding-dismissed";
 
-function isTranslationMode(value: string | null): value is TranslationMode {
-  return value === "all" || value === "en" || value === "ru" || value === "none";
-}
-
 /**
- * Resolves the initial article translation mode:
- * 1. Saved user preference in localStorage, if present.
- * 2. Browser language match ("ru" -> FI + RU), falling back to FI + EN.
+ * Resolves whether article translations are shown alongside Finnish text:
+ * 1. Explicit boolean preference in localStorage ("1" / "0").
+ * 2. Legacy preference migration ("none" -> false, otherwise true).
+ * 3. Defaults to true (translations shown in the selected site language).
  */
-export function readInitialTranslationMode(): TranslationMode {
+export function readInitialShowTranslations(): boolean {
   if (typeof window !== "undefined") {
     try {
-      const saved = window.localStorage.getItem(TRANSLATION_MODE_STORAGE_KEY);
-      if (isTranslationMode(saved)) {
-        return saved;
-      }
+      const saved = window.localStorage.getItem(SHOW_TRANSLATIONS_STORAGE_KEY);
+      if (saved === "0") return false;
+      if (saved === "1") return true;
+
+      const legacy = window.localStorage.getItem(
+        LEGACY_TRANSLATION_MODE_STORAGE_KEY
+      );
+      if (legacy === "none") return false;
     } catch {
       // Ignore storage access restrictions
     }
   }
 
-  if (typeof navigator !== "undefined") {
-    const candidates =
-      Array.isArray(navigator.languages) && navigator.languages.length > 0
-        ? navigator.languages
-        : [navigator.language];
-    for (const lang of candidates) {
-      if (!lang) continue;
-      const prefix = lang.toLowerCase().split("-")[0];
-      if (prefix === "ru") return "ru";
-      if (prefix === "en") return "en";
-    }
-  }
-
-  return "en";
+  return true;
 }
 
-export function saveTranslationMode(mode: TranslationMode): void {
+export function saveShowTranslations(show: boolean): void {
   if (typeof window === "undefined") return;
   try {
-    window.localStorage.setItem(TRANSLATION_MODE_STORAGE_KEY, mode);
+    window.localStorage.setItem(
+      SHOW_TRANSLATIONS_STORAGE_KEY,
+      show ? "1" : "0"
+    );
   } catch {
     // Ignore storage access restrictions
   }

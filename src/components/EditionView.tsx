@@ -2,15 +2,15 @@ import { ArrowUpRight, BookOpen, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useI18n } from "../i18n/I18nContext";
 import {
-  getVisibleLanguages,
+  getTargetLanguageForLocale,
+  getVisibleTargetLanguages,
   toSafeExternalUrl,
   type EditionIndex,
   type NewsSource,
-  type TranslationMode,
 } from "../types/linguistics";
 import { paginateItems } from "../utils/pagination";
 import { PaginationBar } from "./common/PaginationBar";
-import { TranslationModeToggle } from "./common/TranslationModeToggle";
+import { TranslationToggle } from "./common/TranslationToggle";
 import { OnboardingBanner } from "./GuideSection";
 
 const STORIES_PER_PAGE = 10;
@@ -20,8 +20,8 @@ interface EditionViewProps {
   selectedArticleId: string;
   currentPage: number;
   onChangePage: (page: number) => void;
-  translationMode: TranslationMode;
-  onChangeTranslationMode: (mode: TranslationMode) => void;
+  showTranslations: boolean;
+  onChangeShowTranslations: (show: boolean) => void;
   onOpenArticle: (articleId: string) => void;
   onOpenLexicon: (articleId: string) => void;
   showOnboarding: boolean;
@@ -33,17 +33,18 @@ export function EditionView({
   selectedArticleId,
   currentPage,
   onChangePage,
-  translationMode,
-  onChangeTranslationMode,
+  showTranslations,
+  onChangeShowTranslations,
   onOpenArticle,
   onOpenLexicon,
   showOnboarding,
   onDismissOnboarding,
 }: EditionViewProps) {
-  const { messages, t, plural, formatDate } = useI18n();
+  const { locale, messages, t, plural, formatDate } = useI18n();
   const [sourceFilter, setSourceFilter] = useState<"all" | NewsSource>("all");
   const [query, setQuery] = useState("");
-  const visibleLangs = getVisibleLanguages(translationMode);
+  const targetLang = getTargetLanguageForLocale(locale);
+  const visibleLangs = getVisibleTargetLanguages(locale, showTranslations);
 
   const handleSourceFilterChange = (next: "all" | NewsSource) => {
     setSourceFilter(next);
@@ -75,14 +76,17 @@ export function EditionView({
         return false;
       }
       if (!q) return true;
+      const translationMatch = targetLang
+        ? item.titleTranslations[targetLang].toLowerCase().includes(q)
+        : item.titleTranslations.en.toLowerCase().includes(q) ||
+          item.titleTranslations.ru.toLowerCase().includes(q);
       return (
         item.titleFi.toLowerCase().includes(q) ||
-        item.titleTranslations.en.toLowerCase().includes(q) ||
-        item.titleTranslations.ru.toLowerCase().includes(q) ||
+        translationMatch ||
         item.section.toLowerCase().includes(q)
       );
     });
-  }, [index.items, sourceFilter, query]);
+  }, [index.items, sourceFilter, query, targetLang]);
 
   const pagination = useMemo(
     () => paginateItems(filteredItems, currentPage, STORIES_PER_PAGE),
@@ -191,9 +195,9 @@ export function EditionView({
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <TranslationModeToggle
-              value={translationMode}
-              onChange={onChangeTranslationMode}
+            <TranslationToggle
+              showTranslations={showTranslations}
+              onChange={onChangeShowTranslations}
             />
           </div>
         </div>
@@ -245,16 +249,14 @@ export function EditionView({
                   </button>
                 </h2>
 
-                {visibleLangs.includes("en") && (
-                  <p className="mt-1.5 font-serif-editorial text-base text-[var(--ink-primary)]/85 leading-relaxed">
-                    {item.titleTranslations.en}
+                {visibleLangs.map((lang) => (
+                  <p
+                    key={lang}
+                    className="mt-1.5 font-serif-editorial text-base text-[var(--ink-primary)]/85 leading-relaxed"
+                  >
+                    {item.titleTranslations[lang]}
                   </p>
-                )}
-                {visibleLangs.includes("ru") && (
-                  <p className="mt-0.5 font-serif-editorial text-[15px] text-[var(--ink-secondary)] leading-relaxed">
-                    {item.titleTranslations.ru}
-                  </p>
-                )}
+                ))}
 
                 <p className="mt-3 max-w-[75ch] text-sm text-[var(--ink-secondary)] leading-relaxed line-clamp-2">
                   {item.leadFi}
