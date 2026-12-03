@@ -238,9 +238,7 @@ export default function App() {
                   npm run update-news
                 </code>{" "}
                 {messages.empty.noArticlesHintMiddle}{" "}
-                <code className="font-mono-code text-xs">
-                  public/data/articles/
-                </code>
+                <span className="font-medium">Cloudflare D1</span>
                 {messages.empty.noArticlesHintSuffix}.
               </p>
             </div>

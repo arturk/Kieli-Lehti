@@ -32,7 +32,7 @@ export const ruMessages: TranslationMessages = {
   empty: {
     noArticlesTitle: "Подготовленных статей пока нет",
     noArticlesHintPrefix: "Запустите плановый GitHub Action или команду",
-    noArticlesHintMiddle: "чтобы наполнить каталог",
+    noArticlesHintMiddle: "чтобы наполнить базу",
     noArticlesHintSuffix: "",
   },
   edition: {

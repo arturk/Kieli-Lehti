@@ -5,7 +5,7 @@ import { explanationSimplifier } from "../services/explanationSimplifier.ts";
 async function main() {
   const dryRun = process.argv.includes("--dry-run");
   console.log(
-    `${dryRun ? "[Dry Run] Inspecting" : "Simplifying"} archived articles -> ${serverConfig.articlesDir}`
+    `${dryRun ? "[Dry Run] Inspecting" : "Simplifying"} archived articles (target=${serverConfig.archiveTarget})`
   );
 
   const summary = await explanationSimplifier.simplifyExistingArchive({

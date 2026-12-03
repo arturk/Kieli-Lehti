@@ -32,7 +32,7 @@ export const fiMessages: TranslationMessages = {
   empty: {
     noArticlesTitle: "Valmisteltuja artikkeleita ei ole vielä saatavilla",
     noArticlesHintPrefix: "Suorita ajastettu GitHub Action tai komento",
-    noArticlesHintMiddle: "täyttääksesi hakemiston",
+    noArticlesHintMiddle: "tallentaaksesi artikkelit tietokantaan",
     noArticlesHintSuffix: "",
   },
   edition: {

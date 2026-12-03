@@ -3,7 +3,7 @@ import { serverConfig } from "../config/env.ts";
 import { editionUpdater } from "../services/editionUpdater.ts";
 
 async function main() {
-  console.log(`Updating article folder -> ${serverConfig.articlesDir}`);
+  console.log(`Updating news archive (target=${serverConfig.archiveTarget})`);
   const { summary } = await editionUpdater.updateEdition({
     perSourceLimit: serverConfig.articlesPerSource,
     onProgress: (msg) => console.log(msg),

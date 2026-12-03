@@ -28,6 +28,7 @@ import {
 import { repairTranslationJoinSpacing } from "../ai/segmentAlignment.ts";
 import { packArticleBatches } from "../ai/linguisticAnalyzer.ts";
 import { applyStaticGrammarChecks } from "../ai/staticGrammarValidator.ts";
+import { cloudflarePublisher } from "../repositories/cloudflarePublisher.ts";
 import { EditionRepository } from "../repositories/editionRepository.ts";
 import { extractIltaSanomatArticleFromHtml } from "../sources/iltaSanomatAdapter.ts";
 import { extractYleArticleFromHtml } from "../sources/yleAdapter.ts";
@@ -446,25 +447,45 @@ function verifyCompoundAndTrapResolver(): void {
 async function verifyLiveArchiveCoverage(): Promise<void> {
   const repo = new EditionRepository();
   const files = await repo.listArticleFiles();
-  assert.ok(files.length > 0, "Expected archived articles in public/data/articles/");
+
+  let sourceLabel = "local archive";
+  const articles: AnalyzedArticle[] = [];
+
+  if (files.length > 0) {
+    for (const fileName of files) {
+      const article = await repo.readArticleFile(fileName);
+      assert.ok(article, `Failed to load ${fileName}`);
+      articles.push(article);
+    }
+    const index = await repo.readIndex();
+    assert.ok(index && index.items.length > 0, "Expected valid index.json");
+  } else if (cloudflarePublisher.isConfigured()) {
+    sourceLabel = "Cloudflare D1";
+    const remote = await cloudflarePublisher.fetchLatestArticles(30);
+    assert.ok(remote.length > 0, "Expected archived articles in Cloudflare D1");
+    articles.push(...remote);
+  } else {
+    console.log(
+      "Archive check skipped: no local public/data/articles/ files and Cloudflare credentials not configured (catalog & synthetic checks passed)."
+    );
+    return;
+  }
 
   let totalAnnotations = 0;
   let matchedAnnotations = 0;
   let multiRuleAnnotations = 0;
 
-  for (const fileName of files) {
-    const article = await repo.readArticleFile(fileName);
-    assert.ok(article, `Failed to load ${fileName}`);
+  for (const article of articles) {
     const schemaVersion = getArticleSchemaVersion(article);
     assert.ok(schemaVersion === 1 || schemaVersion === 2);
 
     const validation = validateArticleAnalysis(article);
-    assert.equal(validation.valid, true, `Validation failed on ${fileName}`);
+    assert.equal(validation.valid, true, `Validation failed on ${article.id}`);
     const sanitized = sanitizeArticleDocument(article);
     assert.equal(
       sanitized.warnings.length,
       0,
-      `Sanitize warnings on ${fileName}: ${sanitized.warnings.join("; ")}`
+      `Sanitize warnings on ${article.id}: ${sanitized.warnings.join("; ")}`
     );
 
     for (const sent of article.sentences) {
@@ -477,9 +498,6 @@ async function verifyLiveArchiveCoverage(): Promise<void> {
     }
   }
 
-  const index = await repo.readIndex();
-  assert.ok(index && index.items.length > 0, "Expected valid index.json");
-
   const coveragePct =
     totalAnnotations > 0
       ? ((matchedAnnotations / totalAnnotations) * 100).toFixed(1)
@@ -490,7 +508,7 @@ async function verifyLiveArchiveCoverage(): Promise<void> {
   );
 
   console.log(
-    `Archive verification passed: ${files.length} articles, ${matchedAnnotations}/${totalAnnotations} (${coveragePct}%) annotations mapped to static scope rules (${multiRuleAnnotations} multi-rule compound entries).`
+    `Archive verification passed (${sourceLabel}): ${articles.length} articles, ${matchedAnnotations}/${totalAnnotations} (${coveragePct}%) annotations mapped to static scope rules (${multiRuleAnnotations} multi-rule compound entries).`
   );
 }
 

@@ -23,21 +23,19 @@ A Finnish news reader and grammar study workbench powered by live **Yle Uutiset*
 ## Project Structure
 
 - `src/` — React + TypeScript + Tailwind CSS frontend (Edition list with server pagination & search, Parallel Reader, Linguistic Margin Rail, Lexicon & Saved Flashcard Deck)
-- `worker/` — Cloudflare Worker edge gateway (`HTMLRewriter` hydration, Workers Cache tags, D1 FTS5 queries, compressed payload store, and `/internal/publish`)
+- `worker/` — Cloudflare Worker edge gateway (`HTMLRewriter` hydration, Workers Cache tags, D1 FTS5 queries, compressed payload store, `/robots.txt`, `/sitemap.xml`, and `/internal/publish`)
 - `migrations/` — Cloudflare D1 SQLite migrations (`articles`, `articles_fts`, `article_payloads`, `edition_meta`)
 - `server/` — News RSS ingestion (`yle`, `iltasanomat`), linguistic alignment & Gemini/DeepSeek analysis pipeline, static grammar rule checks, and Cloudflare publisher CLI
-- `public/data/` — Baseline static JSON archive (for local offline dev and initial backfill)
 - `.github/workflows/` — Scheduled news ingestion (`update-news.yml`) and Cloudflare deployment (`deploy-cloudflare.yml`)
 
 ## Development & Verification
 
 ```bash
 npm install
-npm run dev                  # Local server with Vite on port 3000
+npm run dev                  # Local server with Vite on port 3000 (proxies live Cloudflare D1 when CLOUDFLARE_PUBLISH_URL is set)
 npm run lint                 # TypeScript check (client, server & Worker)
 npm run build                # Production bundle (vite build)
-npm run eval:schema          # Static grammar catalog, morpheme, recall & archive validation
+npm run eval:schema          # Static grammar catalog, morpheme, recall & D1 archive validation
 npm run cf:migrate:remote    # Apply D1 migrations remotely
 npm run cf:deploy            # Build and deploy Worker + Static Assets
-npm run backfill-cloudflare  # Publish local baseline articles to Cloudflare D1
 ```

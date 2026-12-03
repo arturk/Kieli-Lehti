@@ -5,19 +5,10 @@ import type {
   EditionSourceFilter,
   InitialHydrationPayload,
 } from "../types/archiveApi";
-import {
-  LANGUAGE_SIGNATURE,
-  type AnalyzedArticle,
-  type ArticleSummary,
-  type EditionIndex,
-} from "../types/linguistics";
-import { filterEditionItems } from "../utils/articleFiltering";
+import type { AnalyzedArticle } from "../types/linguistics";
 import { sanitizeArticleDocument } from "../utils/articleSchema";
-import { paginateItems } from "../utils/pagination";
 
-const MS_PER_DAY = 24 * 60 * 60 * 1000;
 const SAFE_ARTICLE_ID_REGEX = /^[a-z0-9_-]{4,80}$/;
-const SAFE_ARTICLE_FILE_REGEX = /^[a-z0-9_-]{4,80}\.json$/;
 const DEFAULT_PAGE_LIMIT = 10;
 
 export type ArchiveErrorDescriptor =
@@ -26,11 +17,6 @@ export type ArchiveErrorDescriptor =
       vars?: Record<string, string | number>;
     }
   | { raw: string };
-
-function getDataBaseUrl(): string {
-  const base = import.meta.env.BASE_URL || "./";
-  return base.endsWith("/") ? base : `${base}/`;
-}
 
 function readInitialHydration(): InitialHydrationPayload | null {
   if (typeof document === "undefined") return null;
@@ -41,28 +27,6 @@ function readInitialHydration(): InitialHydrationPayload | null {
   } catch {
     return null;
   }
-}
-
-function filterActiveSummaries(
-  items: ArticleSummary[],
-  retentionDays: number
-): ArticleSummary[] {
-  const cutoffMs =
-    retentionDays > 0 ? Date.now() - retentionDays * MS_PER_DAY : null;
-  return items
-    .filter((item) => {
-      if (item.languageSignature !== LANGUAGE_SIGNATURE) return false;
-      if (!SAFE_ARTICLE_FILE_REGEX.test(item.file)) return false;
-      if (cutoffMs === null) return true;
-      const parsed = Date.parse(item.publishedAt || item.analyzedAt || "");
-      if (Number.isNaN(parsed)) return true;
-      return parsed >= cutoffMs;
-    })
-    .sort((a, b) => {
-      const tA = Date.parse(a.publishedAt || a.analyzedAt || "") || 0;
-      const tB = Date.parse(b.publishedAt || b.analyzedAt || "") || 0;
-      return tB - tA;
-    });
 }
 
 function toArchiveError(
@@ -126,8 +90,6 @@ export function useArticleArchive({
     query,
   });
 
-  const staticFallbackIndexRef = useRef<EditionIndex | null>(null);
-
   const fetchEdition = useCallback(
     async (
       targetPage: number,
@@ -156,74 +118,15 @@ export function useArticleArchive({
           signal,
         });
 
-        if (response.ok) {
-          const data = (await response.json()) as EditionPageResponse;
-          setEdition(data);
-          return;
-        }
-
-        if (response.status !== 404) {
+        if (!response.ok) {
           throw {
             key: "loadIndexHttp",
             vars: { status: response.status },
           } satisfies ArchiveErrorDescriptor;
         }
 
-        // Fallback for pure static preview without Worker/Express API
-        let fallbackIndex = staticFallbackIndexRef.current;
-        if (!fallbackIndex) {
-          const staticRes = await fetch(`${getDataBaseUrl()}data/index.json`, {
-            cache: "no-cache",
-            signal,
-          });
-          if (!staticRes.ok) {
-            throw {
-              key: "loadIndexHttp",
-              vars: { status: staticRes.status },
-            } satisfies ArchiveErrorDescriptor;
-          }
-          const rawIndex = (await staticRes.json()) as EditionIndex;
-          const retentionDays =
-            typeof rawIndex.retentionDays === "number"
-              ? rawIndex.retentionDays
-              : 0;
-          fallbackIndex = {
-            ...rawIndex,
-            retentionDays,
-            items: filterActiveSummaries(rawIndex.items ?? [], retentionDays),
-          };
-          staticFallbackIndexRef.current = fallbackIndex;
-        }
-
-        let yle = 0;
-        let is = 0;
-        for (const item of fallbackIndex.items) {
-          if (item.source === "Yle Uutiset") yle += 1;
-          else if (item.source === "Ilta-Sanomat") is += 1;
-        }
-        const filtered = filterEditionItems(
-          fallbackIndex.items,
-          targetSource,
-          trimmedQ,
-          null
-        );
-        const paged = paginateItems(filtered, targetPage, DEFAULT_PAGE_LIMIT);
-
-        setEdition({
-          updatedAt: fallbackIndex.updatedAt,
-          retentionDays: fallbackIndex.retentionDays,
-          languageSignature: fallbackIndex.languageSignature,
-          page: paged.currentPage,
-          limit: DEFAULT_PAGE_LIMIT,
-          totalItems: paged.totalItems,
-          totalPages: paged.totalPages,
-          sourceCounts: {
-            all: yle + is,
-            "Yle Uutiset": yle,
-            "Ilta-Sanomat": is,
-          },
-          items: paged.items,
-        });
+        const data = (await response.json()) as EditionPageResponse;
+        setEdition(data);
       } catch (err) {
         if (err instanceof DOMException && err.name === "AbortError") {
           return;
@@ -281,19 +184,6 @@ export function useArticleArchive({
       }
 
       if (apiRes.status === 404) {
-        // Check static fallback only when static index was loaded
-        if (staticFallbackIndexRef.current) {
-          const staticRes = await fetch(
-            `${getDataBaseUrl()}data/articles/${articleId}.json`,
-            { cache: "no-cache" }
-          );
-          if (staticRes.ok) {
-            const rawArticle = (await staticRes.json()) as AnalyzedArticle;
-            return rawArticle && Array.isArray(rawArticle.sentences)
-              ? sanitizeArticleDocument(rawArticle).article
-              : rawArticle;
-          }
-        }
         setArticleNotFound(true);
       }
 

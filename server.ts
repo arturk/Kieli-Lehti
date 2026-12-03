@@ -4,26 +4,32 @@ import rateLimit from "express-rate-limit";
 import path from "node:path";
 import { createServer as createViteServer } from "vite";
 import { serverConfig } from "./server/config/env.ts";
-import { EditionRepository } from "./server/repositories/editionRepository.ts";
-import { editionUpdater } from "./server/services/editionUpdater.ts";
-import type {
-  EditionPageResponse,
-  EditionSourceFilter,
-} from "./src/types/archiveApi.ts";
-import { filterEditionItems } from "./src/utils/articleFiltering.ts";
-import { paginateItems } from "./src/utils/pagination.ts";
-import {
-  SITEMAP_PAGE_SIZE,
-  buildRobotsTxt,
-  buildSitemapIndexXml,
-  buildSitemapUrlsetXml,
-} from "./worker/seo.ts";
+import type { EditionPageResponse } from "./src/types/archiveApi.ts";
+import { LANGUAGE_SIGNATURE } from "./src/types/linguistics.ts";
+import { buildRobotsTxt, buildSitemapUrlsetXml } from "./worker/seo.ts";
 
-const SAFE_DATA_FILE_REGEX = /^[a-z0-9_-]{4,80}\.json$/;
+const SAFE_ARTICLE_ID_REGEX = /^[a-z0-9_-]{4,80}$/;
+
+function buildEmptyEditionPage(page: number, limit: number): EditionPageResponse {
+  return {
+    updatedAt: new Date().toISOString(),
+    retentionDays: serverConfig.retentionDays,
+    languageSignature: LANGUAGE_SIGNATURE,
+    page,
+    limit,
+    totalItems: 0,
+    totalPages: 1,
+    sourceCounts: {
+      all: 0,
+      "Yle Uutiset": 0,
+      "Ilta-Sanomat": 0,
+    },
+    items: [],
+  };
+}
 
 async function startServer() {
   const app = express();
-  const repo = new EditionRepository();
 
   app.set("trust proxy", 1);
 
@@ -47,7 +53,10 @@ async function startServer() {
   }
 
   app.get("/api/health", (_req, res) => {
-    res.json({ ok: true });
+    res.json({
+      ok: true,
+      cloudflareProxyConfigured: Boolean(serverConfig.cloudflarePublishUrl),
+    });
   });
 
   app.get("/robots.txt", staticPageLimiter, (req, res) => {
@@ -55,165 +64,136 @@ async function startServer() {
   });
 
   app.get("/sitemap.xml", dataRateLimiter, async (req, res) => {
-    try {
-      const index = await editionUpdater.readIndexOnly();
-      const origin = getRequestOrigin(req);
-      const entries = index.items.map((item) => ({
-        id: item.id,
-        publishedAt: item.publishedAt,
-        analyzedAt: item.analyzedAt ?? item.publishedAt,
-      }));
-      const xml =
-        entries.length > SITEMAP_PAGE_SIZE
-          ? buildSitemapIndexXml(origin, entries.length, index.updatedAt)
-          : buildSitemapUrlsetXml(origin, entries.slice(0, SITEMAP_PAGE_SIZE), {
-              includeHome: true,
-              homeLastMod: index.updatedAt,
-            });
-      res.type("application/xml; charset=utf-8").send(xml);
-    } catch (error) {
-      const message =
-        error instanceof Error ? error.message : "Failed to generate sitemap.";
-      res.status(500).type("text/plain; charset=utf-8").send(message);
+    const origin = getRequestOrigin(req);
+    const cfUrl = serverConfig.cloudflarePublishUrl;
+    if (cfUrl) {
+      try {
+        const upstream = await fetch(`${cfUrl}/sitemap.xml`);
+        if (upstream.ok) {
+          const xml = (await upstream.text()).replaceAll(cfUrl, origin);
+          res.type("application/xml; charset=utf-8").send(xml);
+          return;
+        }
+      } catch {
+        // Fall through to empty local sitemap when offline
+      }
     }
+    res
+      .type("application/xml; charset=utf-8")
+      .send(buildSitemapUrlsetXml(origin, [], { includeHome: true }));
   });
 
   app.get(/^\/sitemap-([1-9][0-9]*)\.xml$/, dataRateLimiter, async (req, res) => {
-    try {
-      const page = Number.parseInt(req.params[0] ?? "1", 10);
-      const index = await editionUpdater.readIndexOnly();
-      const origin = getRequestOrigin(req);
-      const offset = (page - 1) * SITEMAP_PAGE_SIZE;
-      const slice = index.items
-        .slice(offset, offset + SITEMAP_PAGE_SIZE)
-        .map((item) => ({
-          id: item.id,
-          publishedAt: item.publishedAt,
-          analyzedAt: item.analyzedAt ?? item.publishedAt,
-        }));
-      if (slice.length === 0 && page > 1) {
-        res.status(404).type("text/plain; charset=utf-8").send("Sitemap page not found.");
-        return;
+    const page = Number.parseInt(req.params[0] ?? "1", 10);
+    const origin = getRequestOrigin(req);
+    const cfUrl = serverConfig.cloudflarePublishUrl;
+    if (cfUrl) {
+      try {
+        const upstream = await fetch(`${cfUrl}/sitemap-${page}.xml`);
+        if (upstream.status === 404) {
+          res.status(404).type("text/plain; charset=utf-8").send("Sitemap page not found.");
+          return;
+        }
+        if (upstream.ok) {
+          const xml = (await upstream.text()).replaceAll(cfUrl, origin);
+          res.type("application/xml; charset=utf-8").send(xml);
+          return;
+        }
+      } catch {
+        // Fall through
       }
-      const xml = buildSitemapUrlsetXml(origin, slice, {
-        includeHome: page === 1,
-        homeLastMod: index.updatedAt,
-      });
-      res.type("application/xml; charset=utf-8").send(xml);
-    } catch (error) {
-      const message =
-        error instanceof Error ? error.message : "Failed to generate sitemap.";
-      res.status(500).type("text/plain; charset=utf-8").send(message);
     }
+    if (page > 1) {
+      res.status(404).type("text/plain; charset=utf-8").send("Sitemap page not found.");
+      return;
+    }
+    res
+      .type("application/xml; charset=utf-8")
+      .send(buildSitemapUrlsetXml(origin, [], { includeHome: true }));
   });
 
   app.get("/api/edition", dataRateLimiter, async (req, res) => {
+    const rawPage =
+      typeof req.query.page === "string"
+        ? Number.parseInt(req.query.page, 10)
+        : 1;
+    const rawLimit =
+      typeof req.query.limit === "string"
+        ? Number.parseInt(req.query.limit, 10)
+        : 10;
+    const page = Number.isFinite(rawPage) && rawPage > 0 ? rawPage : 1;
+    const limit =
+      Number.isFinite(rawLimit) && rawLimit > 0 ? Math.min(rawLimit, 50) : 10;
+
+    const cfUrl = serverConfig.cloudflarePublishUrl;
+    if (!cfUrl) {
+      res.json(buildEmptyEditionPage(page, limit));
+      return;
+    }
+
     try {
-      const index = await editionUpdater.readIndexOnly();
-      const rawPage =
-        typeof req.query.page === "string"
-          ? Number.parseInt(req.query.page, 10)
-          : 1;
-      const rawLimit =
-        typeof req.query.limit === "string"
-          ? Number.parseInt(req.query.limit, 10)
-          : 10;
-      const page = Number.isFinite(rawPage) && rawPage > 0 ? rawPage : 1;
-      const limit =
-        Number.isFinite(rawLimit) && rawLimit > 0
-          ? Math.min(rawLimit, 50)
-          : 10;
-      const rawSource =
-        typeof req.query.source === "string" ? req.query.source : "all";
-      const source: EditionSourceFilter =
-        rawSource === "Yle Uutiset" || rawSource === "Ilta-Sanomat"
-          ? rawSource
-          : "all";
-      const q =
-        typeof req.query.q === "string" ? req.query.q.slice(0, 120) : "";
-
-      let yle = 0;
-      let is = 0;
-      for (const item of index.items) {
-        if (item.source === "Yle Uutiset") yle += 1;
-        else if (item.source === "Ilta-Sanomat") is += 1;
+      const params = new URLSearchParams({
+        page: String(page),
+        limit: String(limit),
+      });
+      if (typeof req.query.source === "string") {
+        params.set("source", req.query.source);
       }
-
-      const filtered = filterEditionItems(index.items, source, q, null);
-      const paged = paginateItems(filtered, page, limit);
-
-      const responseBody: EditionPageResponse = {
-        updatedAt: index.updatedAt,
-        retentionDays: index.retentionDays,
-        languageSignature: index.languageSignature,
-        page: paged.currentPage,
-        limit,
-        totalItems: paged.totalItems,
-        totalPages: paged.totalPages,
-        sourceCounts: {
-          all: yle + is,
-          "Yle Uutiset": yle,
-          "Ilta-Sanomat": is,
-        },
-        items: paged.items,
-      };
-      res.json(responseBody);
+      if (typeof req.query.q === "string") {
+        params.set("q", req.query.q.slice(0, 120));
+      }
+      const upstream = await fetch(`${cfUrl}/api/edition?${params.toString()}`);
+      if (!upstream.ok) {
+        res.status(upstream.status).json({
+          error: `Upstream Cloudflare /api/edition failed (${upstream.status}).`,
+        });
+        return;
+      }
+      res.json(await upstream.json());
     } catch (error) {
       const message =
-        error instanceof Error ? error.message : "Failed to load article index.";
-      res.status(500).json({ error: message });
+        error instanceof Error ? error.message : "Failed to query Cloudflare edition.";
+      res.status(502).json({ error: message });
     }
   });
 
   app.get("/api/articles/:id", dataRateLimiter, async (req, res) => {
     const rawId = req.params.id;
-    if (typeof rawId !== "string") {
+    const normalizedId = typeof rawId === "string" ? rawId.trim().toLowerCase() : "";
+    if (!SAFE_ARTICLE_ID_REGEX.test(normalizedId)) {
       res.status(400).json({ error: "Invalid article identifier." });
       return;
     }
+
+    const cfUrl = serverConfig.cloudflarePublishUrl;
+    if (!cfUrl) {
+      res.status(404).json({ error: "Article not found." });
+      return;
+    }
+
     try {
-      const article = await repo.readArticleById(rawId);
-      if (!article) {
+      const version =
+        typeof req.query.v === "string" && req.query.v.trim()
+          ? `?v=${encodeURIComponent(req.query.v.trim())}`
+          : "";
+      const upstream = await fetch(
+        `${cfUrl}/api/articles/${encodeURIComponent(normalizedId)}${version}`
+      );
+      if (upstream.status === 404) {
         res.status(404).json({ error: "Article not found." });
         return;
       }
-      res.json(article);
-    } catch {
-      res.status(400).json({ error: "Invalid article identifier." });
-    }
-  });
-
-  // Strict path-traversal guard for direct article folder reads
-  app.get("/data/articles/:file", dataRateLimiter, async (req, res, next) => {
-    const rawFile = req.params.file;
-    if (typeof rawFile !== "string" || !SAFE_DATA_FILE_REGEX.test(rawFile)) {
-      res.status(400).json({ error: "Invalid article path." });
-      return;
-    }
-    try {
-      const safePath = repo.resolveConfinedArticlePath(rawFile);
-      if (serverConfig.isProduction) {
-        const distArticlesDir = path.resolve(process.cwd(), "dist/data/articles");
-        const distSafePath = path.resolve(distArticlesDir, rawFile);
-        if (!distSafePath.startsWith(distArticlesDir + path.sep)) {
-          res.status(403).json({ error: "Forbidden." });
-          return;
-        }
-        res.sendFile(distSafePath, (err) => {
-          if (err && !res.headersSent) {
-            res.status(404).json({ error: "Article file not found." });
-          }
+      if (!upstream.ok) {
+        res.status(upstream.status).json({
+          error: `Upstream Cloudflare /api/articles failed (${upstream.status}).`,
         });
         return;
       }
-      // In dev, verify the path is strictly inside public/data/articles before handing to Vite
-      if (!safePath.startsWith(serverConfig.articlesDir + path.sep)) {
-        res.status(403).json({ error: "Forbidden." });
-        return;
-      }
-      next();
-    } catch {
-      res.status(403).json({ error: "Forbidden." });
+      res.json(await upstream.json());
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : "Failed to load article from Cloudflare.";
+      res.status(502).json({ error: message });
     }
   });
 
@@ -233,7 +213,7 @@ async function startServer() {
 
   app.listen(serverConfig.port, "0.0.0.0", () => {
     console.log(
-      `Kieli & Lehti read-only server listening on http://localhost:${serverConfig.port}`
+      `Kieli & Lehti dev server listening on http://localhost:${serverConfig.port}`
     );
   });
 }

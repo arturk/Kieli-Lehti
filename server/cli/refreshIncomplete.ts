@@ -33,7 +33,7 @@ async function main() {
 
   if (dryRun) {
     console.log(
-      `Dry run complete. Found ${summary.incompleteFound}/${summary.articlesChecked} incomplete article(s) in ${serverConfig.articlesDir}.`
+      `Dry run complete. Found ${summary.incompleteFound}/${summary.articlesChecked} incomplete article(s) (target=${serverConfig.archiveTarget}).`
     );
     return;
   }

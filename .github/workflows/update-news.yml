@@ -108,7 +108,7 @@ jobs:
           npm run refresh-incomplete -- --limit="$REFRESH_INCOMPLETE_COUNT"
           sleep 15
 
-      - name: Fetch latest news, analyze, and publish to Cloudflare R2 + D1
+      - name: Fetch latest news, analyze, and publish to Cloudflare D1
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
@@ -117,6 +117,9 @@ jobs:
         run: npm run update-news
 
       - name: Verify TypeScript types and static rules
+        env:
+          CLOUDFLARE_PUBLISH_URL: ${{ secrets.CLOUDFLARE_PUBLISH_URL }}
+          CLOUDFLARE_PUBLISH_SECRET: ${{ secrets.CLOUDFLARE_PUBLISH_SECRET }}
         run: |
           npm run lint
           npm run eval:schema

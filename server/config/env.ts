@@ -29,6 +29,6 @@ export const serverConfig = {
     if (raw === "cloudflare" || raw === "both" || raw === "fs") {
       return raw;
     }
-    return "fs";
+    return "cloudflare";
   },
 };

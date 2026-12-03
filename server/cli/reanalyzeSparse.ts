@@ -14,7 +14,7 @@ async function main() {
   const limit = parseLimitArg(process.argv.slice(2));
 
   console.log(
-    `${dryRun ? "[Dry Run] Scanning" : "Re-analyzing"} up to ${limit} latest sparse article(s) in ${serverConfig.articlesDir}`
+    `${dryRun ? "[Dry Run] Scanning" : "Re-analyzing"} up to ${limit} latest sparse article(s) (target=${serverConfig.archiveTarget})`
   );
 
   const summary = await sparseReanalyzer.reanalyzeLatestSparse({
