@@ -12,6 +12,12 @@ import type {
 } from "./src/types/archiveApi.ts";
 import { filterEditionItems } from "./src/utils/articleFiltering.ts";
 import { paginateItems } from "./src/utils/pagination.ts";
+import {
+  SITEMAP_PAGE_SIZE,
+  buildRobotsTxt,
+  buildSitemapIndexXml,
+  buildSitemapUrlsetXml,
+} from "./worker/seo.ts";
 
 const SAFE_DATA_FILE_REGEX = /^[a-z0-9_-]{4,80}\.json$/;
 
@@ -35,8 +41,70 @@ async function startServer() {
     legacyHeaders: false,
   });
 
+  function getRequestOrigin(req: express.Request): string {
+    const host = req.get("host") || `localhost:${serverConfig.port}`;
+    return `${req.protocol}://${host}`;
+  }
+
   app.get("/api/health", (_req, res) => {
     res.json({ ok: true });
+  });
+
+  app.get("/robots.txt", staticPageLimiter, (req, res) => {
+    res.type("text/plain; charset=utf-8").send(buildRobotsTxt(getRequestOrigin(req)));
+  });
+
+  app.get("/sitemap.xml", dataRateLimiter, async (req, res) => {
+    try {
+      const index = await editionUpdater.readIndexOnly();
+      const origin = getRequestOrigin(req);
+      const entries = index.items.map((item) => ({
+        id: item.id,
+        publishedAt: item.publishedAt,
+        analyzedAt: item.analyzedAt ?? item.publishedAt,
+      }));
+      const xml =
+        entries.length > SITEMAP_PAGE_SIZE
+          ? buildSitemapIndexXml(origin, entries.length, index.updatedAt)
+          : buildSitemapUrlsetXml(origin, entries.slice(0, SITEMAP_PAGE_SIZE), {
+              includeHome: true,
+              homeLastMod: index.updatedAt,
+            });
+      res.type("application/xml; charset=utf-8").send(xml);
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : "Failed to generate sitemap.";
+      res.status(500).type("text/plain; charset=utf-8").send(message);
+    }
+  });
+
+  app.get(/^\/sitemap-([1-9][0-9]*)\.xml$/, dataRateLimiter, async (req, res) => {
+    try {
+      const page = Number.parseInt(req.params[0] ?? "1", 10);
+      const index = await editionUpdater.readIndexOnly();
+      const origin = getRequestOrigin(req);
+      const offset = (page - 1) * SITEMAP_PAGE_SIZE;
+      const slice = index.items
+        .slice(offset, offset + SITEMAP_PAGE_SIZE)
+        .map((item) => ({
+          id: item.id,
+          publishedAt: item.publishedAt,
+          analyzedAt: item.analyzedAt ?? item.publishedAt,
+        }));
+      if (slice.length === 0 && page > 1) {
+        res.status(404).type("text/plain; charset=utf-8").send("Sitemap page not found.");
+        return;
+      }
+      const xml = buildSitemapUrlsetXml(origin, slice, {
+        includeHome: page === 1,
+        homeLastMod: index.updatedAt,
+      });
+      res.type("application/xml; charset=utf-8").send(xml);
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : "Failed to generate sitemap.";
+      res.status(500).type("text/plain; charset=utf-8").send(message);
+    }
   });
 
   app.get("/api/edition", dataRateLimiter, async (req, res) => {

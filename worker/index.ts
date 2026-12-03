@@ -6,12 +6,21 @@ import type {
 import {
   getArticleJsonByMeta,
   getArticleMetaById,
+  getEditionUpdatedAt,
+  getTotalArticlesCount,
   parseSafeArticleId,
   publishArticlesToEdgeStore,
   queryEditionPage,
+  querySitemapArticles,
 } from "./d1Archive.ts";
 import { hydrateHtmlDocument } from "./htmlHydrator.ts";
 import { createPayloadStore } from "./payloadStore.ts";
+import {
+  SITEMAP_PAGE_SIZE,
+  buildRobotsTxt,
+  buildSitemapIndexXml,
+  buildSitemapUrlsetXml,
+} from "./seo.ts";
 import {
   extractRevisionFromR2Key,
   getDb,
@@ -24,6 +33,9 @@ const EDITION_CACHE_CONTROL =
 const ARTICLE_IMMUTABLE_CACHE_CONTROL =
   "public, max-age=31536000, immutable";
 const ARTICLE_MUTABLE_CACHE_CONTROL =
+  "public, max-age=300, s-maxage=86400, stale-while-revalidate=60";
+const ROBOTS_CACHE_CONTROL = "public, max-age=3600, s-maxage=86400";
+const SITEMAP_CACHE_CONTROL =
   "public, max-age=300, s-maxage=86400, stale-while-revalidate=60";
 
 function jsonResponse(
@@ -54,7 +66,8 @@ async function verifyBearerSecret(
   request: Request,
   expectedSecret: string | undefined
 ): Promise<boolean> {
-  if (!expectedSecret || expectedSecret.length < 16) {
+  const normalizedExpected = expectedSecret?.trim();
+  if (!normalizedExpected || normalizedExpected.length < 16) {
     return false;
   }
   const authHeader = request.headers.get("Authorization") ?? "";
@@ -67,7 +80,7 @@ async function verifyBearerSecret(
   const encoder = new TextEncoder();
   const [aDigest, bDigest] = await Promise.all([
     crypto.subtle.digest("SHA-256", encoder.encode(provided)),
-    crypto.subtle.digest("SHA-256", encoder.encode(expectedSecret)),
+    crypto.subtle.digest("SHA-256", encoder.encode(normalizedExpected)),
   ]);
   return crypto.subtle.timingSafeEqual(aDigest, bDigest);
 }
@@ -301,6 +314,96 @@ async function handleInternalPublish(
   );
 }
 
+function buildCanonicalUrl(url: URL, loadedArticleId?: string): string {
+  if (loadedArticleId) {
+    const view = url.searchParams.get("view") === "lexicon" ? "lexicon" : "reader";
+    return `${url.origin}/?article=${encodeURIComponent(loadedArticleId)}&view=${view}`;
+  }
+  return `${url.origin}/`;
+}
+
+async function handleRobotsTxt(request: Request): Promise<Response> {
+  const url = new URL(request.url);
+  return new Response(buildRobotsTxt(url.origin), {
+    status: 200,
+    headers: {
+      "Content-Type": "text/plain; charset=utf-8",
+      "Cache-Control": ROBOTS_CACHE_CONTROL,
+      "X-Content-Type-Options": "nosniff",
+    },
+  });
+}
+
+async function handleSitemapXml(
+  request: Request,
+  env: WorkerEnv
+): Promise<Response> {
+  const url = new URL(request.url);
+  const db = getDb(env);
+  const [totalArticles, updatedAt] = await Promise.all([
+    getTotalArticlesCount(env),
+    getEditionUpdatedAt(db),
+  ]);
+
+  const xml =
+    totalArticles > SITEMAP_PAGE_SIZE
+      ? buildSitemapIndexXml(url.origin, totalArticles, updatedAt)
+      : buildSitemapUrlsetXml(
+          url.origin,
+          await querySitemapArticles(env, SITEMAP_PAGE_SIZE, 0),
+          { includeHome: true, homeLastMod: updatedAt }
+        );
+
+  return new Response(xml, {
+    status: 200,
+    headers: {
+      "Content-Type": "application/xml; charset=utf-8",
+      "Cache-Control": SITEMAP_CACHE_CONTROL,
+      "Cache-Tag": "edition-feed",
+      "X-Content-Type-Options": "nosniff",
+    },
+  });
+}
+
+async function handleSitemapPageXml(
+  request: Request,
+  env: WorkerEnv,
+  page: number
+): Promise<Response> {
+  const url = new URL(request.url);
+  const db = getDb(env);
+  const offset = (page - 1) * SITEMAP_PAGE_SIZE;
+  const [entries, updatedAt] = await Promise.all([
+    querySitemapArticles(env, SITEMAP_PAGE_SIZE, offset),
+    getEditionUpdatedAt(db),
+  ]);
+
+  if (entries.length === 0 && page > 1) {
+    return new Response("Sitemap page not found.", {
+      status: 404,
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "no-store",
+      },
+    });
+  }
+
+  const xml = buildSitemapUrlsetXml(url.origin, entries, {
+    includeHome: page === 1,
+    homeLastMod: updatedAt,
+  });
+
+  return new Response(xml, {
+    status: 200,
+    headers: {
+      "Content-Type": "application/xml; charset=utf-8",
+      "Cache-Control": SITEMAP_CACHE_CONTROL,
+      "Cache-Tag": "edition-feed",
+      "X-Content-Type-Options": "nosniff",
+    },
+  });
+}
+
 async function handleDocumentRequest(
   request: Request,
   env: WorkerEnv
@@ -344,7 +447,8 @@ async function handleDocumentRequest(
     requestedArticleId: requestedArticleId ?? undefined,
   };
 
-  const hydrated = hydrateHtmlDocument(assetResponse, payload);
+  const canonicalUrl = buildCanonicalUrl(url, loadedArticle?.article?.id);
+  const hydrated = hydrateHtmlDocument(assetResponse, payload, canonicalUrl);
   const headers = new Headers(hydrated.headers);
   const tags = ["edition-feed"];
   if (loadedArticle?.article) {
@@ -368,6 +472,22 @@ export default {
   ): Promise<Response> {
     const url = new URL(request.url);
     const { pathname } = url;
+
+    if (request.method === "GET" && pathname === "/robots.txt") {
+      return handleRobotsTxt(request);
+    }
+
+    if (request.method === "GET" && pathname === "/sitemap.xml") {
+      return handleSitemapXml(request, env);
+    }
+
+    if (request.method === "GET") {
+      const sitemapPageMatch = /^\/sitemap-([1-9][0-9]*)\.xml$/.exec(pathname);
+      if (sitemapPageMatch) {
+        const page = Number.parseInt(sitemapPageMatch[1], 10);
+        return handleSitemapPageXml(request, env, page);
+      }
+    }
 
     if (request.method === "GET" && pathname === "/api/health") {
       return jsonResponse(

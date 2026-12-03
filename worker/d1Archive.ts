@@ -14,6 +14,7 @@ import {
   validateArticleAnalysis,
 } from "../src/utils/articleSchema.ts";
 import { createPayloadStore, gzipStringToBytes } from "./payloadStore.ts";
+import type { SitemapArticleEntry } from "./seo.ts";
 import {
   getDb,
   rowToArticleSummary,
@@ -175,6 +176,39 @@ export async function getArticleJsonByMeta(
   if (!jsonText) return null;
   const parsed = JSON.parse(jsonText) as AnalyzedArticle;
   return { jsonText, article: parsed };
+}
+
+export async function getTotalArticlesCount(env: WorkerEnv): Promise<number> {
+  const db = getDb(env);
+  const row = await db
+    .prepare("SELECT COUNT(*) AS total FROM articles WHERE language_signature = ?")
+    .bind(LANGUAGE_SIGNATURE)
+    .first<{ total: number }>();
+  return Number(row?.total) || 0;
+}
+
+export async function querySitemapArticles(
+  env: WorkerEnv,
+  limit: number,
+  offset: number
+): Promise<SitemapArticleEntry[]> {
+  const db = getDb(env);
+  const rowsResult = await db
+    .prepare(
+      `SELECT id, published_at, analyzed_at
+       FROM articles
+       WHERE language_signature = ?
+       ORDER BY published_at DESC, analyzed_at DESC
+       LIMIT ? OFFSET ?`
+    )
+    .bind(LANGUAGE_SIGNATURE, limit, offset)
+    .all<{ id: string; published_at: string; analyzed_at: string }>();
+
+  return (rowsResult.results ?? []).map((row) => ({
+    id: row.id,
+    publishedAt: row.published_at,
+    analyzedAt: row.analyzed_at,
+  }));
 }
 
 export async function publishArticlesToEdgeStore(
