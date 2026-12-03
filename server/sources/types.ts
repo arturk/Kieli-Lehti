@@ -30,4 +30,5 @@ export interface NewsSourceProvider {
     limit: number,
     knownGuids?: ReadonlySet<string>
   ): Promise<RawNewsArticle[]>;
+  fetchArticleFromUrl?(seed: RssFeedItem): Promise<RawNewsArticle | null>;
 }

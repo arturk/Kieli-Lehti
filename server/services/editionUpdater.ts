@@ -6,6 +6,7 @@ import {
 import {
   ArticleValidationError,
   LinguisticAnalyzer,
+  packArticleBatches,
 } from "../ai/linguisticAnalyzer.ts";
 import { serverConfig } from "../config/env.ts";
 import {
@@ -71,6 +72,7 @@ export class EditionUpdater {
     const analyzer = LinguisticAnalyzer.getInstance();
     let newlyAddedCount = 0;
     const batchSize = Math.max(1, serverConfig.maxArticlesPerBatch);
+    const batches = packArticleBatches(unseenRaw, batchSize);
 
     const persistIndex = async (): Promise<EditionIndex> => {
       const nextIndex = buildEditionIndex(
@@ -81,12 +83,12 @@ export class EditionUpdater {
       return nextIndex;
     };
 
-    for (let start = 0; start < unseenRaw.length; start += batchSize) {
-      const chunk = unseenRaw.slice(start, start + batchSize);
-      const batchNum = Math.floor(start / batchSize) + 1;
-      const totalBatches = Math.ceil(unseenRaw.length / batchSize);
+    for (let batchIdx = 0; batchIdx < batches.length; batchIdx += 1) {
+      const chunk = batches[batchIdx];
+      const batchNum = batchIdx + 1;
+      const totalBatches = batches.length;
       log(
-        `[Batch ${batchNum}/${totalBatches}] Analyzing ${chunk.length} article(s) in 1 Gemini request: ${chunk
+        `[Batch ${batchNum}/${totalBatches}] Analyzing ${chunk.length} article(s): ${chunk
           .map((a) => a.titleFi)
           .join(" | ")}`
       );

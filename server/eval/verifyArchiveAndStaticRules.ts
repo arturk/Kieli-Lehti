@@ -26,8 +26,11 @@ import {
   isSavedItemDue,
 } from "../../src/utils/savedDeckStorage.ts";
 import { repairTranslationJoinSpacing } from "../ai/segmentAlignment.ts";
+import { packArticleBatches } from "../ai/linguisticAnalyzer.ts";
 import { applyStaticGrammarChecks } from "../ai/staticGrammarValidator.ts";
 import { EditionRepository } from "../repositories/editionRepository.ts";
+import { extractIltaSanomatArticleFromHtml } from "../sources/iltaSanomatAdapter.ts";
+import { extractYleArticleFromHtml } from "../sources/yleAdapter.ts";
 
 const CEFR_RE = /\b(?:CEFR|A1|A2|B1|B2|C1|C2)\b/;
 const JARGON_RE =
@@ -234,6 +237,92 @@ function verifyCompoundAndTrapResolver(): void {
     { text: "." },
   ]);
   assert.equal(repairedSegs.map((s) => s.text).join(""), "Many passengers wait.");
+
+  // 3d. Full-article HTML extraction (no 5-paragraph truncation; keeps headings & body paragraphs, skips quotes/factboxes/lists)
+  const yleHtml = `
+    <html><body><article>
+      <p class="yle__article__lead">Johdantoartikkeli kertoo aiheesta.</p>
+      <div class="yle__article__content">
+        <aside class="yle__article__aside">
+          <h2>Juttu tiivistettynä</h2>
+          <ul><li>Tiivistelmäkohta yksi.</li></ul>
+          <p class="yle__article__paragraph">Faktalaatikon lisäteksti ohitetaan.</p>
+        </aside>
+        <p class="yle__article__paragraph">Ensimmäinen kappale.</p>
+        <p class="yle__article__paragraph">Kyllä käy.</p>
+        <blockquote><p class="yle__article__paragraph">Lainaus ohitetaan.</p></blockquote>
+        <ul><li>Listakohta ohitetaan.</li></ul>
+        <p class="yle__article__paragraph">Kolmas kappale jatkaa uutista.</p>
+        <p class="yle__article__paragraph">Neljäs kappale tuo lisätietoa.</p>
+        <h2 class="yle__article__heading yle__article__heading--2">Väliotsikko selventää</h2>
+        <p class="yle__article__paragraph">Viides kappale ei enää katkea kesken.</p>
+        <p class="yle__article__paragraph">Kuudes kappale päättää jutun.</p>
+        <p class="yle__article__paragraph">Lue lisää tästä aiheesta</p>
+      </div>
+    </article></body></html>`;
+  const extractedYle = extractYleArticleFromHtml(yleHtml, {
+    guid: "yle-test-full",
+    title: "Testi",
+    link: "https://yle.fi/a/test",
+    description: "Johdanto",
+    pubDate: "2026-12-01T10:00:00.000Z",
+    timestamp: 1,
+    category: "Kotimaa",
+  });
+  assert.ok(extractedYle);
+  assert.equal(extractedYle.paragraphs.length, 8);
+  assert.ok(extractedYle.paragraphs.includes("Kyllä käy."));
+  assert.ok(extractedYle.paragraphs.includes("Väliotsikko selventää"));
+  assert.ok(extractedYle.paragraphs.includes("Kuudes kappale päättää jutun."));
+  assert.equal(extractedYle.paragraphs.some((p) => p.includes("Tiivistelmäkohta")), false);
+  assert.equal(extractedYle.paragraphs.some((p) => p.includes("Faktalaatikon")), false);
+  assert.equal(extractedYle.paragraphs.some((p) => p.includes("Lainaus")), false);
+  assert.equal(extractedYle.paragraphs.some((p) => p.includes("Listakohta")), false);
+
+  const isNextData = {
+    props: {
+      pageProps: {
+        page: {
+          assetData: {
+            paidType: "free",
+            ingress: "Pääotsikon ingressi on tässä.",
+            nodeTitle: "Politiikka",
+            splitBody: [
+              { type: "summary", bulletPoints: [{ type: "paragraph", crumbs: [{ type: "text", content: "Tiivistelmä ohitetaan." }] }] },
+              { type: "paragraph", crumbs: [{ type: "text", content: "Ensimmäinen pitkä kappale." }] },
+              { type: "paragraph", crumbs: [{ type: "text", content: "Toinen kappale." }] },
+              { type: "blockquote", body: [{ type: "paragraph", crumbs: [{ type: "text", content: "Lainaus ohitetaan artikkelista." }] }] },
+              { type: "paragraph", crumbs: [{ type: "text", content: "Neljäs kappale." }] },
+              { type: "paragraph", crumbs: [{ type: "text", content: "Viides kappale jatkaa." }] },
+              { type: "factbox", body: [{ type: "list", listContent: [{ type: "paragraph", crumbs: [{ type: "text", content: "Faktalaatikon ohje ohitetaan." }] }] }] },
+            ],
+          },
+        },
+      },
+    },
+  };
+  const isHtml = `<html><body><script id="__NEXT_DATA__" type="application/json">${JSON.stringify(isNextData)}</script></body></html>`;
+  const extractedIs = extractIltaSanomatArticleFromHtml(isHtml, {
+    guid: "is-test-full",
+    title: "IS Testi",
+    link: "https://www.is.fi/politiikka/art-1.html",
+    description: "Desc",
+    pubDate: "2026-12-01T10:00:00.000Z",
+    timestamp: 1,
+    category: "Politiikka",
+  });
+  assert.ok(extractedIs);
+  assert.equal(extractedIs.paragraphs.length, 5);
+  assert.equal(extractedIs.paragraphs.some((p) => p.includes("Lainaus")), false);
+  assert.equal(extractedIs.paragraphs.some((p) => p.includes("Faktalaatikon")), false);
+  assert.equal(extractedIs.paragraphs.some((p) => p.includes("Tiivistelmä")), false);
+
+  const longRaw = { ...extractedYle, paragraphs: Array.from({ length: 19 }, (_, i) => `Virke numero ${i + 1}.`) };
+  const shortRaw = { ...extractedIs, paragraphs: ["Lyhyt yksi.", "Lyhyt kaksi."] };
+  const packed = packArticleBatches([longRaw, shortRaw, shortRaw], 2, 20);
+  assert.equal(packed.length, 2);
+  assert.equal(packed[0].length, 1);
+  assert.equal(packed[1].length, 2);
 
   // 3c. Unified site & translation language mapping
   assert.equal(getTargetLanguageForLocale("en"), "en");

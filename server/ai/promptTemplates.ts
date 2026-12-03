@@ -165,6 +165,8 @@ export function formatArticleForPrompt(
     typeof articleIndex === "number"
       ? `=== [Article ${articleIndex}] ===`
       : "=== [Article] ===";
+  const firstIdx = sentences[0]?.sentenceIndex ?? 0;
+  const lastIdx = sentences[sentences.length - 1]?.sentenceIndex ?? 0;
   const numberedSentences = sentences
     .map((s) => `[S${s.sentenceIndex}]: ${s.text}`)
     .join("\n");
@@ -173,7 +175,7 @@ export function formatArticleForPrompt(
 Source: ${raw.source} (${raw.section})
 Headline (FI): ${raw.titleFi}
 Lead (FI): ${raw.leadFi}
-Sentences (return exact sentenceIndex S0..S${Math.max(0, sentences.length - 1)}):
+Sentences (return exact sentenceIndex S${firstIdx}..S${lastIdx}):
 ${numberedSentences}`;
 }
 

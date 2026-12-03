@@ -25,6 +25,7 @@ export interface AiProviderResult {
 export class ProviderExecutionError extends Error {
   public readonly status?: number;
   public readonly disableForRun: boolean;
+  public readonly disableGroupForRun: boolean;
   public readonly failoverEligible: boolean;
   public readonly retryableSameProvider: boolean;
 
@@ -33,6 +34,7 @@ export class ProviderExecutionError extends Error {
     options: {
       status?: number;
       disableForRun?: boolean;
+      disableGroupForRun?: boolean;
       failoverEligible?: boolean;
       retryableSameProvider?: boolean;
     } = {}
@@ -41,6 +43,7 @@ export class ProviderExecutionError extends Error {
     this.name = "ProviderExecutionError";
     this.status = options.status;
     this.disableForRun = Boolean(options.disableForRun);
+    this.disableGroupForRun = Boolean(options.disableGroupForRun);
     this.failoverEligible = Boolean(options.failoverEligible);
     this.retryableSameProvider = Boolean(options.retryableSameProvider);
   }
@@ -48,6 +51,7 @@ export class ProviderExecutionError extends Error {
 
 export interface AiModelProvider {
   readonly id: string;
+  readonly keyGroup: string;
   readonly model: string;
   readonly preferredMaxBatchSize: number;
   isConfigured(): boolean;
@@ -68,7 +72,8 @@ function isDailyQuotaExhausted(msg: string): boolean {
   return (
     msg.includes("PerDay") ||
     msg.includes("Daily") ||
-    msg.includes("GenerateRequestsPerDay")
+    msg.includes("GenerateRequestsPerDay") ||
+    msg.includes("limit: 0")
   );
 }
 
@@ -99,13 +104,25 @@ function isQuotaOrAvailabilityError(msg: string): boolean {
   );
 }
 
-class GeminiHydrogenProvider implements AiModelProvider {
-  public readonly id = "gemini";
-  public readonly model = "gemini-4-hydrogen";
+class GeminiProvider implements AiModelProvider {
+  public readonly id: string;
+  public readonly keyGroup = "gemini";
+  public readonly model: string;
   public readonly preferredMaxBatchSize = serverConfig.maxArticlesPerBatch;
+  private readonly defaultThinkingLevel: ThinkingLevel;
   private client: GoogleGenAI | null = null;
   private cachedApiKey = "";
   private lastRequestCompletedAt = 0;
+
+  public constructor(options: {
+    id: string;
+    model: string;
+    thinkingLevel: ThinkingLevel;
+  }) {
+    this.id = options.id;
+    this.model = options.model;
+    this.defaultThinkingLevel = options.thinkingLevel;
+  }
 
   public isConfigured(): boolean {
     const key = serverConfig.geminiApiKey;
@@ -117,7 +134,7 @@ class GeminiHydrogenProvider implements AiModelProvider {
     if (!this.isConfigured()) {
       throw new ProviderExecutionError(
         "GEMINI_API_KEY is not configured.",
-        { disableForRun: true, failoverEligible: true }
+        { disableForRun: true, disableGroupForRun: true, failoverEligible: true }
       );
     }
 
@@ -149,17 +166,12 @@ class GeminiHydrogenProvider implements AiModelProvider {
     const ai = this.getClient();
     await this.paceForRateLimit();
     try {
-      const thinkingLevel =
-        request.task === "simplify-explanations"
-          ? ThinkingLevel.LOW
-          : ThinkingLevel.MEDIUM;
-
       const response = await ai.models.generateContent({
         model: this.model,
         contents: request.userPrompt,
         config: {
           systemInstruction: request.systemInstruction,
-          thinkingConfig: { thinkingLevel },
+          thinkingConfig: { thinkingLevel: this.defaultThinkingLevel },
           responseMimeType: "application/json",
           responseSchema: request.responseSchema,
         },
@@ -175,7 +187,15 @@ class GeminiHydrogenProvider implements AiModelProvider {
         throw err;
       }
       const msg = err instanceof Error ? err.message : String(err);
-      if (isAuthError(msg) || isDailyQuotaExhausted(msg)) {
+      if (isAuthError(msg)) {
+        throw new ProviderExecutionError(msg, {
+          disableForRun: true,
+          disableGroupForRun: true,
+          failoverEligible: true,
+          retryableSameProvider: false,
+        });
+      }
+      if (isDailyQuotaExhausted(msg)) {
         throw new ProviderExecutionError(msg, {
           disableForRun: true,
           failoverEligible: true,
@@ -215,6 +235,7 @@ interface DeepSeekChatResponse {
 
 class DeepSeekFlashProvider implements AiModelProvider {
   public readonly id = "deepseek";
+  public readonly keyGroup = "deepseek";
   public readonly model = "deepseek-flash";
   public readonly preferredMaxBatchSize = serverConfig.maxArticlesPerBatch;
   private readonly endpoint = "https://api.deepseek.com/chat/completions";
@@ -327,7 +348,16 @@ export class AiProviderPool {
   private static instance: AiProviderPool | null = null;
   private static readonly TRANSIENT_COOLDOWN_MS = 300_000;
   private readonly providers: AiModelProvider[] = [
-    new GeminiHydrogenProvider(),
+    new GeminiProvider({
+      id: "gemini",
+      model: "gemini-4-hydrogen",
+      thinkingLevel: ThinkingLevel.LOW,
+    }),
+    new GeminiProvider({
+      id: "gemini-lite",
+      model: "gemini-3.1-flash-lite",
+      thinkingLevel: ThinkingLevel.MINIMAL,
+    }),
     new DeepSeekFlashProvider(),
   ];
   private readonly disabledProviders = new Set<string>();
@@ -378,7 +408,12 @@ export class AiProviderPool {
 
     for (let i = 0; i < activeProviders.length; i += 1) {
       const provider = activeProviders[i];
-      const hasBackup = i < activeProviders.length - 1;
+      if (this.disabledProviders.has(provider.id)) {
+        continue;
+      }
+      const hasBackup = activeProviders.some(
+        (candidate, idx) => idx > i && !this.disabledProviders.has(candidate.id)
+      );
       const defaultMaxAttempts = hasBackup ? 1 : 2;
       const maxAttempts = Math.max(
         1,
@@ -403,7 +438,14 @@ export class AiProviderPool {
 
           if (err instanceof ProviderExecutionError) {
             let disabledNow = err.disableForRun;
-            if (disabledNow) {
+            if (err.disableGroupForRun) {
+              for (const sibling of this.providers) {
+                if (sibling.keyGroup === provider.keyGroup) {
+                  this.disabledProviders.add(sibling.id);
+                }
+              }
+              disabledNow = true;
+            } else if (disabledNow) {
               this.disabledProviders.add(provider.id);
             } else if (hasBackup && err.failoverEligible) {
               const count = (this.transientFailureCount.get(provider.id) ?? 0) + 1;
@@ -420,11 +462,16 @@ export class AiProviderPool {
             }
 
             if (hasBackup && err.failoverEligible) {
-              const nextProvider = activeProviders[i + 1];
-              onLog?.(
-                `[Pool: ${request.label}] ${provider.id} (${provider.model}) hit limit/error (${msg}); failing over to ${nextProvider.id} (${nextProvider.model})${disabledNow ? " (disabled for rest of run)" : " (5m cooldown on primary)"}.`
+              const nextProvider = activeProviders.find(
+                (candidate, idx) =>
+                  idx > i && !this.disabledProviders.has(candidate.id)
               );
-              break;
+              if (nextProvider) {
+                onLog?.(
+                  `[Pool: ${request.label}] ${provider.id} (${provider.model}) hit limit/error (${msg}); failing over to ${nextProvider.id} (${nextProvider.model})${disabledNow ? " (disabled for rest of run)" : " (5m cooldown on primary)"}.`
+                );
+                break;
+              }
             }
 
             if (!err.retryableSameProvider || attempt === maxAttempts) {

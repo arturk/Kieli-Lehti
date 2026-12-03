@@ -9,6 +9,7 @@
     "update-news": "tsx server/cli/updateEdition.ts",
     "simplify-explanations": "tsx server/cli/simplifyExplanations.ts",
     "reanalyze-sparse": "tsx server/cli/reanalyzeSparse.ts",
+    "refresh-incomplete": "tsx server/cli/refreshIncomplete.ts",
     "eval:schema": "tsx server/eval/verifyArchiveAndStaticRules.ts",
     "build": "vite build",
     "preview": "vite preview",

@@ -296,7 +296,8 @@ export function materializeArticle(
 export function validateMaterializedArticle(
   raw: RawNewsArticle,
   article: AnalyzedArticle,
-  expectedSentences: SplitFinnishSentence[]
+  expectedSentences: SplitFinnishSentence[],
+  options: { minVocabOverride?: number } = {}
 ): void {
   if (!article.titleTranslations.en || !article.titleTranslations.ru) {
     throw new ArticleValidationError("Missing headline translation(s).");
@@ -382,7 +383,8 @@ export function validateMaterializedArticle(
     );
   }
 
-  const minVocab = Math.min(5, Math.max(3, article.sentences.length));
+  const minVocab =
+    options.minVocabOverride ?? Math.min(5, Math.max(3, article.sentences.length));
   if (article.vocabulary.length < minVocab) {
     throw new ArticleValidationError(
       `Too few vocabulary items: ${article.vocabulary.length} < ${minVocab}.`

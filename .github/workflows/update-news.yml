@@ -12,7 +12,12 @@ on:
         default: false
         type: boolean
       reanalyze_sparse_count:
-        description: "Re-analyze N latest sparse articles with Gemini medium thinking (0 = off, e.g. 6)"
+        description: "Re-analyze N latest sparse articles (0 = off, e.g. 6)"
+        required: false
+        default: "0"
+        type: string
+      refresh_incomplete_count:
+        description: "Re-fetch and backfill N latest truncated articles from original Yle/IS URLs (0 = off, e.g. 6)"
         required: false
         default: "0"
         type: string
@@ -74,6 +79,24 @@ jobs:
             exit 1
           fi
           npm run reanalyze-sparse -- --limit="$REANALYZE_SPARSE_COUNT"
+          sleep 15
+
+      - name: Refresh latest truncated articles from source URLs (optional manual trigger)
+        if: github.event_name == 'workflow_dispatch' && inputs.refresh_incomplete_count != '0' && inputs.refresh_incomplete_count != ''
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          REFRESH_INCOMPLETE_COUNT: ${{ inputs.refresh_incomplete_count }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ] && [ -z "$DEEPSEEK_API_KEY" ]; then
+            echo "Error: Configure at least GEMINI_API_KEY or DEEPSEEK_API_KEY in repository secrets." >&2
+            exit 1
+          fi
+          if ! [[ "$REFRESH_INCOMPLETE_COUNT" =~ ^[1-9][0-9]*$ ]]; then
+            echo "Error: refresh_incomplete_count must be a positive integer." >&2
+            exit 1
+          fi
+          npm run refresh-incomplete -- --limit="$REFRESH_INCOMPLETE_COUNT"
           sleep 15
 
       - name: Fetch latest news and run linguistic analysis with static checks

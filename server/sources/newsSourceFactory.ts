@@ -61,4 +61,15 @@ export class NewsSourceFactory {
 
     return collected;
   }
+
+  public static async fetchArticleBySourceUrl(
+    sourceId: NewsSourceId,
+    seed: import("./types.ts").RssFeedItem
+  ): Promise<RawNewsArticle | null> {
+    const provider = this.getProvider(sourceId);
+    if (!provider.fetchArticleFromUrl) {
+      return null;
+    }
+    return provider.fetchArticleFromUrl(seed);
+  }
 }

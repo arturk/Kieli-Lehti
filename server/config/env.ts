@@ -5,7 +5,7 @@ const DATA_DIR = path.resolve(process.cwd(), "public/data");
 export const serverConfig = {
   port: Number(process.env.PORT) || 3000,
   isProduction: process.env.NODE_ENV === "production",
-  articlesPerSource: 2,
+  articlesPerSource: 1,
   retentionDays: 0,
   maxArticlesPerBatch: 2,
   minRequestIntervalMs: 15_000,

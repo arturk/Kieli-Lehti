@@ -3,6 +3,7 @@ import {
   LANGUAGE_SIGNATURE,
   type AnalyzedArticle,
   type TargetLanguage,
+  type VocabEntry,
 } from "../../src/types/linguistics.ts";
 import type { RawNewsArticle } from "../sources/types.ts";
 import {
@@ -37,6 +38,43 @@ import { AiProviderPool, ProviderExecutionError } from "./providerPool.ts";
 import { applyStaticGrammarChecks } from "./staticGrammarValidator.ts";
 
 export { ArticleValidationError, type ExplanationRewriteInput };
+
+export const MAX_SENTENCES_PER_BATCH = 22;
+export const MAX_SENTENCES_PER_SINGLE_CALL = 28;
+const LONG_ARTICLE_CHUNK_SIZE = 22;
+
+export function packArticleBatches(
+  rawArticles: ReadonlyArray<RawNewsArticle>,
+  maxArticlesPerBatch: number,
+  maxSentencesPerBatch = MAX_SENTENCES_PER_BATCH
+): RawNewsArticle[][] {
+  const safeMaxArticles = Math.max(1, maxArticlesPerBatch);
+  const batches: RawNewsArticle[][] = [];
+  let currentBatch: RawNewsArticle[] = [];
+  let currentSentences = 0;
+
+  for (const raw of rawArticles) {
+    const sentCount = splitArticleParagraphs(raw.paragraphs, raw.leadFi).length;
+    const exceedsArticleLimit = currentBatch.length >= safeMaxArticles;
+    const exceedsSentenceBudget =
+      currentBatch.length > 0 && currentSentences + sentCount > maxSentencesPerBatch;
+
+    if (exceedsArticleLimit || exceedsSentenceBudget) {
+      batches.push(currentBatch);
+      currentBatch = [];
+      currentSentences = 0;
+    }
+
+    currentBatch.push(raw);
+    currentSentences += sentCount;
+  }
+
+  if (currentBatch.length > 0) {
+    batches.push(currentBatch);
+  }
+
+  return batches;
+}
 
 interface SimplifyBurstPayload {
   items: Array<{
@@ -160,6 +198,30 @@ export class LinguisticAnalyzer {
     const inputSentencesByArticle = rawArticles.map((raw) =>
       splitArticleParagraphs(raw.paragraphs, raw.leadFi)
     );
+    const totalSentences = inputSentencesByArticle.reduce(
+      (sum, s) => sum + s.length,
+      0
+    );
+
+    if (totalSentences > MAX_SENTENCES_PER_BATCH) {
+      onLog?.(
+        `Batch of ${rawArticles.length} articles has ${totalSentences} sentences (> ${MAX_SENTENCES_PER_BATCH}); packing by sentence budget.`
+      );
+      const packed = packArticleBatches(
+        rawArticles,
+        effectiveBatchSize,
+        MAX_SENTENCES_PER_BATCH
+      );
+      if (packed.length > 1) {
+        const merged: AnalyzedArticle[] = [];
+        for (const subBatch of packed) {
+          const part = await this.analyzeArticleBatchInternal(subBatch, onLog);
+          merged.push(...part);
+        }
+        return merged;
+      }
+      return this.runArticlesIndividually(rawArticles, onLog, false);
+    }
 
     try {
       const payloadsByIndex = await this.runBatchCall(
@@ -425,17 +487,14 @@ export class LinguisticAnalyzer {
     return mapped;
   }
 
-  private async runSingleAnalysis(
+  private async runSentenceSliceAnalysis(
     raw: RawNewsArticle,
+    sliceSentences: SplitFinnishSentence[],
+    shortId: string,
+    minVocabOverride: number | undefined,
     onLog?: (msg: string) => void
   ): Promise<AnalyzedArticle> {
-    const expectedSentences = splitArticleParagraphs(raw.paragraphs, raw.leadFi);
-    const shortId = crypto
-      .createHash("md5")
-      .update(raw.guid)
-      .digest("hex")
-      .slice(0, 8);
-    const prompt = buildSingleArticlePrompt(raw, expectedSentences);
+    const prompt = buildSingleArticlePrompt(raw, sliceSentences);
 
     const { result } = await this.pool.executeJson(
       {
@@ -448,13 +507,85 @@ export class LinguisticAnalyzer {
       },
       (jsonText) => {
         const payload = JSON.parse(jsonText) as GeminiAnalysisPayload;
-        const analyzed = materializeArticle(raw, payload, expectedSentences);
-        validateMaterializedArticle(raw, analyzed, expectedSentences);
+        const analyzed = materializeArticle(raw, payload, sliceSentences);
+        validateMaterializedArticle(raw, analyzed, sliceSentences, {
+          minVocabOverride,
+        });
         return analyzed;
       },
       onLog
     );
 
     return result;
+  }
+
+  private async runSingleAnalysis(
+    raw: RawNewsArticle,
+    onLog?: (msg: string) => void
+  ): Promise<AnalyzedArticle> {
+    const expectedSentences = splitArticleParagraphs(raw.paragraphs, raw.leadFi);
+    const shortId = crypto
+      .createHash("md5")
+      .update(raw.guid)
+      .digest("hex")
+      .slice(0, 8);
+
+    if (expectedSentences.length <= MAX_SENTENCES_PER_SINGLE_CALL) {
+      return this.runSentenceSliceAnalysis(
+        raw,
+        expectedSentences,
+        shortId,
+        undefined,
+        onLog
+      );
+    }
+
+    onLog?.(
+      `Long article "${raw.titleFi}" (${expectedSentences.length} sentences) split into ${LONG_ARTICLE_CHUNK_SIZE}-sentence chunks for complete fidelity.`
+    );
+
+    const chunkResults: AnalyzedArticle[] = [];
+    for (
+      let start = 0;
+      start < expectedSentences.length;
+      start += LONG_ARTICLE_CHUNK_SIZE
+    ) {
+      const slice = expectedSentences.slice(
+        start,
+        start + LONG_ARTICLE_CHUNK_SIZE
+      );
+      const chunkIdx = Math.floor(start / LONG_ARTICLE_CHUNK_SIZE) + 1;
+      const part = await this.runSentenceSliceAnalysis(
+        raw,
+        slice,
+        `${shortId}-p${chunkIdx}`,
+        start === 0 ? undefined : 0,
+        onLog
+      );
+      chunkResults.push(part);
+    }
+
+    const first = chunkResults[0];
+    const seenLemmas = new Set<string>();
+    const mergedVocab: VocabEntry[] = [];
+    for (const part of chunkResults) {
+      for (const item of part.vocabulary) {
+        const key = item.lemma.toLowerCase();
+        if (!key || seenLemmas.has(key)) continue;
+        seenLemmas.add(key);
+        mergedVocab.push({
+          ...item,
+          id: `${first.id}-vocab-${mergedVocab.length}`,
+        });
+        if (mergedVocab.length >= 12) break;
+      }
+      if (mergedVocab.length >= 12) break;
+    }
+
+    return {
+      ...first,
+      sentences: chunkResults.flatMap((part) => part.sentences),
+      vocabulary: mergedVocab,
+    };
   }
 }
