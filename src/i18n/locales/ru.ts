@@ -45,6 +45,7 @@ export const ruMessages: TranslationMessages = {
     allSources: "Все источники ({{count}})",
     searchPlaceholder: "Поиск по заголовкам и рубрикам...",
     noMatchingArticles: "Нет статей, подходящих под выбранный фильтр.",
+    clearFilters: "Сбросить поиск и фильтры",
     minRead: "{{minutes}} мин чтения",
     sentencesCount: "{{count}} {{unit}}",
     grammarLinksCount: "{{count}} {{unit}}",

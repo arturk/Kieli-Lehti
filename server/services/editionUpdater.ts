@@ -9,6 +9,7 @@ import {
   packArticleBatches,
 } from "../ai/linguisticAnalyzer.ts";
 import { serverConfig } from "../config/env.ts";
+import { cloudflarePublisher } from "../repositories/cloudflarePublisher.ts";
 import {
   buildEditionIndex,
   EditionRepository,
@@ -37,35 +38,60 @@ export class EditionUpdater {
   }): Promise<{ index: EditionIndex; summary: UpdateSummary }> {
     const limit = options?.perSourceLimit ?? serverConfig.articlesPerSource;
     const log = options?.onProgress ?? (() => {});
-
-    await this.repository.ensureDirs();
-    const existingFiles = await this.repository.listArticleFiles();
+    const target = serverConfig.archiveTarget;
+    const useFs = target === "fs" || target === "both";
+    const useCloudflare = target === "cloudflare" || target === "both";
 
     const retainedByGuid = new Map<string, { article: AnalyzedArticle; file: string }>();
+    const knownGuids = new Set<string>();
     let prunedCount = 0;
 
-    for (const fileName of existingFiles) {
-      const article = await this.repository.readArticleFile(fileName);
-      if (!article) {
-        continue;
+    if (useFs) {
+      await this.repository.ensureDirs();
+      const existingFiles = await this.repository.listArticleFiles();
+
+      for (const fileName of existingFiles) {
+        const article = await this.repository.readArticleFile(fileName);
+        if (!article) {
+          continue;
+        }
+        if (isArticleExpired(article.publishedAt, article.analyzedAt)) {
+          await this.repository.deleteArticleFile(fileName);
+          prunedCount += 1;
+          continue;
+        }
+        retainedByGuid.set(article.guid, { article, file: fileName });
+        knownGuids.add(article.guid);
       }
-      if (isArticleExpired(article.publishedAt, article.analyzedAt)) {
-        await this.repository.deleteArticleFile(fileName);
-        prunedCount += 1;
-        continue;
-      }
-      retainedByGuid.set(article.guid, { article, file: fileName });
+
+      log(
+        serverConfig.retentionDays > 0
+          ? `Loaded ${retainedByGuid.size} active article file(s) from folder (removed ${prunedCount} older than ${serverConfig.retentionDays} days).`
+          : `Loaded ${retainedByGuid.size} article file(s) from folder (accumulating archive; pruning disabled).`
+      );
     }
 
-    const knownGuids = new Set(retainedByGuid.keys());
-    log(
-      serverConfig.retentionDays > 0
-        ? `Loaded ${retainedByGuid.size} active article file(s) from folder (removed ${prunedCount} older than ${serverConfig.retentionDays} days).`
-        : `Loaded ${retainedByGuid.size} article file(s) from folder (accumulating archive; pruning disabled).`
-    );
+    if (useCloudflare) {
+      const cfGuids = await cloudflarePublisher.fetchLatestGuids(200);
+      for (const guid of cfGuids) {
+        knownGuids.add(guid);
+      }
+      log(
+        `Loaded ${cfGuids.length} recent article GUID(s) from Cloudflare D1.`
+      );
+    }
 
-    const unseenRaw: RawNewsArticle[] =
+    let unseenRaw: RawNewsArticle[] =
       await NewsSourceFactory.fetchNewFromAllSources(limit, knownGuids);
+
+    if (useCloudflare && unseenRaw.length > 0) {
+      const existingInD1 = await cloudflarePublisher.checkExistingGuids(
+        unseenRaw.map((item) => item.guid)
+      );
+      if (existingInD1.size > 0) {
+        unseenRaw = unseenRaw.filter((item) => !existingInD1.has(item.guid));
+      }
+    }
 
     log(`Found ${unseenRaw.length} new article(s) to analyze across Yle and Ilta-Sanomat.`);
 
@@ -75,6 +101,14 @@ export class EditionUpdater {
     const batches = packArticleBatches(unseenRaw, batchSize);
 
     const persistIndex = async (): Promise<EditionIndex> => {
+      if (!useFs) {
+        return {
+          updatedAt: new Date().toISOString(),
+          retentionDays: serverConfig.retentionDays,
+          languageSignature: LANGUAGE_SIGNATURE,
+          items: [],
+        };
+      }
       const nextIndex = buildEditionIndex(
         retainedByGuid.values(),
         serverConfig.retentionDays
@@ -96,9 +130,17 @@ export class EditionUpdater {
       try {
         const analyzedList = await analyzer.analyzeArticleBatch(chunk, log);
         for (const analyzed of analyzedList) {
-          const savedFile = await this.repository.writeArticle(analyzed);
+          const savedFile = useFs
+            ? await this.repository.writeArticle(analyzed)
+            : `${analyzed.id}.json`;
           retainedByGuid.set(analyzed.guid, { article: analyzed, file: savedFile });
           newlyAddedCount += 1;
+        }
+        if (useCloudflare && analyzedList.length > 0) {
+          const pubResult = await cloudflarePublisher.publishArticles(analyzedList);
+          log(
+            `Published ${pubResult.publishedCount} article(s) to Cloudflare R2 + D1 (cachePurged=${pubResult.cachePurged}).`
+          );
         }
         await persistIndex();
       } catch (err) {
@@ -120,14 +162,19 @@ export class EditionUpdater {
     }
 
     const index = await persistIndex();
+    let totalCount = index.items.length;
+    if (useCloudflare && !useFs) {
+      const remoteSummary = await cloudflarePublisher.fetchPublicEditionSummary();
+      totalCount = remoteSummary.totalItems;
+    }
 
     return {
       index,
       summary: {
-        existingCount: retainedByGuid.size - newlyAddedCount,
+        existingCount: Math.max(0, totalCount - newlyAddedCount),
         newlyAddedCount,
         prunedCount,
-        totalCount: index.items.length,
+        totalCount,
       },
     };
   }

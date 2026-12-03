@@ -10,11 +10,15 @@
     "simplify-explanations": "tsx server/cli/simplifyExplanations.ts",
     "reanalyze-sparse": "tsx server/cli/reanalyzeSparse.ts",
     "refresh-incomplete": "tsx server/cli/refreshIncomplete.ts",
+    "backfill-cloudflare": "tsx server/cli/backfillCloudflare.ts",
+    "cf:migrate:local": "wrangler d1 migrations apply kieli-lehti-db --local",
+    "cf:migrate:remote": "wrangler d1 migrations apply kieli-lehti-db --remote",
+    "cf:deploy": "vite build && wrangler deploy",
     "eval:schema": "tsx server/eval/verifyArchiveAndStaticRules.ts",
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit && tsc -p worker/tsconfig.json --noEmit"
   },
   "dependencies": {
     "@google/genai": "^3.6.1",
@@ -31,6 +35,7 @@
     "vite": "^8.3.0"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261201.1",
     "@types/express": "^5.0.6",
     "@types/node": "24",
     "@types/react": "^19.3.0",
@@ -39,6 +44,7 @@
     "esbuild": "^0.28.0",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.21.0",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "wrangler": "^4.170.0"
   }
 }

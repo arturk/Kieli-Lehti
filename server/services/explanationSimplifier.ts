@@ -3,6 +3,8 @@ import {
   LinguisticAnalyzer,
   type ExplanationRewriteInput,
 } from "../ai/linguisticAnalyzer.ts";
+import { serverConfig } from "../config/env.ts";
+import { cloudflarePublisher } from "../repositories/cloudflarePublisher.ts";
 import { EditionRepository } from "../repositories/editionRepository.ts";
 
 export interface SimplifySummary {
@@ -34,17 +36,29 @@ export class ExplanationSimplifier {
     const dryRun = Boolean(options?.dryRun);
     const log = options?.onProgress ?? (() => {});
 
-    await this.repository.ensureDirs();
-    const files = (await this.repository.listArticleFiles()).sort();
+    const target = serverConfig.archiveTarget;
+    const useFs = target === "fs" || target === "both";
+    const useCloudflare = target === "cloudflare" || target === "both";
 
     const articlesByFile = new Map<string, AnalyzedArticle>();
     const pointers: AnnotationPointer[] = [];
 
-    for (const fileName of files) {
-      const article = await this.repository.readArticleFile(fileName);
-      if (!article) continue;
+    if (useFs) {
+      await this.repository.ensureDirs();
+      const files = (await this.repository.listArticleFiles()).sort();
+      for (const fileName of files) {
+        const article = await this.repository.readArticleFile(fileName);
+        if (!article) continue;
+        articlesByFile.set(fileName, article);
+      }
+    } else {
+      const remoteArticles = await cloudflarePublisher.fetchLatestArticles(30);
+      for (const article of remoteArticles) {
+        articlesByFile.set(`${article.id}.json`, article);
+      }
+    }
 
-      articlesByFile.set(fileName, article);
+    for (const [fileName, article] of articlesByFile.entries()) {
 
       article.sentences.forEach((sentence, sentenceIdx) => {
         const sentenceFi = sentence.fiSegments.map((seg) => seg.text).join("");
@@ -111,11 +125,18 @@ export class ExplanationSimplifier {
       annotationsUpdated += 1;
     }
 
+    const updatedArticles: AnalyzedArticle[] = [];
     for (const fileName of touchedFiles) {
       const article = articlesByFile.get(fileName);
-      if (article) {
+      if (!article) continue;
+      if (useFs) {
         await this.repository.writeArticle(article);
       }
+      updatedArticles.push(article);
+    }
+
+    if (useCloudflare && updatedArticles.length > 0) {
+      await cloudflarePublisher.publishArticles(updatedArticles);
     }
 
     return {

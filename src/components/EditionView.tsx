@@ -1,26 +1,27 @@
 import { ArrowUpRight, BookOpen, Search } from "lucide-react";
-import { useMemo, useState } from "react";
 import { useI18n } from "../i18n/I18nContext";
+import type {
+  EditionPageResponse,
+  EditionSourceFilter,
+} from "../types/archiveApi";
 import {
-  getTargetLanguageForLocale,
   getVisibleTargetLanguages,
   toSafeExternalUrl,
-  type EditionIndex,
-  type NewsSource,
 } from "../types/linguistics";
-import { filterEditionItems } from "../utils/articleFiltering";
-import { paginateItems } from "../utils/pagination";
 import { PaginationBar } from "./common/PaginationBar";
 import { TranslationToggle } from "./common/TranslationToggle";
 import { OnboardingBanner } from "./GuideSection";
 
-const STORIES_PER_PAGE = 10;
-
 interface EditionViewProps {
-  index: EditionIndex;
+  edition: EditionPageResponse;
   selectedArticleId: string;
-  currentPage: number;
+  sourceFilter: EditionSourceFilter;
+  searchQuery: string;
+  isFetchingEdition: boolean;
   onChangePage: (page: number) => void;
+  onChangeSourceFilter: (source: EditionSourceFilter) => void;
+  onChangeSearchQuery: (query: string) => void;
+  onResetFilters: () => void;
   showTranslations: boolean;
   onChangeShowTranslations: (show: boolean) => void;
   onOpenArticle: (articleId: string) => void;
@@ -30,10 +31,15 @@ interface EditionViewProps {
 }
 
 export function EditionView({
-  index,
+  edition,
   selectedArticleId,
-  currentPage,
+  sourceFilter,
+  searchQuery,
+  isFetchingEdition,
   onChangePage,
+  onChangeSourceFilter,
+  onChangeSearchQuery,
+  onResetFilters,
   showTranslations,
   onChangeShowTranslations,
   onOpenArticle,
@@ -42,20 +48,7 @@ export function EditionView({
   onDismissOnboarding,
 }: EditionViewProps) {
   const { locale, messages, t, plural, formatDate } = useI18n();
-  const [sourceFilter, setSourceFilter] = useState<"all" | NewsSource>("all");
-  const [query, setQuery] = useState("");
-  const targetLang = getTargetLanguageForLocale(locale);
   const visibleLangs = getVisibleTargetLanguages(locale, showTranslations);
-
-  const handleSourceFilterChange = (next: "all" | NewsSource) => {
-    setSourceFilter(next);
-    onChangePage(1);
-  };
-
-  const handleQueryChange = (next: string) => {
-    setQuery(next);
-    onChangePage(1);
-  };
 
   const handlePageChange = (nextPage: number) => {
     onChangePage(nextPage);
@@ -70,42 +63,36 @@ export function EditionView({
     }
   };
 
-  const filteredItems = useMemo(
-    () => filterEditionItems(index.items, sourceFilter, query, targetLang),
-    [index.items, sourceFilter, query, targetLang]
-  );
-
-  const pagination = useMemo(
-    () => paginateItems(filteredItems, currentPage, STORIES_PER_PAGE),
-    [filteredItems, currentPage]
-  );
-
-  const { yleCount, isCount } = useMemo(() => {
-    let yle = 0;
-    let is = 0;
-    for (const item of index.items) {
-      if (item.source === "Yle Uutiset") yle += 1;
-      else if (item.source === "Ilta-Sanomat") is += 1;
-    }
-    return { yleCount: yle, isCount: is };
-  }, [index.items]);
-
   const pastDaysSegment =
-    index.retentionDays > 0
+    edition.retentionDays > 0
       ? t(messages.edition.pastDaysSegment, {
-          count: index.retentionDays,
-          unit: plural(index.retentionDays, messages.edition.plurals.day),
+          count: edition.retentionDays,
+          unit: plural(edition.retentionDays, messages.edition.plurals.day),
         })
       : "";
 
+  const totalArchiveCount = edition.sourceCounts.all;
+  const yleCount = edition.sourceCounts["Yle Uutiset"];
+  const isCount = edition.sourceCounts["Ilta-Sanomat"];
+
   const summaryLine = t(messages.edition.summaryStats, {
-    count: index.items.length,
-    unit: plural(index.items.length, messages.edition.plurals.article),
+    count: totalArchiveCount,
+    unit: plural(totalArchiveCount, messages.edition.plurals.article),
     pastDays: pastDaysSegment,
     updated: t(messages.edition.updatedLabel, {
-      date: formatDate(index.updatedAt),
+      date: formatDate(edition.updatedAt),
     }),
   });
+
+  const startItem =
+    edition.totalItems === 0 ? 0 : (edition.page - 1) * edition.limit + 1;
+  const endItem =
+    edition.totalItems === 0
+      ? 0
+      : Math.min(startItem + edition.items.length - 1, edition.totalItems);
+
+  const hasActiveFilter =
+    sourceFilter !== "all" || searchQuery.trim().length > 0;
 
   return (
     <div className="mx-auto max-w-[1040px] px-6 py-10">
@@ -133,18 +120,18 @@ export function EditionView({
             >
               <button
                 type="button"
-                onClick={() => handleSourceFilterChange("all")}
+                onClick={() => onChangeSourceFilter("all")}
                 className={`rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   sourceFilter === "all"
                     ? "bg-[var(--bg-card)] text-[var(--ink-primary)] shadow-xs"
                     : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
                 }`}
               >
-                {t(messages.edition.allSources, { count: index.items.length })}
+                {t(messages.edition.allSources, { count: totalArchiveCount })}
               </button>
               <button
                 type="button"
-                onClick={() => handleSourceFilterChange("Yle Uutiset")}
+                onClick={() => onChangeSourceFilter("Yle Uutiset")}
                 className={`rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   sourceFilter === "Yle Uutiset"
                     ? "bg-[var(--bg-card)] text-[var(--ink-primary)] shadow-xs"
@@ -155,7 +142,7 @@ export function EditionView({
               </button>
               <button
                 type="button"
-                onClick={() => handleSourceFilterChange("Ilta-Sanomat")}
+                onClick={() => onChangeSourceFilter("Ilta-Sanomat")}
                 className={`rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   sourceFilter === "Ilta-Sanomat"
                     ? "bg-[var(--bg-card)] text-[var(--ink-primary)] shadow-xs"
@@ -173,8 +160,8 @@ export function EditionView({
               />
               <input
                 type="search"
-                value={query}
-                onChange={(e) => handleQueryChange(e.target.value)}
+                value={searchQuery}
+                onChange={(e) => onChangeSearchQuery(e.target.value)}
                 placeholder={messages.edition.searchPlaceholder}
                 className="w-full rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] py-1.5 pr-3 pl-9 text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus-visible:outline-2 focus-visible:outline-[var(--accent-lapis)]"
               />
@@ -192,17 +179,30 @@ export function EditionView({
 
       {showOnboarding && <OnboardingBanner onDismiss={onDismissOnboarding} />}
 
-      {filteredItems.length === 0 ? (
+      {edition.items.length === 0 ? (
         <div className="mt-10 rounded-lg border border-[var(--hairline)] bg-[var(--bg-card)] p-10 text-center text-sm text-[var(--ink-secondary)]">
-          {messages.edition.noMatchingArticles}
+          <p>{messages.edition.noMatchingArticles}</p>
+          {hasActiveFilter && (
+            <button
+              type="button"
+              onClick={onResetFilters}
+              className="mt-4 rounded-md border border-[var(--hairline)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--ink-primary)] whitespace-nowrap hover:bg-[var(--bg-canvas)] transition-colors cursor-pointer"
+            >
+              {messages.edition.clearFilters}
+            </button>
+          )}
         </div>
       ) : (
         <>
-          <div className="divide-y divide-[var(--hairline)]">
-            {pagination.items.map((item, idx) => {
+          <div
+            className={`divide-y divide-[var(--hairline)] transition-opacity duration-150 ${
+              isFetchingEdition ? "opacity-60" : "opacity-100"
+            }`}
+          >
+            {edition.items.map((item, idx) => {
               const isCurrent = item.id === selectedArticleId;
               const storyNumber =
-                (pagination.currentPage - 1) * STORIES_PER_PAGE + idx + 1;
+                (edition.page - 1) * edition.limit + idx + 1;
 
               return (
                 <article key={item.id} className="py-7">
@@ -222,120 +222,122 @@ export function EditionView({
                     </span>
                     <span aria-hidden="true">·</span>
                     <span className="font-mono-code">
-                      {t(messages.edition.minRead, { minutes: item.readingMinutes })}
-                    </span>
-                  </div>
-
-                <h2 className="mt-2 font-serif-editorial text-2xl font-semibold leading-snug text-[var(--ink-primary)] [text-wrap:balance]">
-                  <button
-                    type="button"
-                    onClick={() => onOpenArticle(item.id)}
-                    className="text-left hover:text-[var(--accent-lapis)] transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-lapis)]"
-                  >
-                    {item.titleFi}
-                  </button>
-                </h2>
-
-                {visibleLangs.map((lang) => (
-                  <p
-                    key={lang}
-                    className="mt-1.5 font-serif-editorial text-base text-[var(--ink-primary)]/85 leading-relaxed"
-                  >
-                    {item.titleTranslations[lang]}
-                  </p>
-                ))}
-
-                <p className="mt-3 max-w-[75ch] text-sm text-[var(--ink-secondary)] leading-relaxed line-clamp-2">
-                  {item.leadFi}
-                </p>
-
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--ink-muted)] font-mono-code">
-                    <span>
-                      {t(messages.edition.sentencesCount, {
-                        count: item.sentenceCount,
-                        unit: plural(
-                          item.sentenceCount,
-                          messages.edition.plurals.sentence
-                        ),
-                      })}
-                    </span>
-                    <span aria-hidden="true">·</span>
-                    <span>
-                      {t(messages.edition.grammarLinksCount, {
-                        count: item.annotationCount,
-                        unit: plural(
-                          item.annotationCount,
-                          messages.edition.plurals.grammarLink
-                        ),
-                      })}
-                    </span>
-                    <span aria-hidden="true">·</span>
-                    <span>
-                      {t(messages.edition.lexiconItemsCount, {
-                        count: item.vocabularyCount,
-                        unit: plural(
-                          item.vocabularyCount,
-                          messages.edition.plurals.lexiconItem
-                        ),
+                      {t(messages.edition.minRead, {
+                        minutes: item.readingMinutes,
                       })}
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-3">
-                    <button
-                      type="button"
-                      onClick={() => onOpenLexicon(item.id)}
-                      className="rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-3 py-1.5 text-xs font-medium text-[var(--ink-primary)] whitespace-nowrap shrink-0 hover:bg-[var(--bg-surface)] transition-colors duration-150 cursor-pointer"
-                    >
-                      {messages.edition.lexiconButton}
-                    </button>
+                  <h2 className="mt-2 font-serif-editorial text-2xl font-semibold leading-snug text-[var(--ink-primary)] [text-wrap:balance]">
                     <button
                       type="button"
                       onClick={() => onOpenArticle(item.id)}
-                      className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
-                        isCurrent
-                          ? "bg-[var(--ink-primary)] text-white"
-                          : "bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:bg-[var(--ink-primary)] hover:text-white"
-                      }`}
+                      className="text-left hover:text-[var(--accent-lapis)] transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-lapis)]"
                     >
-                      <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>
-                        {isCurrent
-                          ? messages.edition.continueReading
-                          : messages.edition.openInReader}
-                      </span>
+                      {item.titleFi}
                     </button>
-                    {(() => {
-                      const safeUrl = toSafeExternalUrl(item.url);
-                      if (!safeUrl) return null;
-                      return (
-                        <a
-                          href={safeUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={t(messages.edition.openOriginalAria, {
-                            source: item.source,
-                          })}
-                          className="inline-flex items-center text-xs text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
-                        >
-                          <ArrowUpRight className="h-3.5 w-3.5" />
-                        </a>
-                      );
-                    })()}
+                  </h2>
+
+                  {visibleLangs.map((lang) => (
+                    <p
+                      key={lang}
+                      className="mt-1.5 font-serif-editorial text-base text-[var(--ink-primary)]/85 leading-relaxed"
+                    >
+                      {item.titleTranslations[lang]}
+                    </p>
+                  ))}
+
+                  <p className="mt-3 max-w-[75ch] text-sm text-[var(--ink-secondary)] leading-relaxed line-clamp-2">
+                    {item.leadFi}
+                  </p>
+
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--ink-muted)] font-mono-code">
+                      <span>
+                        {t(messages.edition.sentencesCount, {
+                          count: item.sentenceCount,
+                          unit: plural(
+                            item.sentenceCount,
+                            messages.edition.plurals.sentence
+                          ),
+                        })}
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span>
+                        {t(messages.edition.grammarLinksCount, {
+                          count: item.annotationCount,
+                          unit: plural(
+                            item.annotationCount,
+                            messages.edition.plurals.grammarLink
+                          ),
+                        })}
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span>
+                        {t(messages.edition.lexiconItemsCount, {
+                          count: item.vocabularyCount,
+                          unit: plural(
+                            item.vocabularyCount,
+                            messages.edition.plurals.lexiconItem
+                          ),
+                        })}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={() => onOpenLexicon(item.id)}
+                        className="rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-3 py-1.5 text-xs font-medium text-[var(--ink-primary)] whitespace-nowrap shrink-0 hover:bg-[var(--bg-surface)] transition-colors duration-150 cursor-pointer"
+                      >
+                        {messages.edition.lexiconButton}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => onOpenArticle(item.id)}
+                        className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
+                          isCurrent
+                            ? "bg-[var(--ink-primary)] text-white"
+                            : "bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:bg-[var(--ink-primary)] hover:text-white"
+                        }`}
+                      >
+                        <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>
+                          {isCurrent
+                            ? messages.edition.continueReading
+                            : messages.edition.openInReader}
+                        </span>
+                      </button>
+                      {(() => {
+                        const safeUrl = toSafeExternalUrl(item.url);
+                        if (!safeUrl) return null;
+                        return (
+                          <a
+                            href={safeUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={t(messages.edition.openOriginalAria, {
+                              source: item.source,
+                            })}
+                            className="inline-flex items-center text-xs text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+                          >
+                            <ArrowUpRight className="h-3.5 w-3.5" />
+                          </a>
+                        );
+                      })()}
+                    </div>
                   </div>
-                </div>
-              </article>
-            );
-          })}
+                </article>
+              );
+            })}
           </div>
 
           <PaginationBar
-            currentPage={pagination.currentPage}
-            totalPages={pagination.totalPages}
-            totalItems={pagination.totalItems}
-            startItem={pagination.startItem}
-            endItem={pagination.endItem}
+            currentPage={edition.page}
+            totalPages={edition.totalPages}
+            totalItems={edition.totalItems}
+            startItem={startItem}
+            endItem={endItem}
             onPageChange={handlePageChange}
           />
         </>

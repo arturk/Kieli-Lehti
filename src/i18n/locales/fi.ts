@@ -45,6 +45,7 @@ export const fiMessages: TranslationMessages = {
     allSources: "Kaikki lähteet ({{count}})",
     searchPlaceholder: "Hae otsikoista tai osastoista...",
     noMatchingArticles: "Suodatusehtoja vastaavia artikkeleita ei löytynyt.",
+    clearFilters: "Tyhjennä haku ja suodattimet",
     minRead: "{{minutes}} min lukuaika",
     sentencesCount: "{{count}} {{unit}}",
     grammarLinksCount: "{{count}} {{unit}}",

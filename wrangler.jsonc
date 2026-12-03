@@ -1,0 +1,40 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "kieli-lehti",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/",
+      "/index.html",
+      "/api/*",
+      "/internal/*"
+    ],
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "single-page-application"
+  },
+  "cache": {
+    "enabled": true
+  },
+  "vars": {
+    "RETENTION_DAYS": "0"
+  },
+  "d1_databases": [
+    {
+      "binding": "kieli_lehti_db",
+      "database_name": "kieli-lehti-db",
+      "database_id": "7e6aad9f-1bca-4d87-9bd7-24c33267a2ea",
+      "migrations_dir": "migrations"
+    }
+  ]
+  // R2-ready: when you later enable R2, add:
+  // "r2_buckets": [
+  //   {
+  //     "binding": "ARTICLES_BUCKET",
+  //     "bucket_name": "kieli-lehti-articles"
+  //   }
+  // ]
+}

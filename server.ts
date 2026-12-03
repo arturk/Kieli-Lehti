@@ -6,6 +6,12 @@ import { createServer as createViteServer } from "vite";
 import { serverConfig } from "./server/config/env.ts";
 import { EditionRepository } from "./server/repositories/editionRepository.ts";
 import { editionUpdater } from "./server/services/editionUpdater.ts";
+import type {
+  EditionPageResponse,
+  EditionSourceFilter,
+} from "./src/types/archiveApi.ts";
+import { filterEditionItems } from "./src/utils/articleFiltering.ts";
+import { paginateItems } from "./src/utils/pagination.ts";
 
 const SAFE_DATA_FILE_REGEX = /^[a-z0-9_-]{4,80}\.json$/;
 
@@ -33,10 +39,57 @@ async function startServer() {
     res.json({ ok: true });
   });
 
-  app.get("/api/edition", dataRateLimiter, async (_req, res) => {
+  app.get("/api/edition", dataRateLimiter, async (req, res) => {
     try {
       const index = await editionUpdater.readIndexOnly();
-      res.json(index);
+      const rawPage =
+        typeof req.query.page === "string"
+          ? Number.parseInt(req.query.page, 10)
+          : 1;
+      const rawLimit =
+        typeof req.query.limit === "string"
+          ? Number.parseInt(req.query.limit, 10)
+          : 10;
+      const page = Number.isFinite(rawPage) && rawPage > 0 ? rawPage : 1;
+      const limit =
+        Number.isFinite(rawLimit) && rawLimit > 0
+          ? Math.min(rawLimit, 50)
+          : 10;
+      const rawSource =
+        typeof req.query.source === "string" ? req.query.source : "all";
+      const source: EditionSourceFilter =
+        rawSource === "Yle Uutiset" || rawSource === "Ilta-Sanomat"
+          ? rawSource
+          : "all";
+      const q =
+        typeof req.query.q === "string" ? req.query.q.slice(0, 120) : "";
+
+      let yle = 0;
+      let is = 0;
+      for (const item of index.items) {
+        if (item.source === "Yle Uutiset") yle += 1;
+        else if (item.source === "Ilta-Sanomat") is += 1;
+      }
+
+      const filtered = filterEditionItems(index.items, source, q, null);
+      const paged = paginateItems(filtered, page, limit);
+
+      const responseBody: EditionPageResponse = {
+        updatedAt: index.updatedAt,
+        retentionDays: index.retentionDays,
+        languageSignature: index.languageSignature,
+        page: paged.currentPage,
+        limit,
+        totalItems: paged.totalItems,
+        totalPages: paged.totalPages,
+        sourceCounts: {
+          all: yle + is,
+          "Yle Uutiset": yle,
+          "Ilta-Sanomat": is,
+        },
+        items: paged.items,
+      };
+      res.json(responseBody);
     } catch (error) {
       const message =
         error instanceof Error ? error.message : "Failed to load article index.";

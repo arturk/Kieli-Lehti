@@ -47,15 +47,12 @@ export function useAppRoute(onRouteChange?: () => void) {
   );
 
   const reconcileWithArchive = useCallback(
-    (items: ArticleSummary[]) => {
+    (items: ArticleSummary[], articleNotFound = false) => {
       setSelectedArticleId((prev) => {
-        if (prev && items.some((a) => a.id === prev)) return prev;
+        if (prev && !articleNotFound) return prev;
         return items[0]?.id ?? "";
       });
-      if (
-        initialRoute.articleId &&
-        !items.some((a) => a.id === initialRoute.articleId)
-      ) {
+      if (articleNotFound && initialRoute.articleId) {
         setActiveView("edition");
         syncRouteToHistory({ view: "edition", articleId: "" }, "replace");
       }

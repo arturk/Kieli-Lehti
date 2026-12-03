@@ -9,3 +9,5 @@ coverage/
 .cache/
 .aistudio/
 public/assets/aistudio/
+.wrangler/
+.dev.vars

@@ -64,6 +64,7 @@ export interface TranslationMessages {
     allSources: string;
     searchPlaceholder: string;
     noMatchingArticles: string;
+    clearFilters: string;
     minRead: string;
     sentencesCount: string;
     grammarLinksCount: string;

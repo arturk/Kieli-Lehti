@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       simplify_existing_explanations:
-        description: "Rewrite existing archived grammar notes into plain 2-sentence rules (1 Gemini request)"
+        description: "Rewrite recent archived grammar notes into plain 2-sentence rules (1 Gemini request)"
         required: false
         default: false
         type: boolean
@@ -23,7 +23,7 @@ on:
         type: string
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: "news-archive"
@@ -31,12 +31,11 @@ concurrency:
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  ARCHIVE_TARGET: "cloudflare"
 
 jobs:
   update-archive:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
 
     steps:
       - name: Checkout repository
@@ -50,16 +49,30 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Simplify existing archived grammar notes (optional single burst)
-        if: github.event_name == 'workflow_dispatch' && inputs.simplify_existing_explanations
+      - name: Validate required secrets
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          CLOUDFLARE_PUBLISH_URL: ${{ secrets.CLOUDFLARE_PUBLISH_URL }}
+          CLOUDFLARE_PUBLISH_SECRET: ${{ secrets.CLOUDFLARE_PUBLISH_SECRET }}
         run: |
           if [ -z "$GEMINI_API_KEY" ] && [ -z "$DEEPSEEK_API_KEY" ]; then
             echo "Error: Configure at least GEMINI_API_KEY or DEEPSEEK_API_KEY in repository secrets." >&2
             exit 1
           fi
+          if [ -z "$CLOUDFLARE_PUBLISH_URL" ] || [ -z "$CLOUDFLARE_PUBLISH_SECRET" ]; then
+            echo "Error: Configure CLOUDFLARE_PUBLISH_URL and CLOUDFLARE_PUBLISH_SECRET in repository secrets." >&2
+            exit 1
+          fi
+
+      - name: Simplify existing archived grammar notes (optional single burst)
+        if: github.event_name == 'workflow_dispatch' && inputs.simplify_existing_explanations
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          CLOUDFLARE_PUBLISH_URL: ${{ secrets.CLOUDFLARE_PUBLISH_URL }}
+          CLOUDFLARE_PUBLISH_SECRET: ${{ secrets.CLOUDFLARE_PUBLISH_SECRET }}
+        run: |
           npm run simplify-explanations
           sleep 15
 
@@ -68,12 +81,10 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          CLOUDFLARE_PUBLISH_URL: ${{ secrets.CLOUDFLARE_PUBLISH_URL }}
+          CLOUDFLARE_PUBLISH_SECRET: ${{ secrets.CLOUDFLARE_PUBLISH_SECRET }}
           REANALYZE_SPARSE_COUNT: ${{ inputs.reanalyze_sparse_count }}
         run: |
-          if [ -z "$GEMINI_API_KEY" ] && [ -z "$DEEPSEEK_API_KEY" ]; then
-            echo "Error: Configure at least GEMINI_API_KEY or DEEPSEEK_API_KEY in repository secrets." >&2
-            exit 1
-          fi
           if ! [[ "$REANALYZE_SPARSE_COUNT" =~ ^[1-9][0-9]*$ ]]; then
             echo "Error: reanalyze_sparse_count must be a positive integer." >&2
             exit 1
@@ -86,12 +97,10 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          CLOUDFLARE_PUBLISH_URL: ${{ secrets.CLOUDFLARE_PUBLISH_URL }}
+          CLOUDFLARE_PUBLISH_SECRET: ${{ secrets.CLOUDFLARE_PUBLISH_SECRET }}
           REFRESH_INCOMPLETE_COUNT: ${{ inputs.refresh_incomplete_count }}
         run: |
-          if [ -z "$GEMINI_API_KEY" ] && [ -z "$DEEPSEEK_API_KEY" ]; then
-            echo "Error: Configure at least GEMINI_API_KEY or DEEPSEEK_API_KEY in repository secrets." >&2
-            exit 1
-          fi
           if ! [[ "$REFRESH_INCOMPLETE_COUNT" =~ ^[1-9][0-9]*$ ]]; then
             echo "Error: refresh_incomplete_count must be a positive integer." >&2
             exit 1
@@ -99,32 +108,15 @@ jobs:
           npm run refresh-incomplete -- --limit="$REFRESH_INCOMPLETE_COUNT"
           sleep 15
 
-      - name: Fetch latest news and run linguistic analysis with static checks
+      - name: Fetch latest news, analyze, and publish to Cloudflare R2 + D1
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
-        run: |
-          if [ -z "$GEMINI_API_KEY" ] && [ -z "$DEEPSEEK_API_KEY" ]; then
-            echo "Error: Configure at least GEMINI_API_KEY or DEEPSEEK_API_KEY in repository secrets." >&2
-            exit 1
-          fi
-          npm run update-news
+          CLOUDFLARE_PUBLISH_URL: ${{ secrets.CLOUDFLARE_PUBLISH_URL }}
+          CLOUDFLARE_PUBLISH_SECRET: ${{ secrets.CLOUDFLARE_PUBLISH_SECRET }}
+        run: npm run update-news
 
-      - name: Verify TypeScript types and archive schema
+      - name: Verify TypeScript types and static rules
         run: |
           npm run lint
           npm run eval:schema
-
-      - name: Commit updated static news archive
-        env:
-          TARGET_REF: ${{ github.ref_name }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A public/data/
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: update parsed Finnish news archive"
-            git push origin "HEAD:$TARGET_REF"
-          else
-            echo "No new articles or retention changes to commit."
-          fi

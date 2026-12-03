@@ -165,6 +165,8 @@ export interface ArticleSummary {
   id: string;
   guid: string;
   file: string;
+  contentHash?: string;
+  revision?: string;
   languageSignature: string;
   source: NewsSource;
   section: string;

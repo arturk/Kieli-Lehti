@@ -45,6 +45,7 @@ export const enMessages: TranslationMessages = {
     allSources: "All Sources ({{count}})",
     searchPlaceholder: "Filter headlines or section...",
     noMatchingArticles: "No prepared articles match your filter.",
+    clearFilters: "Clear search & filters",
     minRead: "{{minutes}} min read",
     sentencesCount: "{{count}} {{unit}}",
     grammarLinksCount: "{{count}} {{unit}}",

@@ -12,7 +12,13 @@ import { useArticleArchive } from "./hooks/useArticleArchive";
 import { useGrammarSelection } from "./hooks/useGrammarSelection";
 import { useSavedDeck } from "./hooks/useSavedDeck";
 import { useI18n } from "./i18n/I18nContext";
+import type { EditionSourceFilter } from "./types/archiveApi";
+import type { AnalyzedArticle, ArticleSummary } from "./types/linguistics";
 import { makeGrammarDeckId } from "./utils/savedDeckStorage";
+import {
+  readEditionQueryFromLocation,
+  syncEditionQueryToHistory,
+} from "./utils/urlSync";
 import {
   readInitialShowTranslations,
   readOnboardingDismissed,
@@ -20,17 +26,74 @@ import {
   saveShowTranslations,
 } from "./utils/userPreferences";
 
+function toSyntheticSummary(article: AnalyzedArticle): ArticleSummary {
+  const annotationCount = article.sentences.reduce(
+    (sum, s) => sum + s.grammarAnnotations.length,
+    0
+  );
+  return {
+    id: article.id,
+    guid: article.guid,
+    file: `${article.id}.json`,
+    contentHash: article.contentHash,
+    languageSignature: article.languageSignature,
+    source: article.source,
+    section: article.section,
+    titleFi: article.titleFi,
+    titleTranslations: article.titleTranslations,
+    url: article.url,
+    publishedAt: article.publishedAt,
+    analyzedAt: article.analyzedAt,
+    leadFi: article.leadFi,
+    readingMinutes: article.readingMinutes,
+    sentenceCount: article.sentences.length,
+    annotationCount,
+    vocabularyCount: article.vocabulary.length,
+  };
+}
+
 export default function App() {
   const { messages, t } = useI18n();
   const [showTranslations, setShowTranslations] = useState<boolean>(() =>
     readInitialShowTranslations()
   );
-  const [editionPage, setEditionPage] = useState(1);
+  const [initialEditionQuery] = useState(() => readEditionQueryFromLocation());
+  const [editionPage, setEditionPage] = useState(initialEditionQuery.page);
+  const [sourceFilter, setSourceFilter] = useState<EditionSourceFilter>(
+    initialEditionQuery.source
+  );
+  const [searchQuery, setSearchQuery] = useState(initialEditionQuery.q);
+  const [debouncedQuery, setDebouncedQuery] = useState(initialEditionQuery.q);
+
   const [isSavedModalOpen, setIsSavedModalOpen] = useState(false);
   const [isHelpModalOpen, setIsHelpModalOpen] = useState(false);
   const [showOnboarding, setShowOnboarding] = useState(
     () => !readOnboardingDismissed()
   );
+
+  useEffect(() => {
+    const handle = window.setTimeout(() => {
+      setDebouncedQuery(searchQuery);
+    }, 220);
+    return () => window.clearTimeout(handle);
+  }, [searchQuery]);
+
+  const handleChangeSourceFilter = (nextSource: EditionSourceFilter) => {
+    setSourceFilter(nextSource);
+    setEditionPage(1);
+  };
+
+  const handleChangeSearchQuery = (nextQuery: string) => {
+    setSearchQuery(nextQuery);
+    setEditionPage(1);
+  };
+
+  const handleResetFilters = () => {
+    setSourceFilter("all");
+    setSearchQuery("");
+    setDebouncedQuery("");
+    setEditionPage(1);
+  };
 
   const handleChangeShowTranslations = (show: boolean) => {
     setShowTranslations(show);
@@ -44,22 +107,60 @@ export default function App() {
 
   const resetGrammarSelectionRef = useRef<() => void>(() => {});
   const route = useAppRoute(() => resetGrammarSelectionRef.current());
-  const archive = useArticleArchive(route.selectedArticleId);
+  const archive = useArticleArchive({
+    selectedArticleId: route.selectedArticleId,
+    page: editionPage,
+    sourceFilter,
+    query: debouncedQuery,
+  });
   const grammar = useGrammarSelection(archive.activeArticle);
   resetGrammarSelectionRef.current = grammar.resetSelection;
 
   const savedDeck = useSavedDeck();
 
-  const availableArticleIds = useMemo(
-    () => new Set((archive.index?.items ?? []).map((item) => item.id)),
-    [archive.index]
-  );
+  useEffect(() => {
+    if (route.activeView === "edition") {
+      syncEditionQueryToHistory({
+        page: editionPage,
+        source: sourceFilter,
+        q: debouncedQuery,
+      });
+    }
+  }, [route.activeView, editionPage, sourceFilter, debouncedQuery]);
+
+  const availableArticleIds = useMemo(() => {
+    if (!archive.edition) return undefined;
+    if (archive.edition.totalItems > archive.edition.items.length) {
+      return undefined;
+    }
+    return new Set(archive.edition.items.map((item) => item.id));
+  }, [archive.edition]);
+
+  const readerItems = useMemo(() => {
+    const baseItems = archive.edition?.items ?? [];
+    if (
+      archive.activeArticle &&
+      !baseItems.some((item) => item.id === archive.activeArticle!.id)
+    ) {
+      return [toSyntheticSummary(archive.activeArticle), ...baseItems];
+    }
+    return baseItems;
+  }, [archive.edition, archive.activeArticle]);
 
   useEffect(() => {
-    if (archive.index) {
-      route.reconcileWithArchive(archive.index.items);
+    if (archive.edition) {
+      route.reconcileWithArchive(
+        archive.edition.items,
+        archive.articleNotFound
+      );
     }
-  }, [archive.index, route.reconcileWithArchive]);
+  }, [archive.edition, archive.articleNotFound, route.reconcileWithArchive]);
+
+  const hasEmptyArchive =
+    archive.edition &&
+    archive.edition.sourceCounts.all === 0 &&
+    !archive.isLoadingIndex &&
+    !archive.isFetchingEdition;
 
   return (
     <div className="flex min-h-screen flex-col bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
@@ -71,7 +172,7 @@ export default function App() {
       />
 
       <main className="flex-1">
-        {archive.isLoadingIndex && !archive.index && (
+        {archive.isLoadingIndex && !archive.edition && (
           <div className="mx-auto max-w-[1040px] px-6 py-16">
             <div className="max-w-2xl space-y-4">
               <p className="text-xs font-medium text-[var(--ink-muted)]">
@@ -125,37 +226,40 @@ export default function App() {
           </div>
         )}
 
-        {archive.index &&
-          archive.index.items.length === 0 &&
-          !archive.isLoadingIndex && (
-            <div className="mx-auto max-w-[1040px] px-6 py-16">
-              <div className="rounded-lg border border-[var(--hairline)] bg-[var(--bg-card)] p-10 text-center">
-                <h2 className="font-serif-editorial text-2xl font-semibold text-[var(--ink-primary)]">
-                  {messages.empty.noArticlesTitle}
-                </h2>
-                <p className="mt-2 text-sm text-[var(--ink-secondary)]">
-                  {messages.empty.noArticlesHintPrefix}{" "}
-                  <code className="font-mono-code text-xs">
-                    npm run update-news
-                  </code>{" "}
-                  {messages.empty.noArticlesHintMiddle}{" "}
-                  <code className="font-mono-code text-xs">
-                    public/data/articles/
-                  </code>
-                  {messages.empty.noArticlesHintSuffix}.
-                </p>
-              </div>
+        {hasEmptyArchive && (
+          <div className="mx-auto max-w-[1040px] px-6 py-16">
+            <div className="rounded-lg border border-[var(--hairline)] bg-[var(--bg-card)] p-10 text-center">
+              <h2 className="font-serif-editorial text-2xl font-semibold text-[var(--ink-primary)]">
+                {messages.empty.noArticlesTitle}
+              </h2>
+              <p className="mt-2 text-sm text-[var(--ink-secondary)]">
+                {messages.empty.noArticlesHintPrefix}{" "}
+                <code className="font-mono-code text-xs">
+                  npm run update-news
+                </code>{" "}
+                {messages.empty.noArticlesHintMiddle}{" "}
+                <code className="font-mono-code text-xs">
+                  public/data/articles/
+                </code>
+                {messages.empty.noArticlesHintSuffix}.
+              </p>
             </div>
-          )}
+          </div>
+        )}
 
-        {archive.index && archive.index.items.length > 0 && (
+        {archive.edition && archive.edition.sourceCounts.all > 0 && (
           <>
             {route.activeView === "edition" && (
               <EditionView
-                index={archive.index}
+                edition={archive.edition}
                 selectedArticleId={route.selectedArticleId}
-                currentPage={editionPage}
+                sourceFilter={sourceFilter}
+                searchQuery={searchQuery}
+                isFetchingEdition={archive.isFetchingEdition}
                 onChangePage={setEditionPage}
+                onChangeSourceFilter={handleChangeSourceFilter}
+                onChangeSearchQuery={handleChangeSearchQuery}
+                onResetFilters={handleResetFilters}
                 showTranslations={showTranslations}
                 onChangeShowTranslations={handleChangeShowTranslations}
                 onOpenArticle={(id) => route.navigateTo("reader", id)}
@@ -171,7 +275,7 @@ export default function App() {
                   <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
                     <div className="lg:col-span-8">
                       <ParallelReader
-                        items={archive.index.items}
+                        items={readerItems}
                         article={archive.activeArticle}
                         onSelectArticle={route.selectArticle}
                         onBackToList={() =>
@@ -245,7 +349,7 @@ export default function App() {
             {route.activeView === "lexicon" &&
               (archive.activeArticle ? (
                 <LexiconView
-                  items={archive.index.items}
+                  items={readerItems}
                   activeArticle={archive.activeArticle}
                   showTranslations={showTranslations}
                   onChangeShowTranslations={handleChangeShowTranslations}

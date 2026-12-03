@@ -4,6 +4,7 @@ import {
   packArticleBatches,
 } from "../ai/linguisticAnalyzer.ts";
 import { serverConfig } from "../config/env.ts";
+import { cloudflarePublisher } from "../repositories/cloudflarePublisher.ts";
 import {
   buildEditionIndex,
   EditionRepository,
@@ -104,6 +105,32 @@ export class SparseReanalyzer {
     this.repository = repository;
   }
 
+  private async loadArchivePool(
+    remoteLimit = 30
+  ): Promise<Map<string, AnalyzedArticle>> {
+    const target = serverConfig.archiveTarget;
+    const useFs = target === "fs" || target === "both";
+    const allArticlesByFile = new Map<string, AnalyzedArticle>();
+
+    if (useFs) {
+      await this.repository.ensureDirs();
+      const files = (await this.repository.listArticleFiles()).sort();
+      for (const fileName of files) {
+        const article = await this.repository.readArticleFile(fileName);
+        if (article) {
+          allArticlesByFile.set(fileName, article);
+        }
+      }
+      return allArticlesByFile;
+    }
+
+    const remoteArticles = await cloudflarePublisher.fetchLatestArticles(remoteLimit);
+    for (const article of remoteArticles) {
+      allArticlesByFile.set(`${article.id}.json`, article);
+    }
+    return allArticlesByFile;
+  }
+
   public async findLatestSparseArticles(options?: {
     limit?: number;
     minCoverage?: number;
@@ -111,15 +138,10 @@ export class SparseReanalyzer {
     const limit = Math.max(1, options?.limit ?? 6);
     const minCoverage = options?.minCoverage ?? 0.7;
 
-    await this.repository.ensureDirs();
-    const files = (await this.repository.listArticleFiles()).sort();
-    const allArticlesByFile = new Map<string, AnalyzedArticle>();
+    const allArticlesByFile = await this.loadArchivePool(Math.max(24, limit * 4));
     const sparse: SparseCandidate[] = [];
 
-    for (const fileName of files) {
-      const article = await this.repository.readArticleFile(fileName);
-      if (!article) continue;
-      allArticlesByFile.set(fileName, article);
+    for (const [fileName, article] of allArticlesByFile.entries()) {
 
       const spanCoverage = computeArticleSpanCoverage(article);
       if (spanCoverage < minCoverage) {
@@ -187,6 +209,11 @@ export class SparseReanalyzer {
     const analyzer = LinguisticAnalyzer.getInstance();
     const batchSize = Math.max(1, serverConfig.maxArticlesPerBatch);
     let articlesUpdated = 0;
+
+    const target = serverConfig.archiveTarget;
+    const useFs = target === "fs" || target === "both";
+    const useCloudflare = target === "cloudflare" || target === "both";
+    const updatedArticles: AnalyzedArticle[] = [];
 
     for (let start = 0; start < candidates.length; start += batchSize) {
       const chunk = candidates.slice(start, start + batchSize);
@@ -262,21 +289,29 @@ export class SparseReanalyzer {
             : {}),
         };
 
-        await this.repository.writeArticle(stabilized);
+        if (useFs) {
+          await this.repository.writeArticle(stabilized);
+        }
         allArticlesByFile.set(candidate.fileName, stabilized);
+        updatedArticles.push(stabilized);
         articlesUpdated += 1;
       }
     }
 
     if (articlesUpdated > 0) {
-      const nextIndex = buildEditionIndex(
-        Array.from(allArticlesByFile.entries(), ([file, article]) => ({
-          file,
-          article,
-        })),
-        serverConfig.retentionDays
-      );
-      await this.repository.writeIndex(nextIndex);
+      if (useFs) {
+        const nextIndex = buildEditionIndex(
+          Array.from(allArticlesByFile.entries(), ([file, article]) => ({
+            file,
+            article,
+          })),
+          serverConfig.retentionDays
+        );
+        await this.repository.writeIndex(nextIndex);
+      }
+      if (useCloudflare) {
+        await cloudflarePublisher.publishArticles(updatedArticles);
+      }
     }
 
     return {
@@ -297,16 +332,7 @@ export class SparseReanalyzer {
     const dryRun = Boolean(options?.dryRun);
     const log = options?.onProgress ?? (() => {});
 
-    await this.repository.ensureDirs();
-    const files = (await this.repository.listArticleFiles()).sort();
-    const allArticlesByFile = new Map<string, AnalyzedArticle>();
-
-    for (const fileName of files) {
-      const article = await this.repository.readArticleFile(fileName);
-      if (article) {
-        allArticlesByFile.set(fileName, article);
-      }
-    }
+    const allArticlesByFile = await this.loadArchivePool(Math.max(limit, 12));
 
     const newestFirst = Array.from(allArticlesByFile.entries())
       .sort((a, b) => {
@@ -383,6 +409,11 @@ export class SparseReanalyzer {
     );
     let articlesUpdated = 0;
 
+    const target = serverConfig.archiveTarget;
+    const useFs = target === "fs" || target === "both";
+    const useCloudflare = target === "cloudflare" || target === "both";
+    const updatedArticles: AnalyzedArticle[] = [];
+
     for (let idx = 0; idx < batches.length; idx += 1) {
       const chunk = batches[idx];
       log(
@@ -409,8 +440,11 @@ export class SparseReanalyzer {
           })),
         };
 
-        await this.repository.writeArticle(stabilized);
+        if (useFs) {
+          await this.repository.writeArticle(stabilized);
+        }
         allArticlesByFile.set(entry.fileName, stabilized);
+        updatedArticles.push(stabilized);
         articlesUpdated += 1;
         const row = summaryItems.find((r) => r.id === entry.archived.id);
         if (row) row.updated = true;
@@ -418,14 +452,19 @@ export class SparseReanalyzer {
     }
 
     if (articlesUpdated > 0) {
-      const nextIndex = buildEditionIndex(
-        Array.from(allArticlesByFile.entries(), ([file, article]) => ({
-          file,
-          article,
-        })),
-        serverConfig.retentionDays
-      );
-      await this.repository.writeIndex(nextIndex);
+      if (useFs) {
+        const nextIndex = buildEditionIndex(
+          Array.from(allArticlesByFile.entries(), ([file, article]) => ({
+            file,
+            article,
+          })),
+          serverConfig.retentionDays
+        );
+        await this.repository.writeIndex(nextIndex);
+      }
+      if (useCloudflare) {
+        await cloudflarePublisher.publishArticles(updatedArticles);
+      }
     }
 
     return {

@@ -18,4 +18,17 @@ export const serverConfig = {
   get deepseekApiKey(): string {
     return process.env.DEEPSEEK_API_KEY ?? "";
   },
+  get cloudflarePublishUrl(): string {
+    return (process.env.CLOUDFLARE_PUBLISH_URL ?? "").trim().replace(/\/+$/, "");
+  },
+  get cloudflarePublishSecret(): string {
+    return (process.env.CLOUDFLARE_PUBLISH_SECRET ?? "").trim();
+  },
+  get archiveTarget(): "fs" | "cloudflare" | "both" {
+    const raw = (process.env.ARCHIVE_TARGET ?? "").trim().toLowerCase();
+    if (raw === "cloudflare" || raw === "both" || raw === "fs") {
+      return raw;
+    }
+    return "fs";
+  },
 };
