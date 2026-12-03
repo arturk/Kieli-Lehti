@@ -1,0 +1,1546 @@
+{
+  "id": "60d4dbf9f9f4",
+  "guid": "is-2000012438410",
+  "contentHash": "4427ff3ba9b8595e",
+  "languageSignature": "en,ru",
+  "source": "Ilta-Sanomat",
+  "section": "Horoskooppi",
+  "titleFi": "Päivän horoskooppi torstaina 3.12.",
+  "titleTranslations": {
+    "en": "Daily horoscope for Thursday 3.12.",
+    "ru": "Гороскоп на четверг 3.12."
+  },
+  "url": "https://www.is.fi/menaiset/horoskooppi/art-2000012438410.html",
+  "publishedAt": "2026-12-03T02:00:00.000Z",
+  "analyzedAt": "2026-12-03T03:57:18.188Z",
+  "leadFi": "Me Naisten päivän horoskooppi kurkistaa tähtiin ja kertoo, mitä niissä näkyy kullekin merkille.",
+  "leadTranslations": {
+    "en": "Me Naiset's daily horoscope looks at the stars and tells what they show for each sign.",
+    "ru": "Ежедневный гороскоп Me Naiset заглядывает в звёзды и рассказывает, что они показывают для каждого знака."
+  },
+  "readingMinutes": 2,
+  "sentences": [
+    {
+      "id": "60d4dbf9f9f4-sent-0",
+      "paragraphIndex": 0,
+      "fiSegments": [
+        {
+          "text": "Me Naisten päivän horoskooppi",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "kurkistaa tähtiin",
+          "spanId": "s2"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "ja kertoo, mitä niissä näkyy kullekin merkille",
+          "spanId": "s3"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Me Naiset's daily horoscope",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "peeks at the stars",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "and tells what they show for each sign",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Ежедневный гороскоп Me Naiset",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "заглядывает в звёзды",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "и рассказывает, что они показывают для каждого знака",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "subject",
+          "label": "Nominatiivi",
+          "ruleIds": [
+            "nominatiivi"
+          ],
+          "lemma": "horoskooppi",
+          "finnishFeature": "Me Naisten päivän horoskooppi",
+          "mappings": {
+            "en": "Me Naiset's daily horoscope",
+            "ru": "Ежедневный гороскоп Me Naiset"
+          },
+          "explanations": {
+            "en": "The word horoskooppi is in the basic form (nominatiivi) as the subject. English uses 'horoscope' with an article.",
+            "ru": "Слово horoskooppi стоит в основной форме (nominatiivi) и является подлежащим. В русском «гороскоп» также употребляется без артикля."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "case",
+          "label": "Illatiivi",
+          "ruleIds": [
+            "illatiivi"
+          ],
+          "lemma": "tähdet",
+          "finnishFeature": "kurkistaa tähtiin",
+          "mappings": {
+            "en": "peeks at the stars",
+            "ru": "заглядывает в звёзды"
+          },
+          "explanations": {
+            "en": "The word tähtiin has the illative ending -in (illatiivi), meaning 'into the stars'. English uses 'at the stars'.",
+            "ru": "Слово tähtiin имеет окончание иллатива -in (illatiivi), означающее «в звёзды». В русском используется «в звёзды»."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "clause",
+          "label": "Konjunktio + epäsuora kysymys",
+          "ruleIds": [
+            "konjunktio"
+          ],
+          "lemma": "kertoa",
+          "finnishFeature": "ja kertoo, mitä niissä näkyy kullekin merkille",
+          "mappings": {
+            "en": "and tells what they show for each sign",
+            "ru": "и рассказывает, что они показывают для каждого знака"
+          },
+          "explanations": {
+            "en": "The conjunction ja connects clauses, and the indirect question mitä niissä näkyy uses the interrogative mitä. English uses 'and tells what they show'.",
+            "ru": "Союз ja соединяет предложения, а косвенный вопрос mitä niissä näkyy использует вопросительное слово mitä. В русском используется «и рассказывает, что они показывают»."
+          }
+        }
+      ]
+    },
+    {
+      "id": "60d4dbf9f9f4-sent-1",
+      "paragraphIndex": 1,
+      "fiSegments": [
+        {
+          "text": "Valokeila",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "kohdistuu sinuun",
+          "spanId": "s2"
+        },
+        {
+          "text": ", ja sekä tekemisesi että sanomisesi",
+          "spanId": "s3"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "herättävät innostusta",
+          "spanId": "s4"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "The spotlight",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "focuses on you",
+            "spanId": "s2"
+          },
+          {
+            "text": ", and both your actions and your words",
+            "spanId": "s3"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "arouse enthusiasm",
+            "spanId": "s4"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Прожектор",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "направлен на тебя",
+            "spanId": "s2"
+          },
+          {
+            "text": ", и как твои поступки, так и твои слова",
+            "spanId": "s3"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "вызывают энтузиазм",
+            "spanId": "s4"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "subject",
+          "label": "Nominatiivi",
+          "ruleIds": [
+            "nominatiivi"
+          ],
+          "lemma": "valokeila",
+          "finnishFeature": "Valokeila",
+          "mappings": {
+            "en": "The spotlight",
+            "ru": "Прожектор"
+          },
+          "explanations": {
+            "en": "The word valokeila is in the basic form (nominatiivi) as the subject. English uses 'the spotlight' with an article.",
+            "ru": "Слово valokeila стоит в основной форме (nominatiivi) и является подлежащим. В русском «прожектор» также употребляется без артикля."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "case",
+          "label": "Illatiivi",
+          "ruleIds": [
+            "illatiivi"
+          ],
+          "lemma": "sinä",
+          "finnishFeature": "kohdistuu sinuun",
+          "mappings": {
+            "en": "focuses on you",
+            "ru": "направлен на тебя"
+          },
+          "explanations": {
+            "en": "The pronoun sinuun has the illative ending -un (illatiivi), meaning 'onto you'. English uses 'on you'.",
+            "ru": "Местоимение sinuun имеет окончание иллатива -un (illatiivi), означающее «на тебя». В русском используется «на тебя»."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "connector",
+          "label": "Konjunktio + omistusliite",
+          "ruleIds": [
+            "konjunktio",
+            "omistusliite"
+          ],
+          "lemma": "sekä ... että",
+          "finnishFeature": ", ja sekä tekemisesi että sanomisesi",
+          "mappings": {
+            "en": ", and both your actions and your words",
+            "ru": ", и как твои поступки, так и твои слова"
+          },
+          "explanations": {
+            "en": "The correlative conjunction sekä ... että means 'both ... and', and the words tekemisesi and sanomisesi have the possessive suffix -si (omistusliite). English uses 'both your actions and your words'.",
+            "ru": "Парный союз sekä ... että означает «как ... так и», а слова tekemisesi и sanomisesi имеют притяжательный суффикс -si (omistusliite). В русском используется «как твои поступки, так и твои слова»."
+          }
+        },
+        {
+          "spanId": "s4",
+          "category": "rection",
+          "label": "Verbirektio (partitiivi)",
+          "ruleIds": [
+            "verbirektio",
+            "partitiivi"
+          ],
+          "lemma": "herättää",
+          "finnishFeature": "herättävät innostusta",
+          "mappings": {
+            "en": "arouse enthusiasm",
+            "ru": "вызывают энтузиазм"
+          },
+          "explanations": {
+            "en": "The verb herättävät governs the partitive object innostusta (verbirektio, partitiivi). English uses 'arouse enthusiasm' without a case ending.",
+            "ru": "Глагол herättävät управляет объектом в партитиве innostusta (verbirektio, partitiivi). В русском используется «вызывают энтузиазм» без падежного окончания."
+          }
+        }
+      ]
+    },
+    {
+      "id": "60d4dbf9f9f4-sent-2",
+      "paragraphIndex": 1,
+      "fiSegments": [
+        {
+          "text": "Sinun",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "on helppoa",
+          "spanId": "s2"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "edistää hankkeitasi",
+          "spanId": "s3"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "For you",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "it is easy",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "to advance your projects",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Тебе",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "легко",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "продвигать свои проекты",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Genetiivi",
+          "ruleIds": [
+            "genetiivi"
+          ],
+          "lemma": "sinä",
+          "finnishFeature": "Sinun",
+          "mappings": {
+            "en": "For you",
+            "ru": "Тебе"
+          },
+          "explanations": {
+            "en": "The pronoun sinun is in the genitive (genetiivi) as the logical subject of the necessity construction. English uses 'for you'.",
+            "ru": "Местоимение sinun стоит в генитиве (genetiivi) и является логическим субъектом конструкции долженствования. В русском используется «тебе»."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "clause",
+          "label": "Eksistentiaalilause",
+          "ruleIds": [
+            "eksistentiaalilause"
+          ],
+          "lemma": "helppoa",
+          "finnishFeature": "on helppoa",
+          "mappings": {
+            "en": "it is easy",
+            "ru": "легко"
+          },
+          "explanations": {
+            "en": "The phrase on helppoa is an existential clause with the partitive adjective helppoa. English uses 'it is easy'.",
+            "ru": "Фраза on helppoa — экзистенциальное предложение с прилагательным в партитиве helppoa. В русском используется «легко»."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "rection",
+          "label": "Verbirektio (partitiivi) + omistusliite",
+          "ruleIds": [
+            "verbirektio",
+            "partitiivi",
+            "omistusliite"
+          ],
+          "lemma": "edistää",
+          "finnishFeature": "edistää hankkeitasi",
+          "mappings": {
+            "en": "to advance your projects",
+            "ru": "продвигать свои проекты"
+          },
+          "explanations": {
+            "en": "The verb edistää governs the partitive object hankkeitasi (verbirektio, partitiivi), and the word has the possessive suffix -si (omistusliite). English uses 'to advance your projects'.",
+            "ru": "Глагол edistää управляет объектом в партитиве hankkeitasi (verbirektio, partitiivi), а слово имеет притяжательный суффикс -si (omistusliite). В русском используется «продвигать свои проекты»."
+          }
+        }
+      ]
+    },
+    {
+      "id": "60d4dbf9f9f4-sent-3",
+      "paragraphIndex": 1,
+      "fiSegments": [
+        {
+          "text": "Romantiikkakin",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "kukkii",
+          "spanId": "s2"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Romance too",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "blossoms",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "И романтика",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "цветёт",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "subject",
+          "label": "Nominatiivi + -kin",
+          "ruleIds": [
+            "nominatiivi"
+          ],
+          "lemma": "romantiikka",
+          "finnishFeature": "Romantiikkakin",
+          "mappings": {
+            "en": "Romance too",
+            "ru": "И романтика"
+          },
+          "explanations": {
+            "en": "The word romantiikka is in the basic form (nominatiivi) with the clitic -kin meaning 'also'. English uses 'romance too'.",
+            "ru": "Слово romantiikka стоит в основной форме (nominatiivi) с клитикой -kin, означающей «также». В русском используется «и романтика»."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "clause",
+          "label": "Preesens",
+          "ruleIds": [
+            "preesens"
+          ],
+          "lemma": "kukkia",
+          "finnishFeature": "kukkii",
+          "mappings": {
+            "en": "blossoms",
+            "ru": "цветёт"
+          },
+          "explanations": {
+            "en": "The verb kukkii is in the present tense (preesens). English uses 'blossoms'.",
+            "ru": "Глагол kukkii стоит в настоящем времени (preesens). В русском используется «цветёт»."
+          }
+        }
+      ]
+    },
+    {
+      "id": "60d4dbf9f9f4-sent-4",
+      "paragraphIndex": 2,
+      "fiSegments": [
+        {
+          "text": "Ajattelusi ja reagointisi muutoksiin",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "on tavallista notkeampaa",
+          "spanId": "s2"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Your thinking and your reaction to changes",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "are more flexible than usual",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Твоё мышление и твоя реакция на изменения",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "более гибкие, чем обычно",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "subject",
+          "label": "Nominatiivi + omistusliite + illatiivi",
+          "ruleIds": [
+            "nominatiivi",
+            "omistusliite",
+            "illatiivi"
+          ],
+          "lemma": "ajattelu",
+          "finnishFeature": "Ajattelusi ja reagointisi muutoksiin",
+          "mappings": {
+            "en": "Your thinking and your reaction to changes",
+            "ru": "Твоё мышление и твоя реакция на изменения"
+          },
+          "explanations": {
+            "en": "The words ajattelusi and reagointisi have the possessive suffix -si (omistusliite), and muutoksiin has the illative ending -in (illatiivi). English uses 'your thinking and your reaction to changes'.",
+            "ru": "Слова ajattelusi и reagointisi имеют притяжательный суффикс -si (omistusliite), а muutoksiin — окончание иллатива -in (illatiivi). В русском используется «твоё мышление и твоя реакция на изменения»."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "clause",
+          "label": "Komparatiivi",
+          "lemma": "notkea",
+          "finnishFeature": "on tavallista notkeampaa",
+          "mappings": {
+            "en": "are more flexible than usual",
+            "ru": "более гибкие, чем обычно"
+          },
+          "explanations": {
+            "en": "The adjective notkeampaa is in the comparative (komparatiivi) and partitive, meaning 'more flexible'. English uses 'more flexible than usual'.",
+            "ru": "Прилагательное notkeampaa стоит в сравнительной степени (komparatiivi) и партитиве, означая «более гибкий». В русском используется «более гибкие, чем обычно»."
+          }
+        }
+      ]
+    },
+    {
+      "id": "60d4dbf9f9f4-sent-5",
+      "paragraphIndex": 2,
+      "fiSegments": [
+        {
+          "text": "Joustavuudelle",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "onkin tilausta",
+          "spanId": "s2"
+        },
+        {
+          "text": ", sillä päivä on tiivistunnelmainen ja tapahtumarikas",
+          "spanId": "s3"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "For flexibility",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "there is indeed a need",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": ", since the day is intense and eventful",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "В гибкости",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "действительно есть потребность",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": ", поскольку день насыщенный и богатый событиями",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Allatiivi",
+          "ruleIds": [
+            "allatiivi"
+          ],
+          "lemma": "joustavuus",
+          "finnishFeature": "Joustavuudelle",
+          "mappings": {
+            "en": "For flexibility",
+            "ru": "В гибкости"
+          },
+          "explanations": {
+            "en": "The word joustavuudelle has the allative ending -lle (allatiivi), meaning 'for flexibility'. English uses 'for flexibility'.",
+            "ru": "Слово joustavuudelle имеет окончание аллатива -lle (allatiivi), означающее «для гибкости». В русском используется «в гибкости»."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "clause",
+          "label": "Eksistentiaalilause + -kin",
+          "ruleIds": [
+            "eksistentiaalilause"
+          ],
+          "lemma": "tilaus",
+          "finnishFeature": "onkin tilausta",
+          "mappings": {
+            "en": "there is indeed a need",
+            "ru": "действительно есть потребность"
+          },
+          "explanations": {
+            "en": "The phrase on tilausta is an existential clause with the partitive tilausta, and the verb has the clitic -kin meaning 'indeed'. English uses 'there is indeed a need'.",
+            "ru": "Фраза on tilausta — экзистенциальное предложение с партитивом tilausta, а глагол имеет клитику -kin, означающую «действительно». В русском используется «действительно есть потребность»."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "connector",
+          "label": "Konjunktio + nominatiivi",
+          "ruleIds": [
+            "konjunktio",
+            "nominatiivi"
+          ],
+          "lemma": "sillä",
+          "finnishFeature": ", sillä päivä on tiivistunnelmainen ja tapahtumarikas",
+          "mappings": {
+            "en": ", since the day is intense and eventful",
+            "ru": ", поскольку день насыщенный и богатый событиями"
+          },
+          "explanations": {
+            "en": "The conjunction sillä means 'since', and the adjectives tiivistunnelmainen and tapahtumarikas are in the basic form (nominatiivi). English uses 'since the day is intense and eventful'.",
+            "ru": "Союз sillä означает «поскольку», а прилагательные tiivistunnelmainen и tapahtumarikas стоят в основной форме (nominatiivi). В русском используется «поскольку день насыщенный и богатый событиями»."
+          }
+        }
+      ]
+    },
+    {
+      "id": "60d4dbf9f9f4-sent-6",
+      "paragraphIndex": 3,
+      "fiSegments": [
+        {
+          "text": "Jokin hankaluus tai viive",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "harmittaa",
+          "spanId": "s2"
+        },
+        {
+          "text": ", mutta älä anna sen synkentää päivääsi",
+          "spanId": "s3"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Some difficulty or delay",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "annoys",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": ", but don't let it darken your day",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Какая-то трудность или задержка",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "раздражает",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": ", но не позволяй этому омрачить твой день",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "subject",
+          "label": "Nominatiivi",
+          "ruleIds": [
+            "nominatiivi"
+          ],
+          "lemma": "hankaluus",
+          "finnishFeature": "Jokin hankaluus tai viive",
+          "mappings": {
+            "en": "Some difficulty or delay",
+            "ru": "Какая-то трудность или задержка"
+          },
+          "explanations": {
+            "en": "The words hankaluus and viive are in the basic form (nominatiivi) as the subject. English uses 'some difficulty or delay'.",
+            "ru": "Слова hankaluus и viive стоят в основной форме (nominatiivi) и являются подлежащим. В русском используется «какая-то трудность или задержка»."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "clause",
+          "label": "Preesens",
+          "ruleIds": [
+            "preesens"
+          ],
+          "lemma": "harmittaa",
+          "finnishFeature": "harmittaa",
+          "mappings": {
+            "en": "annoys",
+            "ru": "раздражает"
+          },
+          "explanations": {
+            "en": "The verb harmittaa is in the present tense (preesens). English uses 'annoys'.",
+            "ru": "Глагол harmittaa стоит в настоящем времени (preesens). В русском используется «раздражает»."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "clause",
+          "label": "Kieltolause + verbirektio",
+          "ruleIds": [
+            "kieltolause",
+            "verbirektio"
+          ],
+          "lemma": "antaa",
+          "finnishFeature": ", mutta älä anna sen synkentää päivääsi",
+          "mappings": {
+            "en": ", but don't let it darken your day",
+            "ru": ", но не позволяй этому омрачить твой день"
+          },
+          "explanations": {
+            "en": "The negative imperative älä anna is a negative clause (kieltolause), and the verb synkentää governs the partitive object päivääsi (verbirektio). English uses 'don't let it darken your day'.",
+            "ru": "Отрицательный императив älä anna — отрицательное предложение (kieltolause), а глагол synkentää управляет объектом в партитиве päivääsi (verbirektio). В русском используется «не позволяй этому омрачить твой день»."
+          }
+        }
+      ]
+    },
+    {
+      "id": "60d4dbf9f9f4-sent-7",
+      "paragraphIndex": 3,
+      "fiSegments": [
+        {
+          "text": "Ota välillä vähän etäisyyttä",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "asiaan",
+          "spanId": "s2"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Take a little distance at times",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "from the matter",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Время от времени немного дистанцируйся",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "от дела",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "Imperatiivi + partitiivi",
+          "ruleIds": [
+            "partitiivi"
+          ],
+          "lemma": "ottaa",
+          "finnishFeature": "Ota välillä vähän etäisyyttä",
+          "mappings": {
+            "en": "Take a little distance at times",
+            "ru": "Время от времени немного дистанцируйся"
+          },
+          "explanations": {
+            "en": "The imperative ota takes the partitive object etäisyyttä (partitiivi). English uses 'take a little distance'.",
+            "ru": "Императив ota принимает объект в партитиве etäisyyttä (partitiivi). В русском используется «немного дистанцируйся»."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "case",
+          "label": "Illatiivi",
+          "ruleIds": [
+            "illatiivi"
+          ],
+          "lemma": "asia",
+          "finnishFeature": "asiaan",
+          "mappings": {
+            "en": "from the matter",
+            "ru": "от дела"
+          },
+          "explanations": {
+            "en": "The word asiaan has the illative ending -an (illatiivi), meaning 'to the matter'. English uses 'from the matter'.",
+            "ru": "Слово asiaan имеет окончание иллатива -an (illatiivi), означающее «к делу». В русском используется «от дела»."
+          }
+        }
+      ]
+    },
+    {
+      "id": "60d4dbf9f9f4-sent-8",
+      "paragraphIndex": 3,
+      "fiSegments": [
+        {
+          "text": "Joustavuus ja huumorintaju",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "auttavat",
+          "spanId": "s2"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Flexibility and a sense of humour",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "help",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Гибкость и чувство юмора",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "помогают",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "subject",
+          "label": "Nominatiivi",
+          "ruleIds": [
+            "nominatiivi"
+          ],
+          "lemma": "joustavuus",
+          "finnishFeature": "Joustavuus ja huumorintaju",
+          "mappings": {
+            "en": "Flexibility and a sense of humour",
+            "ru": "Гибкость и чувство юмора"
+          },
+          "explanations": {
+            "en": "The words joustavuus and huumorintaju are in the basic form (nominatiivi) as the subject. English uses 'flexibility and a sense of humour'.",
+            "ru": "Слова joustavuus и huumorintaju стоят в основной форме (nominatiivi) и являются подлежащим. В русском используется «гибкость и чувство юмора»."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "clause",
+          "label": "Preesens",
+          "ruleIds": [
+            "preesens"
+          ],
+          "lemma": "auttaa",
+          "finnishFeature": "auttavat",
+          "mappings": {
+            "en": "help",
+            "ru": "помогают"
+          },
+          "explanations": {
+            "en": "The verb auttavat is in the present tense (preesens). English uses 'help'.",
+            "ru": "Глагол auttavat стоит в настоящем времени (preesens). В русском используется «помогают»."
+          }
+        }
+      ]
+    },
+    {
+      "id": "60d4dbf9f9f4-sent-9",
+      "paragraphIndex": 4,
+      "fiSegments": [
+        {
+          "text": "Eteesi",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "avautuu houkutteleva tilaisuus",
+          "spanId": "s2"
+        },
+        {
+          "text": ", mutta sillä on hintansa",
+          "spanId": "s3"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Before you",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "an attractive opportunity opens up",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": ", but it has its price",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Перед тобой",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "открывается привлекательная возможность",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": ", но у неё есть своя цена",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "case",
+          "label": "Illatiivi + omistusliite",
+          "ruleIds": [
+            "illatiivi",
+            "omistusliite"
+          ],
+          "lemma": "esi",
+          "finnishFeature": "Eteesi",
+          "mappings": {
+            "en": "Before you",
+            "ru": "Перед тобой"
+          },
+          "explanations": {
+            "en": "The word eteesi has the illative ending -si (illatiivi) and the possessive suffix -si (omistusliite), meaning 'before you'. English uses 'before you'.",
+            "ru": "Слово eteesi имеет окончание иллатива -si (illatiivi) и притяжательный суффикс -si (omistusliite), означая «перед тобой». В русском используется «перед тобой»."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "clause",
+          "label": "Eksistentiaalilause",
+          "ruleIds": [
+            "eksistentiaalilause"
+          ],
+          "lemma": "avautua",
+          "finnishFeature": "avautuu houkutteleva tilaisuus",
+          "mappings": {
+            "en": "an attractive opportunity opens up",
+            "ru": "открывается привлекательная возможность"
+          },
+          "explanations": {
+            "en": "The phrase avautuu houkutteleva tilaisuus is an existential clause with the verb avautua. English uses 'an attractive opportunity opens up'.",
+            "ru": "Фраза avautuu houkutteleva tilaisuus — экзистенциальное предложение с глаголом avautua. В русском используется «открывается привлекательная возможность»."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "connector",
+          "label": "Konjunktio + omistusliite",
+          "ruleIds": [
+            "konjunktio",
+            "omistusliite"
+          ],
+          "lemma": "mutta",
+          "finnishFeature": ", mutta sillä on hintansa",
+          "mappings": {
+            "en": ", but it has its price",
+            "ru": ", но у неё есть своя цена"
+          },
+          "explanations": {
+            "en": "The conjunction mutta means 'but', and the word hintansa has the possessive suffix -nsa (omistusliite). English uses 'but it has its price'.",
+            "ru": "Союз mutta означает «но», а слово hintansa имеет притяжательный суффикс -nsa (omistusliite). В русском используется «но у неё есть своя цена»."
+          }
+        }
+      ]
+    },
+    {
+      "id": "60d4dbf9f9f4-sent-10",
+      "paragraphIndex": 4,
+      "fiSegments": [
+        {
+          "text": "Pohdi",
+          "spanId": "s1"
+        },
+        {
+          "text": ", onko se sen arvoinen",
+          "spanId": "s2"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "Consider",
+            "spanId": "s1"
+          },
+          {
+            "text": ", is it worth it",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Подумай",
+            "spanId": "s1"
+          },
+          {
+            "text": ", стоит ли оно того",
+            "spanId": "s2"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "clause",
+          "label": "Imperatiivi",
+          "lemma": "pohtia",
+          "finnishFeature": "Pohdi",
+          "mappings": {
+            "en": "Consider",
+            "ru": "Подумай"
+          },
+          "explanations": {
+            "en": "The verb pohdi is in the imperative (imperatiivi). English uses 'consider'.",
+            "ru": "Глагол pohdi стоит в императиве (imperatiivi). В русском используется «подумай»."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "clause",
+          "label": "Suora kysymys",
+          "lemma": "onko",
+          "finnishFeature": ", onko se sen arvoinen",
+          "mappings": {
+            "en": ", is it worth it",
+            "ru": ", стоит ли оно того"
+          },
+          "explanations": {
+            "en": "The clause onko se sen arvoinen is a direct question with the interrogative suffix -ko. English uses 'is it worth it'.",
+            "ru": "Предложение onko se sen arvoinen — прямой вопрос с вопросительным суффиксом -ko. В русском используется «стоит ли оно того»."
+          }
+        }
+      ]
+    },
+    {
+      "id": "60d4dbf9f9f4-sent-11",
+      "paragraphIndex": 4,
+      "fiSegments": [
+        {
+          "text": "Jos on",
+          "spanId": "s1"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": ", älä jää jahkailemaan",
+          "spanId": "s2"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": ", vaan tartu mahdollisuuteen",
+          "spanId": "s3"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "translations": {
+        "en": [
+          {
+            "text": "If it is",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": ", don't stay hesitating",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": ", but seize the opportunity",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "ru": [
+          {
+            "text": "Если да",
+            "spanId": "s1"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": ", не медли",
+            "spanId": "s2"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": ", а хватайся за возможность",
+            "spanId": "s3"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "connector",
+          "label": "Ehtolause",
+          "ruleIds": [
+            "ehtolause"
+          ],
+          "lemma": "jos",
+          "finnishFeature": "Jos on",
+          "mappings": {
+            "en": "If it is",
+            "ru": "Если да"
+          },
+          "explanations": {
+            "en": "The conjunction jos introduces a conditional clause (ehtolause). English uses 'if it is'.",
+            "ru": "Союз jos вводит условное придаточное (ehtolause). В русском используется «если да»."
+          }
+        },
+        {
+          "spanId": "s2",
+          "category": "clause",
+          "label": "Kieltolause + ma-infinitiivi",
+          "ruleIds": [
+            "kieltolause",
+            "ma-infinitiivi-illatiivi"
+          ],
+          "lemma": "jahkailla",
+          "finnishFeature": ", älä jää jahkailemaan",
+          "mappings": {
+            "en": ", don't stay hesitating",
+            "ru": ", не медли"
+          },
+          "explanations": {
+            "en": "The negative imperative älä jää is a negative clause (kieltolause), and the verb jahkailemaan is in the ma-infinitive illative (ma-infinitiivi-illatiivi). English uses 'don't stay hesitating'.",
+            "ru": "Отрицательный императив älä jää — отрицательное предложение (kieltolause), а глагол jahkailemaan стоит в ma-инфинитиве иллатива (ma-infinitiivi-illatiivi). В русском используется «не медли»."
+          }
+        },
+        {
+          "spanId": "s3",
+          "category": "connector",
+          "label": "Konjunktio + illatiivi",
+          "ruleIds": [
+            "konjunktio",
+            "illatiivi"
+          ],
+          "lemma": "vaan",
+          "finnishFeature": ", vaan tartu mahdollisuuteen",
+          "mappings": {
+            "en": ", but seize the opportunity",
+            "ru": ", а хватайся за возможность"
+          },
+          "explanations": {
+            "en": "The conjunction vaan means 'but rather', and the word mahdollisuuteen has the illative ending -en (illatiivi). English uses 'but seize the opportunity'.",
+            "ru": "Союз vaan означает «а», а слово mahdollisuuteen имеет окончание иллатива -en (illatiivi). В русском используется «а хватайся за возможность»."
+          }
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "60d4dbf9f9f4-vocab-0",
+      "lemma": "horoskooppi",
+      "formInArticle": "horoskooppi",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "nominatiivi",
+      "glosses": {
+        "en": "horoscope",
+        "ru": "гороскоп"
+      },
+      "contextFi": "Me Naisten päivän horoskooppi kurkistaa tähtiin ja kertoo, mitä niissä näkyy kullekin merkille.",
+      "contextTranslations": {
+        "en": "Me Naiset's daily horoscope peeks at the stars and tells what they show for each sign.",
+        "ru": "Ежедневный гороскоп Me Naiset заглядывает в звёзды и рассказывает, что они показывают для каждого знака."
+      }
+    },
+    {
+      "id": "60d4dbf9f9f4-vocab-1",
+      "lemma": "kurkistaa",
+      "formInArticle": "kurkistaa",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "preesens, 3. pers. yks.",
+      "glosses": {
+        "en": "to peek, glance",
+        "ru": "заглядывать, взглянуть"
+      },
+      "contextFi": "Me Naisten päivän horoskooppi kurkistaa tähtiin ja kertoo, mitä niissä näkyy kullekin merkille.",
+      "contextTranslations": {
+        "en": "Me Naiset's daily horoscope peeks at the stars and tells what they show for each sign.",
+        "ru": "Ежедневный гороскоп Me Naiset заглядывает в звёзды и рассказывает, что они показывают для каждого знака."
+      }
+    },
+    {
+      "id": "60d4dbf9f9f4-vocab-2",
+      "lemma": "valokeila",
+      "formInArticle": "valokeila",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "nominatiivi",
+      "glosses": {
+        "en": "spotlight",
+        "ru": "прожектор, центр внимания"
+      },
+      "contextFi": "Valokeila kohdistuu sinuun, ja sekä tekemisesi että sanomisesi herättävät innostusta.",
+      "contextTranslations": {
+        "en": "The spotlight focuses on you, and both your actions and your words arouse enthusiasm.",
+        "ru": "Прожектор направлен на тебя, и как твои поступки, так и твои слова вызывают энтузиазм."
+      }
+    },
+    {
+      "id": "60d4dbf9f9f4-vocab-3",
+      "lemma": "edistää",
+      "formInArticle": "edistää",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "a-infinitiivi",
+      "glosses": {
+        "en": "to advance, promote",
+        "ru": "продвигать, способствовать"
+      },
+      "contextFi": "Sinun on helppoa edistää hankkeitasi.",
+      "contextTranslations": {
+        "en": "For you it is easy to advance your projects.",
+        "ru": "Тебе легко продвигать свои проекты."
+      }
+    },
+    {
+      "id": "60d4dbf9f9f4-vocab-4",
+      "lemma": "joustavuus",
+      "formInArticle": "joustavuudelle",
+      "partOfSpeech": "substantiivi",
+      "morphologyNote": "allatiivi",
+      "glosses": {
+        "en": "flexibility",
+        "ru": "гибкость"
+      },
+      "contextFi": "Joustavuudelle onkin tilausta, sillä päivä on tiivistunnelmainen ja tapahtumarikas.",
+      "contextTranslations": {
+        "en": "For flexibility there is indeed a need , since the day is intense and eventful.",
+        "ru": "В гибкости действительно есть потребность , поскольку день насыщенный и богатый событиями."
+      }
+    },
+    {
+      "id": "60d4dbf9f9f4-vocab-5",
+      "lemma": "harmittaa",
+      "formInArticle": "harmittaa",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "preesens, 3. pers. yks.",
+      "glosses": {
+        "en": "to annoy, bother",
+        "ru": "раздражать, досаждать"
+      },
+      "contextFi": "Jokin hankaluus tai viive harmittaa, mutta älä anna sen synkentää päivääsi.",
+      "contextTranslations": {
+        "en": "Some difficulty or delay annoys , but don't let it darken your day.",
+        "ru": "Какая-то трудность или задержка раздражает , но не позволяй этому омрачить твой день."
+      }
+    },
+    {
+      "id": "60d4dbf9f9f4-vocab-6",
+      "lemma": "houkutteleva",
+      "formInArticle": "houkutteleva",
+      "partOfSpeech": "adjektiivi",
+      "morphologyNote": "nominatiivi",
+      "glosses": {
+        "en": "attractive, tempting",
+        "ru": "привлекательный, заманчивый"
+      },
+      "contextFi": "Eteesi avautuu houkutteleva tilaisuus, mutta sillä on hintansa.",
+      "contextTranslations": {
+        "en": "Before you an attractive opportunity opens up , but it has its price.",
+        "ru": "Перед тобой открывается привлекательная возможность , но у неё есть своя цена."
+      }
+    },
+    {
+      "id": "60d4dbf9f9f4-vocab-7",
+      "lemma": "jahkailla",
+      "formInArticle": "jahkailemaan",
+      "partOfSpeech": "verbi",
+      "morphologyNote": "ma-infinitiivi illatiivi",
+      "glosses": {
+        "en": "to hesitate, dawdle",
+        "ru": "медлить, колебаться"
+      },
+      "contextFi": "Jos on , älä jää jahkailemaan , vaan tartu mahdollisuuteen.",
+      "contextTranslations": {
+        "en": "If it is , don't stay hesitating , but seize the opportunity.",
+        "ru": "Если да , не медли , а хватайся за возможность."
+      }
+    }
+  ]
+}
