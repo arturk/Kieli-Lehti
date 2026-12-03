@@ -1,8 +1,29 @@
 {
-  "updatedAt": "2026-12-03T03:57:18.193Z",
+  "updatedAt": "2026-12-03T09:47:17.566Z",
   "retentionDays": 0,
   "languageSignature": "en,ru",
   "items": [
+    {
+      "id": "4e5c8eec69b0",
+      "guid": "is-2000012454382",
+      "file": "4e5c8eec69b0.json",
+      "languageSignature": "en,ru",
+      "source": "Ilta-Sanomat",
+      "section": "Kotimaa",
+      "titleFi": "Erikoinen näky Helsingissä: Aurinko",
+      "titleTranslations": {
+        "en": "Unusual sight in Helsinki: The sun",
+        "ru": "Необычное зрелище в Хельсинки: Солнце"
+      },
+      "url": "https://www.is.fi/kotimaa/art-2000012454382.html",
+      "publishedAt": "2026-12-03T09:39:00.000Z",
+      "analyzedAt": "2026-12-03T09:47:17.560Z",
+      "leadFi": "Harmaus väistyi ainakin hetkeksi.",
+      "readingMinutes": 2,
+      "sentenceCount": 16,
+      "annotationCount": 38,
+      "vocabularyCount": 8
+    },
     {
       "id": "4a52ccd20bbe",
       "guid": "is-2000012453634",
