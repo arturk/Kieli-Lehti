@@ -289,7 +289,13 @@ export default function App() {
             )}
 
             {route.activeView === "reader" && (
-              <div className="mx-auto max-w-[1360px] px-6 py-10">
+              <div
+                className={`mx-auto max-w-[1360px] px-6 pt-10 ${
+                  grammar.activeGrammarContext
+                    ? "pb-[calc(8rem+env(safe-area-inset-bottom))] lg:pb-10"
+                    : "pb-10"
+                }`}
+              >
                 {archive.activeArticle ? (
                   <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
                     <div className="lg:col-span-8">
@@ -312,7 +318,11 @@ export default function App() {
                         }
                       />
                     </div>
-                    <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
+                    <div
+                      className={`lg:col-span-4 lg:sticky lg:top-24 lg:self-start ${
+                        grammar.activeGrammarContext ? "" : "hidden lg:block"
+                      }`}
+                    >
                       <LinguisticMarginRail
                         sentenceId={grammar.activeGrammarContext?.sentenceId}
                         activeAnnotation={

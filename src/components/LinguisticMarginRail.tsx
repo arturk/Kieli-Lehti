@@ -1,5 +1,11 @@
-import { Bookmark, BookmarkCheck, Unlock } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import {
+  Bookmark,
+  BookmarkCheck,
+  ChevronDown,
+  ChevronUp,
+  Unlock,
+} from "lucide-react";
+import { useEffect, useId, useMemo, useState } from "react";
 import type { CanonicalGrammarRuleId } from "../data/grammarScopeRules";
 import type { ResonantExampleItem } from "../hooks/useGrammarSelection";
 import { useI18n } from "../i18n/I18nContext";
@@ -56,6 +62,8 @@ export function LinguisticMarginRail({
   const [revealInFiMode, setRevealInFiMode] = useState(false);
   const [hoveredRuleId, setHoveredRuleId] =
     useState<CanonicalGrammarRuleId | null>(null);
+  const [isMobileNoteExpanded, setIsMobileNoteExpanded] = useState(false);
+  const mobileNoteContentId = useId();
 
   const spanAnimationKey = `${sentenceId ?? ""}::${activeAnnotation?.spanId ?? ""}`;
 
@@ -69,6 +77,10 @@ export function LinguisticMarginRail({
     showTranslations,
     locale,
   ]);
+
+  useEffect(() => {
+    setIsMobileNoteExpanded(false);
+  }, [sentenceId, activeAnnotation?.spanId]);
 
   const resolvedMatches = useMemo(
     () =>
@@ -178,9 +190,15 @@ export function LinguisticMarginRail({
     : messages.marginRail.emptyHintTranslated;
 
   return (
-    <aside className="space-y-6 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:pr-1">
-      <div className="rounded-lg border border-[var(--hairline)] bg-[var(--bg-card)] p-6">
-        <div className="flex items-center justify-between gap-3 border-b border-[var(--hairline)] pb-3">
+    <aside
+      className={`space-y-6 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:pr-1 ${
+        activeAnnotation
+          ? "fixed inset-x-0 bottom-0 z-40 px-2 pt-2 pb-[calc(env(safe-area-inset-bottom)+0.5rem)] lg:static lg:z-auto lg:p-0"
+          : "hidden lg:block"
+      }`}
+    >
+      <div className="mx-auto max-w-[800px] overflow-hidden rounded-t-xl border border-b-0 border-[var(--hairline)] bg-[var(--bg-card)] p-3 shadow-[0_-8px_24px_rgba(28,25,23,0.12)] lg:max-w-none lg:rounded-lg lg:border-b lg:p-6 lg:shadow-none">
+        <div className="hidden items-center justify-between gap-3 border-b border-[var(--hairline)] pb-3 lg:flex">
           <h2 className="text-xs font-semibold tracking-wide text-[var(--ink-secondary)] uppercase">
             {messages.marginRail.title}
           </h2>
@@ -196,8 +214,62 @@ export function LinguisticMarginRail({
           )}
         </div>
 
+        {activeAnnotation && (
+          <div className="flex items-center gap-2.5 lg:hidden">
+            <div className="min-w-0 flex-1">
+              <p className="text-[10px] font-semibold tracking-wide text-[var(--ink-muted)] uppercase">
+                {messages.marginRail.title}
+              </p>
+              <p className="truncate font-serif-editorial text-base font-semibold leading-tight text-[var(--ink-primary)]">
+                {activeAnnotation.finnishFeature}
+              </p>
+            </div>
+            {isLocked && (
+              <button
+                type="button"
+                onClick={onClearLock}
+                aria-label={messages.marginRail.unlock}
+                title={messages.marginRail.unlock}
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] text-[var(--ink-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--ink-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent-lapis)] cursor-pointer"
+              >
+                <Unlock className="h-4 w-4" aria-hidden="true" />
+              </button>
+            )}
+            <button
+              type="button"
+              aria-expanded={isMobileNoteExpanded}
+              aria-controls={mobileNoteContentId}
+              aria-label={
+                isMobileNoteExpanded
+                  ? messages.marginRail.collapseNote
+                  : messages.marginRail.expandNote
+              }
+              onClick={() =>
+                setIsMobileNoteExpanded((expanded) => !expanded)
+              }
+              className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-md bg-[var(--accent-lapis)] px-3 text-xs font-semibold text-white hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-lapis)] cursor-pointer"
+            >
+              <span>
+                {isMobileNoteExpanded
+                  ? messages.marginRail.collapseNote
+                  : messages.marginRail.expandNote}
+              </span>
+              {isMobileNoteExpanded ? (
+                <ChevronDown className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <ChevronUp className="h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
+          </div>
+        )}
+
         {activeAnnotation ? (
-          <div className="mt-4 space-y-4">
+          <div
+            id={mobileNoteContentId}
+            className={`mt-4 max-h-[70dvh] space-y-4 overflow-y-auto overscroll-contain pr-1 lg:max-h-none lg:overflow-visible lg:pr-0 ${
+              isMobileNoteExpanded ? "" : "hidden"
+            } lg:block`}
+          >
             <div className={effectiveScopeClass}>
               <div className="flex items-center justify-between gap-2">
                 <span

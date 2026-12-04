@@ -133,6 +133,8 @@ export interface TranslationMessages {
     jumpToExampleAria: string;
     revealNote: string;
     hideNote: string;
+    expandNote: string;
+    collapseNote: string;
     emptyHintTranslated: string;
     emptyHintFiOnly: string;
     lockHint: string;

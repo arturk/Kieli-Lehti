@@ -116,6 +116,8 @@ export const enMessages: TranslationMessages = {
     jumpToExampleAria: "Jump to example in article: {{phrase}}",
     revealNote: "Reveal translation & note",
     hideNote: "Hide translation & note",
+    expandNote: "Read note",
+    collapseNote: "Collapse note",
     emptyHintTranslated:
       "Hover any highlighted Finnish or translated phrase to illuminate its matching counterpart.",
     emptyHintFiOnly:
