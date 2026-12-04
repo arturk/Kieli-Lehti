@@ -1,4 +1,5 @@
 import "dotenv/config";
+import { AiProviderPool } from "../ai/providerPool.ts";
 import { serverConfig } from "../config/env.ts";
 import { explanationSimplifier } from "../services/explanationSimplifier.ts";
 
@@ -8,21 +9,25 @@ async function main() {
     `${dryRun ? "[Dry Run] Inspecting" : "Simplifying"} archived articles (target=${serverConfig.archiveTarget})`
   );
 
-  const summary = await explanationSimplifier.simplifyExistingArchive({
-    dryRun,
-    onProgress: (msg) => console.log(msg),
-  });
+  try {
+    const summary = await explanationSimplifier.simplifyExistingArchive({
+      dryRun,
+      onProgress: (msg) => console.log(msg),
+    });
 
-  if (summary.dryRun) {
+    if (summary.dryRun) {
+      console.log(
+        `Dry run complete. Articles: ${summary.articlesScanned}, annotations ready for 1-burst rewrite: ${summary.annotationsTotal}.`
+      );
+      return;
+    }
+
     console.log(
-      `Dry run complete. Articles: ${summary.articlesScanned}, annotations ready for 1-burst rewrite: ${summary.annotationsTotal}.`
+      `Done. Articles updated: ${summary.articlesUpdated}/${summary.articlesScanned}, annotations simplified: ${summary.annotationsUpdated}/${summary.annotationsTotal}.`
     );
-    return;
+  } finally {
+    AiProviderPool.getInstance().logRunSummary((msg) => console.log(msg));
   }
-
-  console.log(
-    `Done. Articles updated: ${summary.articlesUpdated}/${summary.articlesScanned}, annotations simplified: ${summary.annotationsUpdated}/${summary.annotationsTotal}.`
-  );
 }
 
 main().catch((err) => {

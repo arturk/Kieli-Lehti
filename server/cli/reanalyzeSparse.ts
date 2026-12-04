@@ -1,4 +1,5 @@
 import "dotenv/config";
+import { AiProviderPool } from "../ai/providerPool.ts";
 import { serverConfig } from "../config/env.ts";
 import { sparseReanalyzer } from "../services/sparseReanalyzer.ts";
 
@@ -17,32 +18,36 @@ async function main() {
     `${dryRun ? "[Dry Run] Scanning" : "Re-analyzing"} up to ${limit} latest sparse article(s) (target=${serverConfig.archiveTarget})`
   );
 
-  const summary = await sparseReanalyzer.reanalyzeLatestSparse({
-    limit,
-    dryRun,
-    onProgress: (msg) => console.log(msg),
-  });
+  try {
+    const summary = await sparseReanalyzer.reanalyzeLatestSparse({
+      limit,
+      dryRun,
+      onProgress: (msg) => console.log(msg),
+    });
 
-  for (const item of summary.candidates) {
-    const afterText =
-      item.afterCoverage !== undefined
-        ? ` -> ${item.afterCoverage}% (${item.afterAnnotations} anns)`
-        : "";
+    for (const item of summary.candidates) {
+      const afterText =
+        item.afterCoverage !== undefined
+          ? ` -> ${item.afterCoverage}% (${item.afterAnnotations} anns)`
+          : "";
+      console.log(
+        `- ${item.id} (${item.publishedAt}): ${item.beforeCoverage}% (${item.beforeAnnotations} anns)${afterText} | ${item.titleFi}`
+      );
+    }
+
+    if (dryRun) {
+      console.log(
+        `Dry run complete. Found ${summary.candidatesFound}/${summary.articlesScanned} sparse article(s).`
+      );
+      return;
+    }
+
     console.log(
-      `- ${item.id} (${item.publishedAt}): ${item.beforeCoverage}% (${item.beforeAnnotations} anns)${afterText} | ${item.titleFi}`
+      `Done. Re-analyzed and updated ${summary.articlesUpdated}/${summary.candidatesFound} sparse article(s).`
     );
+  } finally {
+    AiProviderPool.getInstance().logRunSummary((msg) => console.log(msg));
   }
-
-  if (dryRun) {
-    console.log(
-      `Dry run complete. Found ${summary.candidatesFound}/${summary.articlesScanned} sparse article(s).`
-    );
-    return;
-  }
-
-  console.log(
-    `Done. Re-analyzed and updated ${summary.articlesUpdated}/${summary.candidatesFound} sparse article(s).`
-  );
 }
 
 main().catch((err) => {

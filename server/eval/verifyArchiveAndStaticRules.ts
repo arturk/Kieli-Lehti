@@ -31,8 +31,16 @@ import {
   isSavedItemDue,
 } from "../../src/utils/savedDeckStorage.ts";
 import { repairTranslationJoinSpacing } from "../ai/segmentAlignment.ts";
-import { packArticleBatches } from "../ai/linguisticAnalyzer.ts";
-import { getGeminiThinkingLevelForTask } from "../ai/providerPool.ts";
+import {
+  ArticleValidationError,
+  packArticleBatches,
+} from "../ai/linguisticAnalyzer.ts";
+import {
+  AiProviderPool,
+  classifyFailureKind,
+  getGeminiThinkingLevelForTask,
+  sanitizeErrorDetail,
+} from "../ai/providerPool.ts";
 import { applyStaticGrammarChecks } from "../ai/staticGrammarValidator.ts";
 import { cloudflarePublisher } from "../repositories/cloudflarePublisher.ts";
 import { EditionRepository } from "../repositories/editionRepository.ts";
@@ -446,6 +454,31 @@ function verifyCompoundAndTrapResolver(): void {
   assert.equal(
     getGeminiThinkingLevelForTask("gemini-3.1-flash-lite", "simplify-explanations"),
     ThinkingLevel.MINIMAL
+  );
+  assert.equal(
+    classifyFailureKind(new Error("429 GenerateRequestsPerDay"), "429 GenerateRequestsPerDay"),
+    "daily_quota"
+  );
+  assert.equal(
+    classifyFailureKind(new Error("429 RESOURCE_EXHAUSTED"), "429 RESOURCE_EXHAUSTED"),
+    "rate_limit_429"
+  );
+  assert.equal(
+    classifyFailureKind(new Error("503 UNAVAILABLE"), "503 UNAVAILABLE"),
+    "server_5xx"
+  );
+  assert.equal(
+    classifyFailureKind(new ArticleValidationError("Sentence S1 mismatch"), "Sentence S1 mismatch"),
+    "validation"
+  );
+  assert.equal(
+    sanitizeErrorDetail("POST https://example.com?key=secret123 Bearer abc.def"),
+    "POST https://example.com?key=[REDACTED] Bearer [REDACTED]"
+  );
+  assert.ok(
+    AiProviderPool.getInstance()
+      .formatRunSummaryLines()
+      .some((l) => l.includes("gemini-4-hydrogen"))
   );
 
   // 3c. Unified site & translation language mapping

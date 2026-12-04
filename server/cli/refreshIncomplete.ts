@@ -1,4 +1,5 @@
 import "dotenv/config";
+import { AiProviderPool } from "../ai/providerPool.ts";
 import { serverConfig } from "../config/env.ts";
 import { sparseReanalyzer } from "../services/sparseReanalyzer.ts";
 
@@ -17,30 +18,34 @@ async function main() {
     `${dryRun ? "[Dry Run] Checking" : "Refreshing"} up to ${limit} latest archived article(s) against live Yle/IS sources...`
   );
 
-  const summary = await sparseReanalyzer.refreshIncompleteFromSources({
-    limit,
-    dryRun,
-    onProgress: (msg) => console.log(msg),
-  });
+  try {
+    const summary = await sparseReanalyzer.refreshIncompleteFromSources({
+      limit,
+      dryRun,
+      onProgress: (msg) => console.log(msg),
+    });
 
-  for (const item of summary.items) {
+    for (const item of summary.items) {
+      console.log(
+        `- ${item.id} (${item.source}): ${item.archivedSentences} -> ${item.originalSentences} sentences${
+          item.updated ? " [UPDATED]" : ""
+        } | ${item.titleFi}`
+      );
+    }
+
+    if (dryRun) {
+      console.log(
+        `Dry run complete. Found ${summary.incompleteFound}/${summary.articlesChecked} incomplete article(s) (target=${serverConfig.archiveTarget}).`
+      );
+      return;
+    }
+
     console.log(
-      `- ${item.id} (${item.source}): ${item.archivedSentences} -> ${item.originalSentences} sentences${
-        item.updated ? " [UPDATED]" : ""
-      } | ${item.titleFi}`
+      `Done. Refreshed ${summary.articlesUpdated}/${summary.incompleteFound} incomplete article(s).`
     );
+  } finally {
+    AiProviderPool.getInstance().logRunSummary((msg) => console.log(msg));
   }
-
-  if (dryRun) {
-    console.log(
-      `Dry run complete. Found ${summary.incompleteFound}/${summary.articlesChecked} incomplete article(s) (target=${serverConfig.archiveTarget}).`
-    );
-    return;
-  }
-
-  console.log(
-    `Done. Refreshed ${summary.articlesUpdated}/${summary.incompleteFound} incomplete article(s).`
-  );
 }
 
 main().catch((err) => {

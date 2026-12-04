@@ -1,17 +1,22 @@
 import "dotenv/config";
+import { AiProviderPool } from "../ai/providerPool.ts";
 import { serverConfig } from "../config/env.ts";
 import { editionUpdater } from "../services/editionUpdater.ts";
 
 async function main() {
   console.log(`Updating news archive (target=${serverConfig.archiveTarget})`);
-  const { summary } = await editionUpdater.updateEdition({
-    perSourceLimit: serverConfig.articlesPerSource,
-    onProgress: (msg) => console.log(msg),
-  });
+  try {
+    const { summary } = await editionUpdater.updateEdition({
+      perSourceLimit: serverConfig.articlesPerSource,
+      onProgress: (msg) => console.log(msg),
+    });
 
-  console.log(
-    `Done. Existing retained: ${summary.existingCount}, newly parsed: ${summary.newlyAddedCount}, pruned: ${summary.prunedCount}, total available: ${summary.totalCount}.`
-  );
+    console.log(
+      `Done. Existing retained: ${summary.existingCount}, newly parsed: ${summary.newlyAddedCount}, pruned: ${summary.prunedCount}, total available: ${summary.totalCount}.`
+    );
+  } finally {
+    AiProviderPool.getInstance().logRunSummary((msg) => console.log(msg));
+  }
 }
 
 main().catch((err) => {
