@@ -4,8 +4,16 @@ import rateLimit from "express-rate-limit";
 import path from "node:path";
 import { createServer as createViteServer } from "vite";
 import { serverConfig } from "./server/config/env.ts";
-import type { EditionPageResponse } from "./src/types/archiveApi.ts";
+import type {
+  EditionPageResponse,
+  EditionSourceFilter,
+} from "./src/types/archiveApi.ts";
 import { LANGUAGE_SIGNATURE } from "./src/types/linguistics.ts";
+import {
+  EDITION_CACHE_CONTROL,
+  computeEditionEtag,
+  matchesIfNoneMatch,
+} from "./worker/editionCache.ts";
 import { buildRobotsTxt, buildSitemapUrlsetXml } from "./worker/seo.ts";
 
 const SAFE_ARTICLE_ID_REGEX = /^[a-z0-9_-]{4,80}$/;
@@ -47,25 +55,35 @@ async function startServer() {
     legacyHeaders: false,
   });
 
-  const proxyCache = new Map<string, { expiresAt: number; payload: unknown }>();
+  const proxyCache = new Map<
+    string,
+    { expiresAt: number; payload: unknown; etag?: string }
+  >();
   const MAX_PROXY_CACHE_ENTRIES = 80;
 
-  function readProxyCache(key: string): unknown | undefined {
+  function readProxyCache(
+    key: string
+  ): { payload: unknown; etag?: string } | undefined {
     const entry = proxyCache.get(key);
     if (!entry) return undefined;
     if (Date.now() > entry.expiresAt) {
       proxyCache.delete(key);
       return undefined;
     }
-    return entry.payload;
+    return { payload: entry.payload, etag: entry.etag };
   }
 
-  function writeProxyCache(key: string, payload: unknown, ttlMs: number): void {
+  function writeProxyCache(
+    key: string,
+    payload: unknown,
+    ttlMs: number,
+    etag?: string
+  ): void {
     if (proxyCache.size >= MAX_PROXY_CACHE_ENTRIES) {
       const oldestKey = proxyCache.keys().next().value;
       if (oldestKey) proxyCache.delete(oldestKey);
     }
-    proxyCache.set(key, { expiresAt: Date.now() + ttlMs, payload });
+    proxyCache.set(key, { expiresAt: Date.now() + ttlMs, payload, etag });
   }
 
   function getRequestOrigin(req: express.Request): string {
@@ -153,6 +171,13 @@ async function startServer() {
     }
 
     try {
+      const sourceParam: EditionSourceFilter =
+        req.query.source === "Yle Uutiset" || req.query.source === "Ilta-Sanomat"
+          ? req.query.source
+          : "all";
+      const qParam =
+        typeof req.query.q === "string" ? req.query.q.slice(0, 120) : "";
+
       const params = new URLSearchParams({
         page: String(page),
         limit: String(limit),
@@ -161,24 +186,57 @@ async function startServer() {
         params.set("source", req.query.source);
       }
       if (typeof req.query.q === "string") {
-        params.set("q", req.query.q.slice(0, 120));
+        params.set("q", qParam);
       }
+
+      const cacheControl = (req.get("cache-control") ?? "").toLowerCase();
+      const pragma = (req.get("pragma") ?? "").toLowerCase();
+      const bypassCache =
+        cacheControl.includes("no-cache") ||
+        cacheControl.includes("no-store") ||
+        pragma.includes("no-cache");
+
       const cacheKey = `edition:${params.toString()}`;
-      const cached = readProxyCache(cacheKey);
+      const cached = !bypassCache ? readProxyCache(cacheKey) : undefined;
       if (cached) {
-        res.json(cached);
+        if (cached.etag) {
+          res.set("ETag", cached.etag);
+          res.set("Cache-Control", EDITION_CACHE_CONTROL);
+          if (matchesIfNoneMatch(req.get("if-none-match"), cached.etag)) {
+            res.status(304).end();
+            return;
+          }
+        }
+        res.json(cached.payload);
         return;
       }
 
-      const upstream = await fetch(`${cfUrl}/api/edition?${params.toString()}`);
+      const upstream = await fetch(`${cfUrl}/api/edition?${params.toString()}`, {
+        cache: bypassCache ? "no-store" : "default",
+        headers: bypassCache ? { "Cache-Control": "no-cache" } : undefined,
+      });
       if (!upstream.ok) {
         res.status(upstream.status).json({
           error: `Upstream Cloudflare /api/edition failed (${upstream.status}).`,
         });
         return;
       }
-      const data = await upstream.json();
-      writeProxyCache(cacheKey, data, 30_000);
+      const data = (await upstream.json()) as EditionPageResponse;
+      const etag =
+        upstream.headers.get("etag") ??
+        (await computeEditionEtag(data, {
+          page,
+          limit,
+          source: sourceParam,
+          q: qParam,
+        }));
+      writeProxyCache(cacheKey, data, 30_000, etag);
+      res.set("Cache-Control", EDITION_CACHE_CONTROL);
+      res.set("ETag", etag);
+      if (matchesIfNoneMatch(req.get("if-none-match"), etag)) {
+        res.status(304).end();
+        return;
+      }
       res.json(data);
     } catch (error) {
       const message =
@@ -209,7 +267,7 @@ async function startServer() {
       const cacheKey = `article:${normalizedId}${version}`;
       const cached = readProxyCache(cacheKey);
       if (cached) {
-        res.json(cached);
+        res.json(cached.payload);
         return;
       }
 

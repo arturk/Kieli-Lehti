@@ -13,6 +13,11 @@ import {
   queryEditionPage,
   querySitemapArticles,
 } from "./d1Archive.ts";
+import {
+  EDITION_CACHE_CONTROL,
+  computeEditionEtag,
+  matchesIfNoneMatch,
+} from "./editionCache.ts";
 import { hydrateHtmlDocument } from "./htmlHydrator.ts";
 import { createPayloadStore } from "./payloadStore.ts";
 import {
@@ -28,8 +33,6 @@ import {
   type WorkerEnv,
 } from "./types.ts";
 
-const EDITION_CACHE_CONTROL =
-  "public, max-age=60, s-maxage=86400, stale-while-revalidate=60";
 const ARTICLE_IMMUTABLE_CACHE_CONTROL =
   "public, max-age=31536000, immutable";
 const ARTICLE_MUTABLE_CACHE_CONTROL =
@@ -96,12 +99,18 @@ async function handleApiEdition(
   const q = (url.searchParams.get("q") ?? "").slice(0, 120);
 
   const result = await queryEditionPage(env, { page, limit, source, q });
-  return jsonResponse(result, {
-    headers: {
-      "Cache-Control": EDITION_CACHE_CONTROL,
-      "Cache-Tag": "edition-feed",
-    },
-  });
+  const etag = await computeEditionEtag(result, { page, limit, source, q });
+  const headers: Record<string, string> = {
+    "Cache-Control": EDITION_CACHE_CONTROL,
+    "Cache-Tag": "edition-feed",
+    ETag: etag,
+  };
+
+  if (matchesIfNoneMatch(request.headers.get("If-None-Match"), etag)) {
+    return new Response(null, { status: 304, headers });
+  }
+
+  return jsonResponse(result, { headers });
 }
 
 async function handleApiArticleById(

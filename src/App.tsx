@@ -128,6 +128,27 @@ export default function App() {
     }
   }, [route.activeView, editionPage, sourceFilter, debouncedQuery]);
 
+  const previousViewRef = useRef(route.activeView);
+  useEffect(() => {
+    const prevView = previousViewRef.current;
+    previousViewRef.current = route.activeView;
+    if (prevView !== "edition" && route.activeView === "edition") {
+      void archive.revalidateEdition({ minIntervalMs: 2_000 });
+    }
+  }, [route.activeView, archive.revalidateEdition]);
+
+  useEffect(() => {
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible") {
+        void archive.revalidateEdition({ minIntervalMs: 20_000 });
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
+  }, [archive.revalidateEdition]);
+
   const availableArticleIds = useMemo(() => {
     if (!archive.edition) return undefined;
     if (archive.edition.totalItems > archive.edition.items.length) {

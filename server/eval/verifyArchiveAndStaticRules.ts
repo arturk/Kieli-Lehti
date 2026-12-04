@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { ThinkingLevel } from "@google/genai";
 import { GRAMMAR_SCOPE_FAMILIES } from "../../src/data/grammarScopeRules.ts";
+import type { EditionPageResponse } from "../../src/types/archiveApi.ts";
 import {
   getRevealTargetLanguages,
   getTargetLanguageForLocale,
@@ -17,6 +18,12 @@ import {
   sanitizeArticleDocument,
   validateArticleAnalysis,
 } from "../../src/utils/articleSchema.ts";
+import { hasEditionChanged } from "../../src/utils/editionFreshness.ts";
+import {
+  computeEditionEtag,
+  EDITION_CACHE_CONTROL,
+  matchesIfNoneMatch,
+} from "../../worker/editionCache.ts";
 import { resolveGrammarScopesForAnnotation } from "../../src/utils/grammarScopeResolver.ts";
 import { splitGrammarHighlightedText } from "../../src/utils/grammarTextHighlighter.ts";
 import {
@@ -782,9 +789,105 @@ async function verifyLiveArchiveCoverage(): Promise<void> {
   );
 }
 
+async function verifyEditionCacheAndFreshness(): Promise<void> {
+  assert.ok(EDITION_CACHE_CONTROL.includes("max-age=0"));
+  assert.ok(EDITION_CACHE_CONTROL.includes("must-revalidate"));
+  assert.ok(EDITION_CACHE_CONTROL.includes("s-maxage=86400"));
+
+  const sampleEdition: EditionPageResponse = {
+    updatedAt: "2026-12-04T09:00:00.000Z",
+    retentionDays: 14,
+    languageSignature: LANGUAGE_SIGNATURE,
+    page: 1,
+    limit: 10,
+    totalItems: 1,
+    totalPages: 1,
+    sourceCounts: {
+      all: 1,
+      "Yle Uutiset": 1,
+      "Ilta-Sanomat": 0,
+    },
+    items: [
+      {
+        id: "art-1",
+        guid: "guid-1",
+        file: "art-1.json",
+        contentHash: "hash-1",
+        revision: "rev-1",
+        languageSignature: LANGUAGE_SIGNATURE,
+        source: "Yle Uutiset",
+        section: "Kotimaa",
+        titleFi: "Ensimmäinen uutinen",
+        titleTranslations: { en: "First story", ru: "Первая новость" },
+        url: "https://yle.fi/a/1",
+        publishedAt: "2026-12-04T08:00:00.000Z",
+        analyzedAt: "2026-12-04T08:05:00.000Z",
+        leadFi: "Johtolause",
+        readingMinutes: 2,
+        sentenceCount: 5,
+        annotationCount: 6,
+        vocabularyCount: 4,
+      },
+    ],
+  };
+
+  const etagA = await computeEditionEtag(sampleEdition, {
+    page: 1,
+    limit: 10,
+    source: "all",
+    q: "",
+  });
+  const etagASame = await computeEditionEtag(sampleEdition, {
+    page: 1,
+    limit: 10,
+    source: "all",
+    q: "   ",
+  });
+  assert.equal(etagA, etagASame);
+
+  const updatedEdition: EditionPageResponse = {
+    ...sampleEdition,
+    updatedAt: "2026-12-04T10:00:00.000Z",
+    totalItems: 2,
+    sourceCounts: {
+      all: 2,
+      "Yle Uutiset": 2,
+      "Ilta-Sanomat": 0,
+    },
+    items: [
+      {
+        ...sampleEdition.items[0],
+        id: "art-2",
+        guid: "guid-2",
+        revision: "rev-2",
+      },
+      ...sampleEdition.items,
+    ],
+  };
+  const etagB = await computeEditionEtag(updatedEdition, {
+    page: 1,
+    limit: 10,
+    source: "all",
+    q: "",
+  });
+  assert.notEqual(etagA, etagB);
+
+  assert.equal(matchesIfNoneMatch(etagA, etagA), true);
+  assert.equal(matchesIfNoneMatch(`W/${etagA}`, etagA), true);
+  assert.equal(matchesIfNoneMatch(`"other", ${etagA}`, etagA), true);
+  assert.equal(matchesIfNoneMatch("*", etagA), true);
+  assert.equal(matchesIfNoneMatch(etagB, etagA), false);
+  assert.equal(matchesIfNoneMatch(null, etagA), false);
+
+  assert.equal(hasEditionChanged(null, sampleEdition), true);
+  assert.equal(hasEditionChanged(sampleEdition, { ...sampleEdition }), false);
+  assert.equal(hasEditionChanged(sampleEdition, updatedEdition), true);
+}
+
 async function main(): Promise<void> {
   verifyCatalogHygiene();
   verifyCompoundAndTrapResolver();
+  await verifyEditionCacheAndFreshness();
   await verifyLiveArchiveCoverage();
 }
 

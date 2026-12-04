@@ -7,9 +7,14 @@ import type {
 } from "../types/archiveApi";
 import type { AnalyzedArticle } from "../types/linguistics";
 import { sanitizeArticleDocument } from "../utils/articleSchema";
+import { hasEditionChanged } from "../utils/editionFreshness";
 
 const SAFE_ARTICLE_ID_REGEX = /^[a-z0-9_-]{4,80}$/;
 const DEFAULT_PAGE_LIMIT = 10;
+
+export interface RevalidateEditionOptions {
+  minIntervalMs?: number;
+}
 
 export type ArchiveErrorDescriptor =
   | {
@@ -37,6 +42,23 @@ function toArchiveError(
     return err as ArchiveErrorDescriptor;
   }
   return err instanceof Error ? { raw: err.message } : { key: fallbackKey };
+}
+
+function buildEditionQueryParams(
+  targetPage: number,
+  targetSource: EditionSourceFilter,
+  targetQuery: string
+): URLSearchParams {
+  const params = new URLSearchParams({
+    page: String(Math.max(1, targetPage)),
+    limit: String(DEFAULT_PAGE_LIMIT),
+    source: targetSource,
+  });
+  const trimmedQ = targetQuery.trim();
+  if (trimmedQ) {
+    params.set("q", trimmedQ);
+  }
+  return params;
 }
 
 export interface UseArticleArchiveParams {
@@ -80,6 +102,14 @@ export function useArticleArchive({
 
   const hasEditionRef = useRef(Boolean(initialPayload?.edition));
   const failedArticleIdRef = useRef<string | null>(null);
+  const isExplicitFetchingRef = useRef(false);
+  const lastCheckedAtRef = useRef<number>(
+    initialPayload?.edition ? Date.now() : 0
+  );
+  const revalidationAbortRef = useRef<AbortController | null>(null);
+  const revalidatingKeyRef = useRef<string | null>(null);
+  const editionQueryRef = useRef({ page, sourceFilter, query });
+  editionQueryRef.current = { page, sourceFilter, query };
 
   const hydratedQueryRef = useRef<{
     used: boolean;
@@ -93,6 +123,14 @@ export function useArticleArchive({
     query,
   });
 
+  const abortBackgroundRevalidation = useCallback(() => {
+    if (revalidationAbortRef.current) {
+      revalidationAbortRef.current.abort();
+      revalidationAbortRef.current = null;
+      revalidatingKeyRef.current = null;
+    }
+  }, []);
+
   const fetchEdition = useCallback(
     async (
       targetPage: number,
@@ -100,6 +138,8 @@ export function useArticleArchive({
       targetQuery: string,
       signal?: AbortSignal
     ) => {
+      abortBackgroundRevalidation();
+      isExplicitFetchingRef.current = true;
       setIsFetchingEdition(true);
       if (!hasEditionRef.current) {
         setIsLoadingIndex(true);
@@ -107,18 +147,15 @@ export function useArticleArchive({
       setError(null);
 
       try {
-        const params = new URLSearchParams({
-          page: String(Math.max(1, targetPage)),
-          limit: String(DEFAULT_PAGE_LIMIT),
-          source: targetSource,
-        });
-        const trimmedQ = targetQuery.trim();
-        if (trimmedQ) {
-          params.set("q", trimmedQ);
-        }
+        const params = buildEditionQueryParams(
+          targetPage,
+          targetSource,
+          targetQuery
+        );
 
         const response = await fetch(`/api/edition?${params.toString()}`, {
           signal,
+          cache: "no-cache",
         });
 
         if (!response.ok) {
@@ -130,6 +167,7 @@ export function useArticleArchive({
 
         const data = (await response.json()) as EditionPageResponse;
         hasEditionRef.current = true;
+        lastCheckedAtRef.current = Date.now();
         setEdition(data);
       } catch (err) {
         if (err instanceof DOMException && err.name === "AbortError") {
@@ -138,8 +176,78 @@ export function useArticleArchive({
         setError(toArchiveError(err, "loadIndexFallback"));
       } finally {
         if (!signal?.aborted) {
+          isExplicitFetchingRef.current = false;
           setIsLoadingIndex(false);
           setIsFetchingEdition(false);
+        }
+      }
+    },
+    [abortBackgroundRevalidation]
+  );
+
+  const revalidateEdition = useCallback(
+    async (options?: RevalidateEditionOptions) => {
+      if (isExplicitFetchingRef.current) return;
+
+      const minIntervalMs = options?.minIntervalMs ?? 0;
+      if (
+        minIntervalMs > 0 &&
+        lastCheckedAtRef.current > 0 &&
+        Date.now() - lastCheckedAtRef.current < minIntervalMs
+      ) {
+        return;
+      }
+
+      const {
+        page: targetPage,
+        sourceFilter: targetSource,
+        query: targetQuery,
+      } = editionQueryRef.current;
+      const requestKey = `${targetPage}|${targetSource}|${targetQuery.trim()}`;
+
+      if (revalidatingKeyRef.current === requestKey) {
+        return;
+      }
+      if (revalidationAbortRef.current) {
+        revalidationAbortRef.current.abort();
+      }
+
+      const controller = new AbortController();
+      revalidationAbortRef.current = controller;
+      revalidatingKeyRef.current = requestKey;
+
+      try {
+        const params = buildEditionQueryParams(
+          targetPage,
+          targetSource,
+          targetQuery
+        );
+        const response = await fetch(`/api/edition?${params.toString()}`, {
+          signal: controller.signal,
+          cache: "no-cache",
+        });
+
+        if (!response.ok) {
+          return;
+        }
+
+        const data = (await response.json()) as EditionPageResponse;
+        if (controller.signal.aborted) return;
+
+        const latestQuery = editionQueryRef.current;
+        const latestKey = `${latestQuery.page}|${latestQuery.sourceFilter}|${latestQuery.query.trim()}`;
+        if (latestKey !== requestKey) return;
+
+        hasEditionRef.current = true;
+        lastCheckedAtRef.current = Date.now();
+        setError(null);
+        setEdition((prev) => (hasEditionChanged(prev, data) ? data : prev));
+      } catch {
+        // Silent background check keeps the visible edition list intact on transient blips.
+      } finally {
+        if (revalidationAbortRef.current === controller) {
+          revalidationAbortRef.current = null;
+          revalidatingKeyRef.current = null;
         }
       }
     },
@@ -161,8 +269,11 @@ export function useArticleArchive({
 
     const controller = new AbortController();
     void fetchEdition(page, sourceFilter, query, controller.signal);
-    return () => controller.abort();
-  }, [page, sourceFilter, query, fetchEdition]);
+    return () => {
+      controller.abort();
+      abortBackgroundRevalidation();
+    };
+  }, [page, sourceFilter, query, fetchEdition, abortBackgroundRevalidation]);
 
   const fetchArticleById = useCallback(
     async (articleId: string, versionHint?: string): Promise<AnalyzedArticle> => {
@@ -271,5 +382,6 @@ export function useArticleArchive({
     articleNotFound,
     error,
     reloadIndex,
+    revalidateEdition,
   };
 }
