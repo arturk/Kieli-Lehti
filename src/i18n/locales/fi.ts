@@ -116,6 +116,8 @@ export const fiMessages: TranslationMessages = {
     jumpToExampleAria: "Siirry esimerkkiin artikkelissa: {{phrase}}",
     revealNote: "Näytä käännös ja huomio",
     hideNote: "Piilota käännös ja huomio",
+    expandNote: "Lue huomio",
+    collapseNote: "Pienennä huomio",
     emptyHintTranslated:
       "Vie osoitin minkä tahansa korostetun suomen- tai käännösilmauksen päälle nähdäksesi sen vastineen.",
     emptyHintFiOnly:

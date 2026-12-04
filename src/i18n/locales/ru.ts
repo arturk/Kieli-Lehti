@@ -116,6 +116,8 @@ export const ruMessages: TranslationMessages = {
     jumpToExampleAria: "Перейти к примеру в статье: {{phrase}}",
     revealNote: "Показать перевод и заметку",
     hideNote: "Скрыть перевод и заметку",
+    expandNote: "Читать заметку",
+    collapseNote: "Свернуть заметку",
     emptyHintTranslated:
       "Наведите курсор на любую выделенную финскую или переведённую фразу, чтобы подсветить её соответствие.",
     emptyHintFiOnly:
