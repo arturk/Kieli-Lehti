@@ -78,6 +78,9 @@ export function useArticleArchive({
   const [articleNotFound, setArticleNotFound] = useState(false);
   const [error, setError] = useState<ArchiveErrorDescriptor | null>(null);
 
+  const hasEditionRef = useRef(Boolean(initialPayload?.edition));
+  const failedArticleIdRef = useRef<string | null>(null);
+
   const hydratedQueryRef = useRef<{
     used: boolean;
     page: number;
@@ -98,7 +101,7 @@ export function useArticleArchive({
       signal?: AbortSignal
     ) => {
       setIsFetchingEdition(true);
-      if (!edition) {
+      if (!hasEditionRef.current) {
         setIsLoadingIndex(true);
       }
       setError(null);
@@ -126,6 +129,7 @@ export function useArticleArchive({
         }
 
         const data = (await response.json()) as EditionPageResponse;
+        hasEditionRef.current = true;
         setEdition(data);
       } catch (err) {
         if (err instanceof DOMException && err.name === "AbortError") {
@@ -139,7 +143,7 @@ export function useArticleArchive({
         }
       }
     },
-    [edition]
+    []
   );
 
   useEffect(() => {
@@ -195,31 +199,41 @@ export function useArticleArchive({
     []
   );
 
+  const selectedArticleSummary = selectedArticleId
+    ? edition?.items.find((item) => item.id === selectedArticleId)
+    : undefined;
+  const selectedArticleVersionHint =
+    selectedArticleSummary?.revision ?? selectedArticleSummary?.contentHash;
+
   useEffect(() => {
     if (!selectedArticleId) {
+      failedArticleIdRef.current = null;
       setArticleNotFound(false);
       return;
     }
     if (articlesById[selectedArticleId]) {
+      failedArticleIdRef.current = null;
       setArticleNotFound(false);
       return;
     }
-
-    const summary = edition?.items.find((item) => item.id === selectedArticleId);
-    const versionHint = summary?.revision ?? summary?.contentHash;
+    if (failedArticleIdRef.current === selectedArticleId) {
+      return;
+    }
 
     let cancelled = false;
     setIsLoadingArticle(true);
     setArticleNotFound(false);
 
-    fetchArticleById(selectedArticleId, versionHint)
+    fetchArticleById(selectedArticleId, selectedArticleVersionHint)
       .then((loaded) => {
         if (!cancelled) {
+          failedArticleIdRef.current = null;
           setArticlesById((prev) => ({ ...prev, [loaded.id]: loaded }));
         }
       })
       .catch((err) => {
         if (!cancelled) {
+          failedArticleIdRef.current = selectedArticleId;
           setError(toArchiveError(err, "loadArticleFallback"));
         }
       })
@@ -232,13 +246,19 @@ export function useArticleArchive({
     return () => {
       cancelled = true;
     };
-  }, [selectedArticleId, edition, articlesById, fetchArticleById]);
+  }, [
+    selectedArticleId,
+    selectedArticleVersionHint,
+    articlesById,
+    fetchArticleById,
+  ]);
 
   const activeArticle = selectedArticleId
     ? articlesById[selectedArticleId] ?? null
     : null;
 
   const reloadIndex = useCallback(async () => {
+    failedArticleIdRef.current = null;
     await fetchEdition(page, sourceFilter, query);
   }, [fetchEdition, page, sourceFilter, query]);
 

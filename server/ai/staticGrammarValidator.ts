@@ -26,6 +26,35 @@ const JARGON_BLOCKLIST = [
   "препозиционное управление",
 ];
 
+const SIMPLE_JARGON_BLOCKLIST = [
+  "governs",
+  "partitive",
+  "nominative",
+  "genitive",
+  "inessive",
+  "elative",
+  "illative",
+  "infinitive",
+  "predicate",
+  "morphological",
+  "syntactic",
+  "управляет",
+  "партитив",
+  "номинатив",
+  "генитив",
+  "инессив",
+  "элатив",
+  "иллатив",
+  "инфинитив",
+  "предикат",
+  "сказуемое",
+  "подлежащее",
+  "деепричастие",
+];
+
+const BRACKETED_FINNISH_GRAMMAR_TAG_RE =
+  /\s*\((?:(?:monikon|yksikön)\s+)?(?:nominatiivi|genetiivi|partitiivi|inessiivi|elatiivi|illatiivi|adessiivi|ablatiivi|allatiivi|essiivi|translatiivi|preesens|imperfekti|perfekti|pluskvamperfekti|passiivi|kieltolause|konditionaali|a-infinitiivi|e-infinitiivi|ma-infinitiivi(?:-[a-zäö]+)?|postpositio|verbirektio|omistusliite|lukusana-partitiivi|ehtolause|relatiivilause|partisiippirakenne|partisiipit|eksistentiaalilause|konjunktio)(?:\s*[+,]\s*[a-zäö-]+)*\)/gi;
+
 const NEGATIVE_VERB_RE = /\b(?:en|et|ei|eikä|emme|ette|eivät)\b/i;
 const PASSIVE_SUFFIX_RE =
   /(?:taan|tään|daan|dään|laan|lään|naan|nään|raan|rään|tiin|ttiin|ttu|tty|tu|ty|da|dä|ta|tä|la|lä|na|nä|ra|rä)\b/i;
@@ -47,6 +76,14 @@ function sanitizePlainExplanationText(text: string): string {
     .replace(CEFR_TAG_RE, "")
     .replace(/\s{2,}/g, " ")
     .replace(/\(\s*\)/g, "")
+    .trim();
+}
+
+export function sanitizeSimpleExplanationText(text: string): string {
+  return sanitizePlainExplanationText(text)
+    .replace(BRACKETED_FINNISH_GRAMMAR_TAG_RE, "")
+    .replace(/\s+([.,!?;:])/g, "$1")
+    .replace(/\s{2,}/g, " ")
     .trim();
 }
 
@@ -102,12 +139,60 @@ export function applyStaticGrammarChecks(article: AnalyzedArticle): {
           }
         }
 
+        const sanitizedSimple = ann.simpleExplanations
+          ? {
+              en: sanitizeSimpleExplanationText(ann.simpleExplanations.en),
+              ru: sanitizeSimpleExplanationText(ann.simpleExplanations.ru),
+            }
+          : undefined;
+
+        if (sanitizedSimple) {
+          for (const term of SIMPLE_JARGON_BLOCKLIST) {
+            if (
+              sanitizedSimple.en.toLowerCase().includes(term) ||
+              sanitizedSimple.ru.toLowerCase().includes(term)
+            ) {
+              warnings.push(
+                `${sentence.id}:${ann.spanId} simpleExplanations contains textbook term "${term}".`
+              );
+            }
+          }
+        }
+
+        const sanitizedBook = ann.grammarBookExplanations
+          ? {
+              en: sanitizePlainExplanationText(ann.grammarBookExplanations.en),
+              ru: sanitizePlainExplanationText(ann.grammarBookExplanations.ru),
+            }
+          : undefined;
+
+        const sanitizedExamples = ann.usageExamples?.map((ex) => ({
+          goal: {
+            en: sanitizePlainExplanationText(ex.goal.en),
+            ru: sanitizePlainExplanationText(ex.goal.ru),
+          },
+          steps: {
+            en: sanitizePlainExplanationText(ex.steps.en),
+            ru: sanitizePlainExplanationText(ex.steps.ru),
+          },
+          exampleFi: sanitizePlainExplanationText(ex.exampleFi),
+          translation: {
+            en: sanitizePlainExplanationText(ex.translation.en),
+            ru: sanitizePlainExplanationText(ex.translation.ru),
+          },
+        }));
+
         const sanitizedAnn: GrammarAnnotation = {
           ...ann,
           explanations: {
             en: cleanEn,
             ru: cleanRu,
           },
+          ...(sanitizedSimple ? { simpleExplanations: sanitizedSimple } : {}),
+          ...(sanitizedBook ? { grammarBookExplanations: sanitizedBook } : {}),
+          ...(sanitizedExamples && sanitizedExamples.length > 0
+            ? { usageExamples: sanitizedExamples }
+            : {}),
         };
 
         const llmRuleIds = normalizeCandidateRuleIds(ann.ruleIds);

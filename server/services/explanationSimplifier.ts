@@ -121,6 +121,12 @@ export class ExplanationSimplifier {
         en: next.en,
         ru: next.ru,
       };
+      if (annotation.simpleExplanations) {
+        annotation.simpleExplanations = {
+          en: next.en,
+          ru: next.ru,
+        };
+      }
       touchedFiles.add(ptr.fileName);
       annotationsUpdated += 1;
     }

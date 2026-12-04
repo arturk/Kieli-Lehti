@@ -5,7 +5,9 @@ import type {
   ArticleLinguisticAnalysis,
   ArticleSchemaVersion,
   GrammarAnnotation,
+  GrammarUsageExample,
   MorphCandidate,
+  TargetLanguage,
   TextSpan,
   VerificationStatus,
   VocabEntry,
@@ -240,6 +242,113 @@ export function validateArticleAnalysis(
   };
 }
 
+function isValidTargetLanguagePair(
+  value: unknown
+): value is Record<TargetLanguage, string> {
+  if (!isPlainRecord(value)) return false;
+  return (
+    typeof value.en === "string" &&
+    value.en.trim().length > 0 &&
+    typeof value.ru === "string" &&
+    value.ru.trim().length > 0
+  );
+}
+
+function sanitizeOptionalUsageExamples(
+  rawExamples: unknown,
+  label: string,
+  warnings: string[]
+): { changed: boolean; value?: GrammarUsageExample[] } {
+  if (rawExamples === undefined) {
+    return { changed: false, value: undefined };
+  }
+  if (!Array.isArray(rawExamples)) {
+    warnings.push(`${label}: stripped non-array usageExamples.`);
+    return { changed: true, value: undefined };
+  }
+
+  const validItems: GrammarUsageExample[] = [];
+  let droppedAny = false;
+
+  for (const item of rawExamples) {
+    if (
+      isPlainRecord(item) &&
+      isValidTargetLanguagePair(item.goal) &&
+      isValidTargetLanguagePair(item.steps) &&
+      typeof item.exampleFi === "string" &&
+      item.exampleFi.trim().length > 0 &&
+      isValidTargetLanguagePair(item.translation)
+    ) {
+      validItems.push({
+        goal: { en: item.goal.en.trim(), ru: item.goal.ru.trim() },
+        steps: { en: item.steps.en.trim(), ru: item.steps.ru.trim() },
+        exampleFi: item.exampleFi.trim(),
+        translation: {
+          en: item.translation.en.trim(),
+          ru: item.translation.ru.trim(),
+        },
+      });
+    } else {
+      droppedAny = true;
+    }
+  }
+
+  if (validItems.length === 0) {
+    warnings.push(`${label}: stripped empty or malformed usageExamples.`);
+    return { changed: true, value: undefined };
+  }
+
+  if (droppedAny) {
+    warnings.push(`${label}: dropped malformed item(s) inside usageExamples.`);
+    return { changed: true, value: validItems };
+  }
+
+  return { changed: false, value: rawExamples as GrammarUsageExample[] };
+}
+
+function sanitizeOptionalAnnotationLayers(
+  ann: GrammarAnnotation,
+  label: string,
+  warnings: string[]
+): GrammarAnnotation {
+  let changed = false;
+  const copy = { ...ann };
+
+  if (
+    copy.simpleExplanations !== undefined &&
+    !isValidTargetLanguagePair(copy.simpleExplanations)
+  ) {
+    warnings.push(`${label}: stripped malformed simpleExplanations.`);
+    delete copy.simpleExplanations;
+    changed = true;
+  }
+
+  if (
+    copy.grammarBookExplanations !== undefined &&
+    !isValidTargetLanguagePair(copy.grammarBookExplanations)
+  ) {
+    warnings.push(`${label}: stripped malformed grammarBookExplanations.`);
+    delete copy.grammarBookExplanations;
+    changed = true;
+  }
+
+  const examplesResult = sanitizeOptionalUsageExamples(
+    copy.usageExamples,
+    label,
+    warnings
+  );
+  if (examplesResult.changed) {
+    if (examplesResult.value === undefined) {
+      delete copy.usageExamples;
+    } else {
+      copy.usageExamples = examplesResult.value;
+    }
+    changed = true;
+  }
+
+  return changed ? copy : ann;
+}
+
 function sanitizeOptionalProvenance<
   T extends Pick<
     GrammarAnnotation | VocabEntry,
@@ -302,8 +411,8 @@ export interface SanitizedArticleResult {
 
 /**
  * Validates additive v2 fields (`schemaVersion`, `analysis`, and optional
- * provenance metadata) and strips any malformed optional `analysis` block
- * without ever failing a valid v1 or v2 article load.
+ * provenance / layered grammar metadata) and strips any malformed optional
+ * blocks without ever failing a valid v1 or v2 article load.
  */
 export function sanitizeArticleDocument(
   article: AnalyzedArticle
@@ -340,13 +449,15 @@ export function sanitizeArticleDocument(
   const nextSentences = article.sentences.map((sentence) => {
     let annsChanged = false;
     const nextAnnotations = sentence.grammarAnnotations.map((ann) => {
-      const cleaned = sanitizeOptionalProvenance(
-        ann,
-        `${sentence.id}:${ann.spanId}`,
+      const label = `${sentence.id}:${ann.spanId}`;
+      const cleanedProv = sanitizeOptionalProvenance(ann, label, warnings);
+      const cleanedLayers = sanitizeOptionalAnnotationLayers(
+        cleanedProv,
+        label,
         warnings
       );
-      if (cleaned !== ann) annsChanged = true;
-      return cleaned;
+      if (cleanedLayers !== ann) annsChanged = true;
+      return cleanedLayers;
     });
     if (!annsChanged) return sentence;
     sentencesChanged = true;

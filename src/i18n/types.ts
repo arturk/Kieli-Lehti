@@ -103,6 +103,18 @@ export interface TranslationMessages {
     lemmaLabel: string;
     parallelCorrespondence: string;
     linguisticExplanation: string;
+    drawerSimpleTitle: string;
+    drawerSimpleSubtitle: string;
+    drawerBookTitle: string;
+    drawerBookSubtitle: string;
+    drawerExamplesTitle: string;
+    drawerExamplesSubtitle: string;
+    drawerExamplesCount: string;
+    bookPhraseRuleLabel: string;
+    exampleRecipeStepLabel: string;
+    exampleResultLabel: string;
+    legacyBookFallback: string;
+    legacyExamplesFallback: string;
     grammarScopeSection: string;
     usedWhenLabel: string;
     howFormedLabel: string;

@@ -4,6 +4,7 @@ import type {
 } from "../data/grammarScopeRules.ts";
 import type { GrammarAnnotation, GrammarCategory } from "../types/linguistics.ts";
 import { resolveGrammarScopesForAnnotation } from "./grammarScopeResolver.ts";
+import type { MorphemeTokenSplit } from "./morphemeSplitter.ts";
 
 export type GrammarMotionCueKind =
   | "inside"
@@ -85,6 +86,37 @@ export function getMotionClassForCue(
   if (kind === "in" || kind === "onto") return "cue-motion-in";
   if (kind === "out" || kind === "off") return "cue-motion-out";
   return "cue-motion-default";
+}
+
+export function buildRuleSlotMap(
+  ruleIds: ReadonlyArray<CanonicalGrammarRuleId>
+): ReadonlyMap<CanonicalGrammarRuleId, number> {
+  const map = new Map<CanonicalGrammarRuleId, number>();
+  ruleIds.forEach((id, idx) => {
+    if (!map.has(id)) {
+      map.set(id, idx % 3);
+    }
+  });
+  return map;
+}
+
+export interface RuleLinkState {
+  ruleSlotMap?: ReadonlyMap<CanonicalGrammarRuleId, number>;
+  tokensByRuleId?: ReadonlyMap<
+    CanonicalGrammarRuleId,
+    ReadonlyArray<MorphemeTokenSplit>
+  >;
+  hoveredRuleId?: CanonicalGrammarRuleId | null;
+  onHoverRuleId?: (ruleId: CanonicalGrammarRuleId | null) => void;
+}
+
+export function getRuleSlotCssClass(
+  ruleId: CanonicalGrammarRuleId | null | undefined,
+  ruleSlotMap?: ReadonlyMap<CanonicalGrammarRuleId, number>
+): string {
+  if (!ruleId || !ruleSlotMap) return "";
+  const slot = ruleSlotMap.get(ruleId);
+  return typeof slot === "number" ? `rule-slot-${slot}` : "";
 }
 
 export function getVisualSignatureForAnnotation(

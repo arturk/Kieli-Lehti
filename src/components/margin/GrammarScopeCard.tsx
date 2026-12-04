@@ -7,7 +7,12 @@ import { useI18n } from "../../i18n/I18nContext";
 import {
   getMotionClassForCue,
   getMotionCueForRule,
+  getRuleSlotCssClass,
+  type RuleLinkState,
 } from "../../utils/grammarVisualSignature";
+import { GrammarHighlightedText } from "../common/GrammarHighlightedText";
+import { MatchedRuleWords } from "../common/MorphemePhraseDisplay";
+import { RuleSlotRow } from "./RuleSlotRow";
 
 interface GrammarScopeCardProps {
   scope: GrammarScopeFamily;
@@ -15,6 +20,7 @@ interface GrammarScopeCardProps {
   matchedRuleIdSet: ReadonlySet<CanonicalGrammarRuleId>;
   spanAnimationKey: string;
   showDivider?: boolean;
+  ruleLink?: RuleLinkState;
 }
 
 export function GrammarScopeCard({
@@ -23,8 +29,11 @@ export function GrammarScopeCard({
   matchedRuleIdSet,
   spanAnimationKey,
   showDivider = false,
+  ruleLink,
 }: GrammarScopeCardProps) {
   const { locale, messages } = useI18n();
+  const ruleSlotMap = ruleLink?.ruleSlotMap;
+  const tokensByRuleId = ruleLink?.tokensByRuleId;
 
   return (
     <div
@@ -40,26 +49,31 @@ export function GrammarScopeCard({
           </span>
         </div>
         <p className="text-xs leading-relaxed text-[var(--ink-secondary)]">
-          {scope.overview[locale]}
+          <GrammarHighlightedText text={scope.overview[locale]} lang={locale} />
         </p>
       </div>
 
       {rules.map((rule, ruleIdx) => {
         const cue = getMotionCueForRule(rule.id);
+        const slotClass = getRuleSlotCssClass(rule.id, ruleSlotMap);
+        const ruleTokens = tokensByRuleId?.get(rule.id) ?? [];
+
         return (
-          <div
+          <RuleSlotRow
             key={rule.id}
-            className={
+            ruleId={rule.id}
+            ruleLink={ruleLink}
+            className={`${
               ruleIdx > 0
                 ? "border-t border-[var(--hairline)] pt-3 space-y-2"
                 : "space-y-2 pt-0.5"
-            }
+            } px-2.5 py-2 -mx-2.5`}
           >
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h3 className="text-[13px] font-semibold text-[var(--ink-primary)]">
                 {rule.title[locale]}
               </h3>
-              <span className="inline-flex items-center gap-1.5 font-mono-code text-[11px] font-medium text-[var(--accent-lapis)]">
+              <span className="inline-flex items-center gap-1.5 font-mono-code text-[11px] font-semibold rule-slot-label">
                 {cue && (
                   <span
                     key={`${spanAnimationKey}::${rule.id}`}
@@ -73,12 +87,18 @@ export function GrammarScopeCard({
               </span>
             </div>
 
+            {ruleTokens.length > 0 && (
+              <div className="flex flex-wrap items-baseline gap-2 pt-0.5">
+                <MatchedRuleWords tokens={ruleTokens} slotClass={slotClass} />
+              </div>
+            )}
+
             <div className="space-y-1">
               <div className="text-[11px] font-medium text-[var(--ink-muted)]">
                 {messages.marginRail.usedWhenLabel}
               </div>
               <p className="text-[13px] leading-relaxed text-[var(--ink-primary)]/90">
-                {rule.whenUsed[locale]}
+                <GrammarHighlightedText text={rule.whenUsed[locale]} lang={locale} />
               </p>
             </div>
 
@@ -87,10 +107,10 @@ export function GrammarScopeCard({
                 {messages.marginRail.howFormedLabel}
               </div>
               <p className="text-[13px] leading-relaxed text-[var(--ink-secondary)]">
-                {rule.howFormed[locale]}
+                <GrammarHighlightedText text={rule.howFormed[locale]} lang={locale} />
               </p>
             </div>
-          </div>
+          </RuleSlotRow>
         );
       })}
 

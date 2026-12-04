@@ -1,5 +1,6 @@
 import { Bookmark, BookmarkCheck, Unlock } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
+import type { CanonicalGrammarRuleId } from "../data/grammarScopeRules";
 import type { ResonantExampleItem } from "../hooks/useGrammarSelection";
 import { useI18n } from "../i18n/I18nContext";
 import {
@@ -12,12 +13,19 @@ import {
   resolveGrammarScopesForAnnotation,
   type ResolvedGrammarRuleMatch,
 } from "../utils/grammarScopeResolver";
-import { getVisualSignatureForAnnotation } from "../utils/grammarVisualSignature";
-import { splitPhraseIntoMorphemes } from "../utils/morphemeSplitter";
+import {
+  buildRuleSlotMap,
+  getVisualSignatureForAnnotation,
+  type RuleLinkState,
+} from "../utils/grammarVisualSignature";
+import {
+  splitPhraseIntoMorphemes,
+  type MorphemeTokenSplit,
+} from "../utils/morphemeSplitter";
 import { buildRecallChallenge } from "../utils/recallChallengeBuilder";
 import { MorphemePhraseDisplay } from "./common/MorphemePhraseDisplay";
 import { RecallChallengeWidget } from "./common/RecallChallengeWidget";
-import { GrammarScopeCard } from "./margin/GrammarScopeCard";
+import { GrammarNoteDrawers } from "./margin/GrammarNoteDrawers";
 
 interface LinguisticMarginRailProps {
   sentenceId?: string | null;
@@ -46,11 +54,14 @@ export function LinguisticMarginRail({
 }: LinguisticMarginRailProps) {
   const { locale, messages, t } = useI18n();
   const [revealInFiMode, setRevealInFiMode] = useState(false);
+  const [hoveredRuleId, setHoveredRuleId] =
+    useState<CanonicalGrammarRuleId | null>(null);
 
   const spanAnimationKey = `${sentenceId ?? ""}::${activeAnnotation?.spanId ?? ""}`;
 
   useEffect(() => {
     setRevealInFiMode(false);
+    setHoveredRuleId(null);
   }, [
     sentenceId,
     activeAnnotation?.spanId,
@@ -112,6 +123,32 @@ export function LinguisticMarginRail({
   const matchedRuleIdSet = useMemo(
     () => new Set(resolvedMatches.map((m) => m.rule.id)),
     [resolvedMatches]
+  );
+
+  const ruleSlotMap = useMemo(
+    () => buildRuleSlotMap(visualSignature?.ruleIds ?? []),
+    [visualSignature]
+  );
+
+  const tokensByRuleId = useMemo(() => {
+    const map = new Map<CanonicalGrammarRuleId, MorphemeTokenSplit[]>();
+    for (const tok of morphemeTokens) {
+      if (tok.isWhitespace || !tok.matchedRuleId) continue;
+      const list = map.get(tok.matchedRuleId) ?? [];
+      list.push(tok);
+      map.set(tok.matchedRuleId, list);
+    }
+    return map;
+  }, [morphemeTokens]);
+
+  const ruleLink = useMemo<RuleLinkState>(
+    () => ({
+      ruleSlotMap,
+      tokensByRuleId,
+      hoveredRuleId,
+      onHoverRuleId: setHoveredRuleId,
+    }),
+    [ruleSlotMap, tokensByRuleId, hoveredRuleId]
   );
 
   const baseLangs = getVisibleTargetLanguages(locale, showTranslations);
@@ -199,6 +236,10 @@ export function LinguisticMarginRail({
                 <MorphemePhraseDisplay
                   tokens={morphemeTokens}
                   fallback={activeAnnotation.finnishFeature}
+                  ruleSlotMap={ruleSlotMap}
+                  highlightedRuleId={hoveredRuleId}
+                  onHoverRuleId={setHoveredRuleId}
+                  showSplitDot
                 />
               </div>
 
@@ -241,41 +282,21 @@ export function LinguisticMarginRail({
             )}
 
             {visibleLangs.length > 0 && (
-              <>
-                <div className="border-t border-[var(--hairline)] pt-3 space-y-2.5">
-                  <div className="text-xs font-medium text-[var(--ink-muted)]">
-                    {messages.marginRail.parallelCorrespondence}
-                  </div>
-                  {visibleLangs.map((lang) => (
-                    <div key={lang} className="flex items-baseline gap-2">
-                      <span className="font-mono-code text-[10px] font-medium text-[var(--ink-muted)] w-5 shrink-0">
-                        {LANGUAGE_LABELS[lang].code}
-                      </span>
-                      <span className="font-serif-editorial text-[15px] text-[var(--ink-primary)]">
-                        {activeAnnotation.mappings[lang]}
-                      </span>
-                    </div>
-                  ))}
+              <div className="border-t border-[var(--hairline)] pt-3 space-y-2.5">
+                <div className="text-xs font-medium text-[var(--ink-muted)]">
+                  {messages.marginRail.parallelCorrespondence}
                 </div>
-
-                <div className="border-t border-[var(--hairline)] pt-3 space-y-2.5">
-                  <div className="text-xs font-medium text-[var(--ink-muted)]">
-                    {messages.marginRail.linguisticExplanation}
+                {visibleLangs.map((lang) => (
+                  <div key={lang} className="flex items-baseline gap-2">
+                    <span className="font-mono-code text-[10px] font-medium text-[var(--ink-muted)] w-5 shrink-0">
+                      {LANGUAGE_LABELS[lang].code}
+                    </span>
+                    <span className="font-serif-editorial text-[15px] text-[var(--ink-primary)]">
+                      {activeAnnotation.mappings[lang]}
+                    </span>
                   </div>
-                  {visibleLangs.map((lang) => (
-                    <p
-                      key={lang}
-                      className={`text-sm leading-relaxed ${
-                        lang === "en"
-                          ? "text-[var(--ink-primary)]/90"
-                          : "text-[var(--ink-secondary)]"
-                      }`}
-                    >
-                      {activeAnnotation.explanations[lang]}
-                    </p>
-                  ))}
-                </div>
-              </>
+                ))}
+              </div>
             )}
 
             {isFiOnly && (
@@ -301,23 +322,15 @@ export function LinguisticMarginRail({
               </div>
             )}
 
-            {groupedScopes.length > 0 && (
-              <section
-                aria-label={messages.marginRail.grammarScopeSection}
-                className="border-t border-[var(--hairline)] pt-3.5 space-y-5"
-              >
-                {groupedScopes.map(({ scope, rules }, groupIdx) => (
-                  <GrammarScopeCard
-                    key={scope.id}
-                    scope={scope}
-                    rules={rules}
-                    matchedRuleIdSet={matchedRuleIdSet}
-                    spanAnimationKey={spanAnimationKey}
-                    showDivider={groupIdx > 0}
-                  />
-                ))}
-              </section>
-            )}
+            <GrammarNoteDrawers
+              activeAnnotation={activeAnnotation}
+              visibleLangs={visibleLangs}
+              groupedScopes={groupedScopes}
+              matchedRuleIdSet={matchedRuleIdSet}
+              spanAnimationKey={spanAnimationKey}
+              showFiOnlyScopeFallback={locale === "fi" && groupedScopes.length > 0}
+              ruleLink={ruleLink}
+            />
           </div>
         ) : (
           <div className="mt-4 space-y-2 text-sm leading-relaxed text-[var(--ink-secondary)]">

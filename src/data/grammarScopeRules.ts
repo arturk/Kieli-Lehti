@@ -57,6 +57,7 @@ export interface StaticGrammarRule {
   whenUsed: LocalizedCopy;
   howFormed: LocalizedCopy;
   shortContrast: LocalizedCopy;
+  simpleRule: LocalizedCopy;
 }
 
 export interface GrammarScopeFamily {
@@ -110,6 +111,11 @@ export const GRAMMAR_SCOPE_FAMILIES: ReadonlyArray<GrammarScopeFamily> = [
           en: "inside, in",
           ru: "внутри, в (где?)",
         },
+        simpleRule: {
+          fi: "Sanan loppuun tulee -ssa tai -ssä, kun jokin on paikan tai asian sisällä (esimerkiksi talossa). Se vastaa pikkusanaa 'sisällä'.",
+          en: "Add -ssa or -ssä to the end of a place word when something is inside it, like 'talossa' (in the house). Finnish glues 'inside' right onto the word instead of putting a small word in front.",
+          ru: "Добавьте -ssa или -ssä в конец слова, когда кто-то или что-то находится внутри (например, talossa — в доме). Вместо отдельного слова «в» финский приклеивает его в конец.",
+        },
       },
       {
         id: "elatiivi",
@@ -141,6 +147,11 @@ export const GRAMMAR_SCOPE_FAMILIES: ReadonlyArray<GrammarScopeFamily> = [
           en: "out of, about",
           ru: "из, о чём-то",
         },
+        simpleRule: {
+          fi: "Sanan loppuun tulee -sta tai -stä, kun jokin tulee ulos sisältä tai kun puhutaan jostakin aiheesta. Se vastaa sanoja 'pois jostakin' tai 'aiheesta'.",
+          en: "Add -sta or -stä to the end when something comes out of a place or when someone talks about a topic. It works just like saying 'out of' or 'about' at the end of the word.",
+          ru: "Добавьте -sta или -stä в конец, когда что-то выходит изнутри или когда о чём-то говорят. Это как сказать «из» или «о» прямо в конце слова.",
+        },
       },
       {
         id: "illatiivi",
@@ -171,6 +182,11 @@ export const GRAMMAR_SCOPE_FAMILIES: ReadonlyArray<GrammarScopeFamily> = [
           fi: "sisään, kohti",
           en: "into, toward",
           ru: "внутрь, в (куда?)",
+        },
+        simpleRule: {
+          fi: "Sanan loppuvokaali pitenee ja perään tulee -n (tai -seen / -hVn), kun mennään sisään jonnekin. Se tarkoittaa suuntaa 'sisään' tai 'kohti'.",
+          en: "Stretch the last vowel and add -n (or -seen) when someone goes inside a place, like 'taloon' (into the house). Finnish puts the 'into' arrow right at the end of the word.",
+          ru: "Продлите последнюю гласную и добавьте -n (или -seen), когда кто-то заходит внутрь, как «taloon» (в дом). Стрелка «внутрь» здесь приклеена в конце слова.",
         },
       },
     ],
@@ -218,6 +234,11 @@ export const GRAMMAR_SCOPE_FAMILIES: ReadonlyArray<GrammarScopeFamily> = [
           en: "on, at, using",
           ru: "на, у, чем-то",
         },
+        simpleRule: {
+          fi: "Sanan loppuun tulee -lla tai -llä, kun jokin on päällä, ulkona paikassa, jonkun luona tai tehdään jollakin välineellä. Sama loppu kertoo myös omistamisen (minulla on).",
+          en: "Add -lla or -llä when something sits on top of something, happens at an open place, or is used as a tool (like a bus or a pen). Finnish also uses this ending for 'I have' (minulla on).",
+          ru: "Добавьте -lla или -llä, когда что-то лежит сверху, происходит на открытом месте или служит инструментом. Этим же окончанием говорят «у меня есть» (minulla on).",
+        },
       },
       {
         id: "ablatiivi",
@@ -249,6 +270,11 @@ export const GRAMMAR_SCOPE_FAMILIES: ReadonlyArray<GrammarScopeFamily> = [
           en: "off, from person",
           ru: "с, от кого-то",
         },
+        simpleRule: {
+          fi: "Sanan loppuun tulee -lta tai -ltä, kun jokin lähtee pois pinnalta tai saadaan toiselta ihmiseltä. Sama loppu kertoo myös, miltä jokin näyttää tai tuntuu.",
+          en: "Add -lta or -ltä when something leaves a surface, comes from a person, or seems a certain way (like looking nice). Think of it as an 'off' or 'from someone' sticker.",
+          ru: "Добавьте -lta или -ltä, когда что-то уходит с поверхности, получено от человека или кажется каким-то. Это наклейка со смыслом «с» или «от кого-то».",
+        },
       },
       {
         id: "allatiivi",
@@ -279,6 +305,11 @@ export const GRAMMAR_SCOPE_FAMILIES: ReadonlyArray<GrammarScopeFamily> = [
           fi: "pinnalle, jollekin",
           en: "onto, to/for",
           ru: "на, кому-то",
+        },
+        simpleRule: {
+          fi: "Sanan loppuun tulee -lle, kun mennään jonkin päälle tai annetaan ja kerrotaan jotakin toiselle ihmiselle. Se on kuin 'jollekin' tai 'pinnalle'.",
+          en: "Add -lle to the end when moving onto a surface or giving and telling something to a person. It always stays -lle, like an easy 'to' or 'onto' tag.",
+          ru: "Добавьте -lle в конец, когда что-то кладут на поверхность или отдают и говорят человеку. Это неизменная концовка со смыслом «на» или «кому-то».",
         },
       },
     ],
@@ -326,6 +357,11 @@ export const GRAMMAR_SCOPE_FAMILIES: ReadonlyArray<GrammarScopeFamily> = [
           en: "subject, whole plural",
           ru: "подлежащее, целое мн. ч.",
         },
+        simpleRule: {
+          fi: "Yksi asia on tavallisessa perusmuodossa, ja kun asioita on useampi, kaikkien kuvaavien sanojenkin loppuun tulee -t. Ne ikään kuin pukeutuvat samanlaiseen pelipaitaan.",
+          en: "One thing uses its plain home word, and when there is more than one, every word in the group puts on a -t ending. Unlike English, which only changes the last word, Finnish puts -t on all of them.",
+          ru: "Для одного предмета берётся обычное слово, а когда их много, окончание -t надевают сразу все слова в группе. Они будто надевают одинаковую форму.",
+        },
       },
       {
         id: "genetiivi",
@@ -357,6 +393,11 @@ export const GRAMMAR_SCOPE_FAMILIES: ReadonlyArray<GrammarScopeFamily> = [
           en: "whose, finished object",
           ru: "чей, завершённый объект",
         },
+        simpleRule: {
+          fi: "Sanan loppuun tulee -n, kun jokin kuuluu jollekulle tai kun yksi asia tehdään valmiiksi loppuun asti. Se vastaa usein englannin 's-loppua.",
+          en: "Add -n to the end to show who owns something (like 'Suomen' = Finland's) or to show that one whole action finished completely. It works like adding 's in English.",
+          ru: "Добавьте -n в конец, чтобы показать, чья это вещь, или что с одним предметом дело довели до самого конца.",
+        },
       },
       {
         id: "partitiivi",
@@ -387,6 +428,11 @@ export const GRAMMAR_SCOPE_FAMILIES: ReadonlyArray<GrammarScopeFamily> = [
           fi: "osa, kesken, kielto",
           en: "partial, ongoing, neg.",
           ru: "часть, процесс, отриц.",
+        },
+        simpleRule: {
+          fi: "Sanan loppuun tulee -a, -ä, -ta tai -tä, kun tekeminen on vielä kesken, kyse on vain osasta tai lauseessa sanotaan 'ei'. Se tarkoittaa: 'ei vielä valmis' tai 'jonkin verran'.",
+          en: "Add -a, -ä, -ta, or -tä when an action is still unfinished, only part of something is meant, or the sentence says 'not'. Think of it as an 'in progress or some of it' ending.",
+          ru: "Добавьте -a, -ä, -ta или -tä, когда действие ещё не закончено, речь идёт только о части или в предложении есть «не». Это знак незавершённости.",
         },
       },
     ],
@@ -434,6 +480,11 @@ export const GRAMMAR_SCOPE_FAMILIES: ReadonlyArray<GrammarScopeFamily> = [
           en: "as (role), on (day)",
           ru: "в роли, в (день/год)",
         },
+        simpleRule: {
+          fi: "Sanan loppuun tulee -na tai -nä, kun kerrotaan missä roolissa joku on ('opettajana') tai minä päivänä tai vuonna jotakin tapahtuu ('maanantaina').",
+          en: "Add -na or -nä to say what role someone has right now (like 'working as a teacher') or to name an exact day or year (like 'on Monday').",
+          ru: "Добавьте -na или -nä, чтобы сказать, в какой роли кто-то сейчас работает, или назвать точный день или год (например, «в понедельник»).",
+        },
       },
       {
         id: "translatiivi",
@@ -464,6 +515,11 @@ export const GRAMMAR_SCOPE_FAMILIES: ReadonlyArray<GrammarScopeFamily> = [
           fi: "joksikin muuttuminen",
           en: "becoming, into",
           ru: "стать кем/чем",
+        },
+        simpleRule: {
+          fi: "Sanan loppuun tulee -ksi, kun jokin muuttuu toiseksi, tulee valmiiksi tai kun nimetään kieli ('suomeksi'). Se kertoo muutoksen lopputuloksen.",
+          en: "Add -ksi to the end when something changes or turns into something new (like turning ready), or to name a language ('suomeksi' = in Finnish).",
+          ru: "Добавьте -ksi в конец, когда кто-то или что-то превращается в новое состояние, становится готовым или называется язык (по-фински — suomeksi).",
         },
       },
     ],
@@ -511,6 +567,11 @@ export const GRAMMAR_SCOPE_FAMILIES: ReadonlyArray<GrammarScopeFamily> = [
           en: "now or future",
           ru: "сейчас / скоро",
         },
+        simpleRule: {
+          fi: "Tekemistä kuvaava sana näyttää päätteellä, kuka tekee nyt tai pian. Suomessa ei ole erillistä tulevaisuuden muotoa, vaan sama muoto toimii myös huomisesta puhuttaessa.",
+          en: "The ending on the action word tells who is doing it right now (like -n for I, -vat for they). Finnish also uses this exact same present form for tomorrow and future plans.",
+          ru: "Концовка слова-действия показывает, кто делает это сейчас. Отдельного будущего времени в финском нет, поэтому эти же формы используют и для планов на завтра.",
+        },
       },
       {
         id: "imperfekti",
@@ -541,6 +602,11 @@ export const GRAMMAR_SCOPE_FAMILIES: ReadonlyArray<GrammarScopeFamily> = [
           fi: "päättynyt mennyt",
           en: "finished past",
           ru: "завершённое прошлое",
+        },
+        simpleRule: {
+          fi: "Tekemistä kuvaavan sanan sisään sujahtaa -i- tai -si-, kun asia tapahtui ja loppui jo aikaisemmin. Se on kuin aikakone, joka vie tarinan eiliseen.",
+          en: "Slip a small -i- or -si- inside the action word to show the event already happened and finished earlier. Think of that -i- as a tiny 'yesterday' badge.",
+          ru: "Внутрь слова-действия вставляется маленькая -i- или -si-, чтобы показать: всё уже произошло и закончилось раньше. Эта -i- работает как значок «вчера».",
         },
       },
       {
@@ -573,6 +639,11 @@ export const GRAMMAR_SCOPE_FAMILIES: ReadonlyArray<GrammarScopeFamily> = [
           en: "past tied to now",
           ru: "результат сейчас",
         },
+        simpleRule: {
+          fi: "Lauseessa on kaksi sanaa: 'on' (tai 'ovat') ja sana, jonka lopussa on -nut/-nyt (tai -tu). Se kertoo jo tehdystä asiasta, joka tuntuu ja näkyy vielä nytkin.",
+          en: "Two words team up here: 'on' (is/has) plus an action word ending in -nut/-nyt or -tu. It tells about something done earlier whose result still matters right now.",
+          ru: "Два слова работают вместе: «on» и слово-действие на -nut/-nyt или -tu. Это значит, что дело уже сделали раньше, а результат виден прямо сейчас.",
+        },
       },
       {
         id: "pluskvamperfekti",
@@ -603,6 +674,11 @@ export const GRAMMAR_SCOPE_FAMILIES: ReadonlyArray<GrammarScopeFamily> = [
           fi: "ennen muuta mennyttä",
           en: "earlier past ('had')",
           ru: "раньше др. прошлого",
+        },
+        simpleRule: {
+          fi: "Lauseessa käytetään sanaa 'oli' (tai 'olivat') yhdessä -nut/-nyt-loppuisen sanan kanssa. Se näyttää, että asia oli ehtinyt tapahtua jo ennen muuta vanhaa tarinaa.",
+          en: "Pair 'oli' (was/had) with a word ending in -nut/-nyt to show one event had already finished even earlier than another past story.",
+          ru: "Сочетание «oli» со словом на -nut/-nyt показывает, что событие успело произойти ещё раньше другой старой истории.",
         },
       },
     ],
@@ -650,6 +726,11 @@ export const GRAMMAR_SCOPE_FAMILIES: ReadonlyArray<GrammarScopeFamily> = [
           en: "unnamed actor",
           ru: "без указания лица",
         },
+        simpleRule: {
+          fi: "Sanan loppuun tulee -taan/-daan (tai menneessä -ttiin), kun ihmiset tekevät jotakin mutta kukaan ei sano, ketkä tarkalleen. Se on uutisten tapa sanoa 'näin tehdään'.",
+          en: "Add -taan/-daan (or -ttiin for earlier) when people do something, without naming exactly who did it. It works like saying 'people do this' or 'it is done'.",
+          ru: "Концовка -taan/-daan (или -ttiin для прошлого) значит, что люди что-то делают, но кто именно — не называют. Как по-русски «так делают» или «было сделано».",
+        },
       },
       {
         id: "kieltolause",
@@ -681,6 +762,11 @@ export const GRAMMAR_SCOPE_FAMILIES: ReadonlyArray<GrammarScopeFamily> = [
           en: "negates verb",
           ru: "отрицание действия",
         },
+        simpleRule: {
+          fi: "Pikkusana 'ei' (tai 'en / et') ottaa tekijän päätteen itselleen, ja varsinainen tekeminen jää lyhyeksi pariksi sen perään. Kun tekeminen kielletään, kohde saa yleensä -a/-tä-lopun.",
+          en: "The little 'no' word (en, et, ei, eivät) carries the person ending for who is saying no, leaving the main action word short and bare right behind it.",
+          ru: "Маленькое слово «нет» (en, et, ei, eivät) само берёт личное окончание, а основное слово-действие за ним остаётся коротким и простым.",
+        },
       },
       {
         id: "konditionaali",
@@ -711,6 +797,11 @@ export const GRAMMAR_SCOPE_FAMILIES: ReadonlyArray<GrammarScopeFamily> = [
           fi: "mahdollinen, toive ('-isi-')",
           en: "hypothetical ('would')",
           ru: "условие, «бы»",
+        },
+        simpleRule: {
+          fi: "Sanan sisään laitetaan -isi-, kun asia ei ole vielä totta vaan toive, arvaus tai kohtelias idea. Se vastaa englannin sanaa 'would' ja venäjän sanaa 'бы'.",
+          en: "Slip -isi- into the action word when you are imagining, guessing, wishing, or asking politely. That tiny -isi- works just like the English word 'would'.",
+          ru: "Вставьте -isi- внутрь слова-действия, когда речь о мечте, догадке или вежливой просьбе. Эти три буквы работают точно так же, как русское «бы».",
         },
       },
     ],
@@ -758,6 +849,11 @@ export const GRAMMAR_SCOPE_FAMILIES: ReadonlyArray<GrammarScopeFamily> = [
           en: "base 'to do'",
           ru: "базовый (мочь сделать)",
         },
+        simpleRule: {
+          fi: "Tämä on tekemisen sanakirjamuoto, joka tulee suoraan sanojen kuten 'haluta', 'voida' tai 'täytyä' perään. Se on kuin 'to do' ilman ylimääräisiä koukkuja.",
+          en: "This is the plain dictionary form of an action word, used right after helper words like 'want', 'can', or 'must'. It works just like 'to do' in English.",
+          ru: "Это обычная словарная форма слова-действия, которая идёт сразу после «хочу», «могу» или «нужно» — как обычное «сделать» в русском.",
+        },
       },
       {
         id: "ma-infinitiivi-illatiivi",
@@ -788,6 +884,11 @@ export const GRAMMAR_SCOPE_FAMILIES: ReadonlyArray<GrammarScopeFamily> = [
           fi: "suunta tekemiseen (pyrkiä -maan)",
           en: "into doing (pyrkiä -maan)",
           ru: "к действию (pyrkiä -maan)",
+        },
+        simpleRule: {
+          fi: "Kun joku pyytää, auttaa, menee tai yrittää päästä tekemään jotakin uutta, toinen sana saa -maan tai -mään -lopun. Se on kuin pieni nuoli, joka osoittaa uuteen tekoon.",
+          en: "When someone asks, helps, goes, or starts getting into doing an action, Finnish puts -maan or -mään on that second action word. It acts like a little 'to' arrow pointing into the action.",
+          ru: "Когда кто-то просит, помогает, идёт или начинает что-то делать, второе слово-действие берёт концовку -maan или -mään. Это стрелка к новому действию.",
         },
       },
       {
@@ -820,6 +921,11 @@ export const GRAMMAR_SCOPE_FAMILIES: ReadonlyArray<GrammarScopeFamily> = [
           en: "currently doing",
           ru: "в процессе сейчас",
         },
+        simpleRule: {
+          fi: "Sana 'on' yhdessä -massa tai -mässä -lopun kanssa kertoo, että joku on juuri tällä hetkellä tekemässä jotakin. Se on kuin pysäytyskuva keskeltä puuhaa.",
+          en: "Pair 'is' (on) with -massa or -mässä on the action word to show someone is right in the middle of doing it at this exact moment.",
+          ru: "Связка «on» с концовкой -massa или -mässä показывает, что кто-то занят этим прямо сейчас, в самую середину процесса.",
+        },
       },
       {
         id: "ma-infinitiivi-elatiivi",
@@ -851,6 +957,11 @@ export const GRAMMAR_SCOPE_FAMILIES: ReadonlyArray<GrammarScopeFamily> = [
           en: "stop / from doing",
           ru: "перестать / помешать",
         },
+        simpleRule: {
+          fi: "Kun joku lopettaa tekemisen, estää sen tai palaa tekemästä jotakin, tekemissanan loppuun tulee -masta tai -mästä. Se näyttää, mistä puuhasta tullaan pois.",
+          en: "Add -masta or -mästä when someone stops doing something, blocks it, or comes back from doing it. It shows stepping away from an action.",
+          ru: "Концовка -masta или -mästä ставится, когда кто-то перестаёт что-то делать, мешает этому или возвращается с занятия.",
+        },
       },
       {
         id: "e-infinitiivi",
@@ -881,6 +992,11 @@ export const GRAMMAR_SCOPE_FAMILIES: ReadonlyArray<GrammarScopeFamily> = [
           fi: "tavalla / samaan aikaan",
           en: "by / while doing",
           ru: "как / во время чего",
+        },
+        simpleRule: {
+          fi: "Loppu -en kertoo millä tavalla jotakin tehdään ('juosten'), ja -essa tai -essä kertoo että kaksi asiaa tapahtuu samaan aikaan ('lukiessa').",
+          en: "Add -en to show how you do something ('running'), or -essa/-essä to show something else happens at the exact same time ('while reading').",
+          ru: "Концовка -en объясняет способ («как? бегом»), а -essa/-essä показывает, что два дела происходят одновременно («пока читал»).",
         },
       },
     ],
@@ -928,6 +1044,11 @@ export const GRAMMAR_SCOPE_FAMILIES: ReadonlyArray<GrammarScopeFamily> = [
           en: "noun-n + link word",
           ru: "слово-n + послелог",
         },
+        simpleRule: {
+          fi: "Englannissa sanat kuten 'mukaan' tai 'aikana' tulevat eteen, mutta suomessa sana saa ensin -n-lopun ja suhdesana tulee vasta perässä.",
+          en: "While English puts little link words like 'during' or 'according to' in front, Finnish puts -n on the main word first and places the link word right after it.",
+          ru: "Там, где русский ставит предлог спереди («во время», «по словам»), финский сначала даёт главному слову -n, а слово-связку ставит следом.",
+        },
       },
       {
         id: "verbirektio",
@@ -958,6 +1079,11 @@ export const GRAMMAR_SCOPE_FAMILIES: ReadonlyArray<GrammarScopeFamily> = [
           fi: "verbi valitsee sijan",
           en: "verb locks case",
           ru: "глагол задаёт падеж",
+        },
+        simpleRule: {
+          fi: "Tietyt sanat kulkevat aina yhdessä oman pariloppunsa kanssa, aivan kuin lukko ja sen oma avain. Esimerkiksi 'pitää' haluaa aina -sta-lopun peräänsä.",
+          en: "Some Finnish action words always pick one specific word-ending partner, like a lock that only takes one key. For example, 'pitää' (like) always asks for -sta on the next word.",
+          ru: "Некоторые финские слова-действия всегда дружат только с одной концовкой, как замок со своим ключом. Например, «pitää» (нравиться) всегда просит -sta.",
         },
       },
       {
@@ -990,6 +1116,11 @@ export const GRAMMAR_SCOPE_FAMILIES: ReadonlyArray<GrammarScopeFamily> = [
           en: "owner suffix at end",
           ru: "суффикс владельца",
         },
+        simpleRule: {
+          fi: "Sanan ihan perään liimataan pieni omistajan merkki (-ni = minun, -si = sinun, -nsa = hänen), joten erillistä 'my' tai 'his' -sanaa ei aina tarvita.",
+          en: "Stick a tiny owner tag right at the very end of the word (-ni for my, -si for your, -nsa for his/her/their) so you do not even need a separate word like 'my' or 'his'.",
+          ru: "В самый конец слова приклеивается короткая метка владельца (-ni — моё, -si — твоё, -nsa — его/её/их), и отдельное слово «мой» уже не обязательно.",
+        },
       },
       {
         id: "lukusana-partitiivi",
@@ -1020,6 +1151,11 @@ export const GRAMMAR_SCOPE_FAMILIES: ReadonlyArray<GrammarScopeFamily> = [
           fi: "luku + yksikön partitiivi",
           en: "2+ takes singular -a",
           ru: "число + ед. ч. партитива",
+        },
+        simpleRule: {
+          fi: "Kun asioita lasketaan luvusta 2 ylöspäin, itse laskettu sana jää yhden asian muotoon ja saa vain -a tai -ta-lopun ('kaksi autoa', ei monikkoa).",
+          en: "Whenever you count 2 or more of anything, Finnish keeps the counted word in its one-item form and simply adds -a or -ta (saying 'two car-a' instead of 'cars').",
+          ru: "Когда считают от 2 и больше, само слово оставляют как для одного предмета и просто добавляют -a или -ta (получается как «два машина-а»).",
         },
       },
     ],
@@ -1067,6 +1203,11 @@ export const GRAMMAR_SCOPE_FAMILIES: ReadonlyArray<GrammarScopeFamily> = [
           en: "condition ('if ...')",
           ru: "условие («если ...»)",
         },
+        simpleRule: {
+          fi: "Aloita lause sanalla 'jos', kun kerrot ensin ehdon ja sitten mitä siitä seuraa. Jos asia on vain kuviteltu, toimintasanassa näkyy -isi-.",
+          en: "Start with 'jos' (if) to set a rule or condition before telling what happens next. When imagining a 'what if' outcome, add -isi- to the action word.",
+          ru: "Начните со слова «jos» (если), чтобы задать условие, а потом сказать, что будет дальше. Для воображаемого результата добавьте -isi-.",
+        },
       },
       {
         id: "relatiivilause",
@@ -1097,6 +1238,11 @@ export const GRAMMAR_SCOPE_FAMILIES: ReadonlyArray<GrammarScopeFamily> = [
           fi: "tarkennus (joka / mikä)",
           en: "adds detail (joka)",
           ru: "пояснение (joka / mikä)",
+        },
+        simpleRule: {
+          fi: "Sana 'joka' (tai 'mikä') toimii kuin osoittava sormi: se pysähtyy sanan jälkeen ja kertoo siitä tarkemman lisätiedon ('ihminen, joka...').",
+          en: "The word 'joka' (who/which/that) acts like a pointing finger right after a word so you can add an extra clue about it, just like 'the person who...'.",
+          ru: "Слово «joka» (который) работает как указка после слова: помогает добавить о нём подробную подсказку, как «человек, который...».",
         },
       },
       {
@@ -1129,6 +1275,11 @@ export const GRAMMAR_SCOPE_FAMILIES: ReadonlyArray<GrammarScopeFamily> = [
           en: "compressed clause",
           ru: "сжатое придаточное",
         },
+        simpleRule: {
+          fi: "Tekemissana saa -va, -nut tai -tu-lopun ja tiivistyy yhdeksi kuvaavaksi paketiksi ennen pääsanaa ('tehty päätös' = päätös, joka tehtiin). Näin uutiset sanovat pitkän asian lyhyesti.",
+          en: "An action word puts on -va, -nut, or -tu to pack a whole 'who/that did...' description into one neat word placed in front, like 'tehty päätös' (a decision that was made).",
+          ru: "Слово-действие берёт концовку -va, -nut или -tu, чтобы сжать целую историю «который сделал...» в одно короткое определение впереди.",
+        },
       },
       {
         id: "eksistentiaalilause",
@@ -1160,6 +1311,11 @@ export const GRAMMAR_SCOPE_FAMILIES: ReadonlyArray<GrammarScopeFamily> = [
           en: "'there is/are' order",
           ru: "«в месте есть что-то»",
         },
+        simpleRule: {
+          fi: "Suomi aloittaa ensin paikalla ('Suomessa'), laittaa sitten sanan 'on' ja tuo uuden asian vasta lauseen loppuun. Näin kerrotaan ilman 'there is' -sanaa, että jossakin on jotakin.",
+          en: "Finnish starts with the place first ('In Finland'), puts a simple 'is' (on), and brings in the new thing at the end. It says 'there is/are' without needing a word like 'there'.",
+          ru: "Финский ставит место в самом начале, затем короткое «on» (есть), а новую вещь называет в конце — так говорят «там-то есть то-то».",
+        },
       },
       {
         id: "konjunktio",
@@ -1190,6 +1346,11 @@ export const GRAMMAR_SCOPE_FAMILIES: ReadonlyArray<GrammarScopeFamily> = [
           fi: "yhdistää ajatukset",
           en: "links clauses",
           ru: "связывает части фразы",
+        },
+        simpleRule: {
+          fi: "Pienet liimasanaa muistuttavat sanat kuten 'ja', 'mutta', 'että' ja 'koska' liittävät kaksi ajatusta yhteen ja kertovat, miten ne liittyvät toisiinsa.",
+          en: "Small glue words like 'ja' (and), 'mutta' (but), 'että' (that), and 'koska' (because) stick two ideas together so a sentence flows smoothly.",
+          ru: "Короткие слова-клей вроде «ja» (и), «mutta» (но), «että» (что) и «koska» (потому что) склеивают две мысли в одну фразу.",
         },
       },
     ],

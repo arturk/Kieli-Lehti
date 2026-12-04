@@ -6,6 +6,7 @@ export interface MorphemeTokenSplit {
   stem: string;
   ending: string;
   matchedRuleId: CanonicalGrammarRuleId | null;
+  isTriggerWord?: boolean;
 }
 
 interface MorphemeSplitContext {
@@ -177,8 +178,12 @@ const MORPHEME_SPLIT_RULES: ReadonlyArray<MorphemeSplitRule> = [
       const pRule: CanonicalGrammarRuleId = ctx.hasRule("lukusana-partitiivi")
         ? "lukusana-partitiivi"
         : "partitiivi";
+      const mEStem = ctx.word.match(/^([a-zäöåA-ZÄÖÅ]{2,}[e])(tta|ttä)$/);
+      if (mEStem) return { stem: mEStem[1], ending: mEStem[2], matchedRuleId: pRule };
       const mLong = ctx.word.match(/^([a-zäöåA-ZÄÖÅ]{3,})(tta|ttä|ta|tä)$/);
       if (mLong) return { stem: mLong[1], ending: mLong[2], matchedRuleId: pRule };
+      const mPluralJa = ctx.word.match(/^([a-zäöåA-ZÄÖÅ]{3,}[aeiouyäö])(ja|jä)$/);
+      if (mPluralJa) return { stem: mPluralJa[1], ending: mPluralJa[2], matchedRuleId: pRule };
       const mShort = ctx.word.match(/^([a-zäöåA-ZÄÖÅ]{3,}[aeiouyäöij])(a|ä)$/);
       if (mShort && !AUXILIARY_OLLA_RE.test(ctx.lower)) {
         return { stem: mShort[1], ending: mShort[2], matchedRuleId: pRule };
@@ -262,6 +267,44 @@ function trySplitWordEnding(
   return null;
 }
 
+const NON_TRIGGER_WORDS = new Set([
+  "minä",
+  "sinä",
+  "hän",
+  "me",
+  "te",
+  "he",
+  "se",
+  "ne",
+  "tämä",
+  "tuo",
+  "nämä",
+  "nuo",
+  "että",
+  "ja",
+  "mutta",
+  "koska",
+  "kun",
+  "jos",
+  "vaikka",
+  "sekä",
+  "eli",
+  "tai",
+  "yksi",
+  "kaksi",
+  "kolme",
+  "neljä",
+  "viisi",
+  "kuusi",
+  "seitsemän",
+  "kahdeksan",
+  "yhdeksän",
+  "kymmenen",
+]);
+
+const PRESENT_OLLA_RE = /^(?:olen|olet|on|olemme|olette|ovat)$/i;
+const PAST_OLLA_RE = /^(?:olin|olit|oli|olimme|olitte|olivat)$/i;
+
 /**
  * Splits words in a Finnish feature phrase into `stem + ending` pairs matching
  * the active canonical rules, so UI surfaces can visually snap inflectional endings.
@@ -276,7 +319,7 @@ export function splitPhraseIntoMorphemes(
     .map((p) => stripPunctuationEdge(p).core.toLowerCase());
   const hasPostposition = nonSpaceLower.some((w) => POSTPOSITION_WORDS.has(w));
 
-  return parts
+  const tokens: MorphemeTokenSplit[] = parts
     .filter((p) => p.length > 0)
     .map((rawToken) => {
       if (/^\s+$/.test(rawToken)) {
@@ -313,4 +356,43 @@ export function splitPhraseIntoMorphemes(
         matchedRuleId: split.matchedRuleId,
       };
     });
+
+  // Tag auxiliary olla verbs for perfekti / pluskvamperfekti
+  const hasPerfekti = ruleIds.includes("perfekti");
+  const hasPluskvam = ruleIds.includes("pluskvamperfekti");
+  if (hasPerfekti || hasPluskvam) {
+    for (let i = 0; i < tokens.length; i += 1) {
+      const tok = tokens[i];
+      if (tok.isWhitespace || tok.matchedRuleId) continue;
+      const coreLower = stripPunctuationEdge(tok.rawToken).core.toLowerCase();
+      if (hasPerfekti && PRESENT_OLLA_RE.test(coreLower)) {
+        tokens[i] = { ...tok, matchedRuleId: "perfekti", isTriggerWord: true };
+      } else if (hasPluskvam && PAST_OLLA_RE.test(coreLower)) {
+        tokens[i] = { ...tok, matchedRuleId: "pluskvamperfekti", isTriggerWord: true };
+      }
+    }
+  }
+
+  // Tag governing trigger verb for verbirektio when multi-word phrase has an unsplit head verb
+  if (ruleIds.includes("verbirektio")) {
+    const wordCount = tokens.filter((t) => !t.isWhitespace).length;
+    if (wordCount >= 2) {
+      for (let i = 0; i < tokens.length; i += 1) {
+        const tok = tokens[i];
+        if (tok.isWhitespace || tok.matchedRuleId) continue;
+        const coreLower = stripPunctuationEdge(tok.rawToken).core.toLowerCase();
+        if (
+          coreLower.length >= 2 &&
+          !NON_TRIGGER_WORDS.has(coreLower) &&
+          !AUXILIARY_OLLA_RE.test(coreLower) &&
+          !/^\d+$/.test(coreLower)
+        ) {
+          tokens[i] = { ...tok, matchedRuleId: "verbirektio", isTriggerWord: true };
+          break;
+        }
+      }
+    }
+  }
+
+  return tokens;
 }

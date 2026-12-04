@@ -102,6 +102,13 @@ export interface TextSegment {
   spanId?: string;
 }
 
+export interface GrammarUsageExample {
+  goal: Record<TargetLanguage, string>;
+  steps: Record<TargetLanguage, string>;
+  exampleFi: string;
+  translation: Record<TargetLanguage, string>;
+}
+
 export interface GrammarAnnotation {
   spanId: string;
   category: GrammarCategory;
@@ -110,6 +117,9 @@ export interface GrammarAnnotation {
   finnishFeature: string;
   mappings: Record<TargetLanguage, string>;
   explanations: Record<TargetLanguage, string>;
+  simpleExplanations?: Record<TargetLanguage, string>;
+  grammarBookExplanations?: Record<TargetLanguage, string>;
+  usageExamples?: GrammarUsageExample[];
   provenance?: AnalysisProvenance;
   ruleId?: string;
   ruleIds?: string[];

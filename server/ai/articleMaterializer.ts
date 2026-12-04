@@ -37,13 +37,23 @@ const VALID_CATEGORIES = new Set<GrammarCategory>([
   "connector",
 ]);
 
+export interface RawUsageExamplePayload {
+  goal?: Record<TargetLanguage, string>;
+  steps?: Record<TargetLanguage, string>;
+  exampleFi?: string;
+  translation?: Record<TargetLanguage, string>;
+}
+
 export interface RawGrammarAnnotationPayload {
   spanId: string;
   category: GrammarCategory;
   label: string;
   ruleIds?: string[];
   lemma: string;
-  explanations: Record<TargetLanguage, string>;
+  explanations?: Record<TargetLanguage, string>;
+  simpleExplanations?: Record<TargetLanguage, string>;
+  grammarBookExplanations?: Record<TargetLanguage, string>;
+  usageExamples?: RawUsageExamplePayload[];
 }
 
 export interface RawSentencePayload {
@@ -189,6 +199,40 @@ export function materializeArticle(
         ? ann.category
         : "case";
 
+      const simpleEn = (ann.simpleExplanations?.en ?? ann.explanations?.en ?? "").trim();
+      const simpleRu = (ann.simpleExplanations?.ru ?? ann.explanations?.ru ?? "").trim();
+      const bookEn = (ann.grammarBookExplanations?.en ?? "").trim();
+      const bookRu = (ann.grammarBookExplanations?.ru ?? "").trim();
+      const validExamples = Array.isArray(ann.usageExamples)
+        ? ann.usageExamples
+            .map((ex) => ({
+              goal: {
+                en: (ex.goal?.en ?? "").trim(),
+                ru: (ex.goal?.ru ?? "").trim(),
+              },
+              steps: {
+                en: (ex.steps?.en ?? "").trim(),
+                ru: (ex.steps?.ru ?? "").trim(),
+              },
+              exampleFi: (ex.exampleFi ?? "").trim(),
+              translation: {
+                en: (ex.translation?.en ?? "").trim(),
+                ru: (ex.translation?.ru ?? "").trim(),
+              },
+            }))
+            .filter(
+              (ex) =>
+                ex.goal.en &&
+                ex.goal.ru &&
+                ex.steps.en &&
+                ex.steps.ru &&
+                ex.exampleFi &&
+                ex.translation.en &&
+                ex.translation.ru
+            )
+            .slice(0, 3)
+        : [];
+
       annotationsMap.set(ann.spanId, {
         spanId: ann.spanId,
         category,
@@ -201,9 +245,16 @@ export function materializeArticle(
           ru: ruMapping,
         },
         explanations: {
-          en: (ann.explanations?.en ?? "").trim(),
-          ru: (ann.explanations?.ru ?? "").trim(),
+          en: simpleEn,
+          ru: simpleRu,
         },
+        ...(simpleEn && simpleRu
+          ? { simpleExplanations: { en: simpleEn, ru: simpleRu } }
+          : {}),
+        ...(bookEn && bookRu
+          ? { grammarBookExplanations: { en: bookEn, ru: bookRu } }
+          : {}),
+        ...(validExamples.length > 0 ? { usageExamples: validExamples } : {}),
       });
     }
 

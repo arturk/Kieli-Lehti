@@ -17,7 +17,11 @@ import {
   validateArticleAnalysis,
 } from "../../src/utils/articleSchema.ts";
 import { resolveGrammarScopesForAnnotation } from "../../src/utils/grammarScopeResolver.ts";
-import { getVisualSignatureForAnnotation } from "../../src/utils/grammarVisualSignature.ts";
+import { splitGrammarHighlightedText } from "../../src/utils/grammarTextHighlighter.ts";
+import {
+  buildRuleSlotMap,
+  getVisualSignatureForAnnotation,
+} from "../../src/utils/grammarVisualSignature.ts";
 import { splitPhraseIntoMorphemes } from "../../src/utils/morphemeSplitter.ts";
 import { buildRecallChallenge } from "../../src/utils/recallChallengeBuilder.ts";
 import {
@@ -36,6 +40,8 @@ import { extractYleArticleFromHtml } from "../sources/yleAdapter.ts";
 const CEFR_RE = /\b(?:CEFR|A1|A2|B1|B2|C1|C2)\b/;
 const JARGON_RE =
   /genitive-accusative|morphological realization|syntactic valence|clitic particle|participial modifier|генитив-аккузатив|тотальный объект|препозиционное управление/i;
+const SIMPLE_JARGON_RE =
+  /\b(?:governs|partitive|nominative|genitive|inessive|elative|illative|adessive|ablative|allative|essive|translative|infinitive|predicate|participial|morphological|syntactic|sijapääte|taivutusvartalo|subjekti|objekti|predikaatti|infinitiivi|partisiippi)\b|(?:управляет|падеж|партитив|номинатив|генитив|инессив|элатив|иллатив|инфинитив|предикат|сказуемое|подлежащее|дополнение|причастие|деепричастие|суффикс|\((?:monikon\s+)?(?:nominatiivi|genetiivi|partitiivi|inessiivi|elatiivi|illatiivi|adessiivi|ablatiivi|allatiivi|essiivi|translatiivi|preesens|imperfekti|perfekti|pluskvamperfekti|passiivi|kieltolause|konditionaali|a-infinitiivi|e-infinitiivi|ma-infinitiivi(?:-[a-zäö]+)?|verbirektio|omistusliite|lukusana-partitiivi|ehtolause|relatiivilause|partisiippirakenne|eksistentiaalilause|konjunktio)\))/i;
 
 function verifyCatalogHygiene(): void {
   const seenIds = new Set<string>();
@@ -70,11 +76,17 @@ function verifyCatalogHygiene(): void {
           rule.whenUsed[loc],
           rule.howFormed[loc],
           rule.shortContrast[loc],
+          rule.simpleRule[loc],
         ]) {
           assert.ok(field.trim().length > 0, `Empty localized field on ${rule.id}.${loc}`);
           assert.equal(CEFR_RE.test(field), false, `CEFR leaked in ${rule.id}.${loc}`);
           assert.equal(JARGON_RE.test(field), false, `Jargon leaked in ${rule.id}.${loc}`);
         }
+        assert.equal(
+          SIMPLE_JARGON_RE.test(rule.simpleRule[loc]),
+          false,
+          `Grammar jargon leaked into simpleRule on ${rule.id}.${loc}: ${rule.simpleRule[loc]}`
+        );
       }
     }
   }
@@ -138,10 +150,52 @@ function verifyCompoundAndTrapResolver(): void {
     "ma-infinitiivi-illatiivi",
   ]);
   const nonWs = splits.filter((t) => !t.isWhitespace);
+  assert.equal(nonWs[0].isTriggerWord, true);
+  assert.equal(nonWs[0].matchedRuleId, "perfekti");
   assert.equal(nonWs[1].stem, "pyrki");
   assert.equal(nonWs[1].ending, "nyt");
   assert.equal(nonWs[2].stem, "ratkaise");
   assert.equal(nonWs[2].ending, "maan");
+
+  const rektionSplits = splitPhraseIntoMorphemes(
+    "pyysi viittä tutkijaa kertomaan",
+    ["verbirektio", "partitiivi", "ma-infinitiivi-illatiivi"]
+  ).filter((t) => !t.isWhitespace);
+  assert.equal(rektionSplits[0].stem, "pyysi");
+  assert.equal(rektionSplits[0].isTriggerWord, true);
+  assert.equal(rektionSplits[0].matchedRuleId, "verbirektio");
+  assert.equal(rektionSplits[1].stem, "viit");
+  assert.equal(rektionSplits[1].ending, "tä");
+  assert.equal(rektionSplits[1].matchedRuleId, "partitiivi");
+  assert.equal(rektionSplits[2].stem, "tutkija");
+  assert.equal(rektionSplits[2].ending, "a");
+  assert.equal(rektionSplits[2].matchedRuleId, "partitiivi");
+  assert.equal(rektionSplits[3].stem, "kerto");
+  assert.equal(rektionSplits[3].ending, "maan");
+  assert.equal(rektionSplits[3].matchedRuleId, "ma-infinitiivi-illatiivi");
+
+  const perheSplits = splitPhraseIntoMorphemes("perhettä", ["partitiivi"]).filter(
+    (t) => !t.isWhitespace
+  );
+  assert.equal(perheSplits[0].stem, "perhe");
+  assert.equal(perheSplits[0].ending, "ttä");
+
+  const vuoroSplits = splitPhraseIntoMorphemes("uusia vuoroja", ["partitiivi"]).filter(
+    (t) => !t.isWhitespace
+  );
+  assert.equal(vuoroSplits[0].stem, "uusi");
+  assert.equal(vuoroSplits[0].ending, "a");
+  assert.equal(vuoroSplits[1].stem, "vuoro");
+  assert.equal(vuoroSplits[1].ending, "ja");
+
+  const slotMap = buildRuleSlotMap([
+    "verbirektio",
+    "partitiivi",
+    "ma-infinitiivi-illatiivi",
+  ]);
+  assert.equal(slotMap.get("verbirektio"), 0);
+  assert.equal(slotMap.get("partitiivi"), 1);
+  assert.equal(slotMap.get("ma-infinitiivi-illatiivi"), 2);
 
   const challenge = buildRecallChallenge(
     { promptFi: "tilanteesta", ruleIds: ["elatiivi"] },
@@ -153,6 +207,49 @@ function verifyCompoundAndTrapResolver(): void {
   assert.equal(
     challenge.options.find((o) => o.isCorrect)?.ruleId,
     "elatiivi"
+  );
+
+  // 3c-inline. Grammar prose inline highlighter (EN, RU, FI)
+  const enHighlight = splitGrammarHighlightedText(
+    "Add -n to the end, or slip -isi- step-by-step in 'talossa' (talo → talossa).",
+    "en"
+  );
+  assert.deepEqual(
+    enHighlight.filter((s) => s.kind !== "text"),
+    [
+      { text: "-n", kind: "ending" },
+      { text: "-isi-", kind: "ending" },
+      { text: "talossa", kind: "word" },
+      { text: "talo", kind: "word" },
+      { text: "talossa", kind: "word" },
+    ]
+  );
+
+  const ruHighlight = splitGrammarHighlightedText(
+    "Добавьте -n в конец, как «odottaa», чтобы что-то сделать по-фински.",
+    "ru"
+  );
+  assert.deepEqual(
+    ruHighlight.filter((s) => s.kind !== "text"),
+    [
+      { text: "-n", kind: "ending" },
+      { text: "odottaa", kind: "word" },
+    ]
+  );
+
+  const fiHighlight = splitGrammarHighlightedText(
+    "Sanan perään tulee -n-lopun sijaan -ssa tai -ssä (talo → talossa).",
+    "fi"
+  );
+  assert.deepEqual(
+    fiHighlight.filter((s) => s.kind !== "text"),
+    [
+      { text: "-n", kind: "ending" },
+      { text: "-ssa", kind: "ending" },
+      { text: "-ssä", kind: "ending" },
+      { text: "talo", kind: "word" },
+      { text: "talossa", kind: "word" },
+    ]
   );
 
   const scheduled = applySrsRating(
@@ -425,6 +522,31 @@ function verifyCompoundAndTrapResolver(): void {
               en: "Has a possessive suffix.",
               ru: "Имеет притяжательный суффикс.",
             },
+            simpleExplanations: {
+              en: "Adds -nsa at B1 level to show it belongs to him (omistusliite).",
+              ru: "Добавляет -nsa, чтобы показать принадлежность (omistusliite).",
+            },
+            grammarBookExplanations: {
+              en: "3rd-person possessive suffix -nsa attaches to the vowel stem at B2 level (omistusliite).",
+              ru: "Притяжательный суффикс 3-го лица -nsa присоединяется к гласной основе (omistusliite).",
+            },
+            usageExamples: [
+              {
+                goal: {
+                  en: "I want to say something is his or hers",
+                  ru: "Хочу сказать, что предмет принадлежит ему или ей",
+                },
+                steps: {
+                  en: "Take the noun stem and attach -nsa or -nsä.",
+                  ru: "Возьмите основу слова и добавьте -nsa или -nsä.",
+                },
+                exampleFi: "Hän otti autonsa.",
+                translation: {
+                  en: "He took his car.",
+                  ru: "Он взял свою машину.",
+                },
+              },
+            ],
           },
         ],
       },
@@ -439,9 +561,93 @@ function verifyCompoundAndTrapResolver(): void {
   assert.equal(CEFR_RE.test(anns[0].explanations.en), false);
   assert.deepEqual(anns[1].ruleIds, ["perfekti", "ma-infinitiivi-illatiivi"]);
   assert.deepEqual(anns[2].ruleIds, ["omistusliite"]);
+  assert.equal(CEFR_RE.test(anns[2].simpleExplanations?.en ?? ""), false);
+  assert.equal(
+    (anns[2].simpleExplanations?.en ?? "").includes("(omistusliite)"),
+    false
+  );
+  assert.equal(
+    (anns[2].simpleExplanations?.ru ?? "").includes("(omistusliite)"),
+    false
+  );
+  assert.equal(
+    (anns[2].grammarBookExplanations?.en ?? "").includes("(omistusliite)"),
+    true
+  );
+  assert.equal(CEFR_RE.test(anns[2].grammarBookExplanations?.en ?? ""), false);
+  assert.equal(anns[2].usageExamples?.length, 1);
+
+  // Jargon inside simpleExplanations should surface a clear warning
+  const jargonWarningArticle: AnalyzedArticle = {
+    ...syntheticArticle,
+    sentences: [
+      {
+        ...syntheticArticle.sentences[0],
+        grammarAnnotations: [
+          {
+            ...anns[2],
+            simpleExplanations: {
+              en: "The verb pyysi governs the partitive viittä tutkijaa (partitiivi) and the -maan form kertomaan (ma-infinitiivi-illatiivi).",
+              ru: "Глагол pyysi требует формы на -maan.",
+            },
+          },
+        ],
+      },
+    ],
+  };
+  const jargonChecked = applyStaticGrammarChecks(jargonWarningArticle);
+  assert.equal(
+    (
+      jargonChecked.article.sentences[0].grammarAnnotations[0].simpleExplanations
+        ?.en ?? ""
+    ).includes("(partitiivi)"),
+    false
+  );
+  assert.equal(
+    (
+      jargonChecked.article.sentences[0].grammarAnnotations[0].simpleExplanations
+        ?.en ?? ""
+    ).includes("(ma-infinitiivi-illatiivi)"),
+    false
+  );
+  assert.ok(
+    jargonChecked.summary.warnings.some((w) =>
+      w.includes("simpleExplanations contains textbook term")
+    )
+  );
 
   const sanitized = sanitizeArticleDocument(checked.article);
   assert.equal(sanitized.warnings.length, 0);
+
+  // Legacy article without new optional fields must pass cleanly with 0 warnings
+  const legacySanitized = sanitizeArticleDocument({
+    ...checked.article,
+    schemaVersion: 1,
+  });
+  assert.equal(legacySanitized.warnings.length, 0);
+
+  // Malformed optional usageExamples should be stripped gracefully without failing the article
+  const malformedInput = {
+    ...checked.article,
+    sentences: [
+      {
+        ...checked.article.sentences[0],
+        grammarAnnotations: [
+          {
+            ...anns[0],
+            usageExamples: [{ bad: true }],
+          } as unknown as (typeof anns)[number],
+          ...anns.slice(1),
+        ],
+      },
+    ],
+  };
+  const malformedSanitized = sanitizeArticleDocument(malformedInput);
+  assert.equal(malformedSanitized.warnings.length, 1);
+  assert.equal(
+    malformedSanitized.article.sentences[0].grammarAnnotations[0].usageExamples,
+    undefined
+  );
 }
 
 async function verifyLiveArchiveCoverage(): Promise<void> {

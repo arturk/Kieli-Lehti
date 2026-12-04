@@ -242,16 +242,106 @@
   }
 }
 
-.morpheme-ending {
+/* Curatorial rule color slots for multi-rule morpheme-to-card linking */
+.rule-slot-0 {
+  --rule-slot-ink: #1e3a8a;
+  --rule-slot-tint: rgba(30, 58, 138, 0.1);
+  --rule-slot-border: rgba(30, 58, 138, 0.32);
+}
+
+.rule-slot-1 {
+  --rule-slot-ink: #166534;
+  --rule-slot-tint: rgba(22, 101, 52, 0.1);
+  --rule-slot-border: rgba(22, 101, 52, 0.32);
+}
+
+.rule-slot-2 {
+  --rule-slot-ink: #9a3412;
+  --rule-slot-tint: rgba(154, 52, 18, 0.1);
+  --rule-slot-border: rgba(154, 52, 18, 0.32);
+}
+
+.morpheme-word-group {
+  transition: opacity 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.morpheme-word-group.is-rule-dimmed {
+  opacity: 0.38;
+}
+
+.morpheme-split-dot {
+  opacity: 0.5;
+  margin: 0 1px;
+  font-weight: 400;
+  color: var(--rule-slot-ink, var(--ink-muted));
+}
+
+.morpheme-ending-chip {
   display: inline-block;
-  color: var(--grammar-ink-active, var(--accent-lapis));
-  text-decoration-line: underline;
-  text-decoration-style: var(--grammar-line-style, solid);
-  text-decoration-color: var(--grammar-ink-active, var(--accent-lapis));
-  text-decoration-thickness: 1.75px;
-  text-underline-offset: 4px;
-  margin-left: 1px;
+  color: var(--rule-slot-ink, var(--grammar-ink-active, var(--accent-lapis)));
+  background-color: var(
+    --rule-slot-tint,
+    color-mix(in srgb, var(--grammar-ink-active, var(--accent-lapis)) 10%, transparent)
+  );
+  border-bottom: 2px solid var(--rule-slot-ink, var(--grammar-ink-active, var(--accent-lapis)));
+  border-radius: 3px;
+  padding: 0 3px;
+  transition:
+    background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1);
   animation: morpheme-ending-snap 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.morpheme-word-group.is-rule-highlighted .morpheme-ending-chip {
+  box-shadow: 0 0 0 1.5px var(--rule-slot-border, rgba(30, 58, 138, 0.32));
+}
+
+.morpheme-trigger-word {
+  display: inline-block;
+  color: var(--rule-slot-ink, var(--ink-primary));
+  border-bottom: 1.5px dashed var(--rule-slot-ink, var(--accent-lapis));
+  border-radius: 3px;
+  padding: 0 2px;
+  transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.morpheme-word-group.is-rule-highlighted .morpheme-trigger-word {
+  background-color: var(--rule-slot-tint, rgba(30, 58, 138, 0.1));
+}
+
+.rule-slot-label {
+  color: var(--rule-slot-ink, var(--accent-lapis));
+  border-bottom: 1.5px solid var(--rule-slot-ink, var(--accent-lapis));
+  padding-bottom: 1px;
+}
+
+.rule-slot-card-active {
+  background-color: var(--bg-surface);
+  box-shadow: inset 0 0 0 1px var(--rule-slot-border, rgba(30, 58, 138, 0.25));
+}
+
+/* Inline grammar ending & Finnish word highlights inside Simple rule & Grammar book */
+.grammar-inline-ending {
+  display: inline-block;
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.9em;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--accent-lapis);
+  background-color: color-mix(in srgb, var(--accent-lapis) 9%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-lapis) 20%, transparent);
+  border-radius: 4px;
+  padding: 0 0.32em;
+  margin: 0 0.08em;
+}
+
+.grammar-inline-word {
+  font-weight: 600;
+  color: var(--ink-primary);
+  background-color: var(--bg-surface);
+  border-bottom: 1.5px solid color-mix(in srgb, var(--accent-lapis) 42%, transparent);
+  border-radius: 3px;
+  padding: 0 0.24em;
 }
 
 @keyframes cue-nudge-in {
@@ -405,13 +495,16 @@
 @media (prefers-reduced-motion: reduce) {
   .grammar-span,
   .grammar-role-source,
-  .grammar-role-counterpart {
+  .grammar-role-counterpart,
+  .morpheme-word-group,
+  .morpheme-ending-chip,
+  .morpheme-trigger-word {
     transition: none;
   }
 
   .grammar-role-source.is-waving .grammar-wave-char,
   .grammar-role-source.is-resonant-locked,
-  .morpheme-ending,
+  .morpheme-ending-chip,
   .cue-motion-in,
   .cue-motion-out,
   .cue-motion-default,

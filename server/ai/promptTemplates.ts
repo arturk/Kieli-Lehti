@@ -50,10 +50,46 @@ const STATIC_CACHEABLE_EXAMPLE = `{
           "label": "Monikon nominatiivi",
           "ruleIds": ["nominatiivi"],
           "lemma": "moni matkustaja",
-          "explanations": {
-            "en": "Both words carry the -t plural ending (monikon nominatiivi) as the plural subject. English marks plural only on 'passengers', while Finnish marks both words.",
-            "ru": "Оба слова стоят с окончанием множественного числа -t (monikon nominatiivi) в роли подлежащего. В русском «многие пассажиры» также согласуются по числу."
-          }
+          "simpleExplanations": {
+            "en": "Both words put on a -t ending like matching team jerseys so you know there is more than one. English only changes the second word 'passengers', while Finnish dresses up both words.",
+            "ru": "Оба слова надевают окончание -t, как одинаковую форму в команде, чтобы показать, что их много. В русском оба слова тоже меняются, как и в финском."
+          },
+          "grammarBookExplanations": {
+            "en": "The plural nominative (monikon nominatiivi) attaches -t to the weak vowel stem of both the adjective modifier and head noun in a subject phrase. Unlike English, Finnish requires number agreement across all pre-nominal modifiers.",
+            "ru": "Номинатив множественного числа (monikon nominatiivi) присоединяет -t к слабой гласной основе как определения, так и главного существительного в роли подлежащего. Оба члена именной группы согласуются по числу и падежу."
+          },
+          "usageExamples": [
+            {
+              "goal": {
+                "en": "I want to talk about several specific things doing something",
+                "ru": "Хочу сказать про несколько конкретных вещей, которые что-то делают"
+              },
+              "steps": {
+                "en": "Take the describing word and the thing word, and add -t to the end of both.",
+                "ru": "Возьмите оба слова в паре и добавьте окончание -t к каждому из них."
+              },
+              "exampleFi": "Uudet junat kulkevat nopeasti.",
+              "translation": {
+                "en": "The new trains run fast.",
+                "ru": "Новые поезда едут быстро."
+              }
+            },
+            {
+              "goal": {
+                "en": "I want to say all of the items in a group are ready",
+                "ru": "Хочу сказать, что все предметы из группы готовы"
+              },
+              "steps": {
+                "en": "Put -t on the end of the thing word and pair it with 'ovat' (are).",
+                "ru": "Добавьте -t в конец слова и свяжите его со словом «ovat» (суть / являются)."
+              },
+              "exampleFi": "Liput ovat jo valmiit.",
+              "translation": {
+                "en": "The tickets are already ready.",
+                "ru": "Билеты уже готовы."
+              }
+            }
+          ]
         },
         {
           "spanId": "s2",
@@ -61,10 +97,168 @@ const STATIC_CACHEABLE_EXAMPLE = `{
           "label": "Verbirektio (partitiivi)",
           "ruleIds": ["verbirektio", "partitiivi"],
           "lemma": "odottaa + partitiivi",
-          "explanations": {
-            "en": "The verb odottaa governs the -a/-ja partitive ending (verbirektio) on uusia vuoroja. English uses 'waiting for', whereas Finnish marks the link on the noun ending.",
-            "ru": "Глагол odottaa требует от объекта uusia vuoroja партитива на -a/-ja (verbirektio). В русском «ждать» управляет родительным падежом, а в финском используется партитив."
-          }
+          "simpleExplanations": {
+            "en": "The action word 'odottaa' (wait) leaves the thing you wait for unfinished, so both describing and naming words add -a or -ja. English adds the little word 'for', while Finnish glues that waiting feeling onto the ends of the words.",
+            "ru": "Слово «odottaa» (ждать) описывает ожидание того, что ещё не случилось, поэтому оба слова рядом берут концовку -a или -ja. Финский приклеивает это чувство ожидания прямо к концам слов."
+          },
+          "grammarBookExplanations": {
+            "en": "The verb odottaa governs an obligatory partitive object (verbirektio + partitiivi) regardless of sentence polarity or result. Plural adjectives and nouns take the plural partitive markers -ia/-ja on their plural stems.",
+            "ru": "Глагол odottaa обладает жёстким управлением (verbirektio + partitiivi) и всегда требует партитивного объекта независимо от завершённости. Во множественном числе определение и существительное получают показатели партитива -ia/-ja."
+          },
+          "usageExamples": [
+            {
+              "goal": {
+                "en": "I want to say I am waiting for one bus or friend right now",
+                "ru": "Хочу сказать, что жду один автобус или друга"
+              },
+              "steps": {
+                "en": "Start with 'odottaa', then take the thing you wait for and add -a/-ä to the end.",
+                "ru": "Возьмите слово «odottaa», а к тому, кого ждёте, добавьте концовку -a/-ä."
+              },
+              "exampleFi": "Odotan bussia pysäkillä.",
+              "translation": {
+                "en": "I am waiting for the bus at the stop.",
+                "ru": "Я жду автобус на остановке."
+              }
+            },
+            {
+              "goal": {
+                "en": "I want to say someone loves or misses something",
+                "ru": "Хочу сказать, что кто-то любит или скучает по чему-то"
+              },
+              "steps": {
+                "en": "With feeling words like 'rakastaa' or 'kaivata', put the person or thing into the -a/-ä/-ta form too.",
+                "ru": "После слов чувств вроде «rakastaa» или «kaivata» добавляйте -a/-ä/-ta к тому, о ком говорите."
+              },
+              "exampleFi": "Kaipaan lämmintä kesää.",
+              "translation": {
+                "en": "I miss the warm summer.",
+                "ru": "Я скучаю по тёплому лету."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sentenceIndex": 1,
+      "fiSegments": [
+        { "text": "Johtaja " },
+        { "text": "pyysi viittä tutkijaa kertomaan", "spanId": "s1" },
+        { "text": " " },
+        { "text": "tuloksista", "spanId": "s2" },
+        { "text": "." }
+      ],
+      "translations": {
+        "en": [
+          { "text": "The director " },
+          { "text": "asked five researchers to tell", "spanId": "s1" },
+          { "text": " " },
+          { "text": "about the results", "spanId": "s2" },
+          { "text": "." }
+        ],
+        "ru": [
+          { "text": "Директор " },
+          { "text": "попросил пятерых исследователей рассказать", "spanId": "s1" },
+          { "text": " " },
+          { "text": "о результатах", "spanId": "s2" },
+          { "text": "." }
+        ]
+      },
+      "grammarAnnotations": [
+        {
+          "spanId": "s1",
+          "category": "rection",
+          "label": "Verbirektio + -maan",
+          "ruleIds": ["verbirektio", "lukusana-partitiivi", "ma-infinitiivi-illatiivi"],
+          "lemma": "pyytää + -maan",
+          "simpleExplanations": {
+            "en": "When you ask people to do something, Finnish puts an -a ending on the counted words (five-a researcher-a) and glues -maan onto the second action word like a pointing arrow. English just puts the little word 'to' in front of 'tell', while Finnish puts -maan at the end of 'kertoa'.",
+            "ru": "Когда кого-то просят что-то сделать, к числу и слову рядом добавляют -a/-ä, а к второму действию клеят -maan как стрелочку «чтобы сделали». Русский просто ставит слово «рассказать», а финский добавляет -maan в конец."
+          },
+          "grammarBookExplanations": {
+            "en": "The verb pyytää governs a partitive object paired with a 3rd infinitive illative (-maan/-mään) complement (verbirektio + ma-infinitiivi-illatiivi). After cardinal numbers 2+, the counted noun remains in the singular partitive (lukusana-partitiivi: viittä tutkijaa).",
+            "ru": "Глагол pyytää управляет партитивным дополнением и требует 3-го инфинитива в иллативе на -maan/-mään (verbirektio + ma-infinitiivi-illatiivi). После числительных от 2 и выше исчисляемое слово ставится в партитив единственного числа (lukusana-partitiivi: viittä tutkijaa)."
+          },
+          "usageExamples": [
+            {
+              "goal": {
+                "en": "I want to ask a friend to help me",
+                "ru": "Хочу попросить друга помочь мне"
+              },
+              "steps": {
+                "en": "Take 'pyysin' (asked), add -a to the friend's name or word, then take 'auttaa' and attach -maan at the end.",
+                "ru": "Возьмите «pyysin» (попросил), добавьте -a к слову «друг», а к слову «помочь» (auttaa) приклейте -maan."
+              },
+              "exampleFi": "Pyysin ystävää auttamaan.",
+              "translation": {
+                "en": "I asked a friend to help.",
+                "ru": "Я попросил друга помочь."
+              }
+            },
+            {
+              "goal": {
+                "en": "I want to ask two people to wait a moment",
+                "ru": "Хочу попросить двоих людей подождать минутку"
+              },
+              "steps": {
+                "en": "Keep the counted person word in its one-item form with -a (kahta ihmistä), then put -maan on 'odottaa'.",
+                "ru": "После числа два оставьте слово в форме одного предмета с -a (kahta ihmistä) и добавьте -maan к «odottaa»."
+              },
+              "exampleFi": "Pyysin kahta ihmistä odottamaan.",
+              "translation": {
+                "en": "I asked two people to wait.",
+                "ru": "Я попросил двоих людей подождать."
+              }
+            }
+          ]
+        },
+        {
+          "spanId": "s2",
+          "category": "case",
+          "label": "Elatiivi",
+          "ruleIds": ["elatiivi"],
+          "lemma": "tulos",
+          "simpleExplanations": {
+            "en": "The -sta ending on 'tuloksista' means 'about' or 'out of', showing what the researchers are talking about. Instead of placing a separate word like 'about' in front, Finnish sticks -sta on the end.",
+            "ru": "Концовка -sta в слове «tuloksista» значит «о» или «из» и показывает, о чём пойдёт рассказ. Вместо отдельного предлога «о» впереди финский ставит -sta в конец слова."
+          },
+          "grammarBookExplanations": {
+            "en": "The plural elative (monikon elatiivi) adds -sta/-stä to the plural stem (tulos → tuloksista) to mark the topic of speaking or thinking with verbs like kertoa. It corresponds to prepositional phrases with 'about' in English.",
+            "ru": "Элатив множественного числа (monikon elatiivi) прибавляет -sta/-stä к основе множественного числа (tulos → tuloksista), обозначая тему речи после глаголов вроде kertoa."
+          },
+          "usageExamples": [
+            {
+              "goal": {
+                "en": "I want to tell someone about a trip or film",
+                "ru": "Хочу рассказать кому-то о поездке или фильме"
+              },
+              "steps": {
+                "en": "Start with 'kerron' (I tell) and stick -sta or -stä onto the end of the topic word.",
+                "ru": "Начните с «kerron» (расскажу) и приклейте -sta или -stä в конец темы рассказа."
+              },
+              "exampleFi": "Kerron matkasta huomenna.",
+              "translation": {
+                "en": "I will tell about the trip tomorrow.",
+                "ru": "Я расскажу о поездке завтра."
+              }
+            },
+            {
+              "goal": {
+                "en": "I want to say we are talking about a new plan",
+                "ru": "Хочу сказать, что мы говорим о новом плане"
+              },
+              "steps": {
+                "en": "Add -sta to both the describing word and the thing word (uudesta suunnitelmasta).",
+                "ru": "Добавьте -sta сразу к обоим словам темы (uudesta suunnitelmasta)."
+              },
+              "exampleFi": "Puhumme uudesta suunnitelmasta.",
+              "translation": {
+                "en": "We are talking about the new plan.",
+                "ru": "Мы говорим о новом плане."
+              }
+            }
+          ]
         }
       ]
     }
@@ -105,10 +299,17 @@ CRITICAL INSTRUCTIONS FOR TRILINGUAL ALIGNMENT (apply to every article):
 3. For \`category\`, strictly use one of: "case", "rection", "clause", "subject", "connector".
 4. For \`ruleIds\`, output 1 to 3 canonical IDs from this exact list matching every grammar rule active in the phrase (for example \`["perfekti", "ma-infinitiivi-illatiivi"]\` for \`on pyrkinyt ratkaisemaan\`):
    ${getCanonicalRuleIdPromptList()}
-5. In \`grammarAnnotations\`, keep \`explanations.en\` and \`explanations.ru\` crisp, concise, and focused ONLY on how the specific words in THIS sentence work (the UI already shows general textbook rules separately):
-   - Write exactly two short, plain sentences in everyday language (never academic jargon or CEFR tags like A1/B1/C1).
-   - Sentence 1 (This phrase): State clearly what form/ending appears on these specific Finnish words, putting the official Finnish term in brackets—for example \`(partitiivi)\`, \`(elatiivi)\`, \`(passiivi)\`.
-   - Sentence 2 (Comparison): Briefly show how English/Russian expresses this exact phrase here.
+5. In \`grammarAnnotations\`, populate ALL THREE layered study fields in both \`en\` and \`ru\` (never include CEFR tags like A1/B1/C1):
+   - \`simpleExplanations\`: Explain how this phrase works as if talking directly to an 8-9 year old child who has NEVER heard of grammar words. Write exactly two short, warm, concrete sentences:
+     * STRICT JARGON BAN for \`simpleExplanations\`: Do NOT put bracketed grammar terms like \`(partitiivi)\`, \`(elatiivi)\`, or \`(ma-infinitiivi-illatiivi)\` inside \`simpleExplanations\`—keep all official Finnish grammar names inside \`grammarBookExplanations\`. NEVER use linguistics words like \`governs\`, \`partitive\`, \`nominative\`, \`genitive\`, \`inessive\`, \`elative\`, \`illative\`, \`infinitive\`, \`predicate\`, \`suffix\`, \`stem\`, \`clause\`, \`modifier\`, \`subject\`, \`object\`, \`plural\`, \`singular\`, \`управляет\`, \`падеж\`, \`партитив\`, \`номинатив\`, \`генитив\`, \`инфинитив\`, \`суффикс\`, \`основа\`, \`предикат\`, \`сказуемое\`, \`подлежащее\`, \`дополнение\`, \`причастие\`. Use everyday words like \`ending\`, \`word\`, \`action word\`, \`helper word\`, \`more than one\`, \`pointing arrow\`, \`окончание\`, \`концовка\`, \`слово\`, \`слово-действие\`.
+     * Sentence 1: Show which ending or helper word Finnish glues onto these words and what picture/feeling it gives.
+     * Sentence 2: Compare in plain everyday speech how English or Russian says the same thing.
+   - \`grammarBookExplanations\`: Write 2 crisp grammar-textbook sentences giving the real grammatical rule, official Finnish terms in brackets (e.g. \`(partitiivi)\`, \`(verbirektio)\`, \`(ma-infinitiivi-illatiivi)\`), stem/formation mechanics, and syntactic conditions.
+   - \`usageExamples\`: Provide 2 to 3 conversational "how-to-use-it" recipes showing different everyday ways to apply the same rule on fresh words (not repeating the article sentence verbatim):
+     * \`goal\` (en, ru): What the speaker wants to say, e.g. "I want to say an action is happening right now continuously..."
+     * \`steps\` (en, ru): Plain step-by-step recipe telling which base words to pick, what form to put them in, and what ending to attach (in plain language).
+     * \`exampleFi\`: Short natural Finnish example sentence illustrating that recipe.
+     * \`translation\` (en, ru): Accurate English and Russian translation of \`exampleFi\`.
 6. Extract 7–9 useful Finnish vocabulary items in \`vocabulary\` with \`sentenceIndex\` pointing to the \`[S{N}]\` sentence where \`formInArticle\` appears, plus \`glosses.en\` and \`glosses.ru\`. Do NOT repeat context sentences; the caller copies them from \`sentences[sentenceIndex]\`.
 
 Reference example of the exact output structure:
@@ -117,15 +318,15 @@ ${STATIC_CACHEABLE_EXAMPLE}`;
 
 export const STATIC_ANALYSIS_SYSTEM_INSTRUCTION = buildStaticAnalysisSystemInstruction();
 
-export const STATIC_SIMPLIFY_SYSTEM_INSTRUCTION = `You are a friendly Finnish language tutor translating academic grammar notes into clear, accurate everyday English and Russian for learners without linguistic training. Return strictly valid JSON matching the requested schema.
+export const STATIC_SIMPLIFY_SYSTEM_INSTRUCTION = `You are a friendly Finnish language tutor rewriting grammar notes so an 8-9 year old child with zero grammar training can understand them immediately in English and Russian. Return strictly valid JSON matching the requested schema.
 
 Example JSON output:
 {
   "items": [
     {
       "idx": 0,
-      "en": "The noun takes the -a ending (partitiivi) after the negative verb. Unlike English, Finnish switches objects to this partial form whenever a sentence says something did not happen.",
-      "ru": "Существительное получает окончание -а (partitiivi) после отрицательного глагола. Как и родительный падеж при отрицании в русском, партитив показывает, что действие не состоялось."
+      "en": "When a sentence says 'not' (ei), the thing word at the end adds -a to show the action did not happen. English leaves the word unchanged, while Finnish sticks -a on the end.",
+      "ru": "Когда в предложении есть слово «нет» (ei), слово в конце получает концовку -a. В русском в похожих фразах говорят «не видно чего», а финский просто ставит -a в конец."
     }
   ]
 }`;
@@ -134,7 +335,7 @@ export const SINGLE_ARTICLE_JSON_CONTRACT = `Top-level JSON object keys:
 {
   "titleTranslations": { "en": string, "ru": string },
   "leadTranslations": { "en": string, "ru": string },
-  "sentences": [{ "sentenceIndex": integer, "fiSegments": [{ "text": string, "spanId"?: string }], "translations": { "en": [{ "text": string, "spanId"?: string }], "ru": [{ "text": string, "spanId"?: string }] }, "grammarAnnotations": [{ "spanId": string, "category": "case"|"rection"|"clause"|"subject"|"connector", "label": string, "ruleIds": string[], "lemma": string, "explanations": { "en": string, "ru": string } }] }],
+  "sentences": [{ "sentenceIndex": integer, "fiSegments": [{ "text": string, "spanId"?: string }], "translations": { "en": [{ "text": string, "spanId"?: string }], "ru": [{ "text": string, "spanId"?: string }] }, "grammarAnnotations": [{ "spanId": string, "category": "case"|"rection"|"clause"|"subject"|"connector", "label": string, "ruleIds": string[], "lemma": string, "simpleExplanations": { "en": string, "ru": string }, "grammarBookExplanations": { "en": string, "ru": string }, "usageExamples": [{ "goal": { "en": string, "ru": string }, "steps": { "en": string, "ru": string }, "exampleFi": string, "translation": { "en": string, "ru": string } }] }] }],
   "vocabulary": [{ "sentenceIndex": integer, "lemma": string, "formInArticle": string, "partOfSpeech": string, "morphologyNote": string, "glosses": { "en": string, "ru": string } }]
 }`;
 
@@ -221,13 +422,13 @@ export function buildSimplifyExplanationsPrompt(
     oldRu: item.currentExplanations.ru,
   }));
 
-  return `Rewrite ALL ${items.length} Finnish grammar explanations below so regular readers with NO linguistics education can understand them effortlessly, while still teaching the real Finnish rule accurately.
+  return `Rewrite ALL ${items.length} Finnish grammar explanations below as if explaining to an 8-9 year old child who has zero grammar training.
 
 Rules for EVERY item (both \`en\` and \`ru\`):
-1. Write exactly TWO short, plain sentences in everyday language.
-2. Sentence 1 (What happens): Explain clearly what ending, word form, or pattern Finnish uses for \`phrase\`, and place the official Finnish grammar term in brackets for reference—for example \`(partitiivi)\`, \`(elatiivi)\`, \`(passiivi)\`, \`(verbirektio)\`.
-3. Sentence 2 (Why & comparison): Explain in everyday words WHY Finnish uses that form in this sentence and how English/Russian expresses the same idea.
-4. Avoid heavy linguistics jargon (such as "genitive-accusative", "morphological realization", "syntactic valence", "clitic particle", "participial modifier", "генитив-аккузатив", "тотальный объект", "препозиционное управление") unless explained in simple everyday terms.
+1. Write exactly TWO short, concrete sentences in warm everyday language.
+2. Sentence 1 (What happens): Show which ending or helper word Finnish glues onto \`phrase\` and what picture or meaning it gives. Do NOT put bracketed grammar labels like \`(partitiivi)\` or \`(ma-infinitiivi-illatiivi)\`.
+3. Sentence 2 (Comparison): Explain in everyday words how English or Russian says the same idea.
+4. STRICT JARGON BAN: Never use words like \`governs\`, \`partitive\`, \`nominative\`, \`genitive\`, \`inessive\`, \`elative\`, \`illative\`, \`infinitive\`, \`predicate\`, \`suffix\`, \`stem\`, \`clause\`, \`modifier\`, \`subject\`, \`object\`, \`управляет\`, \`падеж\`, \`партитив\`, \`номинатив\`, \`генитив\`, \`инфинитив\`, \`суффикс\`, \`основа\`, \`предикат\`, \`сказуемое\`, \`подлежащее\`, \`дополнение\`, \`причастие\`.
 5. Return a JSON object with \`items\` containing one entry for every input \`idx\`.
 
 Input annotations JSON:

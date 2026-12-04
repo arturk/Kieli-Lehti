@@ -35,17 +35,38 @@ async function startServer() {
 
   const dataRateLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
-    limit: 300,
+    limit: 600,
     standardHeaders: true,
     legacyHeaders: false,
   });
 
   const staticPageLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
-    limit: 600,
+    limit: 1200,
     standardHeaders: true,
     legacyHeaders: false,
   });
+
+  const proxyCache = new Map<string, { expiresAt: number; payload: unknown }>();
+  const MAX_PROXY_CACHE_ENTRIES = 80;
+
+  function readProxyCache(key: string): unknown | undefined {
+    const entry = proxyCache.get(key);
+    if (!entry) return undefined;
+    if (Date.now() > entry.expiresAt) {
+      proxyCache.delete(key);
+      return undefined;
+    }
+    return entry.payload;
+  }
+
+  function writeProxyCache(key: string, payload: unknown, ttlMs: number): void {
+    if (proxyCache.size >= MAX_PROXY_CACHE_ENTRIES) {
+      const oldestKey = proxyCache.keys().next().value;
+      if (oldestKey) proxyCache.delete(oldestKey);
+    }
+    proxyCache.set(key, { expiresAt: Date.now() + ttlMs, payload });
+  }
 
   function getRequestOrigin(req: express.Request): string {
     const host = req.get("host") || `localhost:${serverConfig.port}`;
@@ -142,6 +163,13 @@ async function startServer() {
       if (typeof req.query.q === "string") {
         params.set("q", req.query.q.slice(0, 120));
       }
+      const cacheKey = `edition:${params.toString()}`;
+      const cached = readProxyCache(cacheKey);
+      if (cached) {
+        res.json(cached);
+        return;
+      }
+
       const upstream = await fetch(`${cfUrl}/api/edition?${params.toString()}`);
       if (!upstream.ok) {
         res.status(upstream.status).json({
@@ -149,7 +177,9 @@ async function startServer() {
         });
         return;
       }
-      res.json(await upstream.json());
+      const data = await upstream.json();
+      writeProxyCache(cacheKey, data, 30_000);
+      res.json(data);
     } catch (error) {
       const message =
         error instanceof Error ? error.message : "Failed to query Cloudflare edition.";
@@ -176,6 +206,13 @@ async function startServer() {
         typeof req.query.v === "string" && req.query.v.trim()
           ? `?v=${encodeURIComponent(req.query.v.trim())}`
           : "";
+      const cacheKey = `article:${normalizedId}${version}`;
+      const cached = readProxyCache(cacheKey);
+      if (cached) {
+        res.json(cached);
+        return;
+      }
+
       const upstream = await fetch(
         `${cfUrl}/api/articles/${encodeURIComponent(normalizedId)}${version}`
       );
@@ -189,7 +226,9 @@ async function startServer() {
         });
         return;
       }
-      res.json(await upstream.json());
+      const data = await upstream.json();
+      writeProxyCache(cacheKey, data, 60_000);
+      res.json(data);
     } catch (error) {
       const message =
         error instanceof Error ? error.message : "Failed to load article from Cloudflare.";
