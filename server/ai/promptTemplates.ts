@@ -187,8 +187,29 @@ const STATIC_CACHEABLE_EXAMPLE = `{
                 "ru": "Хочу попросить друга помочь мне"
               },
               "steps": {
-                "en": "Take 'pyysin' (asked), add -a to the friend's name or word, then take 'auttaa' and attach -maan at the end.",
-                "ru": "Возьмите «pyysin» (попросил), добавьте -a к слову «друг», а к слову «помочь» (auttaa) приклейте -maan."
+                "en": "Take 'pyysin' (asked), add -a to the friend's word, then attach -maan to 'auttaa'.",
+                "ru": "Возьмите «pyysin», добавьте -a к слову «друг», а к «auttaa» приклейте -maan."
+              },
+              "wordSteps": [
+                {
+                  "formFi": "auttaa",
+                  "reason": {
+                    "en": "Start with the strong 'he' stem (autta·vat -> autta-).",
+                    "ru": "Возьмите основу от «они» (autta·vat -> autta-)."
+                  }
+                },
+                {
+                  "formFi": "autta·maan",
+                  "changeHint": "+ maan",
+                  "reason": {
+                    "en": "Add -ma- plus echo -an to point into the action.",
+                    "ru": "Добавьте -ma- и -an — как стрелку внутрь действия."
+                  }
+                }
+              ],
+              "trick": {
+                "en": "Treat the action like a room: after asking or going, step INTO it with -maan/-mään.",
+                "ru": "Действие как комната: после просьбы или движения заходите внутрь с -maan/-mään."
               },
               "exampleFi": "Pyysin ystävää auttamaan.",
               "translation": {
@@ -305,9 +326,11 @@ CRITICAL INSTRUCTIONS FOR TRILINGUAL ALIGNMENT (apply to every article):
      * Sentence 1: Show which ending or helper word Finnish glues onto these words and what picture/feeling it gives.
      * Sentence 2: Compare in plain everyday speech how English or Russian says the same thing.
    - \`grammarBookExplanations\`: Write 2 crisp grammar-textbook sentences giving the real grammatical rule, official Finnish terms in brackets (e.g. \`(partitiivi)\`, \`(verbirektio)\`, \`(ma-infinitiivi-illatiivi)\`), stem/formation mechanics, and syntactic conditions.
-   - \`usageExamples\`: Provide 2 concise conversational "how-to-use-it" recipes (1 short sentence per field) showing everyday ways to apply the same rule on fresh words (not repeating the article sentence verbatim):
-     * \`goal\` (en, ru): What the speaker wants to say, e.g. "I want to say an action is happening right now continuously..."
-     * \`steps\` (en, ru): Plain step-by-step recipe telling which base words to pick, what form to put them in, and what ending to attach (in plain language).
+   - \`usageExamples\`: Provide 2 concise conversational "how-to-use-it" recipes showing everyday ways to apply the same rule on fresh words (not repeating the article sentence verbatim):
+     * \`goal\` (en, ru): 1 short sentence saying what the speaker wants to express.
+     * \`steps\` (en, ru): 1 crisp plain-language summary of how the form is built.
+     * \`wordSteps\`: 2–3 compact step nodes (\`formFi\`, optional \`changeHint\` like \`-e, + isi\` or \`kk -> k\`, and 1 short \`reason\` in \`en\`/\`ru\` explaining *why* that stem, vowel, or consonant changed). Keep concise to save tokens.
+     * \`trick\` (en, ru): 1 short playful everyday metaphor or teacher memory trick (e.g. "whole apple vs. half apple", "dream bubble -isi- on the present stem", "springy bridge under -n").
      * \`exampleFi\`: Short natural Finnish example sentence illustrating that recipe.
      * \`translation\` (en, ru): Accurate English and Russian translation of \`exampleFi\`.
 6. Extract 5–7 useful Finnish vocabulary items in \`vocabulary\` with \`sentenceIndex\` pointing to the \`[S{N}]\` sentence where \`formInArticle\` appears, plus \`glosses.en\` and \`glosses.ru\`. Do NOT repeat context sentences; the caller copies them from \`sentences[sentenceIndex]\`.
@@ -335,7 +358,7 @@ export const SINGLE_ARTICLE_JSON_CONTRACT = `Top-level JSON object keys:
 {
   "titleTranslations": { "en": string, "ru": string },
   "leadTranslations": { "en": string, "ru": string },
-  "sentences": [{ "sentenceIndex": integer, "fiSegments": [{ "text": string, "spanId"?: string }], "translations": { "en": [{ "text": string, "spanId"?: string }], "ru": [{ "text": string, "spanId"?: string }] }, "grammarAnnotations": [{ "spanId": string, "category": "case"|"rection"|"clause"|"subject"|"connector", "label": string, "ruleIds": string[], "lemma": string, "simpleExplanations": { "en": string, "ru": string }, "grammarBookExplanations": { "en": string, "ru": string }, "usageExamples": [{ "goal": { "en": string, "ru": string }, "steps": { "en": string, "ru": string }, "exampleFi": string, "translation": { "en": string, "ru": string } }] }] }],
+  "sentences": [{ "sentenceIndex": integer, "fiSegments": [{ "text": string, "spanId"?: string }], "translations": { "en": [{ "text": string, "spanId"?: string }], "ru": [{ "text": string, "spanId"?: string }] }, "grammarAnnotations": [{ "spanId": string, "category": "case"|"rection"|"clause"|"subject"|"connector", "label": string, "ruleIds": string[], "lemma": string, "simpleExplanations": { "en": string, "ru": string }, "grammarBookExplanations": { "en": string, "ru": string }, "usageExamples": [{ "goal": { "en": string, "ru": string }, "steps": { "en": string, "ru": string }, "wordSteps"?: [{ "formFi": string, "changeHint"?: string, "reason": { "en": string, "ru": string } }], "trick"?: { "en": string, "ru": string }, "exampleFi": string, "translation": { "en": string, "ru": string } }] }] }],
   "vocabulary": [{ "sentenceIndex": integer, "lemma": string, "formInArticle": string, "partOfSpeech": string, "morphologyNote": string, "glosses": { "en": string, "ru": string } }]
 }`;
 

@@ -254,6 +254,54 @@ function isValidTargetLanguagePair(
   );
 }
 
+function sanitizeOptionalWordSteps(
+  rawSteps: unknown
+): { changed: boolean; value?: Array<{ formFi: string; changeHint?: string; reason: Record<"en" | "ru", string> }> } {
+  if (rawSteps === undefined) {
+    return { changed: false, value: undefined };
+  }
+  if (!Array.isArray(rawSteps)) {
+    return { changed: true, value: undefined };
+  }
+
+  const valid: Array<{
+    formFi: string;
+    changeHint?: string;
+    reason: Record<"en" | "ru", string>;
+  }> = [];
+  let droppedAny = false;
+
+  for (const step of rawSteps.slice(0, 6)) {
+    if (
+      isPlainRecord(step) &&
+      typeof step.formFi === "string" &&
+      step.formFi.trim().length > 0 &&
+      isValidTargetLanguagePair(step.reason)
+    ) {
+      const hint =
+        typeof step.changeHint === "string" && step.changeHint.trim().length > 0
+          ? step.changeHint.trim()
+          : undefined;
+      valid.push({
+        formFi: step.formFi.trim(),
+        ...(hint ? { changeHint: hint } : {}),
+        reason: {
+          en: step.reason.en.trim(),
+          ru: step.reason.ru.trim(),
+        },
+      });
+    } else {
+      droppedAny = true;
+    }
+  }
+
+  if (valid.length === 0) {
+    return { changed: true, value: undefined };
+  }
+
+  return { changed: droppedAny || rawSteps.length > 6, value: valid };
+}
+
 function sanitizeOptionalUsageExamples(
   rawExamples: unknown,
   label: string,
@@ -269,6 +317,7 @@ function sanitizeOptionalUsageExamples(
 
   const validItems: GrammarUsageExample[] = [];
   let droppedAny = false;
+  let normalizedOptional = false;
 
   for (const item of rawExamples) {
     if (
@@ -279,9 +328,28 @@ function sanitizeOptionalUsageExamples(
       item.exampleFi.trim().length > 0 &&
       isValidTargetLanguagePair(item.translation)
     ) {
+      const wordStepsResult = sanitizeOptionalWordSteps(item.wordSteps);
+      if (wordStepsResult.changed) {
+        normalizedOptional = true;
+      }
+
+      let sanitizedTrick: { en: string; ru: string } | undefined;
+      if (item.trick !== undefined) {
+        if (isValidTargetLanguagePair(item.trick)) {
+          sanitizedTrick = {
+            en: item.trick.en.trim(),
+            ru: item.trick.ru.trim(),
+          };
+        } else {
+          normalizedOptional = true;
+        }
+      }
+
       validItems.push({
         goal: { en: item.goal.en.trim(), ru: item.goal.ru.trim() },
         steps: { en: item.steps.en.trim(), ru: item.steps.ru.trim() },
+        ...(wordStepsResult.value ? { wordSteps: wordStepsResult.value } : {}),
+        ...(sanitizedTrick ? { trick: sanitizedTrick } : {}),
         exampleFi: item.exampleFi.trim(),
         translation: {
           en: item.translation.en.trim(),
@@ -303,7 +371,11 @@ function sanitizeOptionalUsageExamples(
     return { changed: true, value: validItems };
   }
 
-  return { changed: false, value: rawExamples as GrammarUsageExample[] };
+  if (normalizedOptional) {
+    return { changed: true, value: validItems };
+  }
+
+  return { changed: false, value: validItems };
 }
 
 function sanitizeOptionalAnnotationLayers(

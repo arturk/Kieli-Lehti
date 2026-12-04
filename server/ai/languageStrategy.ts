@@ -124,12 +124,26 @@ function buildArticleAnalysisObjectSchema(
                 grammarBookExplanations: buildLanguageStringMapSchema(strategies),
                 usageExamples: {
                   type: Type.ARRAY,
-                  description: "2 concise conversational recipes showing how to use this rule.",
+                  description: "2 concise conversational recipes with wordSteps and a playful teacher trick.",
                   items: {
                     type: Type.OBJECT,
                     properties: {
                       goal: buildLanguageStringMapSchema(strategies),
                       steps: buildLanguageStringMapSchema(strategies),
+                      wordSteps: {
+                        type: Type.ARRAY,
+                        description: "2-4 step word transformation chain (base -> stem -> ending) showing why each letter shifts.",
+                        items: {
+                          type: Type.OBJECT,
+                          properties: {
+                            formFi: { type: Type.STRING },
+                            changeHint: { type: Type.STRING },
+                            reason: buildLanguageStringMapSchema(strategies),
+                          },
+                          required: ["formFi", "reason"],
+                        },
+                      },
+                      trick: buildLanguageStringMapSchema(strategies),
                       exampleFi: { type: Type.STRING },
                       translation: buildLanguageStringMapSchema(strategies),
                     },

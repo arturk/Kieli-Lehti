@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { ThinkingLevel } from "@google/genai";
+import { getExamplesForCanonicalRule } from "../../src/data/grammarRuleExamples.ts";
 import { GRAMMAR_SCOPE_FAMILIES } from "../../src/data/grammarScopeRules.ts";
 import type { EditionPageResponse } from "../../src/types/archiveApi.ts";
 import {
@@ -104,6 +105,58 @@ function verifyCatalogHygiene(): void {
           false,
           `Grammar jargon leaked into simpleRule on ${rule.id}.${loc}: ${rule.simpleRule[loc]}`
         );
+      }
+
+      const catalogExamples = getExamplesForCanonicalRule(rule.id);
+      assert.ok(
+        catalogExamples.length >= 2,
+        `Rule ${rule.id} should have at least 2 catalog examples, got ${catalogExamples.length}`
+      );
+      for (const [idx, ex] of catalogExamples.entries()) {
+        assert.ok(
+          ex.exampleFi.trim().length > 0,
+          `Empty exampleFi on ${rule.id}[${idx}]`
+        );
+        assert.equal(
+          CEFR_RE.test(ex.exampleFi),
+          false,
+          `CEFR leaked in ${rule.id}[${idx}].exampleFi`
+        );
+        const minSteps = rule.id === "nominatiivi" ? 1 : 2;
+        assert.ok(
+          ex.wordSteps.length >= minSteps,
+          `Expected >=${minSteps} wordSteps on ${rule.id}[${idx}], got ${ex.wordSteps.length}`
+        );
+        for (const loc of ["fi", "en", "ru"] as const) {
+          for (const field of [ex.goal[loc], ex.trick[loc], ex.translation[loc]]) {
+            assert.ok(
+              field.trim().length > 0,
+              `Empty localized example field on ${rule.id}[${idx}].${loc}`
+            );
+            assert.equal(
+              CEFR_RE.test(field),
+              false,
+              `CEFR leaked in ${rule.id}[${idx}].${loc}`
+            );
+          }
+        }
+        for (const [stepIdx, step] of ex.wordSteps.entries()) {
+          assert.ok(
+            step.formFi.trim().length > 0,
+            `Empty formFi on ${rule.id}[${idx}].wordSteps[${stepIdx}]`
+          );
+          for (const loc of ["fi", "en", "ru"] as const) {
+            assert.ok(
+              step.reason[loc].trim().length > 0,
+              `Empty step reason on ${rule.id}[${idx}].wordSteps[${stepIdx}].${loc}`
+            );
+            assert.equal(
+              CEFR_RE.test(step.reason[loc]),
+              false,
+              `CEFR leaked in ${rule.id}[${idx}].wordSteps[${stepIdx}].${loc}`
+            );
+          }
+        }
       }
     }
   }
@@ -611,6 +664,27 @@ function verifyCompoundAndTrapResolver(): void {
                   en: "Take the noun stem and attach -nsa or -nsä.",
                   ru: "Возьмите основу слова и добавьте -nsa или -nsä.",
                 },
+                wordSteps: [
+                  {
+                    formFi: "auto",
+                    reason: {
+                      en: "Start with the basic dictionary noun at B1 level.",
+                      ru: "Начните с базового слова.",
+                    },
+                  },
+                  {
+                    formFi: "auto·nsa",
+                    changeHint: "+ nsa",
+                    reason: {
+                      en: "Add -nsa to show it belongs to him.",
+                      ru: "Добавьте -nsa, чтобы показать принадлежность.",
+                    },
+                  },
+                ],
+                trick: {
+                  en: "Teacher trick at B2: -nsa / -nsä works like a mini 'his/her' badge.",
+                  ru: "Приём: -nsa / -nsä работает как наклейка «его/её» на слове.",
+                },
                 exampleFi: "Hän otti autonsa.",
                 translation: {
                   en: "He took his car.",
@@ -647,6 +721,15 @@ function verifyCompoundAndTrapResolver(): void {
   );
   assert.equal(CEFR_RE.test(anns[2].grammarBookExplanations?.en ?? ""), false);
   assert.equal(anns[2].usageExamples?.length, 1);
+  assert.equal(anns[2].usageExamples?.[0]?.wordSteps?.length, 2);
+  assert.equal(
+    CEFR_RE.test(anns[2].usageExamples?.[0]?.wordSteps?.[0]?.reason.en ?? ""),
+    false
+  );
+  assert.equal(
+    CEFR_RE.test(anns[2].usageExamples?.[0]?.trick?.en ?? ""),
+    false
+  );
 
   // Jargon inside simpleExplanations should surface a clear warning
   const jargonWarningArticle: AnalyzedArticle = {
@@ -719,6 +802,37 @@ function verifyCompoundAndTrapResolver(): void {
     malformedSanitized.article.sentences[0].grammarAnnotations[0].usageExamples,
     undefined
   );
+
+  // Malformed optional wordSteps/trick inside an otherwise valid example should drop cleanly without losing parent example
+  const malformedStepsInput = {
+    ...checked.article,
+    sentences: [
+      {
+        ...checked.article.sentences[0],
+        grammarAnnotations: [
+          ...anns.slice(0, 2),
+          {
+            ...anns[2],
+            usageExamples: [
+              {
+                ...anns[2].usageExamples![0],
+                wordSteps: [{ bad: true }],
+                trick: { en: "only english" },
+              } as unknown as NonNullable<(typeof anns)[2]["usageExamples"]>[number],
+            ],
+          },
+        ],
+      },
+    ],
+  };
+  const malformedStepsSanitized = sanitizeArticleDocument(malformedStepsInput);
+  assert.equal(malformedStepsSanitized.warnings.length, 0);
+  const cleanedEx =
+    malformedStepsSanitized.article.sentences[0].grammarAnnotations[2]
+      .usageExamples?.[0];
+  assert.ok(cleanedEx);
+  assert.equal(cleanedEx.wordSteps, undefined);
+  assert.equal(cleanedEx.trick, undefined);
 }
 
 async function verifyLiveArchiveCoverage(): Promise<void> {

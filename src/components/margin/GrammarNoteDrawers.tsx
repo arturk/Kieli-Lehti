@@ -1,5 +1,6 @@
 import { BookOpen, ChevronDown, Lightbulb, ListChecks } from "lucide-react";
 import { useId, useState, type ReactNode } from "react";
+import { getExamplesForCanonicalRule } from "../../data/grammarRuleExamples";
 import type { CanonicalGrammarRuleId } from "../../data/grammarScopeRules";
 import { useI18n } from "../../i18n/I18nContext";
 import {
@@ -150,6 +151,14 @@ export function GrammarNoteDrawers({
     activeAnnotation.grammarBookExplanations ??
     (useStaticSimpleForLegacy ? activeAnnotation.explanations : undefined);
   const usageExamples = activeAnnotation.usageExamples ?? [];
+  const ruleExampleCount = matchedRules.reduce(
+    (sum, rule) => sum + getExamplesForCanonicalRule(rule.id).length,
+    0
+  );
+  const totalExamplesCount =
+    (hasVisibleLangs ? usageExamples.length : 0) + ruleExampleCount;
+  const showExamplesDrawer =
+    hasVisibleLangs || (showFiOnlyScopeFallback && ruleExampleCount > 0);
 
   if (!showSimpleDrawer && !(showFiOnlyScopeFallback && groupedScopes.length > 0)) {
     return null;
@@ -246,7 +255,7 @@ export function GrammarNoteDrawers({
         </DrawerSection>
       )}
 
-      {hasVisibleLangs && (
+      {showExamplesDrawer && (
         <DrawerSection
           drawerKey="examples"
           isOpen={openSections.examples}
@@ -254,16 +263,19 @@ export function GrammarNoteDrawers({
           icon={<ListChecks className="h-3.5 w-3.5" />}
           title={messages.marginRail.drawerExamplesTitle}
           subtitle={
-            usageExamples.length > 0
+            totalExamplesCount > 0
               ? t(messages.marginRail.drawerExamplesCount, {
-                  count: usageExamples.length,
+                  count: totalExamplesCount,
                 })
               : messages.marginRail.drawerExamplesSubtitle
           }
         >
           <ExamplesDrawerBody
             usageExamples={usageExamples}
+            matchedRules={matchedRules}
             visibleLangs={visibleLangs}
+            showFiOnlyScopeFallback={showFiOnlyScopeFallback}
+            ruleLink={ruleLink}
             spanAnimationKey={spanAnimationKey}
           />
         </DrawerSection>

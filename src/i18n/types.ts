@@ -113,6 +113,15 @@ export interface TranslationMessages {
     bookPhraseRuleLabel: string;
     exampleRecipeStepLabel: string;
     exampleResultLabel: string;
+    exampleStepsLabel: string;
+    exampleTrickLabel: string;
+    exampleRulePatternsLabel: string;
+    examplePhraseSectionLabel: string;
+    exampleStepCounter: string;
+    exampleAllSteps: string;
+    examplePrevStepAria: string;
+    exampleNextStepAria: string;
+    exampleWhyPrefix: string;
     legacyBookFallback: string;
     legacyExamplesFallback: string;
     grammarScopeSection: string;

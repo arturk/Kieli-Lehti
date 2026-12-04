@@ -37,9 +37,17 @@ const VALID_CATEGORIES = new Set<GrammarCategory>([
   "connector",
 ]);
 
+export interface RawWordStepPayload {
+  formFi?: string;
+  changeHint?: string;
+  reason?: Record<TargetLanguage, string>;
+}
+
 export interface RawUsageExamplePayload {
   goal?: Record<TargetLanguage, string>;
   steps?: Record<TargetLanguage, string>;
+  wordSteps?: RawWordStepPayload[];
+  trick?: Record<TargetLanguage, string>;
   exampleFi?: string;
   translation?: Record<TargetLanguage, string>;
 }
@@ -205,21 +213,43 @@ export function materializeArticle(
       const bookRu = (ann.grammarBookExplanations?.ru ?? "").trim();
       const validExamples = Array.isArray(ann.usageExamples)
         ? ann.usageExamples
-            .map((ex) => ({
-              goal: {
-                en: (ex.goal?.en ?? "").trim(),
-                ru: (ex.goal?.ru ?? "").trim(),
-              },
-              steps: {
-                en: (ex.steps?.en ?? "").trim(),
-                ru: (ex.steps?.ru ?? "").trim(),
-              },
-              exampleFi: (ex.exampleFi ?? "").trim(),
-              translation: {
-                en: (ex.translation?.en ?? "").trim(),
-                ru: (ex.translation?.ru ?? "").trim(),
-              },
-            }))
+            .map((ex) => {
+              const validWordSteps = Array.isArray(ex.wordSteps)
+                ? ex.wordSteps
+                    .slice(0, 6)
+                    .map((ws) => ({
+                      formFi: (ws.formFi ?? "").trim(),
+                      ...(typeof ws.changeHint === "string" && ws.changeHint.trim()
+                        ? { changeHint: ws.changeHint.trim() }
+                        : {}),
+                      reason: {
+                        en: (ws.reason?.en ?? "").trim(),
+                        ru: (ws.reason?.ru ?? "").trim(),
+                      },
+                    }))
+                    .filter((ws) => ws.formFi && ws.reason.en && ws.reason.ru)
+                : [];
+              const trickEn = (ex.trick?.en ?? "").trim();
+              const trickRu = (ex.trick?.ru ?? "").trim();
+
+              return {
+                goal: {
+                  en: (ex.goal?.en ?? "").trim(),
+                  ru: (ex.goal?.ru ?? "").trim(),
+                },
+                steps: {
+                  en: (ex.steps?.en ?? "").trim(),
+                  ru: (ex.steps?.ru ?? "").trim(),
+                },
+                ...(validWordSteps.length > 0 ? { wordSteps: validWordSteps } : {}),
+                ...(trickEn && trickRu ? { trick: { en: trickEn, ru: trickRu } } : {}),
+                exampleFi: (ex.exampleFi ?? "").trim(),
+                translation: {
+                  en: (ex.translation?.en ?? "").trim(),
+                  ru: (ex.translation?.ru ?? "").trim(),
+                },
+              };
+            })
             .filter(
               (ex) =>
                 ex.goal.en &&

@@ -94,6 +94,15 @@ export const ruMessages: TranslationMessages = {
     bookPhraseRuleLabel: "Правило для этой фразы",
     exampleRecipeStepLabel: "Как собрать",
     exampleResultLabel: "Пример",
+    exampleStepsLabel: "Шаги сборки слова",
+    exampleTrickLabel: "Приём преподавателя",
+    exampleRulePatternsLabel: "Пошаговые модели правила",
+    examplePhraseSectionLabel: "По этой фразе",
+    exampleStepCounter: "Шаг {{current}} / {{total}}",
+    exampleAllSteps: "Все шаги",
+    examplePrevStepAria: "Предыдущий шаг",
+    exampleNextStepAria: "Следующий шаг",
+    exampleWhyPrefix: "Почему:",
     legacyBookFallback:
       "Подробное правило учебника для конкретной фразы появится в новых статьях.",
     legacyExamplesFallback:

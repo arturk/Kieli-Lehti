@@ -94,6 +94,15 @@ export const enMessages: TranslationMessages = {
     bookPhraseRuleLabel: "Rule for this phrase",
     exampleRecipeStepLabel: "How to build it",
     exampleResultLabel: "Example",
+    exampleStepsLabel: "Word-building steps",
+    exampleTrickLabel: "Teacher trick",
+    exampleRulePatternsLabel: "Step-by-step rule patterns",
+    examplePhraseSectionLabel: "In this phrase",
+    exampleStepCounter: "Step {{current}} / {{total}}",
+    exampleAllSteps: "All steps",
+    examplePrevStepAria: "Previous transformation step",
+    exampleNextStepAria: "Next transformation step",
+    exampleWhyPrefix: "Why:",
     legacyBookFallback:
       "Detailed phrase-level grammar book notes appear on newly parsed articles.",
     legacyExamplesFallback:

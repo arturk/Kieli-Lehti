@@ -166,21 +166,49 @@ export function applyStaticGrammarChecks(article: AnalyzedArticle): {
             }
           : undefined;
 
-        const sanitizedExamples = ann.usageExamples?.map((ex) => ({
-          goal: {
-            en: sanitizePlainExplanationText(ex.goal.en),
-            ru: sanitizePlainExplanationText(ex.goal.ru),
-          },
-          steps: {
-            en: sanitizePlainExplanationText(ex.steps.en),
-            ru: sanitizePlainExplanationText(ex.steps.ru),
-          },
-          exampleFi: sanitizePlainExplanationText(ex.exampleFi),
-          translation: {
-            en: sanitizePlainExplanationText(ex.translation.en),
-            ru: sanitizePlainExplanationText(ex.translation.ru),
-          },
-        }));
+        const sanitizedExamples = ann.usageExamples?.map((ex) => {
+          const sanitizedWordSteps = ex.wordSteps
+            ?.map((ws) => ({
+              formFi: sanitizePlainExplanationText(ws.formFi),
+              ...(ws.changeHint?.trim()
+                ? { changeHint: ws.changeHint.trim() }
+                : {}),
+              reason: {
+                en: sanitizePlainExplanationText(ws.reason.en),
+                ru: sanitizePlainExplanationText(ws.reason.ru),
+              },
+            }))
+            .filter((ws) => ws.formFi && ws.reason.en && ws.reason.ru);
+
+          const trickEn = ex.trick?.en
+            ? sanitizePlainExplanationText(ex.trick.en)
+            : "";
+          const trickRu = ex.trick?.ru
+            ? sanitizePlainExplanationText(ex.trick.ru)
+            : "";
+
+          return {
+            goal: {
+              en: sanitizePlainExplanationText(ex.goal.en),
+              ru: sanitizePlainExplanationText(ex.goal.ru),
+            },
+            steps: {
+              en: sanitizePlainExplanationText(ex.steps.en),
+              ru: sanitizePlainExplanationText(ex.steps.ru),
+            },
+            ...(sanitizedWordSteps && sanitizedWordSteps.length > 0
+              ? { wordSteps: sanitizedWordSteps }
+              : {}),
+            ...(trickEn && trickRu
+              ? { trick: { en: trickEn, ru: trickRu } }
+              : {}),
+            exampleFi: sanitizePlainExplanationText(ex.exampleFi),
+            translation: {
+              en: sanitizePlainExplanationText(ex.translation.en),
+              ru: sanitizePlainExplanationText(ex.translation.ru),
+            },
+          };
+        });
 
         const sanitizedAnn: GrammarAnnotation = {
           ...ann,

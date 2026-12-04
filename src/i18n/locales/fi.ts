@@ -94,6 +94,15 @@ export const fiMessages: TranslationMessages = {
     bookPhraseRuleLabel: "Tämän ilmauksen sääntö",
     exampleRecipeStepLabel: "Näin rakennat",
     exampleResultLabel: "Esimerkki",
+    exampleStepsLabel: "Sanan rakennusvaiheet",
+    exampleTrickLabel: "Opettajan vinkki",
+    exampleRulePatternsLabel: "Säännön vaiheittaiset mallit",
+    examplePhraseSectionLabel: "Tässä fraasissa",
+    exampleStepCounter: "Vaihe {{current}} / {{total}}",
+    exampleAllSteps: "Kaikki vaiheet",
+    examplePrevStepAria: "Edellinen vaihe",
+    exampleNextStepAria: "Seuraava vaihe",
+    exampleWhyPrefix: "Miksi:",
     legacyBookFallback:
       "Tarkempi lausekohtainen oppikirjasääntö näkyy uusissa artikkeleissa.",
     legacyExamplesFallback:

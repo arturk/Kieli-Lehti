@@ -102,9 +102,17 @@ export interface TextSegment {
   spanId?: string;
 }
 
+export interface GrammarWordStep {
+  formFi: string;
+  changeHint?: string;
+  reason: Record<TargetLanguage, string>;
+}
+
 export interface GrammarUsageExample {
   goal: Record<TargetLanguage, string>;
   steps: Record<TargetLanguage, string>;
+  wordSteps?: GrammarWordStep[];
+  trick?: Record<TargetLanguage, string>;
   exampleFi: string;
   translation: Record<TargetLanguage, string>;
 }
