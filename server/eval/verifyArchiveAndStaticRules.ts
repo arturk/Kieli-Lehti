@@ -437,11 +437,11 @@ function verifyCompoundAndTrapResolver(): void {
   assert.equal(defaultPacked.length, 2);
   assert.equal(
     getGeminiThinkingLevelForTask("gemini-4-hydrogen", "single-article"),
-    ThinkingLevel.MEDIUM
+    ThinkingLevel.LOW
   );
   assert.equal(
     getGeminiThinkingLevelForTask("gemini-4-hydrogen", "batch-articles"),
-    ThinkingLevel.MEDIUM
+    ThinkingLevel.LOW
   );
   assert.equal(
     getGeminiThinkingLevelForTask("gemini-4-hydrogen", "simplify-explanations"),
@@ -466,6 +466,11 @@ function verifyCompoundAndTrapResolver(): void {
   assert.equal(
     classifyFailureKind(new Error("503 UNAVAILABLE"), "503 UNAVAILABLE"),
     "server_5xx"
+  );
+  const abortDomErr = new DOMException("This operation was aborted", "TimeoutError");
+  assert.equal(
+    classifyFailureKind(abortDomErr, abortDomErr.message),
+    "timeout"
   );
   assert.equal(
     classifyFailureKind(new ArticleValidationError("Sentence S1 mismatch"), "Sentence S1 mismatch"),

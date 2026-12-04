@@ -387,7 +387,7 @@ export function validateMaterializedArticle(
       reconstructedCanon.replace(/\s+/g, "") !== expectedCanon.replace(/\s+/g, "")
     ) {
       throw new ArticleValidationError(
-        `Sentence S${expected.sentenceIndex} Finnish text mismatch.`
+        `Sentence S${expected.sentenceIndex} Finnish text mismatch (expected="${expectedCanon.slice(0, 120)}" vs got="${reconstructedCanon.slice(0, 120)}").`
       );
     }
 

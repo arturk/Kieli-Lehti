@@ -4,6 +4,8 @@ import { normalizeWhitespace } from "../utils/finnishSentences.ts";
 export function canonicalizeFinnishForComparison(text: string): string {
   return normalizeWhitespace(
     text
+      .replace(/[\u00AD\u200B\uFEFF]/g, "")
+      .replace(/…/g, "...")
       .replace(/[”″„«»]/g, '"')
       .replace(/[’‘‚]/g, "'")
       .replace(/[–—]/g, "-")

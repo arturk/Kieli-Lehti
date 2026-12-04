@@ -147,18 +147,22 @@ function isAuthError(msg: string): boolean {
   );
 }
 
-function isTimeoutError(msg: string): boolean {
+function isTimeoutError(err: unknown, msg: string): boolean {
+  const errName = err instanceof Error ? err.name : "";
   return (
+    errName === "TimeoutError" ||
+    errName === "AbortError" ||
     msg.includes("DEADLINE_EXCEEDED") ||
     msg.includes("ETIMEDOUT") ||
     msg.includes("ECONNRESET") ||
     msg.includes("TimeoutError") ||
     msg.includes("AbortError") ||
+    msg.includes("operation was aborted") ||
     msg.includes("timed out")
   );
 }
 
-function isQuotaOrAvailabilityError(msg: string): boolean {
+function isQuotaOrAvailabilityError(err: unknown, msg: string): boolean {
   return (
     msg.includes("429") ||
     msg.includes("RESOURCE_EXHAUSTED") ||
@@ -168,7 +172,7 @@ function isQuotaOrAvailabilityError(msg: string): boolean {
     msg.includes("500") ||
     msg.includes("502") ||
     msg.includes("504") ||
-    isTimeoutError(msg)
+    isTimeoutError(err, msg)
   );
 }
 
@@ -190,7 +194,7 @@ export function classifyFailureKind(err: unknown, msg: string): AiFailureKind {
   if (msg.includes("429") || msg.includes("RESOURCE_EXHAUSTED")) {
     return "rate_limit_429";
   }
-  if (isTimeoutError(msg)) return "timeout";
+  if (isTimeoutError(err, msg)) return "timeout";
   if (
     msg.includes("503") ||
     msg.includes("UNAVAILABLE") ||
@@ -240,9 +244,7 @@ export function getGeminiThinkingLevelForTask(
       ? ThinkingLevel.MINIMAL
       : ThinkingLevel.LOW;
   }
-  return task === "simplify-explanations"
-    ? ThinkingLevel.LOW
-    : ThinkingLevel.MEDIUM;
+  return ThinkingLevel.LOW;
 }
 
 class GeminiProvider implements AiModelProvider {
@@ -319,7 +321,7 @@ class GeminiProvider implements AiModelProvider {
           responseMimeType: "application/json",
           responseSchema: request.responseSchema,
           seed: 42,
-          abortSignal: AbortSignal.timeout(120_000),
+          abortSignal: AbortSignal.timeout(90_000),
         },
       });
 
@@ -383,7 +385,7 @@ class GeminiProvider implements AiModelProvider {
           retryableSameProvider: false,
         });
       }
-      if (isQuotaOrAvailabilityError(msg)) {
+      if (isQuotaOrAvailabilityError(err, msg)) {
         throw new ProviderExecutionError(msg, {
           disableForRun: false,
           failoverEligible: true,
