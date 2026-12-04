@@ -100,8 +100,33 @@ function isQuotaOrAvailabilityError(msg: string): boolean {
     msg.includes("DEADLINE_EXCEEDED") ||
     msg.includes("ETIMEDOUT") ||
     msg.includes("ECONNRESET") ||
-    msg.includes("TimeoutError")
+    msg.includes("TimeoutError") ||
+    msg.includes("AbortError") ||
+    msg.includes("timed out")
   );
+}
+
+function isModelOrRequestUnsupportedError(msg: string): boolean {
+  return (
+    msg.includes("INVALID_ARGUMENT") ||
+    msg.includes("NOT_FOUND") ||
+    msg.includes("404") ||
+    (msg.includes("400") && (msg.includes("model") || msg.includes("schema") || msg.includes("thinking")))
+  );
+}
+
+export function getGeminiThinkingLevelForTask(
+  model: string,
+  task: AiTaskKind
+): ThinkingLevel {
+  if (model.includes("flash-lite")) {
+    return task === "simplify-explanations"
+      ? ThinkingLevel.MINIMAL
+      : ThinkingLevel.LOW;
+  }
+  return task === "simplify-explanations"
+    ? ThinkingLevel.LOW
+    : ThinkingLevel.MEDIUM;
 }
 
 class GeminiProvider implements AiModelProvider {
@@ -109,7 +134,6 @@ class GeminiProvider implements AiModelProvider {
   public readonly keyGroup = "gemini";
   public readonly model: string;
   public readonly preferredMaxBatchSize = serverConfig.maxArticlesPerBatch;
-  private readonly defaultThinkingLevel: ThinkingLevel;
   private client: GoogleGenAI | null = null;
   private cachedApiKey = "";
   private lastRequestCompletedAt = 0;
@@ -117,11 +141,9 @@ class GeminiProvider implements AiModelProvider {
   public constructor(options: {
     id: string;
     model: string;
-    thinkingLevel: ThinkingLevel;
   }) {
     this.id = options.id;
     this.model = options.model;
-    this.defaultThinkingLevel = options.thinkingLevel;
   }
 
   public isConfigured(): boolean {
@@ -166,20 +188,34 @@ class GeminiProvider implements AiModelProvider {
     const ai = this.getClient();
     await this.paceForRateLimit();
     try {
+      const thinkingLevel = getGeminiThinkingLevelForTask(this.model, request.task);
       const response = await ai.models.generateContent({
         model: this.model,
         contents: request.userPrompt,
         config: {
           systemInstruction: request.systemInstruction,
-          thinkingConfig: { thinkingLevel: this.defaultThinkingLevel },
+          thinkingConfig: { thinkingLevel },
           responseMimeType: "application/json",
           responseSchema: request.responseSchema,
+          seed: 42,
+          abortSignal: AbortSignal.timeout(120_000),
         },
       });
 
+      const finishReason = String(
+        response.candidates?.[0]?.finishReason ?? ""
+      ).toUpperCase();
+      if (finishReason.includes("MAX_TOKENS")) {
+        throw new Error(
+          `MAX_TOKENS reached on ${this.model} before finishing JSON output.`
+        );
+      }
+
       const jsonText = stripMarkdownJsonFences(response.text ?? "");
       if (!jsonText) {
-        throw new Error(`Empty response returned from ${this.model}.`);
+        throw new Error(
+          `Empty response returned from ${this.model} (finishReason=${finishReason || "unknown"}).`
+        );
       }
       return jsonText;
     } catch (err) {
@@ -196,6 +232,13 @@ class GeminiProvider implements AiModelProvider {
         });
       }
       if (isDailyQuotaExhausted(msg)) {
+        throw new ProviderExecutionError(msg, {
+          disableForRun: true,
+          failoverEligible: true,
+          retryableSameProvider: false,
+        });
+      }
+      if (isModelOrRequestUnsupportedError(msg)) {
         throw new ProviderExecutionError(msg, {
           disableForRun: true,
           failoverEligible: true,
@@ -351,12 +394,10 @@ export class AiProviderPool {
     new GeminiProvider({
       id: "gemini",
       model: "gemini-4-hydrogen",
-      thinkingLevel: ThinkingLevel.LOW,
     }),
     new GeminiProvider({
       id: "gemini-lite",
       model: "gemini-3.1-flash-lite",
-      thinkingLevel: ThinkingLevel.MINIMAL,
     }),
     new DeepSeekFlashProvider(),
   ];
@@ -488,8 +529,20 @@ export class AiProviderPool {
             continue;
           }
 
-          // Never retry deterministic MAX_TOKENS output-length failures on the exact same batch
+          // Never retry deterministic MAX_TOKENS output-length failures on the exact same provider/batch
           if (msg.includes("MAX_TOKENS") || attempt === maxAttempts) {
+            const nextProvider = hasBackup
+              ? activeProviders.find(
+                  (candidate, idx) =>
+                    idx > i && !this.disabledProviders.has(candidate.id)
+                )
+              : undefined;
+            if (nextProvider) {
+              onLog?.(
+                `[Pool: ${request.label}] ${provider.id} (${provider.model}) failed output/validation (${msg}); failing over to ${nextProvider.id} (${nextProvider.model}).`
+              );
+              break;
+            }
             throw err;
           }
           onLog?.(

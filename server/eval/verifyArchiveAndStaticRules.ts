@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { ThinkingLevel } from "@google/genai";
 import { GRAMMAR_SCOPE_FAMILIES } from "../../src/data/grammarScopeRules.ts";
 import {
   getRevealTargetLanguages,
@@ -31,6 +32,7 @@ import {
 } from "../../src/utils/savedDeckStorage.ts";
 import { repairTranslationJoinSpacing } from "../ai/segmentAlignment.ts";
 import { packArticleBatches } from "../ai/linguisticAnalyzer.ts";
+import { getGeminiThinkingLevelForTask } from "../ai/providerPool.ts";
 import { applyStaticGrammarChecks } from "../ai/staticGrammarValidator.ts";
 import { cloudflarePublisher } from "../repositories/cloudflarePublisher.ts";
 import { EditionRepository } from "../repositories/editionRepository.ts";
@@ -421,6 +423,30 @@ function verifyCompoundAndTrapResolver(): void {
   assert.equal(packed.length, 2);
   assert.equal(packed[0].length, 1);
   assert.equal(packed[1].length, 2);
+
+  const medRaw = { ...extractedIs, paragraphs: Array.from({ length: 5 }, (_, i) => `Lyhyt virke ${i + 1}.`) };
+  const defaultPacked = packArticleBatches([medRaw, medRaw], 2);
+  assert.equal(defaultPacked.length, 2);
+  assert.equal(
+    getGeminiThinkingLevelForTask("gemini-4-hydrogen", "single-article"),
+    ThinkingLevel.MEDIUM
+  );
+  assert.equal(
+    getGeminiThinkingLevelForTask("gemini-4-hydrogen", "batch-articles"),
+    ThinkingLevel.MEDIUM
+  );
+  assert.equal(
+    getGeminiThinkingLevelForTask("gemini-4-hydrogen", "simplify-explanations"),
+    ThinkingLevel.LOW
+  );
+  assert.equal(
+    getGeminiThinkingLevelForTask("gemini-3.1-flash-lite", "single-article"),
+    ThinkingLevel.LOW
+  );
+  assert.equal(
+    getGeminiThinkingLevelForTask("gemini-3.1-flash-lite", "simplify-explanations"),
+    ThinkingLevel.MINIMAL
+  );
 
   // 3c. Unified site & translation language mapping
   assert.equal(getTargetLanguageForLocale("en"), "en");

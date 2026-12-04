@@ -111,7 +111,7 @@ function buildArticleAnalysisObjectSchema(
                 spanId: { type: Type.STRING },
                 category: {
                   type: Type.STRING,
-                  description: "'case' | 'rection' | 'clause' | 'subject' | 'connector'",
+                  enum: ["case", "rection", "clause", "subject", "connector"],
                 },
                 label: { type: Type.STRING },
                 ruleIds: {
@@ -124,7 +124,7 @@ function buildArticleAnalysisObjectSchema(
                 grammarBookExplanations: buildLanguageStringMapSchema(strategies),
                 usageExamples: {
                   type: Type.ARRAY,
-                  description: "2-3 conversational recipes showing different ways to use this rule.",
+                  description: "2 concise conversational recipes showing how to use this rule.",
                   items: {
                     type: Type.OBJECT,
                     properties: {

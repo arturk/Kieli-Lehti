@@ -289,28 +289,28 @@ ${languageBrief}
 CRITICAL INSTRUCTIONS FOR TRILINGUAL ALIGNMENT (apply to every article):
 1. Sentences are already split and numbered [S0], [S1], ... in reading order. Return one entry in \`sentences\` for EVERY input \`[S{N}]\` with matching \`sentenceIndex: N\`. Do NOT omit, merge, or skip any sentence.
 2. For each sentence:
-   - Concatenating \`fiSegments.map(s => s.text).join("")\` MUST reconstruct the exact original Finnish sentence \`[S{N}]\` character-for-character (including spaces and punctuation). Keep leading/trailing spaces as plain un-tagged segments (\`{ "text": " " }\`) when possible, and do NOT tag terminal sentence punctuation (\`.\`, \`!\`, \`?\`) with a phrase's \`spanId\`.
+   - Copy \`[S{N}]\` verbatim into \`fiSegments\`: concatenating \`fiSegments.map(s => s.text).join("")\` MUST match the exact original Finnish sentence character-for-character (keep every space, letter, and punctuation mark; put leading/trailing spaces into plain un-tagged segments \`{ "text": " " }\` and leave terminal \`.\`/\`!\`/\`?\` untagged).
    - Concatenating \`translations.en.map(s => s.text).join("")\` and \`translations.ru.map(s => s.text).join("")\` MUST produce natural, accurate English and Russian translations.
-   - Partition almost the entire sentence into 2 to 4 meaningful, non-overlapping grammatical phrases (subject noun phrase, verb + governed noun/infinitive/complement, local case or postposition phrase, subordinate clause), leaving only bare punctuation or ungrouped glue spaces untagged. Never tag a lone verb (e.g. "kurkistaa" or "joutuvat") without the governed case noun or infinitive it pairs with.
-   - Tag each selected grammatical phrase with a short \`spanId\` (e.g. "s1", "s2", "s3", "s4").
-   - Every \`spanId\` used in \`fiSegments\` MUST also tag the corresponding phrase in BOTH \`translations.en\` AND \`translations.ru\`, AND have a matching entry in \`grammarAnnotations\`.
+   - Partition the sentence into 2 to 3 meaningful, non-overlapping grammatical phrases (subject noun phrase, verb + governed noun/infinitive/complement, local case or postposition phrase, subordinate clause), leaving bare punctuation or glue spaces untagged. Never tag a lone verb (e.g. "kurkistaa" or "joutuvat") without the governed case noun or infinitive it pairs with.
+   - Tag each selected grammatical phrase with a short \`spanId\` (e.g. "s1", "s2", "s3").
+   - Ensure the EXACT same \`spanId\` set appears in \`fiSegments\`, \`translations.en\`, \`translations.ru\`, AND \`grammarAnnotations\`.
    - When Finnish word order packs words together in one block while English/Russian splits them around another clause (for example, a pre-nominal Finnish participle \`[Jokereista lähtöpassit saanut](s1) [Maxime Fortier on palaamassa](s2)\` vs. English \`[Maxime Fortier](s2), [who got his marching orders from Jokerit](s1), [is returning](s2)\`), or vice versa (such as Finnish split negation \`[ei](s1) ollut ... [kuullut](s1)\`), reuse the SAME \`spanId\` on each separated piece instead of swallowing unrelated words into another span.
    - Do NOT output \`finnishFeature\` or \`mappings\`; the caller computes those directly from your \`spanId\` segments (joining split pieces with \`...\`).
 3. For \`category\`, strictly use one of: "case", "rection", "clause", "subject", "connector".
 4. For \`ruleIds\`, output 1 to 3 canonical IDs from this exact list matching every grammar rule active in the phrase (for example \`["perfekti", "ma-infinitiivi-illatiivi"]\` for \`on pyrkinyt ratkaisemaan\`):
    ${getCanonicalRuleIdPromptList()}
-5. In \`grammarAnnotations\`, populate ALL THREE layered study fields in both \`en\` and \`ru\` (never include CEFR tags like A1/B1/C1):
+5. In \`grammarAnnotations\`, keep output crisp and compact while populating ALL THREE layered study fields in both \`en\` and \`ru\` (never include CEFR tags like A1/B1/C1):
    - \`simpleExplanations\`: Explain how this phrase works as if talking directly to an 8-9 year old child who has NEVER heard of grammar words. Write exactly two short, warm, concrete sentences:
      * STRICT JARGON BAN for \`simpleExplanations\`: Do NOT put bracketed grammar terms like \`(partitiivi)\`, \`(elatiivi)\`, or \`(ma-infinitiivi-illatiivi)\` inside \`simpleExplanations\`—keep all official Finnish grammar names inside \`grammarBookExplanations\`. NEVER use linguistics words like \`governs\`, \`partitive\`, \`nominative\`, \`genitive\`, \`inessive\`, \`elative\`, \`illative\`, \`infinitive\`, \`predicate\`, \`suffix\`, \`stem\`, \`clause\`, \`modifier\`, \`subject\`, \`object\`, \`plural\`, \`singular\`, \`управляет\`, \`падеж\`, \`партитив\`, \`номинатив\`, \`генитив\`, \`инфинитив\`, \`суффикс\`, \`основа\`, \`предикат\`, \`сказуемое\`, \`подлежащее\`, \`дополнение\`, \`причастие\`. Use everyday words like \`ending\`, \`word\`, \`action word\`, \`helper word\`, \`more than one\`, \`pointing arrow\`, \`окончание\`, \`концовка\`, \`слово\`, \`слово-действие\`.
      * Sentence 1: Show which ending or helper word Finnish glues onto these words and what picture/feeling it gives.
      * Sentence 2: Compare in plain everyday speech how English or Russian says the same thing.
    - \`grammarBookExplanations\`: Write 2 crisp grammar-textbook sentences giving the real grammatical rule, official Finnish terms in brackets (e.g. \`(partitiivi)\`, \`(verbirektio)\`, \`(ma-infinitiivi-illatiivi)\`), stem/formation mechanics, and syntactic conditions.
-   - \`usageExamples\`: Provide 2 to 3 conversational "how-to-use-it" recipes showing different everyday ways to apply the same rule on fresh words (not repeating the article sentence verbatim):
+   - \`usageExamples\`: Provide 2 concise conversational "how-to-use-it" recipes (1 short sentence per field) showing everyday ways to apply the same rule on fresh words (not repeating the article sentence verbatim):
      * \`goal\` (en, ru): What the speaker wants to say, e.g. "I want to say an action is happening right now continuously..."
      * \`steps\` (en, ru): Plain step-by-step recipe telling which base words to pick, what form to put them in, and what ending to attach (in plain language).
      * \`exampleFi\`: Short natural Finnish example sentence illustrating that recipe.
      * \`translation\` (en, ru): Accurate English and Russian translation of \`exampleFi\`.
-6. Extract 7–9 useful Finnish vocabulary items in \`vocabulary\` with \`sentenceIndex\` pointing to the \`[S{N}]\` sentence where \`formInArticle\` appears, plus \`glosses.en\` and \`glosses.ru\`. Do NOT repeat context sentences; the caller copies them from \`sentences[sentenceIndex]\`.
+6. Extract 5–7 useful Finnish vocabulary items in \`vocabulary\` with \`sentenceIndex\` pointing to the \`[S{N}]\` sentence where \`formInArticle\` appears, plus \`glosses.en\` and \`glosses.ru\`. Do NOT repeat context sentences; the caller copies them from \`sentences[sentenceIndex]\`.
 
 Reference example of the exact output structure:
 ${STATIC_CACHEABLE_EXAMPLE}`;
