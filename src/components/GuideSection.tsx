@@ -139,8 +139,29 @@ export function GuideModal({ isOpen, onClose }: GuideModalProps) {
           </button>
         </div>
 
-        <div className="px-6 py-5">
+        <div className="max-h-[70vh] overflow-y-auto px-6 py-5 space-y-6">
           <GuideStepsGrid columns={1} />
+
+          <div className="border-t border-[var(--hairline)] pt-4 space-y-3">
+            <h3 className="font-serif-editorial text-base font-semibold text-[var(--ink-primary)]">
+              {messages.guide.beginnerTitle}
+            </h3>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {messages.guide.beginnerTips.map((tip, idx) => (
+                <div
+                  key={idx}
+                  className="rounded-md border border-[var(--hairline)] bg-[var(--bg-canvas)]/70 p-3 space-y-1"
+                >
+                  <p className="text-xs font-semibold text-[var(--ink-primary)]">
+                    {tip.title}
+                  </p>
+                  <p className="text-xs leading-relaxed text-[var(--ink-secondary)]">
+                    {tip.body}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
 
         <div className="flex justify-end border-t border-[var(--hairline)] bg-[var(--bg-surface)]/45 px-6 py-3">

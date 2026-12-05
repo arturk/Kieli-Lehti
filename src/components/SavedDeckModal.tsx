@@ -1,5 +1,10 @@
-import { Trash2, X } from "lucide-react";
+import { Plus, Trash2, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
+import {
+  createStarterCoreDeckItems,
+  STARTER_CORE_CARD_COUNT,
+  STARTER_DECK_ARTICLE_ID,
+} from "../data/beginnerStarterData";
 import { useI18n } from "../i18n/I18nContext";
 import type { RecallRating, SavedDeckItem } from "../types/flashcards";
 import { savedItemToReviewCard } from "../utils/flashcardMappers";
@@ -14,6 +19,7 @@ interface SavedDeckModalProps {
   onRateCard: (id: string, rating: RecallRating) => void;
   onRemoveItem: (id: string) => void;
   onClearDeck: () => void;
+  onAddStarterDeck?: (items: SavedDeckItem[]) => void;
   onOpenArticle: (articleId: string) => void;
   availableArticleIds?: ReadonlySet<string>;
 }
@@ -28,6 +34,7 @@ export function SavedDeckModal({
   onRateCard,
   onRemoveItem,
   onClearDeck,
+  onAddStarterDeck,
   onOpenArticle,
   availableArticleIds,
 }: SavedDeckModalProps) {
@@ -35,6 +42,12 @@ export function SavedDeckModal({
   const [filter, setFilter] = useState<DeckFilter>("all");
   const [cardIndex, setCardIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
+
+  const starterItems = useMemo(() => createStarterCoreDeckItems(), []);
+  const hasMissingStarterCards = useMemo(() => {
+    const existingIds = new Set(items.map((item) => item.id));
+    return starterItems.some((item) => !existingIds.has(item.id));
+  }, [items, starterItems]);
 
   const dueCount = useMemo(
     () => items.filter((item) => isSavedItemDue(item)).length,
@@ -137,13 +150,37 @@ export function SavedDeckModal({
 
         <div className="flex-1 overflow-y-auto px-6 py-5 space-y-5">
           {items.length === 0 ? (
-            <div className="rounded-md border border-[var(--hairline)] bg-[var(--bg-canvas)]/70 px-6 py-10 text-center space-y-2.5">
+            <div className="rounded-md border border-[var(--hairline)] bg-[var(--bg-canvas)]/70 px-6 py-10 text-center space-y-3">
               <p className="font-serif-editorial text-lg font-semibold text-[var(--ink-primary)]">
                 {messages.savedPopup.emptyTitle}
               </p>
               <p className="mx-auto max-w-md text-xs leading-relaxed text-[var(--ink-secondary)]">
                 {messages.savedPopup.emptyHint}
               </p>
+              {onAddStarterDeck && (
+                <div className="pt-2 space-y-2.5">
+                  <p className="mx-auto max-w-md text-xs leading-relaxed text-[var(--ink-muted)]">
+                    {messages.savedPopup.starterDeckHint}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onAddStarterDeck(createStarterCoreDeckItems());
+                      setFilter("all");
+                      setCardIndex(0);
+                      setIsFlipped(false);
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-md bg-[var(--accent-lapis)] px-4 py-2 text-xs font-medium text-white hover:opacity-90 transition-opacity cursor-pointer"
+                  >
+                    <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>
+                      {t(messages.savedPopup.loadStarterDeck, {
+                        count: STARTER_CORE_CARD_COUNT,
+                      })}
+                    </span>
+                  </button>
+                </div>
+              )}
             </div>
           ) : (
             <>
@@ -194,19 +231,36 @@ export function SavedDeckModal({
                   ))}
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => {
-                    onClearDeck();
-                    setFilter("all");
-                    setCardIndex(0);
-                    setIsFlipped(false);
-                  }}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-2.5 py-1 text-xs font-medium text-[var(--ink-secondary)] whitespace-nowrap shrink-0 hover:bg-[var(--bg-surface)] hover:text-[#9a3412] transition-colors cursor-pointer"
-                >
-                  <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{messages.savedPopup.clearDeck}</span>
-                </button>
+                <div className="flex flex-wrap items-center gap-2">
+                  {onAddStarterDeck && hasMissingStarterCards && (
+                    <button
+                      type="button"
+                      onClick={() => onAddStarterDeck(createStarterCoreDeckItems())}
+                      className="inline-flex items-center gap-1 rounded-md border border-[var(--accent-lapis)]/40 bg-[var(--bg-card)] px-2.5 py-1 text-xs font-medium text-[var(--accent-lapis)] whitespace-nowrap shrink-0 hover:bg-[var(--bg-surface)] transition-colors cursor-pointer"
+                    >
+                      <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>
+                        {t(messages.savedPopup.loadStarterDeck, {
+                          count: STARTER_CORE_CARD_COUNT,
+                        })}
+                      </span>
+                    </button>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClearDeck();
+                      setFilter("all");
+                      setCardIndex(0);
+                      setIsFlipped(false);
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-2.5 py-1 text-xs font-medium text-[var(--ink-secondary)] whitespace-nowrap shrink-0 hover:bg-[var(--bg-surface)] hover:text-[#9a3412] transition-colors cursor-pointer"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{messages.savedPopup.clearDeck}</span>
+                  </button>
+                </div>
               </div>
 
               {filteredCards.length === 0 ? (
@@ -239,10 +293,9 @@ export function SavedDeckModal({
                     setIsFlipped(false);
                   }}
                   onOpenArticle={onOpenArticle}
-                  isSourceArticleAvailable={
-                    availableArticleIds
-                      ? (id) => availableArticleIds.has(id)
-                      : undefined
+                  isSourceArticleAvailable={(id) =>
+                    id !== STARTER_DECK_ARTICLE_ID &&
+                    (!availableArticleIds || availableArticleIds.has(id))
                   }
                   showSourceMeta
                   minCardHeightClass="min-h-[196px]"

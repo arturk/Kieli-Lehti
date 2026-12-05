@@ -109,6 +109,30 @@ export function useSavedDeck(
     [updateItems]
   );
 
+  const toggleCustomItem = useCallback(
+    (newItem: SavedDeckItem) => {
+      updateItems((prev) => {
+        if (prev.some((item) => item.id === newItem.id)) {
+          return prev.filter((item) => item.id !== newItem.id);
+        }
+        return [newItem, ...prev];
+      });
+    },
+    [updateItems]
+  );
+
+  const addMissingItems = useCallback(
+    (incoming: ReadonlyArray<SavedDeckItem>) => {
+      updateItems((prev) => {
+        const existingIds = new Set(prev.map((item) => item.id));
+        const toAdd = incoming.filter((item) => !existingIds.has(item.id));
+        if (toAdd.length === 0) return prev;
+        return [...prev, ...toAdd];
+      });
+    },
+    [updateItems]
+  );
+
   const clearDeck = useCallback(() => {
     updateItems(() => []);
   }, [updateItems]);
@@ -118,6 +142,8 @@ export function useSavedDeck(
     isSaved,
     toggleVocabEntry,
     toggleGrammarAnnotation,
+    toggleCustomItem,
+    addMissingItems,
     toggleMastered,
     rateCard,
     removeItem,

@@ -96,6 +96,12 @@ export interface TranslationMessages {
     copyLinkAria: string;
     revealTranslations: string;
     hideTranslations: string;
+    syllablesLabel: string;
+    speechNormalLabel: string;
+    speechSlowLabel: string;
+    listenSentenceAria: string;
+    stopAudioAria: string;
+    listenPhraseAria: string;
   };
   marginRail: {
     title: string;
@@ -141,6 +147,10 @@ export interface TranslationMessages {
     emptyHintTranslated: string;
     emptyHintFiOnly: string;
     lockHint: string;
+    wordGuideTitle: string;
+    syllablesPrefix: string;
+    wordTipLabel: string;
+    tapAnyWordHint: string;
   };
   lexicon: {
     kicker: string;
@@ -213,6 +223,9 @@ export interface TranslationMessages {
     storageNote: string;
     clearDeck: string;
     keyboardHint: string;
+    loadStarterDeck: string;
+    starterDeckAdded: string;
+    starterDeckHint: string;
   };
   pagination: {
     navAria: string;
@@ -230,6 +243,11 @@ export interface TranslationMessages {
     closeAria: string;
     dismissButton: string;
     steps: ReadonlyArray<{
+      title: string;
+      body: string;
+    }>;
+    beginnerTitle: string;
+    beginnerTips: ReadonlyArray<{
       title: string;
       body: string;
     }>;

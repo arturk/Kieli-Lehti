@@ -78,6 +78,12 @@ export const fiMessages: TranslationMessages = {
     copyLinkAria: "Kopioi jaettava linkki tähän artikkeliin",
     revealTranslations: "Näytä käännökset",
     hideTranslations: "Piilota käännökset",
+    syllablesLabel: "Tavutus (ta·vu·tus)",
+    speechNormalLabel: "1× nopeus",
+    speechSlowLabel: "0.75× hidas",
+    listenSentenceAria: "Kuuntele virke suomeksi",
+    stopAudioAria: "Pysäytä ääni",
+    listenPhraseAria: "Kuuntele suomeksi",
   },
   marginRail: {
     title: "Kielioppihuomio",
@@ -128,6 +134,11 @@ export const fiMessages: TranslationMessages = {
       "Vie osoitin minkä tahansa korostetun suomenkielisen ilmauksen päälle nähdäksesi sen kielioppihuomion ja perusmuodon.",
     lockHint:
       "Napsauta ilmausta lukitaksesi huomion ja korostaaksesi samat säännöt artikkelissa.",
+    wordGuideTitle: "Sanaopas",
+    syllablesPrefix: "Tavutus:",
+    wordTipLabel: "Aloittelijan vinkki",
+    tapAnyWordHint:
+      "Voit napsauttaa myös pisteviivalla merkittyjä pikkusanoja (esim. 'että', 'mutta', 'on').",
   },
   lexicon: {
     kicker: "Kontekstisanasto · Keskeinen ja vertaileva sanasto",
@@ -202,6 +213,10 @@ export const fiMessages: TranslationMessages = {
     storageNote: "Tallennettu vain tämän laitteen selaimen localStorage-muistiin.",
     clearDeck: "Tyhjennä kaikki",
     keyboardHint: "Pikanäppäimet: ←/→ selaa · Välilyönti käännä · Esc sulje",
+    loadStarterDeck: "Lisää perussanasto ({{count}})",
+    starterDeckAdded: "Perussanasto lisätty",
+    starterDeckHint:
+      "Aloitatko suomen opiskelun? Lisää 24 keskeistä sanaa, pronominia ja peruspäätettä harjoittelun alkuun.",
   },
   pagination: {
     navAria: "Artikkelisivut",
@@ -230,6 +245,25 @@ export const fiMessages: TranslationMessages = {
       {
         title: "Tallenna kortteja ja harjoittele aktiivisesti",
         body: "Lisää sanoja artikkelin sanastosta tai kielioppihuomioita marginaalista selaimesi pakkaan. Avaa yläpalkista Tallennetut harjoitellaksesi päätteitä ja ajastettua kertausta.",
+      },
+    ],
+    beginnerTitle: "Aloitatko alusta? 4 suomen lukemisen perusasiaa",
+    beginnerTips: [
+      {
+        title: "Pääpaino on aina 1. tavulla",
+        body: "Lue SUO-mi, HEL-sin-ki, kah-vi-LA painottaen selvästi ensimmäistä tavua.",
+      },
+      {
+        title: "Äänteen pituus muuttaa merkityksen",
+        body: "Kaksi kirjainta lausutaan selvästi pidempään: tuli vs. tuuli vs. tulli.",
+      },
+      {
+        title: "Jokainen kirjain äännetään",
+        body: "Mykkiä kirjaimia ei ole. Käytä Tavutus- ja Kuuntele 0.75× -apuja lukemisen tukena.",
+      },
+      {
+        title: "Päätteet korvaavat prepositiot",
+        body: "Sijapääte liittyy sanan loppuun: talo → talossa, talosta, talolle.",
       },
     ],
   },

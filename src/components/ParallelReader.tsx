@@ -1,5 +1,15 @@
-import { ChevronLeft, ChevronRight, ExternalLink, List } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  Gauge,
+  List,
+  Square,
+  TextQuote,
+  Volume2,
+} from "lucide-react";
 import { useMemo, useState } from "react";
+import type { FinnishSpeechRate } from "../hooks/useFinnishSpeech";
 import { useI18n } from "../i18n/I18nContext";
 import {
   getRevealTargetLanguages,
@@ -10,6 +20,7 @@ import {
   type ArticleSummary,
   type TargetLanguage,
 } from "../types/linguistics";
+import { syllabifyFinnishText } from "../utils/finnishSyllables";
 import { buildUrlForRoute } from "../utils/urlSync";
 import { ArticleSelect } from "./common/ArticleSelect";
 import { CopyLinkButton } from "./common/CopyLinkButton";
@@ -29,6 +40,16 @@ interface ParallelReaderProps {
   onHoverSpan: (sentenceId: string | null, spanId: string | null) => void;
   onToggleLockSpan: (sentenceId: string, spanId: string) => void;
   onOpenLexicon: () => void;
+  showSyllables: boolean;
+  onChangeShowSyllables: (show: boolean) => void;
+  canInspectWord?: (rawWord: string) => boolean;
+  onInspectWord?: (sentenceId: string, rawWord: string) => void;
+  activePlainWordKey?: string | null;
+  isSpeechSupported: boolean;
+  speakingKey: string | null;
+  speechRate: FinnishSpeechRate;
+  onToggleSpeechRate: () => void;
+  onToggleSpeak: (key: string, text: string) => void;
 }
 
 export function ParallelReader({
@@ -44,6 +65,16 @@ export function ParallelReader({
   onHoverSpan,
   onToggleLockSpan,
   onOpenLexicon,
+  showSyllables,
+  onChangeShowSyllables,
+  canInspectWord,
+  onInspectWord,
+  activePlainWordKey,
+  isSpeechSupported,
+  speakingKey,
+  speechRate,
+  onToggleSpeechRate,
+  onToggleSpeak,
 }: ParallelReaderProps) {
   const { locale, messages, t } = useI18n();
   const [revealedSentenceIds, setRevealedSentenceIds] = useState<
@@ -175,7 +206,9 @@ export function ParallelReader({
         </div>
 
         <h1 className="mt-3 font-serif-editorial text-3xl sm:text-[2.25rem] font-semibold leading-[1.2] tracking-tight text-[var(--ink-primary)] [text-wrap:balance]">
-          {article.titleFi}
+          {showSyllables
+            ? syllabifyFinnishText(article.titleFi)
+            : article.titleFi}
         </h1>
         {headerLangs.map((lang) => (
           <p
@@ -204,14 +237,71 @@ export function ParallelReader({
             ariaLabel={messages.reader.copyLinkAria}
             resetKey={article.id}
           />
+
+          {isSpeechSupported && (
+            <button
+              type="button"
+              onClick={() => onToggleSpeak(`headline::${article.id}`, article.titleFi)}
+              aria-pressed={speakingKey === `headline::${article.id}`}
+              aria-label={messages.reader.listenPhraseAria}
+              className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
+                speakingKey === `headline::${article.id}`
+                  ? "border-[var(--accent-lapis)] bg-[var(--accent-lapis)] text-white"
+                  : "border-[var(--hairline)] bg-[var(--bg-card)] text-[var(--ink-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--ink-primary)]"
+              }`}
+            >
+              {speakingKey === `headline::${article.id}` ? (
+                <Square className="h-3 w-3 fill-current" aria-hidden="true" />
+              ) : (
+                <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
+              <span>{messages.reader.listenPhraseAria}</span>
+            </button>
+          )}
         </div>
       </header>
 
-      <div className="mt-6 border-b border-[var(--hairline)] pb-4">
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--hairline)] pb-4">
         <TranslationToggle
           showTranslations={showTranslations}
           onChange={onChangeShowTranslations}
         />
+
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            aria-pressed={showSyllables}
+            onClick={() => onChangeShowSyllables(!showSyllables)}
+            className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
+              showSyllables
+                ? "border-[var(--accent-lapis)] bg-[var(--accent-lapis)] text-white"
+                : "border-[var(--hairline)] bg-[var(--bg-card)] text-[var(--ink-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--ink-primary)]"
+            }`}
+          >
+            <TextQuote className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{messages.reader.syllablesLabel}</span>
+          </button>
+
+          {isSpeechSupported && (
+            <button
+              type="button"
+              aria-pressed={speechRate === 0.75}
+              onClick={onToggleSpeechRate}
+              className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-medium font-mono-code whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
+                speechRate === 0.75
+                  ? "border-[var(--accent-lapis)] bg-[var(--bg-surface)] text-[var(--accent-lapis)]"
+                  : "border-[var(--hairline)] bg-[var(--bg-card)] text-[var(--ink-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--ink-primary)]"
+              }`}
+            >
+              <Gauge className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>
+                {speechRate === 0.75
+                  ? messages.reader.speechSlowLabel
+                  : messages.reader.speechNormalLabel}
+              </span>
+            </button>
+          )}
+        </div>
       </div>
 
       <div className="mt-8 max-w-[72ch] space-y-10">
@@ -231,6 +321,15 @@ export function ParallelReader({
                 resonantSpanKeys={resonantSpanKeys}
                 onHoverSpan={onHoverSpan}
                 onToggleLockSpan={onToggleLockSpan}
+                showSyllables={showSyllables}
+                canInspectWord={canInspectWord}
+                onInspectWord={onInspectWord}
+                activePlainWordKey={activePlainWordKey}
+                isSpeechSupported={isSpeechSupported}
+                isSpeaking={speakingKey === `sentence::${sent.id}`}
+                onToggleSpeakSentence={(sid, textFi) =>
+                  onToggleSpeak(`sentence::${sid}`, textFi)
+                }
               />
             ))}
           </section>

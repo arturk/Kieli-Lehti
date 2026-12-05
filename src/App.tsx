@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { EditionView } from "./components/EditionView";
 import { GuideModal } from "./components/GuideSection";
 import { LexiconView } from "./components/LexiconView";
@@ -7,22 +7,30 @@ import { ParallelReader } from "./components/ParallelReader";
 import { SavedDeckModal } from "./components/SavedDeckModal";
 import { SiteFooter, SupportFloatingCard } from "./components/SupportSection";
 import { TopBar } from "./components/TopBar";
+import {
+  canLookupBeginnerWord,
+  lookupBeginnerWordInArticle,
+} from "./data/beginnerStarterData";
 import { useAppRoute } from "./hooks/useAppRoute";
 import { useArticleArchive } from "./hooks/useArticleArchive";
+import { useFinnishSpeech } from "./hooks/useFinnishSpeech";
 import { useGrammarSelection } from "./hooks/useGrammarSelection";
 import { useSavedDeck } from "./hooks/useSavedDeck";
 import { useI18n } from "./i18n/I18nContext";
 import type { EditionSourceFilter } from "./types/archiveApi";
 import type { AnalyzedArticle, ArticleSummary } from "./types/linguistics";
-import { makeGrammarDeckId } from "./utils/savedDeckStorage";
+import { normalizeLookupToken } from "./utils/finnishSyllables";
+import { makeGrammarDeckId, makeVocabDeckId } from "./utils/savedDeckStorage";
 import {
   readEditionQueryFromLocation,
   syncEditionQueryToHistory,
 } from "./utils/urlSync";
 import {
+  readInitialShowSyllables,
   readInitialShowTranslations,
   readOnboardingDismissed,
   saveOnboardingDismissed,
+  saveShowSyllables,
   saveShowTranslations,
 } from "./utils/userPreferences";
 
@@ -53,10 +61,17 @@ function toSyntheticSummary(article: AnalyzedArticle): ArticleSummary {
 }
 
 export default function App() {
-  const { messages, t } = useI18n();
+  const { locale, messages, t } = useI18n();
   const [showTranslations, setShowTranslations] = useState<boolean>(() =>
     readInitialShowTranslations()
   );
+  const [showSyllables, setShowSyllables] = useState<boolean>(() =>
+    readInitialShowSyllables()
+  );
+  const [selectedPlainWord, setSelectedPlainWord] = useState<{
+    sentenceId: string;
+    rawWord: string;
+  } | null>(null);
   const [initialEditionQuery] = useState(() => readEditionQueryFromLocation());
   const [editionPage, setEditionPage] = useState(initialEditionQuery.page);
   const [sourceFilter, setSourceFilter] = useState<EditionSourceFilter>(
@@ -100,13 +115,23 @@ export default function App() {
     saveShowTranslations(show);
   };
 
+  const handleChangeShowSyllables = (show: boolean) => {
+    setShowSyllables(show);
+    saveShowSyllables(show);
+  };
+
   const handleDismissOnboarding = () => {
     setShowOnboarding(false);
     saveOnboardingDismissed(true);
   };
 
   const resetGrammarSelectionRef = useRef<() => void>(() => {});
-  const route = useAppRoute(() => resetGrammarSelectionRef.current());
+  const stopSpeechRef = useRef<() => void>(() => {});
+  const route = useAppRoute(() => {
+    resetGrammarSelectionRef.current();
+    setSelectedPlainWord(null);
+    stopSpeechRef.current();
+  });
   const archive = useArticleArchive({
     selectedArticleId: route.selectedArticleId,
     page: editionPage,
@@ -114,9 +139,56 @@ export default function App() {
     query: debouncedQuery,
   });
   const grammar = useGrammarSelection(archive.activeArticle);
+  const speech = useFinnishSpeech();
   resetGrammarSelectionRef.current = grammar.resetSelection;
+  stopSpeechRef.current = speech.stop;
 
   const savedDeck = useSavedDeck();
+
+  const canInspectPlainWord = useCallback(
+    (rawWord: string) =>
+      canLookupBeginnerWord(rawWord, archive.activeArticle?.vocabulary ?? []),
+    [archive.activeArticle?.vocabulary]
+  );
+
+  const activeWordLookup = useMemo(() => {
+    if (!selectedPlainWord || !archive.activeArticle) return null;
+    return lookupBeginnerWordInArticle(
+      selectedPlainWord.rawWord,
+      archive.activeArticle.vocabulary,
+      locale
+    );
+  }, [selectedPlainWord, archive.activeArticle, locale]);
+
+  const activePlainWordKey = selectedPlainWord
+    ? `${selectedPlainWord.sentenceId}::word::${normalizeLookupToken(selectedPlainWord.rawWord)}`
+    : null;
+
+  const handleInspectPlainWord = useCallback(
+    (sentenceId: string, rawWord: string) => {
+      const nextKey = `${sentenceId}::word::${normalizeLookupToken(rawWord)}`;
+      grammar.resetSelection();
+      setSelectedPlainWord((prev) => {
+        if (
+          prev &&
+          `${prev.sentenceId}::word::${normalizeLookupToken(prev.rawWord)}` ===
+            nextKey
+        ) {
+          return null;
+        }
+        return { sentenceId, rawWord };
+      });
+    },
+    [grammar]
+  );
+
+  const handleToggleLockGrammarSpan = useCallback(
+    (sentenceId: string, spanId: string) => {
+      setSelectedPlainWord(null);
+      grammar.handleToggleLockSpan(sentenceId, spanId);
+    },
+    [grammar]
+  );
 
   useEffect(() => {
     if (route.activeView === "edition") {
@@ -291,7 +363,7 @@ export default function App() {
             {route.activeView === "reader" && (
               <div
                 className={`mx-auto max-w-[1360px] px-6 pt-10 ${
-                  grammar.activeGrammarContext
+                  grammar.activeGrammarContext || activeWordLookup
                     ? "pb-[calc(8rem+env(safe-area-inset-bottom))] lg:pb-10"
                     : "pb-10"
                 }`}
@@ -312,15 +384,27 @@ export default function App() {
                         lockedSpanKey={grammar.lockedSpanKey}
                         resonantSpanKeys={grammar.resonantSpanKeys}
                         onHoverSpan={grammar.handleHoverSpan}
-                        onToggleLockSpan={grammar.handleToggleLockSpan}
+                        onToggleLockSpan={handleToggleLockGrammarSpan}
                         onOpenLexicon={() =>
                           route.navigateTo("lexicon", archive.activeArticle!.id)
                         }
+                        showSyllables={showSyllables}
+                        onChangeShowSyllables={handleChangeShowSyllables}
+                        canInspectWord={canInspectPlainWord}
+                        onInspectWord={handleInspectPlainWord}
+                        activePlainWordKey={activePlainWordKey}
+                        isSpeechSupported={speech.isSupported}
+                        speakingKey={speech.speakingKey}
+                        speechRate={speech.speechRate}
+                        onToggleSpeechRate={speech.toggleSpeechRate}
+                        onToggleSpeak={speech.toggleSpeak}
                       />
                     </div>
                     <div
                       className={`lg:col-span-4 lg:sticky lg:top-24 lg:self-start ${
-                        grammar.activeGrammarContext ? "" : "hidden lg:block"
+                        grammar.activeGrammarContext || activeWordLookup
+                          ? ""
+                          : "hidden lg:block"
                       }`}
                     >
                       <LinguisticMarginRail
@@ -328,13 +412,20 @@ export default function App() {
                         activeAnnotation={
                           grammar.activeGrammarContext?.annotation ?? null
                         }
+                        activeWordLookup={activeWordLookup}
                         scopeCssClass={grammar.activeGrammarContext?.scopeCssClass}
                         showTranslations={showTranslations}
                         isLocked={Boolean(grammar.lockedSpanKey)}
                         resonantExamples={grammar.resonantExamples}
                         onJumpToSpan={grammar.jumpToSpan}
                         onClearLock={grammar.clearLock}
-                        onDismiss={grammar.resetSelection}
+                        onDismiss={() => {
+                          grammar.resetSelection();
+                          setSelectedPlainWord(null);
+                        }}
+                        isSpeechSupported={speech.isSupported}
+                        speakingKey={speech.speakingKey}
+                        onToggleSpeak={speech.toggleSpeak}
                         isActiveSaved={
                           grammar.activeGrammarContext
                             ? savedDeck.isSaved(
@@ -343,7 +434,13 @@ export default function App() {
                                   grammar.activeGrammarContext.annotation.spanId
                                 )
                               )
-                            : false
+                            : activeWordLookup?.vocabEntry
+                              ? savedDeck.isSaved(
+                                  makeVocabDeckId(activeWordLookup.vocabEntry)
+                                )
+                              : activeWordLookup?.starterCard
+                                ? savedDeck.isSaved(activeWordLookup.starterCard.id)
+                                : false
                         }
                         onToggleSaveActive={
                           grammar.activeGrammarContext && archive.activeArticle
@@ -356,7 +453,28 @@ export default function App() {
                                   grammar.activeGrammarContext!
                                     .contextTranslations
                                 )
-                            : undefined
+                            : activeWordLookup?.vocabEntry && archive.activeArticle
+                              ? () =>
+                                  savedDeck.toggleVocabEntry(
+                                    archive.activeArticle!,
+                                    activeWordLookup.vocabEntry!
+                                  )
+                              : activeWordLookup?.starterCard
+                                ? () => {
+                                    const nowIso = new Date().toISOString();
+                                    savedDeck.toggleCustomItem({
+                                      ...activeWordLookup.starterCard!,
+                                      savedAt: nowIso,
+                                      mastered: false,
+                                      srs: {
+                                        intervalDays: 0,
+                                        reps: 0,
+                                        lapses: 0,
+                                        dueAt: nowIso,
+                                      },
+                                    });
+                                  }
+                                : undefined
                         }
                       />
                     </div>
@@ -397,6 +515,7 @@ export default function App() {
                   onRateCard={savedDeck.rateCard}
                   onRemoveSavedItem={savedDeck.removeItem}
                   onClearSavedDeck={savedDeck.clearDeck}
+                  onAddStarterDeck={savedDeck.addMissingItems}
                 />
               ) : (
                 <div className="mx-auto max-w-[1360px] px-6 py-10">
@@ -421,6 +540,7 @@ export default function App() {
         onRateCard={savedDeck.rateCard}
         onRemoveItem={savedDeck.removeItem}
         onClearDeck={savedDeck.clearDeck}
+        onAddStarterDeck={savedDeck.addMissingItems}
         onOpenArticle={(articleId) => {
           setIsSavedModalOpen(false);
           route.navigateTo("reader", articleId);

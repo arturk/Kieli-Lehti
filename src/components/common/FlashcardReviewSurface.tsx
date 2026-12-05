@@ -4,9 +4,12 @@ import {
   ChevronLeft,
   ChevronRight,
   RotateCw,
+  Square,
   Trash2,
+  Volume2,
 } from "lucide-react";
 import { useMemo } from "react";
+import { useFinnishSpeech } from "../../hooks/useFinnishSpeech";
 import { useI18n } from "../../i18n/I18nContext";
 import type { RecallRating, ReviewCardViewModel } from "../../types/flashcards";
 import { getRevealTargetLanguages } from "../../types/linguistics";
@@ -46,6 +49,7 @@ export function FlashcardReviewSurface({
   minCardHeightClass = "min-h-[168px]",
 }: FlashcardReviewSurfaceProps) {
   const { locale, messages, t } = useI18n();
+  const speech = useFinnishSpeech();
 
   const safeIndex =
     cards.length === 0 ? 0 : Math.min(Math.max(0, currentIndex), cards.length - 1);
@@ -135,6 +139,32 @@ export function FlashcardReviewSurface({
         </div>
 
         <div className="flex items-center gap-1.5">
+          {speech.isSupported && (
+            <button
+              type="button"
+              onClick={() =>
+                speech.toggleSpeak(
+                  `card-prompt::${currentCard.id}`,
+                  currentCard.promptFi.replace(/·/g, "")
+                )
+              }
+              aria-pressed={speech.speakingKey === `card-prompt::${currentCard.id}`}
+              aria-label={messages.reader.listenPhraseAria}
+              title={messages.reader.listenPhraseAria}
+              className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                speech.speakingKey === `card-prompt::${currentCard.id}`
+                  ? "border-[var(--accent-lapis)] bg-[var(--accent-lapis)] text-white"
+                  : "border-[var(--hairline)] bg-[var(--bg-card)] text-[var(--ink-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--ink-primary)]"
+              }`}
+            >
+              {speech.speakingKey === `card-prompt::${currentCard.id}` ? (
+                <Square className="h-3 w-3 fill-current" aria-hidden="true" />
+              ) : (
+                <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
+              <span className="hidden sm:inline">{messages.reader.listenPhraseAria}</span>
+            </button>
+          )}
           {currentCard.canMarkMastered && onToggleMastered && (
             <button
               type="button"
@@ -244,9 +274,36 @@ export function FlashcardReviewSurface({
             </div>
 
             <div className="space-y-1.5 border-t border-[var(--hairline)]/70 pt-3">
-              <p className="font-serif-editorial text-sm leading-relaxed text-[var(--ink-primary)]">
-                {currentCard.contextFi}
-              </p>
+              <div className="flex items-start justify-between gap-2">
+                <p className="font-serif-editorial text-sm leading-relaxed text-[var(--ink-primary)]">
+                  {currentCard.contextFi}
+                </p>
+                {speech.isSupported && currentCard.contextFi && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      speech.toggleSpeak(
+                        `card-ctx::${currentCard.id}`,
+                        currentCard.contextFi
+                      )
+                    }
+                    aria-pressed={speech.speakingKey === `card-ctx::${currentCard.id}`}
+                    aria-label={messages.reader.listenSentenceAria}
+                    title={messages.reader.listenSentenceAria}
+                    className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border transition-colors cursor-pointer ${
+                      speech.speakingKey === `card-ctx::${currentCard.id}`
+                        ? "border-[var(--accent-lapis)] bg-[var(--accent-lapis)] text-white"
+                        : "border-[var(--hairline)] bg-[var(--bg-card)] text-[var(--ink-muted)] hover:bg-[var(--bg-surface)] hover:text-[var(--ink-primary)]"
+                    }`}
+                  >
+                    {speech.speakingKey === `card-ctx::${currentCard.id}` ? (
+                      <Square className="h-2.5 w-2.5 fill-current" aria-hidden="true" />
+                    ) : (
+                      <Volume2 className="h-3 w-3" aria-hidden="true" />
+                    )}
+                  </button>
+                )}
+              </div>
               {answerLangs.map((lang) => (
                 <p
                   key={lang}

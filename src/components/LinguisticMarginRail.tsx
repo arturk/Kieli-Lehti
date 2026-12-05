@@ -3,10 +3,13 @@ import {
   BookmarkCheck,
   ChevronDown,
   ChevronUp,
+  Square,
   Unlock,
+  Volume2,
   X,
 } from "lucide-react";
 import { useEffect, useId, useMemo, useState } from "react";
+import type { BeginnerWordLookup } from "../data/beginnerStarterData";
 import type { CanonicalGrammarRuleId } from "../data/grammarScopeRules";
 import type { ResonantExampleItem } from "../hooks/useGrammarSelection";
 import { useI18n } from "../i18n/I18nContext";
@@ -37,6 +40,7 @@ import { GrammarNoteDrawers } from "./margin/GrammarNoteDrawers";
 interface LinguisticMarginRailProps {
   sentenceId?: string | null;
   activeAnnotation: GrammarAnnotation | null;
+  activeWordLookup?: BeginnerWordLookup | null;
   scopeCssClass?: string;
   showTranslations: boolean;
   isLocked: boolean;
@@ -46,11 +50,15 @@ interface LinguisticMarginRailProps {
   onDismiss?: () => void;
   isActiveSaved?: boolean;
   onToggleSaveActive?: () => void;
+  isSpeechSupported?: boolean;
+  speakingKey?: string | null;
+  onToggleSpeak?: (key: string, text: string) => void;
 }
 
 export function LinguisticMarginRail({
   sentenceId,
   activeAnnotation,
+  activeWordLookup = null,
   scopeCssClass,
   showTranslations,
   isLocked,
@@ -60,6 +68,9 @@ export function LinguisticMarginRail({
   onDismiss,
   isActiveSaved = false,
   onToggleSaveActive,
+  isSpeechSupported = false,
+  speakingKey = null,
+  onToggleSpeak,
 }: LinguisticMarginRailProps) {
   const { locale, messages, t } = useI18n();
   const [revealInFiMode, setRevealInFiMode] = useState(false);
@@ -70,6 +81,8 @@ export function LinguisticMarginRail({
 
   const spanAnimationKey = `${sentenceId ?? ""}::${activeAnnotation?.spanId ?? ""}`;
 
+  const hasAnyActiveContent = Boolean(activeAnnotation || activeWordLookup);
+
   useEffect(() => {
     setRevealInFiMode(false);
     setHoveredRuleId(null);
@@ -77,29 +90,37 @@ export function LinguisticMarginRail({
     sentenceId,
     activeAnnotation?.spanId,
     activeAnnotation?.finnishFeature,
+    activeWordLookup?.surface,
     showTranslations,
     locale,
   ]);
 
   useEffect(() => {
-    if (!activeAnnotation) {
+    if (!hasAnyActiveContent) {
       setIsMobileNoteExpanded(false);
     }
-  }, [activeAnnotation]);
+  }, [hasAnyActiveContent]);
 
   useEffect(() => {
-    if (!activeAnnotation) return;
+    if (!hasAnyActiveContent) return;
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
       if (isMobileNoteExpanded) {
         setIsMobileNoteExpanded(false);
-      } else if (isLocked) {
+      } else if (isLocked || activeWordLookup) {
         (onDismiss ?? onClearLock)();
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [activeAnnotation, isMobileNoteExpanded, isLocked, onDismiss, onClearLock]);
+  }, [
+    hasAnyActiveContent,
+    isMobileNoteExpanded,
+    isLocked,
+    activeWordLookup,
+    onDismiss,
+    onClearLock,
+  ]);
 
   const resolvedMatches = useMemo(
     () =>
@@ -211,7 +232,7 @@ export function LinguisticMarginRail({
   return (
     <aside
       className={`space-y-6 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:pr-1 ${
-        activeAnnotation
+        hasAnyActiveContent
           ? "fixed inset-x-0 bottom-0 z-40 sm:px-4 lg:static lg:z-auto lg:p-0"
           : "hidden lg:block"
       }`}
@@ -219,21 +240,32 @@ export function LinguisticMarginRail({
       <div className="mx-auto max-w-[800px] overflow-hidden rounded-t-xl border border-b-0 border-[var(--hairline)] bg-[var(--bg-card)] shadow-[0_-8px_24px_rgba(28,25,23,0.12)] lg:max-w-none lg:rounded-lg lg:border-b lg:p-6 lg:shadow-none">
         <div className="hidden items-center justify-between gap-3 border-b border-[var(--hairline)] pb-3 lg:flex">
           <h2 className="text-xs font-semibold tracking-wide text-[var(--ink-secondary)] uppercase">
-            {messages.marginRail.title}
+            {activeAnnotation || !activeWordLookup
+              ? messages.marginRail.title
+              : messages.marginRail.wordGuideTitle}
           </h2>
-          {isLocked && (
+          {(isLocked || (!activeAnnotation && activeWordLookup)) && (
             <button
               type="button"
-              onClick={onClearLock}
+              onClick={activeAnnotation ? onClearLock : (onDismiss ?? onClearLock)}
               className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent-lapis)] hover:underline cursor-pointer whitespace-nowrap shrink-0"
             >
-              <Unlock className="h-3 w-3" aria-hidden="true" />
-              <span>{messages.marginRail.unlock}</span>
+              {activeAnnotation ? (
+                <>
+                  <Unlock className="h-3 w-3" aria-hidden="true" />
+                  <span>{messages.marginRail.unlock}</span>
+                </>
+              ) : (
+                <>
+                  <X className="h-3 w-3" aria-hidden="true" />
+                  <span>{messages.marginRail.closeNoteAria}</span>
+                </>
+              )}
             </button>
           )}
         </div>
 
-        {activeAnnotation && (
+        {(activeAnnotation || activeWordLookup) && (
           <div
             className={`flex items-center gap-2.5 px-4 pt-3 lg:hidden ${
               isMobileNoteExpanded
@@ -243,15 +275,24 @@ export function LinguisticMarginRail({
           >
             <div className="min-w-0 flex-1">
               <p className="truncate text-[11px] font-medium text-[var(--ink-muted)]">
-                {activeAnnotation.label}
+                {activeAnnotation
+                  ? activeAnnotation.label
+                  : `${messages.marginRail.wordGuideTitle} · ${activeWordLookup!.partOfSpeech}`}
               </p>
               <p className="truncate font-serif-editorial text-[15px] font-semibold leading-snug text-[var(--ink-primary)]">
-                {activeAnnotation.finnishFeature}
+                {activeAnnotation
+                  ? activeAnnotation.finnishFeature
+                  : activeWordLookup!.syllables}
                 {visibleLangs.length > 0 &&
-                  activeAnnotation.mappings[visibleLangs[0]] && (
+                  (activeAnnotation
+                    ? activeAnnotation.mappings[visibleLangs[0]]
+                    : activeWordLookup!.glosses[visibleLangs[0]]) && (
                     <span className="font-normal text-[var(--ink-secondary)]">
                       {" "}
-                      — {activeAnnotation.mappings[visibleLangs[0]]}
+                      —{" "}
+                      {activeAnnotation
+                        ? activeAnnotation.mappings[visibleLangs[0]]
+                        : activeWordLookup!.glosses[visibleLangs[0]]}
                     </span>
                   )}
               </p>
@@ -334,18 +375,45 @@ export function LinguisticMarginRail({
                 )}
               </div>
 
-              <div
-                key={spanAnimationKey}
-                className="mt-2.5 font-serif-editorial text-xl font-semibold text-[var(--ink-primary)]"
-              >
-                <MorphemePhraseDisplay
-                  tokens={morphemeTokens}
-                  fallback={activeAnnotation.finnishFeature}
-                  ruleSlotMap={ruleSlotMap}
-                  highlightedRuleId={hoveredRuleId}
-                  onHoverRuleId={setHoveredRuleId}
-                  showSplitDot
-                />
+              <div className="mt-2.5 flex items-start justify-between gap-2">
+                <div
+                  key={spanAnimationKey}
+                  className="font-serif-editorial text-xl font-semibold text-[var(--ink-primary)]"
+                >
+                  <MorphemePhraseDisplay
+                    tokens={morphemeTokens}
+                    fallback={activeAnnotation.finnishFeature}
+                    ruleSlotMap={ruleSlotMap}
+                    highlightedRuleId={hoveredRuleId}
+                    onHoverRuleId={setHoveredRuleId}
+                    showSplitDot
+                  />
+                </div>
+                {isSpeechSupported && onToggleSpeak && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onToggleSpeak(
+                        `margin::${spanAnimationKey}`,
+                        activeAnnotation.finnishFeature
+                      )
+                    }
+                    aria-pressed={speakingKey === `margin::${spanAnimationKey}`}
+                    aria-label={messages.reader.listenPhraseAria}
+                    title={messages.reader.listenPhraseAria}
+                    className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border transition-colors cursor-pointer ${
+                      speakingKey === `margin::${spanAnimationKey}`
+                        ? "border-[var(--accent-lapis)] bg-[var(--accent-lapis)] text-white"
+                        : "border-[var(--hairline)] bg-[var(--bg-card)] text-[var(--ink-muted)] hover:bg-[var(--bg-surface)] hover:text-[var(--ink-primary)]"
+                    }`}
+                  >
+                    {speakingKey === `margin::${spanAnimationKey}` ? (
+                      <Square className="h-3 w-3 fill-current" aria-hidden="true" />
+                    ) : (
+                      <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    )}
+                  </button>
+                )}
               </div>
 
               <div className="mt-1 text-xs text-[var(--ink-muted)]">
@@ -437,11 +505,147 @@ export function LinguisticMarginRail({
               ruleLink={ruleLink}
             />
           </div>
+        ) : activeWordLookup ? (
+          <div
+            id={mobileNoteContentId}
+            className={`max-h-[70dvh] space-y-4 overflow-y-auto overscroll-contain px-4 pt-3 pb-[calc(env(safe-area-inset-bottom)+1rem)] lg:mt-4 lg:max-h-none lg:overflow-visible lg:p-0 ${
+              isMobileNoteExpanded ? "" : "hidden"
+            } lg:block`}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-medium text-[var(--ink-secondary)]">
+                {activeWordLookup.partOfSpeech}
+              </span>
+              {onToggleSaveActive && (
+                <button
+                  type="button"
+                  onClick={onToggleSaveActive}
+                  className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                    isActiveSaved
+                      ? "border-[var(--accent-lapis)]/40 bg-[var(--bg-surface)] text-[var(--accent-lapis)]"
+                      : "border-[var(--hairline)] bg-[var(--bg-card)] text-[var(--ink-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--ink-primary)]"
+                  }`}
+                >
+                  {isActiveSaved ? (
+                    <BookmarkCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                  ) : (
+                    <Bookmark className="h-3.5 w-3.5" aria-hidden="true" />
+                  )}
+                  <span>
+                    {isActiveSaved
+                      ? messages.marginRail.savedToDeck
+                      : messages.marginRail.saveToDeck}
+                  </span>
+                </button>
+              )}
+            </div>
+
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <div className="font-serif-editorial text-xl font-semibold text-[var(--ink-primary)]">
+                  {activeWordLookup.surface}
+                </div>
+                {activeWordLookup.syllables !== activeWordLookup.surface && (
+                  <div className="mt-0.5 text-xs text-[var(--ink-muted)]">
+                    {messages.marginRail.syllablesPrefix}{" "}
+                    <span className="font-mono-code text-[var(--ink-primary)]">
+                      {activeWordLookup.syllables}
+                    </span>
+                  </div>
+                )}
+              </div>
+              {isSpeechSupported && onToggleSpeak && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    onToggleSpeak(
+                      `word::${activeWordLookup.surface}`,
+                      activeWordLookup.surface
+                    )
+                  }
+                  aria-pressed={speakingKey === `word::${activeWordLookup.surface}`}
+                  aria-label={messages.reader.listenPhraseAria}
+                  title={messages.reader.listenPhraseAria}
+                  className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border transition-colors cursor-pointer ${
+                    speakingKey === `word::${activeWordLookup.surface}`
+                      ? "border-[var(--accent-lapis)] bg-[var(--accent-lapis)] text-white"
+                      : "border-[var(--hairline)] bg-[var(--bg-card)] text-[var(--ink-muted)] hover:bg-[var(--bg-surface)] hover:text-[var(--ink-primary)]"
+                  }`}
+                >
+                  {speakingKey === `word::${activeWordLookup.surface}` ? (
+                    <Square className="h-3 w-3 fill-current" aria-hidden="true" />
+                  ) : (
+                    <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  )}
+                </button>
+              )}
+            </div>
+
+            <div className="text-xs text-[var(--ink-muted)] space-y-0.5">
+              <div>
+                {messages.marginRail.lemmaLabel}{" "}
+                <span className="font-mono-code text-[var(--ink-primary)]">
+                  {activeWordLookup.lemma}
+                </span>
+              </div>
+              {activeWordLookup.morphologyNote && (
+                <div className="text-[var(--ink-secondary)]">
+                  {activeWordLookup.morphologyNote}
+                </div>
+              )}
+            </div>
+
+            {visibleLangs.length > 0 && (
+              <div className="border-t border-[var(--hairline)] pt-3 space-y-2">
+                <div className="text-xs font-medium text-[var(--ink-muted)]">
+                  {messages.marginRail.parallelCorrespondence}
+                </div>
+                {visibleLangs.map((lang) => (
+                  <div key={lang} className="flex items-baseline gap-2">
+                    <span className="font-mono-code text-[10px] font-medium text-[var(--ink-muted)] w-5 shrink-0">
+                      {LANGUAGE_LABELS[lang].code}
+                    </span>
+                    <span className="font-serif-editorial text-[15px] text-[var(--ink-primary)]">
+                      {activeWordLookup.glosses[lang]}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {isFiOnly && (
+              <div className="border-t border-[var(--hairline)] pt-3">
+                <button
+                  type="button"
+                  onClick={() => setRevealInFiMode((prev) => !prev)}
+                  className="text-xs font-medium text-[var(--accent-lapis)] hover:underline cursor-pointer"
+                >
+                  {revealInFiMode
+                    ? messages.marginRail.hideNote
+                    : messages.marginRail.revealNote}
+                </button>
+              </div>
+            )}
+
+            {activeWordLookup.tip && (
+              <div className="border-t border-[var(--hairline)] pt-3 space-y-1">
+                <div className="text-[11px] font-medium text-[var(--ink-muted)]">
+                  {messages.marginRail.wordTipLabel}
+                </div>
+                <p className="text-xs leading-relaxed text-[var(--ink-secondary)]">
+                  {activeWordLookup.tip[locale]}
+                </p>
+              </div>
+            )}
+          </div>
         ) : (
           <div className="mt-4 space-y-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
             <p>{emptyHint}</p>
             <p className="text-xs text-[var(--ink-muted)]">
               {messages.marginRail.lockHint}
+            </p>
+            <p className="text-xs text-[var(--ink-muted)]">
+              {messages.marginRail.tapAnyWordHint}
             </p>
           </div>
         )}

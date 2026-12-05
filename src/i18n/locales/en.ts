@@ -78,6 +78,12 @@ export const enMessages: TranslationMessages = {
     copyLinkAria: "Copy shareable link to this article",
     revealTranslations: "Reveal translation",
     hideTranslations: "Hide translation",
+    syllablesLabel: "Syllables (ta·vu·tus)",
+    speechNormalLabel: "1× speed",
+    speechSlowLabel: "0.75× slow",
+    listenSentenceAria: "Listen to sentence in Finnish",
+    stopAudioAria: "Stop audio",
+    listenPhraseAria: "Listen in Finnish",
   },
   marginRail: {
     title: "Grammar Note",
@@ -128,6 +134,11 @@ export const enMessages: TranslationMessages = {
       "Hover any highlighted Finnish phrase to inspect its grammar note and base form.",
     lockHint:
       "Click a phrase to lock this note and echo matching rules across the article.",
+    wordGuideTitle: "Word Guide",
+    syllablesPrefix: "Syllables:",
+    wordTipLabel: "Starter tip",
+    tapAnyWordHint:
+      "You can also tap common dotted words (like 'että', 'mutta', or 'on') for quick meanings.",
   },
   lexicon: {
     kicker: "Contextual Glossary · Parallel Vocabulary",
@@ -202,6 +213,10 @@ export const enMessages: TranslationMessages = {
     storageNote: "Stored in browser localStorage on this device only.",
     clearDeck: "Clear all",
     keyboardHint: "Shortcuts: ←/→ step · Space flip · Esc close",
+    loadStarterDeck: "Add Starter Core ({{count}})",
+    starterDeckAdded: "Starter Core added",
+    starterDeckHint:
+      "Just starting Finnish? Load 24 essential words, pronouns, and core endings to practice right away.",
   },
   pagination: {
     navAria: "Article pages",
@@ -230,6 +245,25 @@ export const enMessages: TranslationMessages = {
       {
         title: "Save cards & practice active recall",
         body: "Bookmark vocabulary from the Article Lexicon or grammar notes from the margin into your browser deck. Open Saved in the top bar anytime to drill endings and schedule spaced-repetition reviews.",
+      },
+    ],
+    beginnerTitle: "Starting from zero? 4 Finnish reading basics",
+    beginnerTips: [
+      {
+        title: "Stress is always on the 1st syllable",
+        body: "Read SUO-mi, HEL-sin-ki, kah-vi-LA with clear emphasis on the very first syllable.",
+      },
+      {
+        title: "Length changes meaning",
+        body: "Hold double letters twice as long: tuli (fire) vs. tuuli (wind) vs. tulli (customs).",
+      },
+      {
+        title: "Every letter is spoken",
+        body: "No silent letters. Turn on Syllables (ta·vu·tus) and Listen at 0.75× speed while reading.",
+      },
+      {
+        title: "Endings replace prepositions",
+        body: "Instead of separate 'in / from / at', Finnish attaches endings: talo → talossa (in the house).",
       },
     ],
   },

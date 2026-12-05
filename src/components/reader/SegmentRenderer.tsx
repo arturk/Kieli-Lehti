@@ -1,5 +1,10 @@
 import { Fragment, useRef, type CSSProperties } from "react";
 import type { GrammarAnnotation, TextSegment } from "../../types/linguistics";
+import {
+  normalizeLookupToken,
+  syllabifyFinnishText,
+  syllabifyFinnishWord,
+} from "../../utils/finnishSyllables";
 import { getVisualSignatureForAnnotation } from "../../utils/grammarVisualSignature";
 
 interface WaveTextProps {
@@ -50,6 +55,98 @@ function needsFallbackSpaceBetween(prevText: string, nextText: string): boolean 
   return true;
 }
 
+function splitTokenEdges(token: string): {
+  lead: string;
+  core: string;
+  trail: string;
+} {
+  const match = token.match(
+    /^([^a-zA-ZäöåÄÖÅ0-9]*)(.*?)([^a-zA-ZäöåÄÖÅ0-9]*)$/
+  );
+  if (!match) {
+    return { lead: "", core: token, trail: "" };
+  }
+  return {
+    lead: match[1] ?? "",
+    core: match[2] ?? "",
+    trail: match[3] ?? "",
+  };
+}
+
+interface PlainSourceTextProps {
+  sentenceId: string;
+  text: string;
+  showSyllables: boolean;
+  canInspectWord?: (rawWord: string) => boolean;
+  onInspectWord?: (sentenceId: string, rawWord: string) => void;
+  activePlainWordKey?: string | null;
+}
+
+function PlainSourceText({
+  sentenceId,
+  text,
+  showSyllables,
+  canInspectWord,
+  onInspectWord,
+  activePlainWordKey,
+}: PlainSourceTextProps) {
+  if (!showSyllables && (!canInspectWord || !onInspectWord)) {
+    return <span>{text}</span>;
+  }
+
+  const parts = text.split(/(\s+)/);
+  return (
+    <>
+      {parts.map((part, idx) => {
+        if (!part) return null;
+        if (/^\s+$/.test(part)) {
+          return <Fragment key={idx}>{part}</Fragment>;
+        }
+        const { lead, core, trail } = splitTokenEdges(part);
+        if (!core) {
+          return <Fragment key={idx}>{part}</Fragment>;
+        }
+
+        const displayCore = showSyllables ? syllabifyFinnishWord(core) : core;
+        const inspectable = Boolean(
+          onInspectWord && canInspectWord && canInspectWord(core)
+        );
+        if (!inspectable) {
+          return (
+            <Fragment key={idx}>
+              {lead}
+              {displayCore}
+              {trail}
+            </Fragment>
+          );
+        }
+
+        const wordKey = `${sentenceId}::word::${normalizeLookupToken(core)}`;
+        const isActiveWord = activePlainWordKey === wordKey;
+
+        return (
+          <Fragment key={idx}>
+            {lead}
+            <button
+              type="button"
+              onClick={() => onInspectWord?.(sentenceId, core)}
+              aria-pressed={isActiveWord}
+              className={`inline font-inherit leading-inherit border-b border-dotted transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-lapis)] ${
+                isActiveWord
+                  ? "border-[var(--accent-lapis)] bg-[var(--bg-surface)] text-[var(--accent-lapis)] rounded-[2px]"
+                  : "border-[var(--ink-muted)]/55 hover:border-[var(--accent-lapis)] hover:text-[var(--accent-lapis)]"
+              }`}
+            >
+              {displayCore}
+            </button>
+            {trail}
+          </Fragment>
+        );
+      })}
+    </>
+  );
+}
+
 interface AnnotatedSegmentsProps {
   sentenceId: string;
   segments: TextSegment[];
@@ -60,6 +157,10 @@ interface AnnotatedSegmentsProps {
   resonantSpanKeys?: ReadonlySet<string>;
   onHoverSpan: (sentenceId: string | null, spanId: string | null) => void;
   onToggleLockSpan: (sentenceId: string, spanId: string) => void;
+  showSyllables?: boolean;
+  canInspectWord?: (rawWord: string) => boolean;
+  onInspectWord?: (sentenceId: string, rawWord: string) => void;
+  activePlainWordKey?: string | null;
 }
 
 export function AnnotatedSegments({
@@ -72,6 +173,10 @@ export function AnnotatedSegments({
   resonantSpanKeys,
   onHoverSpan,
   onToggleLockSpan,
+  showSyllables = false,
+  canInspectWord,
+  onInspectWord,
+  activePlainWordKey,
 }: AnnotatedSegmentsProps) {
   const lastPointerTypeRef = useRef<string>("");
   const scopeClassBySpanId = new Map<string, string>();
@@ -97,7 +202,18 @@ export function AnnotatedSegments({
           return (
             <Fragment key={idx}>
               {interSegmentSpace}
-              <span>{seg.text}</span>
+              {role === "source" ? (
+                <PlainSourceText
+                  sentenceId={sentenceId}
+                  text={seg.text}
+                  showSyllables={showSyllables}
+                  canInspectWord={canInspectWord}
+                  onInspectWord={onInspectWord}
+                  activePlainWordKey={activePlainWordKey}
+                />
+              ) : (
+                <span>{seg.text}</span>
+              )}
             </Fragment>
           );
         }
@@ -107,7 +223,18 @@ export function AnnotatedSegments({
           return (
             <Fragment key={idx}>
               {interSegmentSpace}
-              <span>{seg.text}</span>
+              {role === "source" ? (
+                <PlainSourceText
+                  sentenceId={sentenceId}
+                  text={seg.text}
+                  showSyllables={showSyllables}
+                  canInspectWord={canInspectWord}
+                  onInspectWord={onInspectWord}
+                  activePlainWordKey={activePlainWordKey}
+                />
+              ) : (
+                <span>{seg.text}</span>
+              )}
             </Fragment>
           );
         }
@@ -132,6 +259,11 @@ export function AnnotatedSegments({
             </Fragment>
           );
         }
+
+        const displayCoreText =
+          role === "source" && showSyllables
+            ? syllabifyFinnishText(coreText)
+            : coreText;
 
         const key = `${sentenceId}::${seg.spanId}`;
         const isHovered = activeSpanKey === key;
@@ -192,7 +324,11 @@ export function AnnotatedSegments({
                 shouldWave ? "is-waving" : ""
               }`}
             >
-              {role === "source" ? <WaveText text={coreText} /> : coreText}
+              {role === "source" ? (
+                <WaveText text={displayCoreText} />
+              ) : (
+                coreText
+              )}
             </button>
             {trailingSpace}
           </Fragment>

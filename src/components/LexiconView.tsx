@@ -1,5 +1,9 @@
-import { BookOpen, ExternalLink, Layers, List, Search, Trash2 } from "lucide-react";
+import { BookOpen, ExternalLink, Layers, List, Plus, Search, Trash2 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
+import {
+  createStarterCoreDeckItems,
+  STARTER_CORE_CARD_COUNT,
+} from "../data/beginnerStarterData";
 import { useI18n } from "../i18n/I18nContext";
 import type {
   RecallRating,
@@ -45,6 +49,7 @@ interface LexiconViewProps {
   onRateCard: (id: string, rating: RecallRating) => void;
   onRemoveSavedItem: (id: string) => void;
   onClearSavedDeck: () => void;
+  onAddStarterDeck?: (items: SavedDeckItem[]) => void;
 }
 
 export function LexiconView({
@@ -62,6 +67,7 @@ export function LexiconView({
   onRateCard,
   onRemoveSavedItem,
   onClearSavedDeck,
+  onAddStarterDeck,
 }: LexiconViewProps) {
   const { locale, messages, t } = useI18n();
   const [scope, setScope] = useState<"article" | "saved">("article");
@@ -82,6 +88,12 @@ export function LexiconView({
     setReviewIndex(0);
     setIsFlipped(false);
   }, [activeArticle.id, scope]);
+
+  const starterItems = useMemo(() => createStarterCoreDeckItems(), []);
+  const hasMissingStarterCards = useMemo(() => {
+    const savedIds = new Set(savedDeckItems.map((item) => item.id));
+    return starterItems.some((item) => !savedIds.has(item.id));
+  }, [savedDeckItems, starterItems]);
 
   const articleRows: VocabEntry[] = useMemo(
     () => filterVocabEntries(activeArticle.vocabulary, query, targetLang),
@@ -285,6 +297,21 @@ export function LexiconView({
               </span>
             </button>
 
+            {scope === "saved" && onAddStarterDeck && hasMissingStarterCards && (
+              <button
+                type="button"
+                onClick={() => onAddStarterDeck(createStarterCoreDeckItems())}
+                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--accent-lapis)]/40 bg-[var(--bg-card)] px-3 py-1.5 text-xs font-medium text-[var(--accent-lapis)] whitespace-nowrap shrink-0 hover:bg-[var(--bg-surface)] transition-colors duration-150 cursor-pointer"
+              >
+                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>
+                  {t(messages.savedPopup.loadStarterDeck, {
+                    count: STARTER_CORE_CARD_COUNT,
+                  })}
+                </span>
+              </button>
+            )}
+
             {scope === "saved" && savedDeckItems.length > 0 && (
               <button
                 type="button"
@@ -326,7 +353,26 @@ export function LexiconView({
             <p className="mx-auto max-w-lg text-sm leading-relaxed text-[var(--ink-secondary)]">
               {messages.lexicon.savedDeckEmptyHint}
             </p>
-            <div className="pt-2">
+            {onAddStarterDeck && (
+              <p className="mx-auto max-w-lg text-xs leading-relaxed text-[var(--ink-muted)]">
+                {messages.savedPopup.starterDeckHint}
+              </p>
+            )}
+            <div className="pt-2 flex flex-wrap items-center justify-center gap-2.5">
+              {onAddStarterDeck && (
+                <button
+                  type="button"
+                  onClick={() => onAddStarterDeck(createStarterCoreDeckItems())}
+                  className="inline-flex items-center gap-1.5 rounded-md bg-[var(--accent-lapis)] px-4 py-2 text-xs font-medium text-white hover:opacity-90 transition-opacity cursor-pointer"
+                >
+                  <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>
+                    {t(messages.savedPopup.loadStarterDeck, {
+                      count: STARTER_CORE_CARD_COUNT,
+                    })}
+                  </span>
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => setScope("article")}

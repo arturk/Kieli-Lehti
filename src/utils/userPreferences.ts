@@ -4,6 +4,7 @@ const LOCALE_STORAGE_KEY = "kieli-lehti-ui-locale";
 const SHOW_TRANSLATIONS_STORAGE_KEY = "kieli-lehti-show-translations";
 const LEGACY_TRANSLATION_MODE_STORAGE_KEY = "kieli-lehti-translation-mode";
 const ONBOARDING_DISMISSED_KEY = "kieli-lehti-onboarding-dismissed";
+const SHOW_SYLLABLES_STORAGE_KEY = "kieli-lehti-show-syllables";
 
 function readStorageItem(key: string): string | null {
   if (typeof window === "undefined") return null;
@@ -87,4 +88,12 @@ export function readOnboardingDismissed(): boolean {
 
 export function saveOnboardingDismissed(dismissed: boolean): void {
   writeStorageItem(ONBOARDING_DISMISSED_KEY, dismissed ? "1" : null);
+}
+
+export function readInitialShowSyllables(): boolean {
+  return readStorageItem(SHOW_SYLLABLES_STORAGE_KEY) === "1";
+}
+
+export function saveShowSyllables(show: boolean): void {
+  writeStorageItem(SHOW_SYLLABLES_STORAGE_KEY, show ? "1" : "0");
 }
