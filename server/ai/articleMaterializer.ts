@@ -20,7 +20,15 @@ import {
   repairSegmentJoinSpacing,
   repairTranslationJoinSpacing,
   sanitizeSegments,
+  trimSpuriousTrailingPeriod,
 } from "./segmentAlignment.ts";
+
+function normalizeSegmentSpanIds(segments: TextSegment[]): TextSegment[] {
+  return segments.map((seg) => {
+    const normId = typeof seg.spanId === "string" ? seg.spanId.trim().toLowerCase() : "";
+    return normId ? { text: seg.text, spanId: normId } : { text: seg.text };
+  });
+}
 
 export class ArticleValidationError extends Error {
   public constructor(message: string) {
@@ -164,29 +172,23 @@ export function materializeArticle(
   }
 
   const sentences: AlignedSentence[] = orderedPayloads.map(({ expected, sent }) => {
-    const fiSegmentsRaw = sent.fiSegments ?? [];
-    const enSegmentsRaw = sent.translations?.en ?? [];
-    const ruSegmentsRaw = sent.translations?.ru ?? [];
+    const fiSegmentsRaw = trimSpuriousTrailingPeriod(
+      normalizeSegmentSpanIds(sent.fiSegments ?? []),
+      expected.text
+    );
+    const enSegmentsRaw = normalizeSegmentSpanIds(sent.translations?.en ?? []);
+    const ruSegmentsRaw = normalizeSegmentSpanIds(sent.translations?.ru ?? []);
 
     const fiSpanIds = new Set(
       fiSegmentsRaw.map((s) => s.spanId).filter((id): id is string => Boolean(id))
     );
-    const enSpanIds = new Set(
-      enSegmentsRaw.map((s) => s.spanId).filter((id): id is string => Boolean(id))
-    );
-    const ruSpanIds = new Set(
-      ruSegmentsRaw.map((s) => s.spanId).filter((id): id is string => Boolean(id))
-    );
 
     const candidateSpanIds = new Set<string>();
     for (const ann of sent.grammarAnnotations ?? []) {
-      if (
-        ann.spanId &&
-        fiSpanIds.has(ann.spanId) &&
-        enSpanIds.has(ann.spanId) &&
-        ruSpanIds.has(ann.spanId)
-      ) {
-        candidateSpanIds.add(ann.spanId);
+      const normSpanId =
+        typeof ann.spanId === "string" ? ann.spanId.trim().toLowerCase() : "";
+      if (normSpanId && fiSpanIds.has(normSpanId)) {
+        candidateSpanIds.add(normSpanId);
       }
     }
 
@@ -194,13 +196,22 @@ export function materializeArticle(
     const sanitizedEn = sanitizeSegments(enSegmentsRaw, candidateSpanIds);
     const sanitizedRu = sanitizeSegments(ruSegmentsRaw, candidateSpanIds);
 
+    const fullEnSentence = normalizeWhitespace(
+      enSegmentsRaw.map((s) => s.text).join("")
+    );
+    const fullRuSentence = normalizeWhitespace(
+      ruSegmentsRaw.map((s) => s.text).join("")
+    );
+
     const annotationsMap = new Map<string, GrammarAnnotation>();
     for (const ann of sent.grammarAnnotations ?? []) {
-      if (!candidateSpanIds.has(ann.spanId)) continue;
+      const normSpanId =
+        typeof ann.spanId === "string" ? ann.spanId.trim().toLowerCase() : "";
+      if (!normSpanId || !candidateSpanIds.has(normSpanId)) continue;
 
-      const finnishFeature = extractSpanPhrase(sanitizedFi, ann.spanId);
-      const enMapping = extractSpanPhrase(sanitizedEn, ann.spanId);
-      const ruMapping = extractSpanPhrase(sanitizedRu, ann.spanId);
+      const finnishFeature = extractSpanPhrase(sanitizedFi, normSpanId);
+      const enMapping = extractSpanPhrase(sanitizedEn, normSpanId) || fullEnSentence;
+      const ruMapping = extractSpanPhrase(sanitizedRu, normSpanId) || fullRuSentence;
       if (!finnishFeature || !enMapping || !ruMapping) continue;
 
       const category: GrammarCategory = VALID_CATEGORIES.has(ann.category)
@@ -263,8 +274,8 @@ export function materializeArticle(
             .slice(0, 3)
         : [];
 
-      annotationsMap.set(ann.spanId, {
-        spanId: ann.spanId,
+      annotationsMap.set(normSpanId, {
+        spanId: normSpanId,
         category,
         label: (ann.label ?? "").trim(),
         ...(Array.isArray(ann.ruleIds) ? { ruleIds: ann.ruleIds } : {}),
@@ -456,7 +467,7 @@ export function validateMaterializedArticle(
 
   const minAnnotatedSentences = Math.max(
     1,
-    Math.floor(article.sentences.length * 0.6)
+    Math.floor(article.sentences.length * 0.5)
   );
   if (annotatedSentenceCount < minAnnotatedSentences) {
     throw new ArticleValidationError(

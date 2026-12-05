@@ -73,21 +73,6 @@ const STATIC_CACHEABLE_EXAMPLE = `{
                 "en": "The new trains run fast.",
                 "ru": "Новые поезда едут быстро."
               }
-            },
-            {
-              "goal": {
-                "en": "I want to say all of the items in a group are ready",
-                "ru": "Хочу сказать, что все предметы из группы готовы"
-              },
-              "steps": {
-                "en": "Put -t on the end of the thing word and pair it with 'ovat' (are).",
-                "ru": "Добавьте -t в конец слова и свяжите его со словом «ovat» (суть / являются)."
-              },
-              "exampleFi": "Liput ovat jo valmiit.",
-              "translation": {
-                "en": "The tickets are already ready.",
-                "ru": "Билеты уже готовы."
-              }
             }
           ]
         },
@@ -119,21 +104,6 @@ const STATIC_CACHEABLE_EXAMPLE = `{
               "translation": {
                 "en": "I am waiting for the bus at the stop.",
                 "ru": "Я жду автобус на остановке."
-              }
-            },
-            {
-              "goal": {
-                "en": "I want to say someone loves or misses something",
-                "ru": "Хочу сказать, что кто-то любит или скучает по чему-то"
-              },
-              "steps": {
-                "en": "With feeling words like 'rakastaa' or 'kaivata', put the person or thing into the -a/-ä/-ta form too.",
-                "ru": "После слов чувств вроде «rakastaa» или «kaivata» добавляйте -a/-ä/-ta к тому, о ком говорите."
-              },
-              "exampleFi": "Kaipaan lämmintä kesää.",
-              "translation": {
-                "en": "I miss the warm summer.",
-                "ru": "Я скучаю по тёплому лету."
               }
             }
           ]
@@ -216,21 +186,6 @@ const STATIC_CACHEABLE_EXAMPLE = `{
                 "en": "I asked a friend to help.",
                 "ru": "Я попросил друга помочь."
               }
-            },
-            {
-              "goal": {
-                "en": "I want to ask two people to wait a moment",
-                "ru": "Хочу попросить двоих людей подождать минутку"
-              },
-              "steps": {
-                "en": "Keep the counted person word in its one-item form with -a (kahta ihmistä), then put -maan on 'odottaa'.",
-                "ru": "После числа два оставьте слово в форме одного предмета с -a (kahta ihmistä) и добавьте -maan к «odottaa»."
-              },
-              "exampleFi": "Pyysin kahta ihmistä odottamaan.",
-              "translation": {
-                "en": "I asked two people to wait.",
-                "ru": "Я попросил двоих людей подождать."
-              }
             }
           ]
         },
@@ -262,21 +217,6 @@ const STATIC_CACHEABLE_EXAMPLE = `{
               "translation": {
                 "en": "I will tell about the trip tomorrow.",
                 "ru": "Я расскажу о поездке завтра."
-              }
-            },
-            {
-              "goal": {
-                "en": "I want to say we are talking about a new plan",
-                "ru": "Хочу сказать, что мы говорим о новом плане"
-              },
-              "steps": {
-                "en": "Add -sta to both the describing word and the thing word (uudesta suunnitelmasta).",
-                "ru": "Добавьте -sta сразу к обоим словам темы (uudesta suunnitelmasta)."
-              },
-              "exampleFi": "Puhumme uudesta suunnitelmasta.",
-              "translation": {
-                "en": "We are talking about the new plan.",
-                "ru": "Мы говорим о новом плане."
               }
             }
           ]
@@ -312,8 +252,8 @@ CRITICAL INSTRUCTIONS FOR TRILINGUAL ALIGNMENT (apply to every article):
 2. For each sentence:
    - Copy \`[S{N}]\` verbatim into \`fiSegments\`: concatenating \`fiSegments.map(s => s.text).join("")\` MUST match the exact original Finnish sentence character-for-character (keep every space, letter, and punctuation mark; put leading/trailing spaces into plain un-tagged segments \`{ "text": " " }\` and leave terminal \`.\`/\`!\`/\`?\` untagged).
    - Concatenating \`translations.en.map(s => s.text).join("")\` and \`translations.ru.map(s => s.text).join("")\` MUST produce natural, accurate English and Russian translations.
-   - Partition the sentence into 2 to 3 meaningful, non-overlapping grammatical phrases (subject noun phrase, verb + governed noun/infinitive/complement, local case or postposition phrase, subordinate clause), leaving bare punctuation or glue spaces untagged. Never tag a lone verb (e.g. "kurkistaa" or "joutuvat") without the governed case noun or infinitive it pairs with.
-   - Tag each selected grammatical phrase with a short \`spanId\` (e.g. "s1", "s2", "s3").
+   - Partition the sentence into 1 to 2 meaningful, non-overlapping grammatical phrases (up to 3 only on long multi-clause sentences): subject noun phrase, verb + governed noun/infinitive/complement, local case or postposition phrase, or subordinate clause. Leave bare punctuation or glue spaces untagged. Never tag a lone verb (e.g. "kurkistaa" or "joutuvat") without the governed case noun or infinitive it pairs with.
+   - Tag each selected grammatical phrase with a short \`spanId\` (e.g. "s1", "s2").
    - Ensure the EXACT same \`spanId\` set appears in \`fiSegments\`, \`translations.en\`, \`translations.ru\`, AND \`grammarAnnotations\`.
    - When Finnish word order packs words together in one block while English/Russian splits them around another clause (for example, a pre-nominal Finnish participle \`[Jokereista lähtöpassit saanut](s1) [Maxime Fortier on palaamassa](s2)\` vs. English \`[Maxime Fortier](s2), [who got his marching orders from Jokerit](s1), [is returning](s2)\`), or vice versa (such as Finnish split negation \`[ei](s1) ollut ... [kuullut](s1)\`), reuse the SAME \`spanId\` on each separated piece instead of swallowing unrelated words into another span.
    - Do NOT output \`finnishFeature\` or \`mappings\`; the caller computes those directly from your \`spanId\` segments (joining split pieces with \`...\`).
@@ -326,7 +266,7 @@ CRITICAL INSTRUCTIONS FOR TRILINGUAL ALIGNMENT (apply to every article):
      * Sentence 1: Show which ending or helper word Finnish glues onto these words and what picture/feeling it gives.
      * Sentence 2: Compare in plain everyday speech how English or Russian says the same thing.
    - \`grammarBookExplanations\`: Write 2 crisp grammar-textbook sentences giving the real grammatical rule, official Finnish terms in brackets (e.g. \`(partitiivi)\`, \`(verbirektio)\`, \`(ma-infinitiivi-illatiivi)\`), stem/formation mechanics, and syntactic conditions.
-   - \`usageExamples\`: Provide 2 concise conversational "how-to-use-it" recipes showing everyday ways to apply the same rule on fresh words (not repeating the article sentence verbatim):
+   - \`usageExamples\`: Provide 1 concise conversational "how-to-use-it" recipe (2 max only when a multi-rule contrast genuinely needs it) showing an everyday way to apply the same rule on fresh words (not repeating the article sentence verbatim):
      * \`goal\` (en, ru): 1 short sentence saying what the speaker wants to express.
      * \`steps\` (en, ru): 1 crisp plain-language summary of how the form is built.
      * \`wordSteps\`: 2–3 compact step nodes (\`formFi\`, optional \`changeHint\` like \`-e, + isi\` or \`kk -> k\`, and 1 short \`reason\` in \`en\`/\`ru\` explaining *why* that stem, vowel, or consonant changed). Keep concise to save tokens.

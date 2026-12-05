@@ -124,7 +124,7 @@ function buildArticleAnalysisObjectSchema(
                 grammarBookExplanations: buildLanguageStringMapSchema(strategies),
                 usageExamples: {
                   type: Type.ARRAY,
-                  description: "2 concise conversational recipes with wordSteps and a playful teacher trick.",
+                  description: "1 concise conversational recipe with wordSteps and a playful teacher trick.",
                   items: {
                     type: Type.OBJECT,
                     properties: {

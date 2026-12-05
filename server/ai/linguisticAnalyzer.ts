@@ -39,9 +39,9 @@ import { applyStaticGrammarChecks } from "./staticGrammarValidator.ts";
 
 export { ArticleValidationError, type ExplanationRewriteInput };
 
-export const MAX_SENTENCES_PER_BATCH = 8;
-export const MAX_SENTENCES_PER_SINGLE_CALL = 10;
-const LONG_ARTICLE_CHUNK_SIZE = 8;
+export const MAX_SENTENCES_PER_BATCH = 6;
+export const MAX_SENTENCES_PER_SINGLE_CALL = 7;
+const LONG_ARTICLE_CHUNK_SIZE = 5;
 
 export function packArticleBatches(
   rawArticles: ReadonlyArray<RawNewsArticle>,

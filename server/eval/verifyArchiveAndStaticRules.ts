@@ -38,7 +38,14 @@ import {
   applySrsRating,
   isSavedItemDue,
 } from "../../src/utils/savedDeckStorage.ts";
-import { repairTranslationJoinSpacing } from "../ai/segmentAlignment.ts";
+import {
+  repairTranslationJoinSpacing,
+  trimSpuriousTrailingPeriod,
+} from "../ai/segmentAlignment.ts";
+import {
+  materializeArticle,
+  validateMaterializedArticle,
+} from "../ai/articleMaterializer.ts";
 import {
   ArticleValidationError,
   packArticleBatches,
@@ -495,6 +502,122 @@ function verifyCompoundAndTrapResolver(): void {
   const medRaw = { ...extractedIs, paragraphs: Array.from({ length: 5 }, (_, i) => `Lyhyt virke ${i + 1}.`) };
   const defaultPacked = packArticleBatches([medRaw, medRaw], 2);
   assert.equal(defaultPacked.length, 2);
+
+  // 3e. Spurious trailing period recovery & partial spanId alignment (S30 & gemini-lite resilience)
+  const headingTrimmed = trimSpuriousTrailingPeriod(
+    [{ text: "Natolla on skenaarioita ", spanId: "s1" }, { text: "Kaliningradista." }],
+    "Natolla on skenaarioita Kaliningradista"
+  );
+  assert.equal(
+    headingTrimmed.map((s) => s.text).join(""),
+    "Natolla on skenaarioita Kaliningradista"
+  );
+  const normalPreserved = trimSpuriousTrailingPeriod(
+    [{ text: "Asumme talossa." }],
+    "Asumme talossa."
+  );
+  assert.equal(normalPreserved.map((s) => s.text).join(""), "Asumme talossa.");
+
+  const resilientExpected = [
+    {
+      sentenceIndex: 0,
+      paragraphIndex: 0,
+      text: "Natolla on skenaarioita Kaliningradista",
+    },
+    {
+      sentenceIndex: 1,
+      paragraphIndex: 1,
+      text: "Tilanne jatkuu vakaana.",
+    },
+  ];
+  const resilientMaterialized = materializeArticle(
+    extractedYle,
+    {
+      titleTranslations: { en: "Test headline", ru: "Тестовый заголовок" },
+      leadTranslations: { en: "Test lead", ru: "Тестовый лид" },
+      sentences: [
+        {
+          sentenceIndex: 0,
+          fiSegments: [
+            { text: "Natolla on ", spanId: "S1" },
+            { text: "skenaarioita Kaliningradista", spanId: "S1" },
+            { text: "." },
+          ],
+          translations: {
+            en: [{ text: "NATO has scenarios on Kaliningrad", spanId: "s1" }],
+            ru: [{ text: "У НАТО есть сценарии по Калининграду" }],
+          },
+          grammarAnnotations: [
+            {
+              spanId: "s1",
+              category: "case",
+              label: "Elatiivi",
+              ruleIds: ["elatiivi"],
+              lemma: "Kaliningrad",
+              simpleExplanations: {
+                en: "Adds -sta at the end to mean about Kaliningrad.",
+                ru: "Добавляет -sta в конец для значения «о Калининграде».",
+              },
+              grammarBookExplanations: {
+                en: "Elative -sta marks the topic (elatiivi).",
+                ru: "Элатив на -sta обозначает тему (elatiivi).",
+              },
+            },
+          ],
+        },
+        {
+          sentenceIndex: 1,
+          fiSegments: [{ text: "Tilanne jatkuu vakaana." }],
+          translations: {
+            en: [{ text: "The situation remains stable." }],
+            ru: [{ text: "Ситуация остаётся стабильной." }],
+          },
+          grammarAnnotations: [],
+        },
+      ],
+      vocabulary: [
+        {
+          sentenceIndex: 0,
+          lemma: "skenaario",
+          formInArticle: "skenaarioita",
+          partOfSpeech: "substantiivi",
+          morphologyNote: "mon. part.",
+          glosses: { en: "scenario", ru: "сценарий" },
+        },
+        {
+          sentenceIndex: 1,
+          lemma: "tilanne",
+          formInArticle: "Tilanne",
+          partOfSpeech: "substantiivi",
+          morphologyNote: "yks. nom.",
+          glosses: { en: "situation", ru: "ситуация" },
+        },
+        {
+          sentenceIndex: 1,
+          lemma: "jatkua",
+          formInArticle: "jatkuu",
+          partOfSpeech: "verbi",
+          morphologyNote: "preesens",
+          glosses: { en: "to continue", ru: "продолжаться" },
+        },
+      ],
+    },
+    resilientExpected
+  );
+  validateMaterializedArticle(extractedYle, resilientMaterialized, resilientExpected);
+  assert.equal(
+    resilientMaterialized.sentences[0].fiSegments.map((s) => s.text).join(""),
+    "Natolla on skenaarioita Kaliningradista"
+  );
+  assert.equal(resilientMaterialized.sentences[0].grammarAnnotations.length, 1);
+  assert.equal(
+    resilientMaterialized.sentences[0].grammarAnnotations[0].mappings.en,
+    "NATO has scenarios on Kaliningrad"
+  );
+  assert.equal(
+    resilientMaterialized.sentences[0].grammarAnnotations[0].mappings.ru,
+    "У НАТО есть сценарии по Калининграду"
+  );
   assert.equal(
     getGeminiThinkingLevelForTask("gemini-4-hydrogen", "single-article"),
     ThinkingLevel.LOW

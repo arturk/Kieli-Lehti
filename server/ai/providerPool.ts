@@ -321,7 +321,7 @@ class GeminiProvider implements AiModelProvider {
           responseMimeType: "application/json",
           responseSchema: request.responseSchema,
           seed: 42,
-          abortSignal: AbortSignal.timeout(90_000),
+          abortSignal: AbortSignal.timeout(120_000),
         },
       });
 
@@ -550,7 +550,7 @@ class DeepSeekFlashProvider implements AiModelProvider {
 
 export class AiProviderPool {
   private static instance: AiProviderPool | null = null;
-  private static readonly TRANSIENT_COOLDOWN_MS = 300_000;
+  private static readonly TRANSIENT_COOLDOWN_MS = 60_000;
   private readonly providers: AiModelProvider[] = [
     new GeminiProvider({
       id: "gemini",
@@ -816,9 +816,9 @@ export class AiProviderPool {
             } else if (hasBackup && err.failoverEligible) {
               const count = (this.transientFailureCount.get(provider.id) ?? 0) + 1;
               this.transientFailureCount.set(provider.id, count);
-              if (count >= 2) {
+              if (count >= 3) {
                 this.disabledProviders.add(provider.id);
-                actionNote = "disable_after_2_transient_failures";
+                actionNote = "disable_after_3_transient_failures";
               } else {
                 this.cooldownUntil.set(
                   provider.id,

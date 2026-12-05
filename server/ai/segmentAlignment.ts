@@ -67,11 +67,43 @@ export function splitBoundarySpacesOutsideSpans(
   return result;
 }
 
-export function repairSegmentJoinSpacing(
+export function trimSpuriousTrailingPeriod(
   segments: TextSegment[],
   expectedFi: string
 ): TextSegment[] {
   const nonEmpty = segments.filter((seg) => seg.text.length > 0);
+  if (nonEmpty.length === 0) return nonEmpty;
+
+  const expectedCanon = canonicalizeFinnishForComparison(
+    normalizeWhitespace(expectedFi)
+  );
+  if (!expectedCanon || /[.!?…]$/.test(expectedCanon)) {
+    return nonEmpty;
+  }
+
+  const joinedCanon = canonicalizeFinnishForComparison(
+    normalizeWhitespace(nonEmpty.map((s) => s.text).join(""))
+  );
+  if (joinedCanon.replace(/\s*\.\s*$/, "") !== expectedCanon) {
+    return nonEmpty;
+  }
+
+  const trimmed = nonEmpty.map((seg) => ({ ...seg }));
+  const last = trimmed[trimmed.length - 1];
+  const withoutDot = last.text.replace(/\s*\.\s*$/, "");
+  if (withoutDot.length > 0) {
+    trimmed[trimmed.length - 1] = { ...last, text: withoutDot };
+  } else {
+    trimmed.pop();
+  }
+  return trimmed;
+}
+
+export function repairSegmentJoinSpacing(
+  segments: TextSegment[],
+  expectedFi: string
+): TextSegment[] {
+  const nonEmpty = trimSpuriousTrailingPeriod(segments, expectedFi);
   const expectedNorm = normalizeWhitespace(expectedFi);
   const expectedCanon = canonicalizeFinnishForComparison(expectedNorm);
   const joinedCanon = canonicalizeFinnishForComparison(
