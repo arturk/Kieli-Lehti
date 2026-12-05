@@ -69,6 +69,9 @@ export const enMessages: TranslationMessages = {
     older: "Older",
     minRead: "{{minutes}} min read",
     original: "Original",
+    originalUrlLabel: "Original URL:",
+    authorRightsNote:
+      "Language study edition for reading practice. Original text and author rights belong to {{source}}.",
     articleLexiconButton: "Article Lexicon ({{count}})",
     copyLink: "Copy link",
     copiedLink: "Copied",

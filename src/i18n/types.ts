@@ -88,6 +88,8 @@ export interface TranslationMessages {
     older: string;
     minRead: string;
     original: string;
+    originalUrlLabel: string;
+    authorRightsNote: string;
     articleLexiconButton: string;
     copyLink: string;
     copiedLink: string;

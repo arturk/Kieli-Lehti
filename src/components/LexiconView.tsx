@@ -1,4 +1,4 @@
-import { BookOpen, Layers, List, Search, Trash2 } from "lucide-react";
+import { BookOpen, ExternalLink, Layers, List, Search, Trash2 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useI18n } from "../i18n/I18nContext";
 import type {
@@ -10,6 +10,7 @@ import {
   getRevealTargetLanguages,
   getTargetLanguageForLocale,
   getVisibleTargetLanguages,
+  toSafeExternalUrl,
   type AnalyzedArticle,
   type ArticleSummary,
   type VocabEntry,
@@ -132,6 +133,36 @@ export function LexiconView({
             <p className="mt-1 font-serif-editorial text-sm text-[var(--ink-secondary)]">
               {activeSubtitle}
             </p>
+          )}
+          {scope === "article" && (
+            <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[var(--ink-muted)]">
+              <span className="font-medium text-[var(--ink-secondary)]">
+                {activeArticle.source}
+              </span>
+              <span aria-hidden="true">·</span>
+              <span>{activeArticle.section}</span>
+              {(() => {
+                const safeUrl = toSafeExternalUrl(activeArticle.url);
+                if (!safeUrl) return null;
+                return (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span className="whitespace-nowrap">
+                      {messages.reader.originalUrlLabel}
+                    </span>
+                    <a
+                      href={safeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-mono-code text-[var(--accent-lapis)] underline decoration-[var(--hairline)] underline-offset-4 hover:decoration-[var(--accent-lapis)] break-all"
+                    >
+                      <span>{safeUrl}</span>
+                      <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+                    </a>
+                  </>
+                );
+              })()}
+            </div>
           )}
         </div>
 

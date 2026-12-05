@@ -69,6 +69,9 @@ export const fiMessages: TranslationMessages = {
     older: "Vanhempi",
     minRead: "{{minutes}} min lukuaika",
     original: "Alkuperäinen",
+    originalUrlLabel: "Alkuperäinen osoite:",
+    authorRightsNote:
+      "Lukuharjoitteluun koottu kieliversio. Alkuperäinen juttu ja tekijänoikeudet kuuluvat lähteelle {{source}}.",
     articleLexiconButton: "Artikkelin sanasto ({{count}})",
     copyLink: "Kopioi linkki",
     copiedLink: "Kopioitu",

@@ -203,6 +203,7 @@ export function EditionView({
               const isCurrent = item.id === selectedArticleId;
               const storyNumber =
                 (edition.page - 1) * edition.limit + idx + 1;
+              const safeUrl = toSafeExternalUrl(item.url);
 
               return (
                 <article key={item.id} className="py-7">
@@ -284,7 +285,7 @@ export function EditionView({
                       </span>
                     </div>
 
-                    <div className="flex items-center gap-3">
+                    <div className="flex flex-wrap items-center gap-2.5">
                       <button
                         type="button"
                         onClick={() => onOpenLexicon(item.id)}
@@ -308,25 +309,39 @@ export function EditionView({
                             : messages.edition.openInReader}
                         </span>
                       </button>
-                      {(() => {
-                        const safeUrl = toSafeExternalUrl(item.url);
-                        if (!safeUrl) return null;
-                        return (
-                          <a
-                            href={safeUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={t(messages.edition.openOriginalAria, {
-                              source: item.source,
-                            })}
-                            className="inline-flex items-center text-xs text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
-                          >
-                            <ArrowUpRight className="h-3.5 w-3.5" />
-                          </a>
-                        );
-                      })()}
+                      {safeUrl && (
+                        <a
+                          href={safeUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title={safeUrl}
+                          aria-label={t(messages.edition.openOriginalAria, {
+                            source: item.source,
+                          })}
+                          className="inline-flex items-center gap-1 rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-2.5 py-1.5 text-xs font-medium text-[var(--ink-secondary)] whitespace-nowrap shrink-0 hover:bg-[var(--bg-surface)] hover:text-[var(--ink-primary)] transition-colors duration-150"
+                        >
+                          <span>{messages.reader.original}</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </a>
+                      )}
                     </div>
                   </div>
+
+                  {safeUrl && (
+                    <div className="mt-2.5 flex items-baseline gap-1.5 min-w-0 text-[11px] text-[var(--ink-muted)]">
+                      <span className="whitespace-nowrap shrink-0">
+                        {messages.reader.originalUrlLabel}
+                      </span>
+                      <a
+                        href={safeUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="min-w-0 truncate font-mono-code text-[var(--ink-secondary)] underline decoration-[var(--hairline)] underline-offset-2 hover:text-[var(--accent-lapis)] hover:decoration-[var(--accent-lapis)] transition-colors duration-150"
+                      >
+                        {safeUrl}
+                      </a>
+                    </div>
+                  )}
                 </article>
               );
             })}

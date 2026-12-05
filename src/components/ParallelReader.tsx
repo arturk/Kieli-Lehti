@@ -160,6 +160,10 @@ export function ParallelReader({
                   href={safeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  title={safeUrl}
+                  aria-label={t(messages.edition.openOriginalAria, {
+                    source: article.source,
+                  })}
                   className="inline-flex items-center gap-1 hover:text-[var(--ink-primary)] underline decoration-[var(--hairline)] underline-offset-4"
                 >
                   <span>{messages.reader.original}</span>
@@ -232,6 +236,33 @@ export function ParallelReader({
           </section>
         ))}
       </div>
+
+      {(() => {
+        const safeUrl = toSafeExternalUrl(article.url);
+        return (
+          <footer className="mt-12 max-w-[72ch] border-t border-[var(--hairline)] pt-5 space-y-2 text-xs text-[var(--ink-muted)]">
+            <p className="leading-relaxed text-[var(--ink-secondary)]">
+              {t(messages.reader.authorRightsNote, { source: article.source })}
+            </p>
+            {safeUrl && (
+              <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                <span className="font-medium text-[var(--ink-secondary)] whitespace-nowrap">
+                  {messages.reader.originalUrlLabel}
+                </span>
+                <a
+                  href={safeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-mono-code text-[var(--accent-lapis)] underline decoration-[var(--hairline)] underline-offset-4 hover:decoration-[var(--accent-lapis)] break-all"
+                >
+                  <span>{safeUrl}</span>
+                  <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+                </a>
+              </div>
+            )}
+          </footer>
+        );
+      })()}
     </div>
   );
 }

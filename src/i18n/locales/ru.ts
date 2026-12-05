@@ -69,6 +69,9 @@ export const ruMessages: TranslationMessages = {
     older: "Старее",
     minRead: "{{minutes}} мин чтения",
     original: "Оригинал",
+    originalUrlLabel: "Ссылка на оригинал:",
+    authorRightsNote:
+      "Учебный разбор для практики чтения. Оригинальный текст и авторские права принадлежат {{source}}.",
     articleLexiconButton: "Словарь статьи ({{count}})",
     copyLink: "Копировать ссылку",
     copiedLink: "Скопировано",
