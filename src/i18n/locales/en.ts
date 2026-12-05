@@ -118,6 +118,7 @@ export const enMessages: TranslationMessages = {
     hideNote: "Hide translation & note",
     expandNote: "Read note",
     collapseNote: "Collapse note",
+    closeNoteAria: "Close grammar note",
     emptyHintTranslated:
       "Hover any highlighted Finnish or translated phrase to illuminate its matching counterpart.",
     emptyHintFiOnly:

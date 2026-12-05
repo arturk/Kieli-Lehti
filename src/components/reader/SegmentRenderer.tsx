@@ -1,4 +1,4 @@
-import { Fragment, type CSSProperties } from "react";
+import { Fragment, useRef, type CSSProperties } from "react";
 import type { GrammarAnnotation, TextSegment } from "../../types/linguistics";
 import { getVisualSignatureForAnnotation } from "../../utils/grammarVisualSignature";
 
@@ -73,6 +73,7 @@ export function AnnotatedSegments({
   onHoverSpan,
   onToggleLockSpan,
 }: AnnotatedSegmentsProps) {
+  const lastPointerTypeRef = useRef<string>("");
   const scopeClassBySpanId = new Map<string, string>();
   for (const [spanId, ann] of annotationsById.entries()) {
     scopeClassBySpanId.set(
@@ -154,11 +155,32 @@ export function AnnotatedSegments({
             <button
               type="button"
               data-span-key={role === "source" ? key : undefined}
-              onMouseEnter={() => onHoverSpan(sentenceId, seg.spanId!)}
-              onMouseLeave={() => onHoverSpan(null, null)}
-              onFocus={() => onHoverSpan(sentenceId, seg.spanId!)}
-              onBlur={() => onHoverSpan(null, null)}
-              onClick={() => onToggleLockSpan(sentenceId, seg.spanId!)}
+              onPointerDown={(e) => {
+                lastPointerTypeRef.current = e.pointerType;
+              }}
+              onPointerEnter={(e) => {
+                if (e.pointerType !== "touch") {
+                  onHoverSpan(sentenceId, seg.spanId!);
+                }
+              }}
+              onPointerLeave={(e) => {
+                if (e.pointerType !== "touch") {
+                  onHoverSpan(null, null);
+                }
+              }}
+              onFocus={() => {
+                if (lastPointerTypeRef.current !== "touch") {
+                  onHoverSpan(sentenceId, seg.spanId!);
+                }
+              }}
+              onBlur={() => {
+                lastPointerTypeRef.current = "";
+                onHoverSpan(null, null);
+              }}
+              onClick={() => {
+                onToggleLockSpan(sentenceId, seg.spanId!);
+                lastPointerTypeRef.current = "";
+              }}
               aria-pressed={isLocked}
               aria-label={role === "source" ? coreText : undefined}
               title={`${ann.label}: ${ann.finnishFeature}`}

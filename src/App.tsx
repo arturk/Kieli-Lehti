@@ -334,6 +334,7 @@ export default function App() {
                         resonantExamples={grammar.resonantExamples}
                         onJumpToSpan={grammar.jumpToSpan}
                         onClearLock={grammar.clearLock}
+                        onDismiss={grammar.resetSelection}
                         isActiveSaved={
                           grammar.activeGrammarContext
                             ? savedDeck.isSaved(

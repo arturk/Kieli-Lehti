@@ -118,6 +118,7 @@ export const fiMessages: TranslationMessages = {
     hideNote: "Piilota käännös ja huomio",
     expandNote: "Lue huomio",
     collapseNote: "Pienennä huomio",
+    closeNoteAria: "Sulje kielioppihuomio",
     emptyHintTranslated:
       "Vie osoitin minkä tahansa korostetun suomen- tai käännösilmauksen päälle nähdäksesi sen vastineen.",
     emptyHintFiOnly:

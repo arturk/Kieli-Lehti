@@ -151,7 +151,13 @@ export function useGrammarSelection(activeArticle: AnalyzedArticle | null) {
   const handleToggleLockSpan = useCallback(
     (sentenceId: string, spanId: string) => {
       const key = `${sentenceId}::${spanId}`;
-      setLockedSpanKey((prev) => (prev === key ? null : key));
+      setLockedSpanKey((prev) => {
+        if (prev === key) {
+          setHoveredSpanKey((hovered) => (hovered === key ? null : hovered));
+          return null;
+        }
+        return key;
+      });
     },
     []
   );

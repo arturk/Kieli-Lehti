@@ -135,6 +135,7 @@ export interface TranslationMessages {
     hideNote: string;
     expandNote: string;
     collapseNote: string;
+    closeNoteAria: string;
     emptyHintTranslated: string;
     emptyHintFiOnly: string;
     lockHint: string;
