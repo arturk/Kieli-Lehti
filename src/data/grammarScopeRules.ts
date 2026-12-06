@@ -39,6 +39,7 @@ export type CanonicalGrammarRuleId =
   | "verbirektio"
   | "omistusliite"
   | "lukusana-partitiivi"
+  | "liitepartikkeli"
   | "ehtolause"
   | "relatiivilause"
   | "partisiippirakenne"
@@ -1156,6 +1157,42 @@ export const GRAMMAR_SCOPE_FAMILIES: ReadonlyArray<GrammarScopeFamily> = [
           fi: "Kun asioita lasketaan luvusta 2 ylöspäin, itse laskettu sana jää yhden asian muotoon ja saa vain -a tai -ta-lopun ('kaksi autoa', ei monikkoa).",
           en: "Whenever you count 2 or more of anything, Finnish keeps the counted word in its one-item form and simply adds -a or -ta (saying 'two car-a' instead of 'cars').",
           ru: "Когда считают от 2 и больше, само слово оставляют как для одного предмета и просто добавляют -a или -ta (получается как «два машина-а»).",
+        },
+      },
+      {
+        id: "liitepartikkeli",
+        scopeId: "rection_modifiers",
+        termFi: "Liitepartikkeli",
+        shortName: {
+          fi: "Liitepartikkeli",
+          en: "Attached tag (-kin / -kaan / -ko)",
+          ru: "Частица (-kin / -kaan / -ko)",
+        },
+        pattern: "-kin / -kaan / -ko / -han",
+        title: {
+          fi: "Liitepartikkeli — -kin / -kaan / -ko / -han",
+          en: "Attached particles — 'too / even / ? / you know' (liitepartikkeli)",
+          ru: "Присоединяемые частицы — -kin / -kaan / -ko / -han (liitepartikkeli)",
+        },
+        whenUsed: {
+          fi: "Sanan viimeiseksi liitettävä pikkupartikkeli tuo mukanaan merkityksen 'myös / jopa' (-kin), 'edes / ei myöskään' (-kaan/-kään), kysymyksen (-ko/-kö) tai sävyn 'kuten tiedät' (-han/-hän).",
+          en: "Attaches directly to the end of a word to express 'also / even' (-kin), 'either / not even' (-kaan/-kään in negatives), a yes-no question (-ko/-kö), or mild emphasis (-han/-hän).",
+          ru: "Крепится к концу слова и добавляет оттенок «тоже / даже» (-kin), «и не / даже не» (-kaan/-kään), вопроса «ли?» (-ko/-kö) или смягчения «ведь / же» (-han/-hän).",
+        },
+        howFormed: {
+          fi: "Liitä partikkeli sanan ja kaikkien taivutuspäätteiden sekä omistusliitteen perään (-kin ei muutu; -kaan/-kään, -ko/-kö ja -han/-hän noudattavat vokaalisointua).",
+          en: "Attach the particle at the very end after any case or possessive ending (-kin never changes; -kaan/-kään, -ko/-kö, and -han/-hän follow vowel harmony).",
+          ru: "Добавляется самым последним — уже после падежей и притяжательного суффикса (-kin не меняется; -kaan/-kään, -ko/-kö, -han/-hän подчиняются гармонии гласных).",
+        },
+        shortContrast: {
+          fi: "myös, kysymys, sävy lopussa",
+          en: "too, even, question tag",
+          ru: "тоже, даже не, вопрос",
+        },
+        simpleRule: {
+          fi: "Sanan ihan viimeiseksi voi liimata pikkupäätteen kuten -kin ('myös'), -kaan ('ei edes') tai -ko (kysymys). Se liukuu aina muiden päätteiden perään.",
+          en: "You can glue a tiny extra tag right onto the very end of a word, like -kin ('too/also'), -kaan ('not even'), or -ko (yes-or-no question). It always rides at the very back behind all other word endings.",
+          ru: "В самый конец слова можно приклеить короткую добавку: -kin («тоже/даже»), -kaan («даже не») или -ko (вопрос «ли?»). Она всегда встаёт самой последней после всех остальных окончаний.",
         },
       },
     ],

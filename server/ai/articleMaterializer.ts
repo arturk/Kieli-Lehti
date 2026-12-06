@@ -413,14 +413,14 @@ export function validateMaterializedArticle(
   }
 
   let annotatedSentenceCount = 0;
+  let substantiveSentenceCount = 0;
 
   for (let i = 0; i < article.sentences.length; i += 1) {
     const sent = article.sentences[i];
     const expected = expectedSentences[i];
 
-    const reconstructedCanon = canonicalizeFinnishForComparison(
-      sent.fiSegments.map((s) => s.text).join("")
-    );
+    const fiJoined = sent.fiSegments.map((s) => s.text).join("");
+    const reconstructedCanon = canonicalizeFinnishForComparison(fiJoined);
     const expectedCanon = canonicalizeFinnishForComparison(expected.text);
 
     if (
@@ -460,14 +460,32 @@ export function validateMaterializedArticle(
       }
     }
 
+    const wordCount = expected.text
+      .trim()
+      .split(/\s+/)
+      .filter((tok) => /[a-zäöåA-ZÄÖÅ]{2,}/.test(tok)).length;
+
+    if (wordCount >= 4) {
+      substantiveSentenceCount += 1;
+    }
+    if (wordCount >= 7 && sent.grammarAnnotations.length === 0) {
+      throw new ArticleValidationError(
+        `Sentence S${expected.sentenceIndex} has ${wordCount} words with 0 grammar annotations.`
+      );
+    }
+
     if (sent.grammarAnnotations.length > 0) {
       annotatedSentenceCount += 1;
     }
   }
 
+  const targetSentenceBase =
+    substantiveSentenceCount > 0
+      ? substantiveSentenceCount
+      : article.sentences.length;
   const minAnnotatedSentences = Math.max(
     1,
-    Math.floor(article.sentences.length * 0.5)
+    Math.ceil(targetSentenceBase * 0.75)
   );
   if (annotatedSentenceCount < minAnnotatedSentences) {
     throw new ArticleValidationError(

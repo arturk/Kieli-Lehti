@@ -1,64 +1,24 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { TranslationMessages } from "../i18n/types";
 import type {
   EditionPageResponse,
   EditionSourceFilter,
   InitialHydrationPayload,
 } from "../types/archiveApi";
 import type { AnalyzedArticle } from "../types/linguistics";
-import { sanitizeArticleDocument } from "../utils/articleSchema";
+import {
+  type ArchiveErrorDescriptor,
+  fetchEditionPage,
+  fetchSanitizedArticle,
+  readInitialHydration,
+  sanitizeInitialArticle,
+  toArchiveError,
+} from "../utils/archiveClient";
 import { hasEditionChanged } from "../utils/editionFreshness";
 
-const SAFE_ARTICLE_ID_REGEX = /^[a-z0-9_-]{4,80}$/;
-const DEFAULT_PAGE_LIMIT = 10;
+export type { ArchiveErrorDescriptor };
 
 export interface RevalidateEditionOptions {
   minIntervalMs?: number;
-}
-
-export type ArchiveErrorDescriptor =
-  | {
-      key: keyof TranslationMessages["errors"];
-      vars?: Record<string, string | number>;
-    }
-  | { raw: string };
-
-function readInitialHydration(): InitialHydrationPayload | null {
-  if (typeof document === "undefined") return null;
-  const scriptEl = document.getElementById("__INITIAL_DATA__");
-  if (!scriptEl || !scriptEl.textContent) return null;
-  try {
-    return JSON.parse(scriptEl.textContent) as InitialHydrationPayload;
-  } catch {
-    return null;
-  }
-}
-
-function toArchiveError(
-  err: unknown,
-  fallbackKey: keyof TranslationMessages["errors"]
-): ArchiveErrorDescriptor {
-  if (err && typeof err === "object" && "key" in err) {
-    return err as ArchiveErrorDescriptor;
-  }
-  return err instanceof Error ? { raw: err.message } : { key: fallbackKey };
-}
-
-function buildEditionQueryParams(
-  targetPage: number,
-  targetSource: EditionSourceFilter,
-  targetQuery: string
-): URLSearchParams {
-  const params = new URLSearchParams({
-    page: String(Math.max(1, targetPage)),
-    limit: String(DEFAULT_PAGE_LIMIT),
-    source: targetSource,
-  });
-  const trimmedQ = targetQuery.trim();
-  if (trimmedQ) {
-    params.set("q", trimmedQ);
-  }
-  return params;
 }
 
 export interface UseArticleArchiveParams {
@@ -83,15 +43,7 @@ export function useArticleArchive({
   );
   const [articlesById, setArticlesById] = useState<
     Record<string, AnalyzedArticle>
-  >(() => {
-    if (initialPayload?.article) {
-      const sanitized = Array.isArray(initialPayload.article.sentences)
-        ? sanitizeArticleDocument(initialPayload.article).article
-        : initialPayload.article;
-      return { [sanitized.id]: sanitized };
-    }
-    return {};
-  });
+  >(() => sanitizeInitialArticle(initialPayload?.article));
   const [isLoadingIndex, setIsLoadingIndex] = useState(
     () => !initialPayload?.edition
   );
@@ -111,12 +63,7 @@ export function useArticleArchive({
   const editionQueryRef = useRef({ page, sourceFilter, query });
   editionQueryRef.current = { page, sourceFilter, query };
 
-  const hydratedQueryRef = useRef<{
-    used: boolean;
-    page: number;
-    sourceFilter: EditionSourceFilter;
-    query: string;
-  }>({
+  const hydratedQueryRef = useRef({
     used: !initialPayload?.edition,
     page,
     sourceFilter,
@@ -147,25 +94,12 @@ export function useArticleArchive({
       setError(null);
 
       try {
-        const params = buildEditionQueryParams(
+        const data = await fetchEditionPage(
           targetPage,
           targetSource,
-          targetQuery
+          targetQuery,
+          signal
         );
-
-        const response = await fetch(`/api/edition?${params.toString()}`, {
-          signal,
-          cache: "no-cache",
-        });
-
-        if (!response.ok) {
-          throw {
-            key: "loadIndexHttp",
-            vars: { status: response.status },
-          } satisfies ArchiveErrorDescriptor;
-        }
-
-        const data = (await response.json()) as EditionPageResponse;
         hasEditionRef.current = true;
         lastCheckedAtRef.current = Date.now();
         setEdition(data);
@@ -205,9 +139,7 @@ export function useArticleArchive({
       } = editionQueryRef.current;
       const requestKey = `${targetPage}|${targetSource}|${targetQuery.trim()}`;
 
-      if (revalidatingKeyRef.current === requestKey) {
-        return;
-      }
+      if (revalidatingKeyRef.current === requestKey) return;
       if (revalidationAbortRef.current) {
         revalidationAbortRef.current.abort();
       }
@@ -217,21 +149,12 @@ export function useArticleArchive({
       revalidatingKeyRef.current = requestKey;
 
       try {
-        const params = buildEditionQueryParams(
+        const data = await fetchEditionPage(
           targetPage,
           targetSource,
-          targetQuery
+          targetQuery,
+          controller.signal
         );
-        const response = await fetch(`/api/edition?${params.toString()}`, {
-          signal: controller.signal,
-          cache: "no-cache",
-        });
-
-        if (!response.ok) {
-          return;
-        }
-
-        const data = (await response.json()) as EditionPageResponse;
         if (controller.signal.aborted) return;
 
         const latestQuery = editionQueryRef.current;
@@ -275,41 +198,6 @@ export function useArticleArchive({
     };
   }, [page, sourceFilter, query, fetchEdition, abortBackgroundRevalidation]);
 
-  const fetchArticleById = useCallback(
-    async (articleId: string, versionHint?: string): Promise<AnalyzedArticle> => {
-      if (!SAFE_ARTICLE_ID_REGEX.test(articleId)) {
-        throw {
-          key: "unsafeArticleFile",
-          vars: { file: articleId },
-        } satisfies ArchiveErrorDescriptor;
-      }
-
-      const versionSuffix = versionHint
-        ? `?v=${encodeURIComponent(versionHint)}`
-        : "";
-      const apiRes = await fetch(
-        `/api/articles/${encodeURIComponent(articleId)}${versionSuffix}`
-      );
-
-      if (apiRes.ok) {
-        const rawArticle = (await apiRes.json()) as AnalyzedArticle;
-        return rawArticle && Array.isArray(rawArticle.sentences)
-          ? sanitizeArticleDocument(rawArticle).article
-          : rawArticle;
-      }
-
-      if (apiRes.status === 404) {
-        setArticleNotFound(true);
-      }
-
-      throw {
-        key: "loadArticleHttp",
-        vars: { status: apiRes.status },
-      } satisfies ArchiveErrorDescriptor;
-    },
-    []
-  );
-
   const selectedArticleSummary = selectedArticleId
     ? edition?.items.find((item) => item.id === selectedArticleId)
     : undefined;
@@ -335,7 +223,9 @@ export function useArticleArchive({
     setIsLoadingArticle(true);
     setArticleNotFound(false);
 
-    fetchArticleById(selectedArticleId, selectedArticleVersionHint)
+    fetchSanitizedArticle(selectedArticleId, selectedArticleVersionHint, () => {
+      if (!cancelled) setArticleNotFound(true);
+    })
       .then((loaded) => {
         if (!cancelled) {
           failedArticleIdRef.current = null;
@@ -357,12 +247,7 @@ export function useArticleArchive({
     return () => {
       cancelled = true;
     };
-  }, [
-    selectedArticleId,
-    selectedArticleVersionHint,
-    articlesById,
-    fetchArticleById,
-  ]);
+  }, [selectedArticleId, selectedArticleVersionHint, articlesById]);
 
   const activeArticle = selectedArticleId
     ? articlesById[selectedArticleId] ?? null

@@ -6,10 +6,8 @@ import type {
   AnalyzedArticle,
   GrammarAnnotation,
 } from "../../src/types/linguistics.ts";
-import {
-  extractCanonicalRuleIdsFromAnnotation,
-  isCanonicalGrammarRuleId,
-} from "../../src/utils/grammarScopeResolver.ts";
+import { isCanonicalGrammarRuleId } from "../../src/utils/grammarScopeResolver.ts";
+import { repairGrammarAnnotation } from "../../src/utils/grammarAnnotationRepair.ts";
 
 const CANONICAL_ID_SET = new Set<string>(CANONICAL_RULE_IDS);
 
@@ -53,12 +51,7 @@ const SIMPLE_JARGON_BLOCKLIST = [
 ];
 
 const BRACKETED_FINNISH_GRAMMAR_TAG_RE =
-  /\s*\((?:(?:monikon|yksikön)\s+)?(?:nominatiivi|genetiivi|partitiivi|inessiivi|elatiivi|illatiivi|adessiivi|ablatiivi|allatiivi|essiivi|translatiivi|preesens|imperfekti|perfekti|pluskvamperfekti|passiivi|kieltolause|konditionaali|a-infinitiivi|e-infinitiivi|ma-infinitiivi(?:-[a-zäö]+)?|postpositio|verbirektio|omistusliite|lukusana-partitiivi|ehtolause|relatiivilause|partisiippirakenne|partisiipit|eksistentiaalilause|konjunktio)(?:\s*[+,]\s*[a-zäö-]+)*\)/gi;
-
-const NEGATIVE_VERB_RE = /\b(?:en|et|ei|eikä|emme|ette|eivät)\b/i;
-const PASSIVE_SUFFIX_RE =
-  /(?:taan|tään|daan|dään|laan|lään|naan|nään|raan|rään|tiin|ttiin|ttu|tty|tu|ty|da|dä|ta|tä|la|lä|na|nä|ra|rä)\b/i;
-const POSSESSIVE_NSA_RE = /^[a-zäöå]{3,}(?:nsa|nsä)$/i;
+  /\s*\((?:(?:monikon|yksikön)\s+)?(?:nominatiivi|genetiivi|partitiivi|inessiivi|elatiivi|illatiivi|adessiivi|ablatiivi|allatiivi|essiivi|translatiivi|preesens|imperfekti|perfekti|pluskvamperfekti|passiivi|kieltolause|konditionaali|a-infinitiivi|e-infinitiivi|ma-infinitiivi(?:-[a-zäö]+)?|postpositio|verbirektio|omistusliite|lukusana-partitiivi|liitepartikkeli|ehtolause|relatiivilause|partisiippirakenne|partisiipit|eksistentiaalilause|konjunktio)(?:\s*[+,]\s*[a-zäö-]+)*\)/gi;
 
 export interface StaticCheckSummary {
   annotationsChecked: number;
@@ -224,61 +217,12 @@ export function applyStaticGrammarChecks(article: AnalyzedArticle): {
         };
 
         const llmRuleIds = normalizeCandidateRuleIds(ann.ruleIds);
-        let resolvedIds = extractCanonicalRuleIdsFromAnnotation({
-          ...sanitizedAnn,
-          ruleIds: llmRuleIds,
-        });
-
-        // Deterministic guard 1: active negative clause falsely tagged as passiivi
-        if (
-          resolvedIds.includes("passiivi") &&
-          NEGATIVE_VERB_RE.test(sanitizedAnn.finnishFeature)
-        ) {
-          const tokens = sanitizedAnn.finnishFeature
-            .trim()
-            .split(/\s+/)
-            .filter(Boolean);
-          const hasAnyPassiveForm = tokens.some(
-            (tok) =>
-              !NEGATIVE_VERB_RE.test(tok) &&
-              PASSIVE_SUFFIX_RE.test(tok.replace(/[.,!?;:]+$/g, ""))
-          );
-          if (!hasAnyPassiveForm) {
-            resolvedIds = resolvedIds.filter((id) => id !== "passiivi");
-            if (!resolvedIds.includes("kieltolause")) {
-              resolvedIds = ["kieltolause" as const, ...resolvedIds].slice(0, 3);
-            }
-            guardsAdjusted += 1;
-          }
-        }
-
-        // Deterministic guard 2: standalone -nsa/-nsä possessive wrongly tagged solely as partitiivi
-        const cleanTokens = sanitizedAnn.finnishFeature
-          .trim()
-          .split(/\s+/)
-          .map((t) => t.replace(/[.,!?;:»”"']+$/g, ""))
-          .filter(Boolean);
-        if (
-          resolvedIds.length === 1 &&
-          resolvedIds[0] === "partitiivi" &&
-          cleanTokens.length === 1 &&
-          POSSESSIVE_NSA_RE.test(cleanTokens[0])
-        ) {
-          resolvedIds = ["omistusliite"];
-          guardsAdjusted += 1;
-        }
-
-        if (resolvedIds.length > 0) {
+        const repairedResult = repairGrammarAnnotation(sanitizedAnn, llmRuleIds);
+        guardsAdjusted += repairedResult.guardsAdjusted;
+        if (repairedResult.attachedRuleIds) {
           ruleIdsAttached += 1;
-          return {
-            ...sanitizedAnn,
-            ruleIds: resolvedIds,
-          };
         }
-
-        const withoutEmptyRuleIds = { ...sanitizedAnn };
-        delete withoutEmptyRuleIds.ruleIds;
-        return withoutEmptyRuleIds;
+        return repairedResult.annotation;
       }
     );
 

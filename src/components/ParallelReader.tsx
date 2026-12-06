@@ -1,13 +1,4 @@
-import {
-  ChevronLeft,
-  ChevronRight,
-  ExternalLink,
-  Gauge,
-  List,
-  Square,
-  TextQuote,
-  Volume2,
-} from "lucide-react";
+import { ExternalLink, Gauge, TextQuote } from "lucide-react";
 import { useMemo, useState } from "react";
 import type { FinnishSpeechRate } from "../hooks/useFinnishSpeech";
 import { useI18n } from "../i18n/I18nContext";
@@ -22,10 +13,11 @@ import {
 } from "../types/linguistics";
 import { syllabifyFinnishText } from "../utils/finnishSyllables";
 import { buildUrlForRoute } from "../utils/urlSync";
-import { ArticleSelect } from "./common/ArticleSelect";
 import { CopyLinkButton } from "./common/CopyLinkButton";
+import { SpeechButton } from "./common/SpeechButton";
 import { TranslationToggle } from "./common/TranslationToggle";
 import { ReaderSentenceItem } from "./reader/ReaderSentenceItem";
+import { ReaderToolbar } from "./reader/ReaderToolbar";
 
 interface ParallelReaderProps {
   items: ArticleSummary[];
@@ -83,13 +75,7 @@ export function ParallelReader({
   const headerLangs = getVisibleTargetLanguages(locale, showTranslations);
   const revealLangs = getRevealTargetLanguages(locale);
   const isFiOnlyActive = headerLangs.length === 0;
-
-  const currentIndex = items.findIndex((a) => a.id === article.id);
-  const prevItem = currentIndex > 0 ? items[currentIndex - 1] : null;
-  const nextItem =
-    currentIndex >= 0 && currentIndex < items.length - 1
-      ? items[currentIndex + 1]
-      : null;
+  const safeArticleUrl = toSafeExternalUrl(article.url);
 
   const toggleSentenceReveal = (sentenceId: string) => {
     setRevealedSentenceIds((prev) => ({
@@ -124,51 +110,12 @@ export function ParallelReader({
 
   return (
     <div className="min-w-0">
-      <div className="mb-8 grid grid-cols-1 gap-3 border-b border-[var(--hairline)] pb-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
-        <div className="flex min-w-0 items-center gap-2">
-          <button
-            type="button"
-            onClick={onBackToList}
-            className="inline-flex items-center gap-1.5 rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-3 py-1.5 text-xs font-medium text-[var(--ink-primary)] whitespace-nowrap shrink-0 hover:bg-[var(--bg-surface)] transition-colors cursor-pointer"
-          >
-            <List className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{messages.reader.allArticles}</span>
-          </button>
-
-          <ArticleSelect
-            items={items}
-            value={article.id}
-            ariaLabel={messages.reader.chooseArticleAria}
-            onChange={onSelectArticle}
-            className="min-w-0 flex-1 max-w-[340px] rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-3 py-1.5 text-xs text-[var(--ink-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent-lapis)]"
-          />
-        </div>
-
-        <div className="flex items-center gap-2 shrink-0 sm:justify-end">
-          <button
-            type="button"
-            disabled={!prevItem}
-            onClick={() => prevItem && onSelectArticle(prevItem.id)}
-            className="inline-flex items-center gap-1 rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-2.5 py-1.5 text-xs text-[var(--ink-primary)] whitespace-nowrap shrink-0 hover:bg-[var(--bg-surface)] disabled:opacity-40 cursor-pointer"
-          >
-            <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{messages.reader.newer}</span>
-          </button>
-          <span className="font-mono-code text-xs text-[var(--ink-muted)] px-1 whitespace-nowrap shrink-0">
-            {String(currentIndex + 1).padStart(2, "0")} /{" "}
-            {String(items.length).padStart(2, "0")}
-          </span>
-          <button
-            type="button"
-            disabled={!nextItem}
-            onClick={() => nextItem && onSelectArticle(nextItem.id)}
-            className="inline-flex items-center gap-1 rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-2.5 py-1.5 text-xs text-[var(--ink-primary)] whitespace-nowrap shrink-0 hover:bg-[var(--bg-surface)] disabled:opacity-40 cursor-pointer"
-          >
-            <span>{messages.reader.older}</span>
-            <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
-        </div>
-      </div>
+      <ReaderToolbar
+        items={items}
+        activeArticleId={article.id}
+        onSelectArticle={onSelectArticle}
+        onBackToList={onBackToList}
+      />
 
       <header className="max-w-[72ch] border-b border-[var(--hairline)] pb-6">
         <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--ink-muted)]">
@@ -181,28 +128,24 @@ export function ParallelReader({
           <span className="font-mono-code">
             {t(messages.reader.minRead, { minutes: article.readingMinutes })}
           </span>
-          {(() => {
-            const safeUrl = toSafeExternalUrl(article.url);
-            if (!safeUrl) return null;
-            return (
-              <>
-                <span aria-hidden="true">·</span>
-                <a
-                  href={safeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title={safeUrl}
-                  aria-label={t(messages.edition.openOriginalAria, {
-                    source: article.source,
-                  })}
-                  className="inline-flex items-center gap-1 hover:text-[var(--ink-primary)] underline decoration-[var(--hairline)] underline-offset-4"
-                >
-                  <span>{messages.reader.original}</span>
-                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                </a>
-              </>
-            );
-          })()}
+          {safeArticleUrl && (
+            <>
+              <span aria-hidden="true">·</span>
+              <a
+                href={safeArticleUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={safeArticleUrl}
+                aria-label={t(messages.edition.openOriginalAria, {
+                  source: article.source,
+                })}
+                className="inline-flex items-center gap-1 hover:text-[var(--ink-primary)] underline decoration-[var(--hairline)] underline-offset-4"
+              >
+                <span>{messages.reader.original}</span>
+                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              </a>
+            </>
+          )}
         </div>
 
         <h1 className="mt-3 font-serif-editorial text-3xl sm:text-[2.25rem] font-semibold leading-[1.2] tracking-tight text-[var(--ink-primary)] [text-wrap:balance]">
@@ -239,24 +182,13 @@ export function ParallelReader({
           />
 
           {isSpeechSupported && (
-            <button
-              type="button"
+            <SpeechButton
+              size="pill"
+              isPlaying={speakingKey === `headline::${article.id}`}
               onClick={() => onToggleSpeak(`headline::${article.id}`, article.titleFi)}
-              aria-pressed={speakingKey === `headline::${article.id}`}
-              aria-label={messages.reader.listenPhraseAria}
-              className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
-                speakingKey === `headline::${article.id}`
-                  ? "border-[var(--accent-lapis)] bg-[var(--accent-lapis)] text-white"
-                  : "border-[var(--hairline)] bg-[var(--bg-card)] text-[var(--ink-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--ink-primary)]"
-              }`}
-            >
-              {speakingKey === `headline::${article.id}` ? (
-                <Square className="h-3 w-3 fill-current" aria-hidden="true" />
-              ) : (
-                <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
-              )}
-              <span>{messages.reader.listenPhraseAria}</span>
-            </button>
+              ariaLabel={messages.reader.listenPhraseAria}
+              label={messages.reader.listenPhraseAria}
+            />
           )}
         </div>
       </header>
@@ -336,32 +268,27 @@ export function ParallelReader({
         ))}
       </div>
 
-      {(() => {
-        const safeUrl = toSafeExternalUrl(article.url);
-        return (
-          <footer className="mt-12 max-w-[72ch] border-t border-[var(--hairline)] pt-5 space-y-2 text-xs text-[var(--ink-muted)]">
-            <p className="leading-relaxed text-[var(--ink-secondary)]">
-              {t(messages.reader.authorRightsNote, { source: article.source })}
-            </p>
-            {safeUrl && (
-              <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                <span className="font-medium text-[var(--ink-secondary)] whitespace-nowrap">
-                  {messages.reader.originalUrlLabel}
-                </span>
-                <a
-                  href={safeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-mono-code text-[var(--accent-lapis)] underline decoration-[var(--hairline)] underline-offset-4 hover:decoration-[var(--accent-lapis)] break-all"
-                >
-                  <span>{safeUrl}</span>
-                  <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
-                </a>
-              </div>
-            )}
-          </footer>
-        );
-      })()}
+      <footer className="mt-12 max-w-[72ch] border-t border-[var(--hairline)] pt-5 space-y-2 text-xs text-[var(--ink-muted)]">
+        <p className="leading-relaxed text-[var(--ink-secondary)]">
+          {t(messages.reader.authorRightsNote, { source: article.source })}
+        </p>
+        {safeArticleUrl && (
+          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+            <span className="font-medium text-[var(--ink-secondary)] whitespace-nowrap">
+              {messages.reader.originalUrlLabel}
+            </span>
+            <a
+              href={safeArticleUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-mono-code text-[var(--accent-lapis)] underline decoration-[var(--hairline)] underline-offset-4 hover:decoration-[var(--accent-lapis)] break-all"
+            >
+              <span>{safeArticleUrl}</span>
+              <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+            </a>
+          </div>
+        )}
+      </footer>
     </div>
   );
 }

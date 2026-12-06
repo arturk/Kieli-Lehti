@@ -1,4 +1,3 @@
-import { Square, Volume2 } from "lucide-react";
 import { useMemo } from "react";
 import { useI18n } from "../../i18n/I18nContext";
 import {
@@ -7,6 +6,7 @@ import {
   type GrammarAnnotation,
   type TargetLanguage,
 } from "../../types/linguistics";
+import { SpeechButton } from "../common/SpeechButton";
 import { AnnotatedSegments } from "./SegmentRenderer";
 
 interface ReaderSentenceItemProps {
@@ -77,32 +77,15 @@ export function ReaderSentenceItem({
             {sentenceNumberLabel}
           </span>
           {isSpeechSupported && onToggleSpeakSentence && (
-            <button
-              type="button"
+            <SpeechButton
+              isPlaying={isSpeaking}
               onClick={() => onToggleSpeakSentence(sentence.id, sentenceFiText)}
-              aria-pressed={isSpeaking}
-              aria-label={
+              ariaLabel={
                 isSpeaking
                   ? messages.reader.stopAudioAria
                   : messages.reader.listenSentenceAria
               }
-              title={
-                isSpeaking
-                  ? messages.reader.stopAudioAria
-                  : messages.reader.listenSentenceAria
-              }
-              className={`inline-flex h-7 w-7 items-center justify-center rounded-md border transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--accent-lapis)] ${
-                isSpeaking
-                  ? "border-[var(--accent-lapis)] bg-[var(--accent-lapis)] text-white"
-                  : "border-[var(--hairline)] bg-[var(--bg-card)] text-[var(--ink-muted)] hover:bg-[var(--bg-surface)] hover:text-[var(--ink-primary)]"
-              }`}
-            >
-              {isSpeaking ? (
-                <Square className="h-3 w-3 fill-current" aria-hidden="true" />
-              ) : (
-                <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
-              )}
-            </button>
+            />
           )}
         </div>
 

@@ -60,6 +60,7 @@ const RULE_MOTION_CUE: Partial<
   "ma-infinitiivi-elatiivi": { symbol: "←", kind: "out" },
   "postpositio-genetiivi": { symbol: "↔", kind: "link" },
   verbirektio: { symbol: "↦", kind: "chain" },
+  liitepartikkeli: { symbol: "+", kind: "link" },
 };
 
 export function getScopeCssClass(

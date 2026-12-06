@@ -201,6 +201,16 @@ const LABEL_FRAGMENT_RULES: ReadonlyArray<LabelFragmentRule> = [
       f.includes("possessiivisuffiksi") || f.includes("omistusliite"),
     resolve: () => "omistusliite",
   },
+  {
+    test: (f, ann) =>
+      f.includes("liitepartikkeli") ||
+      f.includes("enkliittinen") ||
+      (f.includes("partikkeli") &&
+        /(?:^|\s|[-–—/])(?:kin|kaan|kään|ko|kö|han|hän|pa|pä)\b/i.test(
+          `${f} ${ann.explanations?.en ?? ""} ${ann.explanations?.ru ?? ""}`
+        )),
+    resolve: () => "liitepartikkeli",
+  },
 
   // Case detections (inner local cases exclude infinitive labels)
   regexLabelRule(

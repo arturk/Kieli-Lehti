@@ -1,3 +1,10 @@
+import {
+  ENGLISH_FALSE_POSITIVES,
+  FINNISH_QUOTED_WORDS,
+  RUSSIAN_LATIN_GLOSS_WORDS,
+  UNQUOTED_FINNISH_VERBS_AND_WORDS,
+} from "../data/grammarHighlighterLexicon";
+
 export type GrammarTextSegmentKind = "text" | "ending" | "word";
 
 export interface GrammarTextSegment {
@@ -12,369 +19,6 @@ interface MatchSpan {
   end: number;
   kind: Exclude<GrammarTextSegmentKind, "text">;
 }
-
-const ENGLISH_FALSE_POSITIVES = new Set([
-  "see",
-  "been",
-  "good",
-  "look",
-  "took",
-  "book",
-  "will",
-  "all",
-  "still",
-  "tell",
-  "well",
-  "call",
-  "small",
-  "lesson",
-  "pass",
-  "cross",
-  "need",
-  "week",
-  "keep",
-  "feel",
-  "seem",
-  "soon",
-  "too",
-  "room",
-  "food",
-  "door",
-  "add",
-  "off",
-  "less",
-  "full",
-  "pull",
-  "tall",
-  "fall",
-  "wall",
-  "ball",
-  "hall",
-  "sell",
-  "hell",
-  "kill",
-  "fill",
-  "hill",
-  "mill",
-  "bill",
-  "pill",
-  "roll",
-  "doll",
-  "boss",
-  "loss",
-  "toss",
-  "miss",
-  "kiss",
-  "mess",
-  "guess",
-  "press",
-  "dress",
-  "class",
-  "glass",
-  "grass",
-  "mass",
-  "common",
-  "summer",
-  "dinner",
-  "butter",
-  "better",
-  "letter",
-  "matter",
-  "little",
-  "middle",
-  "bottle",
-  "coffee",
-  "happy",
-  "sorry",
-  "worry",
-  "carry",
-  "marry",
-  "hurry",
-  "funny",
-  "sunny",
-  "penny",
-  "running",
-  "sitting",
-  "getting",
-  "putting",
-  "stopping",
-  "happening",
-  "beginning",
-  "starting",
-  "planning",
-  "shipping",
-  "cutting",
-  "hitting",
-  "spelling",
-  "telling",
-  "calling",
-  "falling",
-  "keeping",
-  "feeling",
-  "meeting",
-  "reading",
-  "waiting",
-  "looking",
-  "cooking",
-  "working",
-  "has",
-  "had",
-  "done",
-  "there",
-  "the",
-  "and",
-  "are",
-  "for",
-  "can",
-  "not",
-  "but",
-  "who",
-  "why",
-  "how",
-]);
-
-const RUSSIAN_LATIN_GLOSS_WORDS = new Set([
-  "has",
-  "had",
-  "done",
-  "there",
-  "is",
-  "are",
-  "would",
-  "could",
-]);
-
-const FINNISH_QUOTED_WORDS = new Set([
-  "ei",
-  "en",
-  "et",
-  "emme",
-  "ette",
-  "eivät",
-  "eikä",
-  "on",
-  "oli",
-  "ovat",
-  "olivat",
-  "olen",
-  "olet",
-  "olemme",
-  "olette",
-  "olla",
-  "jos",
-  "joka",
-  "jonka",
-  "jossa",
-  "joita",
-  "mikä",
-  "mikäli",
-  "ja",
-  "mutta",
-  "että",
-  "koska",
-  "kun",
-  "vaikka",
-  "talo",
-  "talon",
-  "talossa",
-  "talosta",
-  "taloon",
-  "tulos",
-  "tuloksista",
-  "lapsi",
-  "lapsena",
-  "vuosi",
-  "vuonna",
-  "suomi",
-  "suomeksi",
-  "maito",
-  "maitoa",
-  "auto",
-  "auton",
-  "autoa",
-  "hän",
-  "minä",
-  "sinä",
-  "he",
-  "me",
-  "te",
-  "kertoa",
-  "kerron",
-  "pyytää",
-  "pyysi",
-  "pyysin",
-  "auttaa",
-  "palata",
-  "palaamassa",
-  "tehdä",
-  "tehty",
-  "tehtyään",
-  "tehden",
-  "tehneensä",
-  "tekevä",
-  "voida",
-  "voisi",
-  "haluta",
-  "täytyä",
-  "yrittää",
-  "pitää",
-  "lakata",
-  "estää",
-  "kieltää",
-  "tutustua",
-  "vaikuttaa",
-  "odottaa",
-  "kaivata",
-  "rakastaa",
-  "sanoa",
-  "sanoi",
-  "vastata",
-  "vastasi",
-  "pelata",
-  "pelasi",
-  "lukea",
-  "lukiessa",
-  "saada",
-  "tulla",
-  "tulisi",
-  "ratkaista",
-  "ratkaisemaan",
-  "päätös",
-  "päätökset",
-  "päätöstä",
-  "toimi",
-  "toimet",
-  "vuoro",
-  "vuoroja",
-  "kautta",
-  "maata",
-  "maassaan",
-  "asema",
-  "asemalta",
-  "ranta",
-  "rannalle",
-  "pöytä",
-  "pöydällä",
-  "kylä",
-  "kylässä",
-  "kevät",
-  "keväällä",
-  "tilanne",
-  "tilanteesta",
-  "työ",
-  "työltä",
-  "ihminen",
-  "ihmistä",
-  "tutkija",
-  "tutkijaa",
-  "viittä",
-  "kahta",
-  "kaksi",
-  "kolme",
-  "viisi",
-  "pyrkiä",
-  "alkaa",
-  "ruveta",
-  "mennä",
-  "jäädä",
-  "oppia",
-  "päästä",
-  "juosten",
-  "maanantai",
-  "maanantaina",
-  "valmis",
-  "valmiiksi",
-  "moni",
-  "avaudu",
-  "tehdään",
-  "tehtiin",
-  "nähdä",
-  "nähneensä",
-  "bussia",
-  "pysäkillä",
-]);
-
-const UNQUOTED_FINNISH_VERBS_AND_WORDS = new Set([
-  "odottaa",
-  "pyytää",
-  "pyysi",
-  "pyysin",
-  "kertoa",
-  "kerron",
-  "kertomaan",
-  "pyrkiä",
-  "alkaa",
-  "ruveta",
-  "mennä",
-  "jäädä",
-  "oppia",
-  "päästä",
-  "auttaa",
-  "lakata",
-  "estää",
-  "kieltää",
-  "tutustua",
-  "vaikuttaa",
-  "kaivata",
-  "rakastaa",
-  "pitää",
-  "ratkaista",
-  "ratkaisemaan",
-  "palata",
-  "palaamassa",
-  "haluta",
-  "voida",
-  "täytyä",
-  "yrittää",
-  "sanoa",
-  "sanoi",
-  "vastata",
-  "vastasi",
-  "pelata",
-  "pelasi",
-  "lukea",
-  "lukiessa",
-  "saada",
-  "tulla",
-  "tulisi",
-  "voisi",
-  "olla",
-  "ovat",
-  "olivat",
-  "eivät",
-  "eikä",
-  "emme",
-  "ette",
-  "avaudu",
-  "tehdään",
-  "tehtiin",
-  "tehty",
-  "tutkijaa",
-  "viittä",
-  "tuloksista",
-  "talossa",
-  "taloon",
-  "kylässä",
-  "pöydällä",
-  "keväällä",
-  "tilanteesta",
-  "asemalta",
-  "rannalle",
-  "maassaan",
-  "suomeksi",
-  "opettajana",
-  "maanantaina",
-  "mikäli",
-  "vaikka",
-  "koska",
-  "että",
-  "mutta",
-  "joka",
-  "jonka",
-  "jossa",
-  "joita",
-  "mikä",
-]);
 
 function hasFinnishMarkers(word: string): boolean {
   const lower = word.toLowerCase();
@@ -436,21 +80,7 @@ function addSpanIfNonOverlapping(spans: MatchSpan[], next: MatchSpan): void {
   spans.push(next);
 }
 
-/**
- * Splits grammar prose into plain text and subtle inline highlights for Finnish
- * endings/suffixes (e.g. `-n`, `-ssa`, `-maan`, `-isi-`) and cited Finnish words,
- * so grammar tokens stand out cleanly in English, Russian, and Finnish copy.
- */
-export function splitGrammarHighlightedText(
-  text: string,
-  lang: HighlightLanguage
-): GrammarTextSegment[] {
-  if (!text) return [];
-
-  const spans: MatchSpan[] = [];
-
-  // 1. Standalone Finnish/Cyrillic grammar endings & infixes (e.g. -n, -ssa, -ssa/-ssä, -isi-, -a)
-  // Guard: must follow whitespace, start, bracket, quote, slash, or `+`; must not devour Finnish compound glue like `-lopun`.
+function collectEndingSpans(text: string, spans: MatchSpan[]): void {
   const endingRe =
     /(?:^|(?<=[\s([{'«"“/+]))(-(?:[a-zäöåA-ZÄÖÅ]{1,10}|[ая]{1,2})-?(?:\/-(?:[a-zäöåA-ZÄÖÅ]{1,10}|[ая]{1,2})-?)*)(?=$|[\s.,!?;:)'"»”/]|-(?:lop|päät|muo|sana|vartal))/g;
   for (const m of text.matchAll(endingRe)) {
@@ -463,8 +93,9 @@ export function splitGrammarHighlightedText(
       });
     }
   }
+}
 
-  // 2. Arrow morphology transformations: (talo → talossa, ratkaista → ratkaise- → ratkaisemaan)
+function collectArrowSpans(text: string, spans: MatchSpan[]): void {
   const arrowRe = /([a-zäöåA-ZÄÖÅ-]+(?:\s*→\s*[a-zäöåA-ZÄÖÅ-]+)+)/g;
   for (const m of text.matchAll(arrowRe)) {
     const blockStart = m.index ?? -1;
@@ -479,8 +110,13 @@ export function splitGrammarHighlightedText(
       });
     }
   }
+}
 
-  // 3. Quoted Finnish words/phrases ('talossa', «odottaa»)
+function collectQuotedSpans(
+  text: string,
+  lang: HighlightLanguage,
+  spans: MatchSpan[]
+): void {
   if (lang === "ru") {
     const ruQuoteRe = /[«']([a-zäöåA-ZÄÖÅ][a-zäöåA-ZÄÖÅ\s/+-]{0,44})[»']/g;
     for (const m of text.matchAll(ruQuoteRe)) {
@@ -501,22 +137,24 @@ export function splitGrammarHighlightedText(
         kind: "word",
       });
     }
-  } else {
-    const quoteRe = /'([^'\n]{1,48})'/g;
-    for (const m of text.matchAll(quoteRe)) {
-      const fullStart = m.index ?? -1;
-      if (fullStart < 0) continue;
-      const inner = m[1];
-      if (!isLikelyFinnishQuotedPhrase(inner)) continue;
-      addSpanIfNonOverlapping(spans, {
-        start: fullStart + 1,
-        end: fullStart + 1 + inner.length,
-        kind: "word",
-      });
-    }
+    return;
   }
 
-  // 4. Parenthesized Finnish helper sets like (en, et, ei, eivät) or (on / ovat / olen) or (minulla on)
+  const quoteRe = /'([^'\n]{1,48})'/g;
+  for (const m of text.matchAll(quoteRe)) {
+    const fullStart = m.index ?? -1;
+    if (fullStart < 0) continue;
+    const inner = m[1];
+    if (!isLikelyFinnishQuotedPhrase(inner)) continue;
+    addSpanIfNonOverlapping(spans, {
+      start: fullStart + 1,
+      end: fullStart + 1 + inner.length,
+      kind: "word",
+    });
+  }
+}
+
+function collectParenHelperSpans(text: string, spans: MatchSpan[]): void {
   const parenListRe =
     /\(((?:en|et|ei|eikä|emme|ette|eivät|on|oli|ovat|olivat|olen|olet|minulla on|tehdään|tehtiin|ei avaudu|on tehty)(?:\s*[,/]\s*(?:en|et|ei|eikä|emme|ette|eivät|on|oli|ovat|olivat|olen|olet))*)\)/g;
   for (const m of text.matchAll(parenListRe)) {
@@ -532,10 +170,14 @@ export function splitGrammarHighlightedText(
       });
     }
   }
+}
 
-  // 5. Unquoted unmistakable Finnish words inside English or Russian prose
+function collectUnquotedWordSpans(
+  text: string,
+  lang: HighlightLanguage,
+  spans: MatchSpan[]
+): void {
   if (lang === "ru") {
-    // In Russian prose, standalone Latin Finnish words stand out cleanly
     const latinWordRe = /(?:^|(?<=[\s(/+]))([a-zäöåA-ZÄÖÅ]{2,24})(?=$|[\s.,!?;:)/+])/g;
     for (const m of text.matchAll(latinWordRe)) {
       const start = m.index ?? -1;
@@ -560,7 +202,10 @@ export function splitGrammarHighlightedText(
         });
       }
     }
-  } else if (lang === "en") {
+    return;
+  }
+
+  if (lang === "en") {
     const enFinnishWordRe =
       /(?:^|(?<=[\s(/+]))([a-zäöåA-ZÄÖÅ]{3,24})(?=$|[\s.,!?;:)/+])/g;
     for (const m of text.matchAll(enFinnishWordRe)) {
@@ -576,7 +221,12 @@ export function splitGrammarHighlightedText(
       }
     }
   }
+}
 
+function buildSegmentsFromSpans(
+  text: string,
+  spans: MatchSpan[]
+): GrammarTextSegment[] {
   spans.sort((a, b) => a.start - b.start);
 
   const segments: GrammarTextSegment[] = [];
@@ -592,4 +242,25 @@ export function splitGrammarHighlightedText(
     segments.push({ text: text.slice(cursor), kind: "text" });
   }
   return segments;
+}
+
+/**
+ * Splits grammar prose into plain text and subtle inline highlights for Finnish
+ * endings/suffixes (e.g. `-n`, `-ssa`, `-maan`, `-isi-`) and cited Finnish words,
+ * so grammar tokens stand out cleanly in English, Russian, and Finnish copy.
+ */
+export function splitGrammarHighlightedText(
+  text: string,
+  lang: HighlightLanguage
+): GrammarTextSegment[] {
+  if (!text) return [];
+
+  const spans: MatchSpan[] = [];
+  collectEndingSpans(text, spans);
+  collectArrowSpans(text, spans);
+  collectQuotedSpans(text, lang, spans);
+  collectParenHelperSpans(text, spans);
+  collectUnquotedWordSpans(text, lang, spans);
+
+  return buildSegmentsFromSpans(text, spans);
 }

@@ -66,6 +66,21 @@ const NON_NOMINATIVE_T_WORDS = new Set([
   "ovat",
   "olivat",
 ]);
+const NON_ENCLITIC_WORDS = new Set([
+  "laatikko",
+  "viikko",
+  "kirkko",
+  "joukko",
+  "aurinko",
+  "verkko",
+  "pakko",
+  "tukko",
+  "rauhan",
+  "vanhan",
+  "pahan",
+  "turhan",
+  "tarkkaan",
+]);
 
 function regexSplitRule(
   ruleId: CanonicalGrammarRuleId,
@@ -164,7 +179,13 @@ const MORPHEME_SPLIT_RULES: ReadonlyArray<MorphemeSplitRule> = [
   // 8. E-infinitive
   regexSplitRule("e-infinitiivi", /^([a-zäöåA-ZÄÖÅ]{3,})(essa|essä|en)$/),
 
-  // 9. Possessive suffix
+  // 9. Enclitic particles & possessive suffixes (trailing clitic comes first at the word end)
+  regexSplitRule(
+    "liitepartikkeli",
+    /^([a-zäöåA-ZÄÖÅ]{2,})(kin|kaan|kään|ko|kö|han|hän)$/,
+    (ctx) =>
+      !NON_ENCLITIC_WORDS.has(ctx.lower) && !AUXILIARY_OLLA_RE.test(ctx.lower)
+  ),
   regexSplitRule(
     "omistusliite",
     /^([a-zäöåA-ZÄÖÅ]{3,})(nsa|nsä|mme|nne|ni|si)$/

@@ -1,23 +1,21 @@
 import type { AnalyzedArticle } from "../../src/types/linguistics.ts";
-import {
-  LinguisticAnalyzer,
-  packArticleBatches,
-} from "../ai/linguisticAnalyzer.ts";
+import { LinguisticAnalyzer } from "../ai/linguisticAnalyzer.ts";
 import { serverConfig } from "../config/env.ts";
-import { cloudflarePublisher } from "../repositories/cloudflarePublisher.ts";
 import {
-  buildEditionIndex,
-  EditionRepository,
-} from "../repositories/editionRepository.ts";
-import { NewsSourceFactory } from "../sources/newsSourceFactory.ts";
+  getArchiveTargetFlags,
+  loadArchivePool,
+  persistUpdatedArchiveArticles,
+} from "../repositories/archivePool.ts";
+import { EditionRepository } from "../repositories/editionRepository.ts";
 import type { RawNewsArticle } from "../sources/types.ts";
-import { splitArticleParagraphs } from "../utils/finnishSentences.ts";
 
 export interface SparseCandidate {
   fileName: string;
   article: AnalyzedArticle;
   spanCoverage: number;
   annotationCount: number;
+  zeroNoteSubstantiveCount: number;
+  hasContradictionNotes: boolean;
 }
 
 export interface SparseReanalyzeSummary {
@@ -33,22 +31,6 @@ export interface SparseReanalyzeSummary {
     afterCoverage?: number;
     beforeAnnotations: number;
     afterAnnotations?: number;
-  }>;
-}
-
-export interface IncompleteRefreshSummary {
-  articlesChecked: number;
-  incompleteFound: number;
-  articlesUpdated: number;
-  dryRun: boolean;
-  items: Array<{
-    id: string;
-    source: string;
-    titleFi: string;
-    publishedAt: string;
-    archivedSentences: number;
-    originalSentences: number;
-    updated: boolean;
   }>;
 }
 
@@ -68,6 +50,35 @@ export function computeArticleSpanCoverage(article: AnalyzedArticle): number {
 
   if (totalNonSpaceChars === 0) return 1;
   return taggedNonSpaceChars / totalNonSpaceChars;
+}
+
+export function countUnannotatedSubstantiveSentences(
+  article: AnalyzedArticle,
+  minWords = 7
+): number {
+  let count = 0;
+  for (const sent of article.sentences) {
+    if (sent.grammarAnnotations.length > 0) continue;
+    const text = sent.fiSegments.map((s) => s.text).join("").trim();
+    const wordCount = text
+      .split(/\s+/)
+      .filter((tok) => /[a-zäöåA-ZÄÖÅ]{2,}/.test(tok)).length;
+    if (wordCount >= minWords) {
+      count += 1;
+    }
+  }
+  return count;
+}
+
+function hasContradictionOrUnmappedNotes(article: AnalyzedArticle): boolean {
+  return article.sentences.some((s) =>
+    s.grammarAnnotations.some(
+      (a) =>
+        a.verificationStatus === "contradiction-repaired" ||
+        !Array.isArray(a.ruleIds) ||
+        a.ruleIds.length === 0
+    )
+  );
 }
 
 export function reconstructRawArticle(article: AnalyzedArticle): RawNewsArticle {
@@ -98,6 +109,43 @@ export function reconstructRawArticle(article: AnalyzedArticle): RawNewsArticle 
   };
 }
 
+function preserveCanonicalIdentifiers(
+  existing: AnalyzedArticle,
+  reanalyzed: AnalyzedArticle
+): AnalyzedArticle {
+  const sentenceIdRemap = new Map<string, string>();
+  const stabilizedSentences = reanalyzed.sentences.map((s, idx) => {
+    const targetId = existing.sentences[idx]?.id ?? s.id;
+    sentenceIdRemap.set(s.id, targetId);
+    return { ...s, id: targetId };
+  });
+
+  return {
+    ...reanalyzed,
+    id: existing.id,
+    guid: existing.guid,
+    contentHash: existing.contentHash,
+    source: existing.source,
+    section: existing.section,
+    titleFi: existing.titleFi,
+    url: existing.url,
+    publishedAt: existing.publishedAt,
+    leadFi: existing.leadFi,
+    sentences: stabilizedSentences,
+    ...(reanalyzed.analysis
+      ? {
+          analysis: {
+            ...reanalyzed.analysis,
+            sentences: reanalyzed.analysis.sentences.map((sa) => ({
+              ...sa,
+              sentenceId: sentenceIdRemap.get(sa.sentenceId) ?? sa.sentenceId,
+            })),
+          },
+        }
+      : {}),
+  };
+}
+
 export class SparseReanalyzer {
   private readonly repository: EditionRepository;
 
@@ -105,46 +153,33 @@ export class SparseReanalyzer {
     this.repository = repository;
   }
 
-  private async loadArchivePool(
-    remoteLimit = 30
-  ): Promise<Map<string, AnalyzedArticle>> {
-    const target = serverConfig.archiveTarget;
-    const useFs = target === "fs" || target === "both";
-    const allArticlesByFile = new Map<string, AnalyzedArticle>();
-
-    if (useFs) {
-      await this.repository.ensureDirs();
-      const files = (await this.repository.listArticleFiles()).sort();
-      for (const fileName of files) {
-        const article = await this.repository.readArticleFile(fileName);
-        if (article) {
-          allArticlesByFile.set(fileName, article);
-        }
-      }
-      return allArticlesByFile;
-    }
-
-    const remoteArticles = await cloudflarePublisher.fetchLatestArticles(remoteLimit);
-    for (const article of remoteArticles) {
-      allArticlesByFile.set(`${article.id}.json`, article);
-    }
-    return allArticlesByFile;
-  }
-
   public async findLatestSparseArticles(options?: {
     limit?: number;
     minCoverage?: number;
-  }): Promise<{ totalScanned: number; allArticlesByFile: Map<string, AnalyzedArticle>; candidates: SparseCandidate[] }> {
+  }): Promise<{
+    totalScanned: number;
+    allArticlesByFile: Map<string, AnalyzedArticle>;
+    candidates: SparseCandidate[];
+  }> {
     const limit = Math.max(1, options?.limit ?? 6);
     const minCoverage = options?.minCoverage ?? 0.7;
 
-    const allArticlesByFile = await this.loadArchivePool(Math.max(24, limit * 4));
+    const allArticlesByFile = await loadArchivePool(
+      this.repository,
+      Math.max(24, limit * 4)
+    );
     const sparse: SparseCandidate[] = [];
 
     for (const [fileName, article] of allArticlesByFile.entries()) {
-
       const spanCoverage = computeArticleSpanCoverage(article);
-      if (spanCoverage < minCoverage) {
+      const zeroNoteSubstantiveCount = countUnannotatedSubstantiveSentences(article);
+      const hasContradictionNotes = hasContradictionOrUnmappedNotes(article);
+
+      if (
+        spanCoverage < minCoverage ||
+        zeroNoteSubstantiveCount > 0 ||
+        hasContradictionNotes
+      ) {
         const annotationCount = article.sentences.reduce(
           (sum, s) => sum + s.grammarAnnotations.length,
           0
@@ -154,6 +189,8 @@ export class SparseReanalyzer {
           article,
           spanCoverage,
           annotationCount,
+          zeroNoteSubstantiveCount,
+          hasContradictionNotes,
         });
       }
     }
@@ -208,11 +245,7 @@ export class SparseReanalyzer {
 
     const analyzer = LinguisticAnalyzer.getInstance();
     const batchSize = Math.max(1, serverConfig.maxArticlesPerBatch);
-    let articlesUpdated = 0;
-
-    const target = serverConfig.archiveTarget;
-    const useFs = target === "fs" || target === "both";
-    const useCloudflare = target === "cloudflare" || target === "both";
+    const { useFs } = getArchiveTargetFlags();
     const updatedArticles: AnalyzedArticle[] = [];
 
     for (let start = 0; start < candidates.length; start += batchSize) {
@@ -235,6 +268,8 @@ export class SparseReanalyzer {
         if (!next) continue;
 
         const nextCoverage = computeArticleSpanCoverage(next);
+        const nextZeroNoteSubstantive = countUnannotatedSubstantiveSentences(next);
+        const nextHasContradictions = hasContradictionOrUnmappedNotes(next);
         const nextAnns = next.sentences.reduce(
           (sum, s) => sum + s.grammarAnnotations.length,
           0
@@ -246,233 +281,44 @@ export class SparseReanalyzer {
           summaryRow.afterAnnotations = nextAnns;
         }
 
-        if (nextCoverage <= candidate.spanCoverage) {
+        const reducedZeroNote =
+          nextZeroNoteSubstantive < candidate.zeroNoteSubstantiveCount;
+        const resolvedContradictions =
+          candidate.hasContradictionNotes &&
+          !nextHasContradictions &&
+          nextZeroNoteSubstantive <= candidate.zeroNoteSubstantiveCount;
+        const improvedCoverage =
+          nextCoverage > candidate.spanCoverage &&
+          nextZeroNoteSubstantive <= candidate.zeroNoteSubstantiveCount;
+
+        if (!reducedZeroNote && !resolvedContradictions && !improvedCoverage) {
           log(
-            `Skipped ${candidate.article.id}: new span coverage (${Math.round(nextCoverage * 100)}%) did not improve over existing (${Math.round(candidate.spanCoverage * 100)}%).`
+            `Skipped ${candidate.article.id}: re-analysis did not improve coverage (${Math.round(nextCoverage * 100)}% vs ${Math.round(candidate.spanCoverage * 100)}%) or zero-note sentences (${nextZeroNoteSubstantive} vs ${candidate.zeroNoteSubstantiveCount}).`
           );
           continue;
         }
 
-        // Preserve canonical identifiers from the archived article
-        const sentenceIdRemap = new Map<string, string>();
-        const stabilizedSentences = next.sentences.map((s, idx) => {
-          const targetId = candidate.article.sentences[idx]?.id ?? s.id;
-          sentenceIdRemap.set(s.id, targetId);
-          return {
-            ...s,
-            id: targetId,
-          };
-        });
-
-        const stabilized: AnalyzedArticle = {
-          ...next,
-          id: candidate.article.id,
-          guid: candidate.article.guid,
-          contentHash: candidate.article.contentHash,
-          source: candidate.article.source,
-          section: candidate.article.section,
-          titleFi: candidate.article.titleFi,
-          url: candidate.article.url,
-          publishedAt: candidate.article.publishedAt,
-          leadFi: candidate.article.leadFi,
-          sentences: stabilizedSentences,
-          ...(next.analysis
-            ? {
-                analysis: {
-                  ...next.analysis,
-                  sentences: next.analysis.sentences.map((sa) => ({
-                    ...sa,
-                    sentenceId: sentenceIdRemap.get(sa.sentenceId) ?? sa.sentenceId,
-                  })),
-                },
-              }
-            : {}),
-        };
-
+        const stabilized = preserveCanonicalIdentifiers(candidate.article, next);
         if (useFs) {
           await this.repository.writeArticle(stabilized);
         }
         allArticlesByFile.set(candidate.fileName, stabilized);
         updatedArticles.push(stabilized);
-        articlesUpdated += 1;
       }
     }
 
-    if (articlesUpdated > 0) {
-      if (useFs) {
-        const nextIndex = buildEditionIndex(
-          Array.from(allArticlesByFile.entries(), ([file, article]) => ({
-            file,
-            article,
-          })),
-          serverConfig.retentionDays
-        );
-        await this.repository.writeIndex(nextIndex);
-      }
-      if (useCloudflare) {
-        await cloudflarePublisher.publishArticles(updatedArticles);
-      }
-    }
+    await persistUpdatedArchiveArticles(
+      this.repository,
+      allArticlesByFile,
+      updatedArticles
+    );
 
     return {
       articlesScanned: totalScanned,
       candidatesFound: candidates.length,
-      articlesUpdated,
+      articlesUpdated: updatedArticles.length,
       dryRun: false,
       candidates: summaryItems,
-    };
-  }
-
-  public async refreshIncompleteFromSources(options?: {
-    limit?: number;
-    dryRun?: boolean;
-    onProgress?: (msg: string) => void;
-  }): Promise<IncompleteRefreshSummary> {
-    const limit = Math.max(1, options?.limit ?? 6);
-    const dryRun = Boolean(options?.dryRun);
-    const log = options?.onProgress ?? (() => {});
-
-    const allArticlesByFile = await this.loadArchivePool(Math.max(limit, 12));
-
-    const newestFirst = Array.from(allArticlesByFile.entries())
-      .sort((a, b) => {
-        const tA = Date.parse(a[1].publishedAt || a[1].analyzedAt || "") || 0;
-        const tB = Date.parse(b[1].publishedAt || b[1].analyzedAt || "") || 0;
-        return tB - tA;
-      })
-      .slice(0, limit);
-
-    const pending: Array<{
-      fileName: string;
-      archived: AnalyzedArticle;
-      refetched: RawNewsArticle;
-      originalSentences: number;
-    }> = [];
-
-    for (const [fileName, archived] of newestFirst) {
-      const sourceId = archived.source === "Yle Uutiset" ? "yle" : "iltasanomat";
-      try {
-        const refetched = await NewsSourceFactory.fetchArticleBySourceUrl(sourceId, {
-          guid: archived.guid,
-          title: archived.titleFi,
-          link: archived.url,
-          description: archived.leadFi,
-          pubDate: archived.publishedAt,
-          timestamp: Date.parse(archived.publishedAt) || 0,
-          category: archived.section,
-        });
-        if (!refetched) continue;
-
-        const originalSentences = splitArticleParagraphs(
-          refetched.paragraphs,
-          refetched.leadFi
-        ).length;
-        if (originalSentences > archived.sentences.length) {
-          pending.push({
-            fileName,
-            archived,
-            refetched,
-            originalSentences,
-          });
-        }
-      } catch (err) {
-        log(
-          `Skipped URL check for ${archived.id} (${err instanceof Error ? err.message : String(err)}).`
-        );
-      }
-    }
-
-    const summaryItems: IncompleteRefreshSummary["items"] = pending.map((p) => ({
-      id: p.archived.id,
-      source: p.archived.source,
-      titleFi: p.archived.titleFi,
-      publishedAt: p.archived.publishedAt,
-      archivedSentences: p.archived.sentences.length,
-      originalSentences: p.originalSentences,
-      updated: false,
-    }));
-
-    if (dryRun || pending.length === 0) {
-      return {
-        articlesChecked: newestFirst.length,
-        incompleteFound: pending.length,
-        articlesUpdated: 0,
-        dryRun,
-        items: summaryItems,
-      };
-    }
-
-    const analyzer = LinguisticAnalyzer.getInstance();
-    const batches = packArticleBatches(
-      pending.map((p) => p.refetched),
-      serverConfig.maxArticlesPerBatch
-    );
-    let articlesUpdated = 0;
-
-    const target = serverConfig.archiveTarget;
-    const useFs = target === "fs" || target === "both";
-    const useCloudflare = target === "cloudflare" || target === "both";
-    const updatedArticles: AnalyzedArticle[] = [];
-
-    for (let idx = 0; idx < batches.length; idx += 1) {
-      const chunk = batches[idx];
-      log(
-        `[Backfill ${idx + 1}/${batches.length}] Re-ingesting ${chunk.length} incomplete article(s)...`
-      );
-      const analyzedList = await analyzer.analyzeArticleBatch(chunk, log);
-      const byGuid = new Map(analyzedList.map((a) => [a.guid, a]));
-
-      for (const entry of pending) {
-        const next = byGuid.get(entry.archived.guid);
-        if (!next || next.sentences.length <= entry.archived.sentences.length) {
-          continue;
-        }
-
-        const stabilized: AnalyzedArticle = {
-          ...next,
-          id: entry.archived.id,
-          guid: entry.archived.guid,
-          publishedAt: entry.archived.publishedAt,
-          url: entry.archived.url,
-          sentences: next.sentences.map((s, sIdx) => ({
-            ...s,
-            id: entry.archived.sentences[sIdx]?.id ?? `${entry.archived.id}-sent-${sIdx}`,
-          })),
-        };
-
-        if (useFs) {
-          await this.repository.writeArticle(stabilized);
-        }
-        allArticlesByFile.set(entry.fileName, stabilized);
-        updatedArticles.push(stabilized);
-        articlesUpdated += 1;
-        const row = summaryItems.find((r) => r.id === entry.archived.id);
-        if (row) row.updated = true;
-      }
-    }
-
-    if (articlesUpdated > 0) {
-      if (useFs) {
-        const nextIndex = buildEditionIndex(
-          Array.from(allArticlesByFile.entries(), ([file, article]) => ({
-            file,
-            article,
-          })),
-          serverConfig.retentionDays
-        );
-        await this.repository.writeIndex(nextIndex);
-      }
-      if (useCloudflare) {
-        await cloudflarePublisher.publishArticles(updatedArticles);
-      }
-    }
-
-    return {
-      articlesChecked: newestFirst.length,
-      incompleteFound: pending.length,
-      articlesUpdated,
-      dryRun: false,
-      items: summaryItems,
     };
   }
 }

@@ -33,6 +33,7 @@ import { CopyLinkButton } from "./common/CopyLinkButton";
 import { FlashcardReviewSurface } from "./common/FlashcardReviewSurface";
 import { TranslationToggle } from "./common/TranslationToggle";
 import { ArticleLexiconTable, SavedDeckTable } from "./lexicon/LexiconTables";
+import { SavedDeckEmptyState } from "./lexicon/SavedDeckEmptyState";
 
 interface LexiconViewProps {
   items: ArticleSummary[];
@@ -126,6 +127,7 @@ export function LexiconView({
   const activeSubtitle = visibleLangs
     .map((lang) => activeArticle.titleTranslations[lang])
     .join(" · ");
+  const safeArticleUrl = toSafeExternalUrl(activeArticle.url);
 
   return (
     <div className="mx-auto max-w-[1360px] px-6 py-10">
@@ -153,27 +155,23 @@ export function LexiconView({
               </span>
               <span aria-hidden="true">·</span>
               <span>{activeArticle.section}</span>
-              {(() => {
-                const safeUrl = toSafeExternalUrl(activeArticle.url);
-                if (!safeUrl) return null;
-                return (
-                  <>
-                    <span aria-hidden="true">·</span>
-                    <span className="whitespace-nowrap">
-                      {messages.reader.originalUrlLabel}
-                    </span>
-                    <a
-                      href={safeUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-mono-code text-[var(--accent-lapis)] underline decoration-[var(--hairline)] underline-offset-4 hover:decoration-[var(--accent-lapis)] break-all"
-                    >
-                      <span>{safeUrl}</span>
-                      <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
-                    </a>
-                  </>
-                );
-              })()}
+              {safeArticleUrl && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span className="whitespace-nowrap">
+                    {messages.reader.originalUrlLabel}
+                  </span>
+                  <a
+                    href={safeArticleUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-mono-code text-[var(--accent-lapis)] underline decoration-[var(--hairline)] underline-offset-4 hover:decoration-[var(--accent-lapis)] break-all"
+                  >
+                    <span>{safeArticleUrl}</span>
+                    <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+                  </a>
+                </>
+              )}
             </div>
           )}
         </div>
@@ -346,42 +344,10 @@ export function LexiconView({
 
       {scope === "saved" ? (
         savedDeckItems.length === 0 ? (
-          <div className="mt-10 rounded-lg border border-[var(--hairline)] bg-[var(--bg-card)] p-10 text-center space-y-3">
-            <h2 className="font-serif-editorial text-xl font-semibold text-[var(--ink-primary)]">
-              {messages.lexicon.savedDeckEmptyTitle}
-            </h2>
-            <p className="mx-auto max-w-lg text-sm leading-relaxed text-[var(--ink-secondary)]">
-              {messages.lexicon.savedDeckEmptyHint}
-            </p>
-            {onAddStarterDeck && (
-              <p className="mx-auto max-w-lg text-xs leading-relaxed text-[var(--ink-muted)]">
-                {messages.savedPopup.starterDeckHint}
-              </p>
-            )}
-            <div className="pt-2 flex flex-wrap items-center justify-center gap-2.5">
-              {onAddStarterDeck && (
-                <button
-                  type="button"
-                  onClick={() => onAddStarterDeck(createStarterCoreDeckItems())}
-                  className="inline-flex items-center gap-1.5 rounded-md bg-[var(--accent-lapis)] px-4 py-2 text-xs font-medium text-white hover:opacity-90 transition-opacity cursor-pointer"
-                >
-                  <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>
-                    {t(messages.savedPopup.loadStarterDeck, {
-                      count: STARTER_CORE_CARD_COUNT,
-                    })}
-                  </span>
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={() => setScope("article")}
-                className="rounded-md bg-[var(--ink-primary)] px-4 py-2 text-xs font-medium text-white hover:opacity-90 transition-opacity cursor-pointer"
-              >
-                {messages.lexicon.backToArticleLexicon}
-              </button>
-            </div>
-          </div>
+          <SavedDeckEmptyState
+            onAddStarterDeck={onAddStarterDeck}
+            onBackToArticleLexicon={() => setScope("article")}
+          />
         ) : savedRows.length === 0 ? (
           <div className="mt-10 rounded-lg border border-[var(--hairline)] bg-[var(--bg-card)] p-10 text-center text-sm text-[var(--ink-secondary)]">
             {t(messages.lexicon.noMatches, { query })}

@@ -2313,6 +2313,83 @@ export const GRAMMAR_RULE_EXAMPLES: Record<
     },
   ],
 
+  liitepartikkeli: [
+    {
+      goal: {
+        fi: "Kun haluat sanoa 'myös' tai 'jopa' yhdellä päätteellä (-kin)",
+        en: "Say 'also / too / even' right on the emphasized word (-kin)",
+        ru: "Сказать «тоже / также / даже» одним хвостиком (-kin)",
+      },
+      wordSteps: [
+        {
+          formFi: "henkilöstö",
+          reason: {
+            fi: "Aloita sanasta (tai jo taipuneesta muodosta, kuten 'kotonani').",
+            en: "Start with the word you want to include or highlight.",
+            ru: "Возьмите слово, к которому хотите добавить смысл «тоже / и».",
+          },
+        },
+        {
+          formFi: "henkilöstö·kin",
+          changeHint: "+ kin",
+          reason: {
+            fi: "Liimaa -kin ihan perään — se pysyy aina muodossa -kin kaikissa sanoissa!",
+            en: "Glue -kin onto the very end — it never changes for back or front vowels!",
+            ru: "Приклейте -kin в самый конец — оно никогда не меняется по гласным!",
+          },
+        },
+      ],
+      trick: {
+        fi: "Vetoketjun vedin: -kin on aina sanan vihoviimeinen pala ('kodi·ssa·ni·kin' = minun kodissanikin), ja kieltolauseessa sen korvaa -kaan/-kään!",
+        en: "Teacher trick: Zipper pull — -kin always snaps onto the very last slot of any word (even after cases and owner tags), and flips to -kaan/-kään in 'not' sentences!",
+        ru: "Приём: «собачка на молнии» — -kin всегда пристёгивается самым последним в слове (уже после всех окончаний), а с отрицанием «ei» меняется на -kaan/-kään!",
+      },
+      exampleFi: "Henkilöstökin kaipaa lisää tukea.",
+      translation: {
+        fi: "Henkilöstökin kaipaa lisää tukea.",
+        en: "The staff too needs more support.",
+        ru: "Персонал тоже нуждается в большей поддержке.",
+      },
+    },
+    {
+      goal: {
+        fi: "Kun kieltolauseessa sanotaan 'ei edes' tai 'ei myöskään' (-kaan / -kään)",
+        en: "Say 'not even / neither' inside a negative sentence (-kaan / -kään)",
+        ru: "Сказать «даже не / тоже не» при отрицании (-kaan / -kään)",
+      },
+      wordSteps: [
+        {
+          formFi: "minä",
+          reason: {
+            fi: "Kielto 'en' muuttaa -kin-päätteen muotoon -kaan tai -kään.",
+            en: "A negative clause ('en / ei') swaps -kin out for -kaan / -kään.",
+            ru: "При отрицании («en / ei») частица -kin превращается в -kaan или -kään.",
+          },
+        },
+        {
+          formFi: "minä·kään",
+          changeHint: "+ kään",
+          reason: {
+            fi: "Etuvokaali ä valitsee etisen parin -kään ('en minäkään' = en minä myöskään).",
+            en: "Front vowel 'ä' chooses front-vowel -kään ('en minäkään' = neither do I).",
+            ru: "Передняя гласная «ä» выбирает -kään («en minäkään» = я тоже не).",
+          },
+        },
+      ],
+      trick: {
+        fi: "Kieltopari: myönteisessä lauseessa minä·kin (✔), mutta heti kun mukana on 'ei / en', se kääntyy muotoon minä·kään (✕)!",
+        en: "Teacher trick: Positive vs. Negative twin — 'minä·kin' means 'me too ✔', while adding 'ei / en' flips it to 'minä·kään' for 'me neither ✕'!",
+        ru: "Приём: «пара-близнец» — без отрицания пишем minä·kin (✔ «и я»), а с «ei / en» оно сразу меняется на minä·kään (✕ «и я нет»)!",
+      },
+      exampleFi: "En minäkään ole kuullut tästä.",
+      translation: {
+        fi: "En minäkään ole kuullut tästä.",
+        en: "I haven't heard about this either.",
+        ru: "Я тоже об этом не слышал.",
+      },
+    },
+  ],
+
   ehtolause: [
     {
       goal: {

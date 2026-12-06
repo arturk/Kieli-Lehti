@@ -12,6 +12,7 @@ import type {
   VerificationStatus,
   VocabEntry,
 } from "../types/linguistics.ts";
+import { repairGrammarAnnotation } from "./grammarAnnotationRepair.ts";
 
 const VALID_PROVENANCE = new Set<AnalysisProvenance>([
   "llm",
@@ -528,8 +529,9 @@ export function sanitizeArticleDocument(
         label,
         warnings
       );
-      if (cleanedLayers !== ann) annsChanged = true;
-      return cleanedLayers;
+      const { annotation: repaired } = repairGrammarAnnotation(cleanedLayers);
+      if (repaired !== ann) annsChanged = true;
+      return repaired;
     });
     if (!annsChanged) return sentence;
     sentencesChanged = true;

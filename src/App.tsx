@@ -1,4 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  ArchiveErrorBanner,
+  ArticleLoadingSkeleton,
+  EmptyArchiveNotice,
+  InitialArchiveSkeleton,
+} from "./components/ArchiveStatusViews";
 import { EditionView } from "./components/EditionView";
 import { GuideModal } from "./components/GuideSection";
 import { LexiconView } from "./components/LexiconView";
@@ -7,24 +13,16 @@ import { ParallelReader } from "./components/ParallelReader";
 import { SavedDeckModal } from "./components/SavedDeckModal";
 import { SiteFooter, SupportFloatingCard } from "./components/SupportSection";
 import { TopBar } from "./components/TopBar";
-import {
-  canLookupBeginnerWord,
-  lookupBeginnerWordInArticle,
-} from "./data/beginnerStarterData";
 import { useAppRoute } from "./hooks/useAppRoute";
 import { useArticleArchive } from "./hooks/useArticleArchive";
+import { useEditionFilters } from "./hooks/useEditionFilters";
 import { useFinnishSpeech } from "./hooks/useFinnishSpeech";
 import { useGrammarSelection } from "./hooks/useGrammarSelection";
+import { usePlainWordLookup } from "./hooks/usePlainWordLookup";
 import { useSavedDeck } from "./hooks/useSavedDeck";
 import { useI18n } from "./i18n/I18nContext";
-import type { EditionSourceFilter } from "./types/archiveApi";
-import type { AnalyzedArticle, ArticleSummary } from "./types/linguistics";
-import { normalizeLookupToken } from "./utils/finnishSyllables";
-import { makeGrammarDeckId, makeVocabDeckId } from "./utils/savedDeckStorage";
-import {
-  readEditionQueryFromLocation,
-  syncEditionQueryToHistory,
-} from "./utils/urlSync";
+import { resolveActiveMarginDeckActions } from "./utils/activeMarginDeck";
+import { toSyntheticArticleSummary } from "./utils/archiveClient";
 import {
   readInitialShowSyllables,
   readInitialShowTranslations,
@@ -34,81 +32,58 @@ import {
   saveShowTranslations,
 } from "./utils/userPreferences";
 
-function toSyntheticSummary(article: AnalyzedArticle): ArticleSummary {
-  const annotationCount = article.sentences.reduce(
-    (sum, s) => sum + s.grammarAnnotations.length,
-    0
-  );
-  return {
-    id: article.id,
-    guid: article.guid,
-    file: `${article.id}.json`,
-    contentHash: article.contentHash,
-    languageSignature: article.languageSignature,
-    source: article.source,
-    section: article.section,
-    titleFi: article.titleFi,
-    titleTranslations: article.titleTranslations,
-    url: article.url,
-    publishedAt: article.publishedAt,
-    analyzedAt: article.analyzedAt,
-    leadFi: article.leadFi,
-    readingMinutes: article.readingMinutes,
-    sentenceCount: article.sentences.length,
-    annotationCount,
-    vocabularyCount: article.vocabulary.length,
-  };
-}
-
 export default function App() {
-  const { locale, messages, t } = useI18n();
+  const { locale } = useI18n();
   const [showTranslations, setShowTranslations] = useState<boolean>(() =>
     readInitialShowTranslations()
   );
   const [showSyllables, setShowSyllables] = useState<boolean>(() =>
     readInitialShowSyllables()
   );
-  const [selectedPlainWord, setSelectedPlainWord] = useState<{
-    sentenceId: string;
-    rawWord: string;
-  } | null>(null);
-  const [initialEditionQuery] = useState(() => readEditionQueryFromLocation());
-  const [editionPage, setEditionPage] = useState(initialEditionQuery.page);
-  const [sourceFilter, setSourceFilter] = useState<EditionSourceFilter>(
-    initialEditionQuery.source
-  );
-  const [searchQuery, setSearchQuery] = useState(initialEditionQuery.q);
-  const [debouncedQuery, setDebouncedQuery] = useState(initialEditionQuery.q);
-
   const [isSavedModalOpen, setIsSavedModalOpen] = useState(false);
   const [isHelpModalOpen, setIsHelpModalOpen] = useState(false);
   const [showOnboarding, setShowOnboarding] = useState(
     () => !readOnboardingDismissed()
   );
 
-  useEffect(() => {
-    const handle = window.setTimeout(() => {
-      setDebouncedQuery(searchQuery);
-    }, 220);
-    return () => window.clearTimeout(handle);
-  }, [searchQuery]);
+  const resetGrammarSelectionRef = useRef<() => void>(() => {});
+  const clearPlainWordRef = useRef<() => void>(() => {});
+  const stopSpeechRef = useRef<() => void>(() => {});
 
-  const handleChangeSourceFilter = (nextSource: EditionSourceFilter) => {
-    setSourceFilter(nextSource);
-    setEditionPage(1);
-  };
+  const route = useAppRoute(() => {
+    resetGrammarSelectionRef.current();
+    clearPlainWordRef.current();
+    stopSpeechRef.current();
+  });
 
-  const handleChangeSearchQuery = (nextQuery: string) => {
-    setSearchQuery(nextQuery);
-    setEditionPage(1);
-  };
+  const filters = useEditionFilters(route.activeView);
+  const archive = useArticleArchive({
+    selectedArticleId: route.selectedArticleId,
+    page: filters.editionPage,
+    sourceFilter: filters.sourceFilter,
+    query: filters.debouncedQuery,
+  });
 
-  const handleResetFilters = () => {
-    setSourceFilter("all");
-    setSearchQuery("");
-    setDebouncedQuery("");
-    setEditionPage(1);
-  };
+  const grammar = useGrammarSelection(archive.activeArticle);
+  const speech = useFinnishSpeech();
+  const savedDeck = useSavedDeck();
+  const wordLookup = usePlainWordLookup(
+    archive.activeArticle,
+    locale,
+    grammar.resetSelection
+  );
+
+  resetGrammarSelectionRef.current = grammar.resetSelection;
+  clearPlainWordRef.current = wordLookup.clearPlainWord;
+  stopSpeechRef.current = speech.stop;
+
+  const handleToggleLockGrammarSpan = useCallback(
+    (sentenceId: string, spanId: string) => {
+      wordLookup.clearPlainWord();
+      grammar.handleToggleLockSpan(sentenceId, spanId);
+    },
+    [wordLookup.clearPlainWord, grammar.handleToggleLockSpan]
+  );
 
   const handleChangeShowTranslations = (show: boolean) => {
     setShowTranslations(show);
@@ -124,81 +99,6 @@ export default function App() {
     setShowOnboarding(false);
     saveOnboardingDismissed(true);
   };
-
-  const resetGrammarSelectionRef = useRef<() => void>(() => {});
-  const stopSpeechRef = useRef<() => void>(() => {});
-  const route = useAppRoute(() => {
-    resetGrammarSelectionRef.current();
-    setSelectedPlainWord(null);
-    stopSpeechRef.current();
-  });
-  const archive = useArticleArchive({
-    selectedArticleId: route.selectedArticleId,
-    page: editionPage,
-    sourceFilter,
-    query: debouncedQuery,
-  });
-  const grammar = useGrammarSelection(archive.activeArticle);
-  const speech = useFinnishSpeech();
-  resetGrammarSelectionRef.current = grammar.resetSelection;
-  stopSpeechRef.current = speech.stop;
-
-  const savedDeck = useSavedDeck();
-
-  const canInspectPlainWord = useCallback(
-    (rawWord: string) =>
-      canLookupBeginnerWord(rawWord, archive.activeArticle?.vocabulary ?? []),
-    [archive.activeArticle?.vocabulary]
-  );
-
-  const activeWordLookup = useMemo(() => {
-    if (!selectedPlainWord || !archive.activeArticle) return null;
-    return lookupBeginnerWordInArticle(
-      selectedPlainWord.rawWord,
-      archive.activeArticle.vocabulary,
-      locale
-    );
-  }, [selectedPlainWord, archive.activeArticle, locale]);
-
-  const activePlainWordKey = selectedPlainWord
-    ? `${selectedPlainWord.sentenceId}::word::${normalizeLookupToken(selectedPlainWord.rawWord)}`
-    : null;
-
-  const handleInspectPlainWord = useCallback(
-    (sentenceId: string, rawWord: string) => {
-      const nextKey = `${sentenceId}::word::${normalizeLookupToken(rawWord)}`;
-      grammar.resetSelection();
-      setSelectedPlainWord((prev) => {
-        if (
-          prev &&
-          `${prev.sentenceId}::word::${normalizeLookupToken(prev.rawWord)}` ===
-            nextKey
-        ) {
-          return null;
-        }
-        return { sentenceId, rawWord };
-      });
-    },
-    [grammar]
-  );
-
-  const handleToggleLockGrammarSpan = useCallback(
-    (sentenceId: string, spanId: string) => {
-      setSelectedPlainWord(null);
-      grammar.handleToggleLockSpan(sentenceId, spanId);
-    },
-    [grammar]
-  );
-
-  useEffect(() => {
-    if (route.activeView === "edition") {
-      syncEditionQueryToHistory({
-        page: editionPage,
-        source: sourceFilter,
-        q: debouncedQuery,
-      });
-    }
-  }, [route.activeView, editionPage, sourceFilter, debouncedQuery]);
 
   const previousViewRef = useRef(route.activeView);
   useEffect(() => {
@@ -221,6 +121,15 @@ export default function App() {
     };
   }, [archive.revalidateEdition]);
 
+  useEffect(() => {
+    if (archive.edition) {
+      route.reconcileWithArchive(
+        archive.edition.items,
+        archive.articleNotFound
+      );
+    }
+  }, [archive.edition, archive.articleNotFound, route.reconcileWithArchive]);
+
   const availableArticleIds = useMemo(() => {
     if (!archive.edition) return undefined;
     if (archive.edition.totalItems > archive.edition.items.length) {
@@ -235,25 +144,36 @@ export default function App() {
       archive.activeArticle &&
       !baseItems.some((item) => item.id === archive.activeArticle!.id)
     ) {
-      return [toSyntheticSummary(archive.activeArticle), ...baseItems];
+      return [toSyntheticArticleSummary(archive.activeArticle), ...baseItems];
     }
     return baseItems;
   }, [archive.edition, archive.activeArticle]);
 
-  useEffect(() => {
-    if (archive.edition) {
-      route.reconcileWithArchive(
-        archive.edition.items,
-        archive.articleNotFound
-      );
-    }
-  }, [archive.edition, archive.articleNotFound, route.reconcileWithArchive]);
+  const activeDeckActions = useMemo(
+    () =>
+      resolveActiveMarginDeckActions(
+        archive.activeArticle,
+        grammar.activeGrammarContext,
+        wordLookup.activeWordLookup,
+        savedDeck
+      ),
+    [
+      archive.activeArticle,
+      grammar.activeGrammarContext,
+      wordLookup.activeWordLookup,
+      savedDeck,
+    ]
+  );
 
-  const hasEmptyArchive =
+  const hasEmptyArchive = Boolean(
     archive.edition &&
-    archive.edition.sourceCounts.all === 0 &&
-    !archive.isLoadingIndex &&
-    !archive.isFetchingEdition;
+      archive.edition.sourceCounts.all === 0 &&
+      !archive.isLoadingIndex &&
+      !archive.isFetchingEdition
+  );
+  const hasMarginContent = Boolean(
+    grammar.activeGrammarContext || wordLookup.activeWordLookup
+  );
 
   return (
     <div className="flex min-h-screen flex-col bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
@@ -265,78 +185,16 @@ export default function App() {
       />
 
       <main className="flex-1">
-        {archive.isLoadingIndex && !archive.edition && (
-          <div className="mx-auto max-w-[1040px] px-6 py-16">
-            <div className="max-w-2xl space-y-4">
-              <p className="text-xs font-medium text-[var(--ink-muted)]">
-                {messages.loading.broadsheetKicker}
-              </p>
-              <h1 className="font-serif-editorial text-3xl font-semibold text-[var(--ink-primary)]">
-                {messages.loading.broadsheetTitle}
-              </h1>
-              <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
-                {messages.loading.broadsheetSubtitle}
-              </p>
-            </div>
-
-            <div className="mt-10 space-y-5">
-              {[0, 1, 2].map((row) => (
-                <div
-                  key={row}
-                  className="space-y-4 rounded-lg border border-[var(--hairline)] bg-[var(--bg-card)] p-6"
-                >
-                  <div className="h-4 w-1/4 animate-pulse rounded bg-[var(--bg-surface)]" />
-                  <div className="h-6 w-3/4 animate-pulse rounded bg-[var(--bg-surface)]" />
-                  <div className="h-4 w-2/3 animate-pulse rounded bg-[var(--bg-surface)]" />
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
+        {archive.isLoadingIndex && !archive.edition && <InitialArchiveSkeleton />}
 
         {archive.error && (
-          <div className="mx-auto max-w-[1040px] px-6 pt-8">
-            <div
-              role="alert"
-              className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-[#9A3412]/30 bg-[#FFEDD5]/60 px-5 py-4 text-sm text-[#7C2D12]"
-            >
-              <div>
-                <p className="font-medium">{messages.errors.archiveTitle}</p>
-                <p className="mt-0.5 text-xs">
-                  {"raw" in archive.error
-                    ? archive.error.raw
-                    : t(messages.errors[archive.error.key], archive.error.vars)}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => void archive.reloadIndex()}
-                className="rounded-md bg-[#7C2D12] px-3.5 py-1.5 text-xs font-medium text-white whitespace-nowrap shrink-0 hover:opacity-90 cursor-pointer"
-              >
-                {messages.errors.tryAgain}
-              </button>
-            </div>
-          </div>
+          <ArchiveErrorBanner
+            error={archive.error}
+            onRetry={() => void archive.reloadIndex()}
+          />
         )}
 
-        {hasEmptyArchive && (
-          <div className="mx-auto max-w-[1040px] px-6 py-16">
-            <div className="rounded-lg border border-[var(--hairline)] bg-[var(--bg-card)] p-10 text-center">
-              <h2 className="font-serif-editorial text-2xl font-semibold text-[var(--ink-primary)]">
-                {messages.empty.noArticlesTitle}
-              </h2>
-              <p className="mt-2 text-sm text-[var(--ink-secondary)]">
-                {messages.empty.noArticlesHintPrefix}{" "}
-                <code className="font-mono-code text-xs">
-                  npm run update-news
-                </code>{" "}
-                {messages.empty.noArticlesHintMiddle}{" "}
-                <span className="font-medium">Cloudflare D1</span>
-                {messages.empty.noArticlesHintSuffix}.
-              </p>
-            </div>
-          </div>
-        )}
+        {hasEmptyArchive && <EmptyArchiveNotice />}
 
         {archive.edition && archive.edition.sourceCounts.all > 0 && (
           <>
@@ -344,13 +202,13 @@ export default function App() {
               <EditionView
                 edition={archive.edition}
                 selectedArticleId={route.selectedArticleId}
-                sourceFilter={sourceFilter}
-                searchQuery={searchQuery}
+                sourceFilter={filters.sourceFilter}
+                searchQuery={filters.searchQuery}
                 isFetchingEdition={archive.isFetchingEdition}
-                onChangePage={setEditionPage}
-                onChangeSourceFilter={handleChangeSourceFilter}
-                onChangeSearchQuery={handleChangeSearchQuery}
-                onResetFilters={handleResetFilters}
+                onChangePage={filters.setEditionPage}
+                onChangeSourceFilter={filters.changeSourceFilter}
+                onChangeSearchQuery={filters.changeSearchQuery}
+                onResetFilters={filters.resetFilters}
                 showTranslations={showTranslations}
                 onChangeShowTranslations={handleChangeShowTranslations}
                 onOpenArticle={(id) => route.navigateTo("reader", id)}
@@ -363,7 +221,7 @@ export default function App() {
             {route.activeView === "reader" && (
               <div
                 className={`mx-auto max-w-[1360px] px-6 pt-10 ${
-                  grammar.activeGrammarContext || activeWordLookup
+                  hasMarginContent
                     ? "pb-[calc(8rem+env(safe-area-inset-bottom))] lg:pb-10"
                     : "pb-10"
                 }`}
@@ -390,9 +248,9 @@ export default function App() {
                         }
                         showSyllables={showSyllables}
                         onChangeShowSyllables={handleChangeShowSyllables}
-                        canInspectWord={canInspectPlainWord}
-                        onInspectWord={handleInspectPlainWord}
-                        activePlainWordKey={activePlainWordKey}
+                        canInspectWord={wordLookup.canInspectPlainWord}
+                        onInspectWord={wordLookup.handleInspectPlainWord}
+                        activePlainWordKey={wordLookup.activePlainWordKey}
                         isSpeechSupported={speech.isSupported}
                         speakingKey={speech.speakingKey}
                         speechRate={speech.speechRate}
@@ -402,9 +260,7 @@ export default function App() {
                     </div>
                     <div
                       className={`lg:col-span-4 lg:sticky lg:top-24 lg:self-start ${
-                        grammar.activeGrammarContext || activeWordLookup
-                          ? ""
-                          : "hidden lg:block"
+                        hasMarginContent ? "" : "hidden lg:block"
                       }`}
                     >
                       <LinguisticMarginRail
@@ -412,7 +268,7 @@ export default function App() {
                         activeAnnotation={
                           grammar.activeGrammarContext?.annotation ?? null
                         }
-                        activeWordLookup={activeWordLookup}
+                        activeWordLookup={wordLookup.activeWordLookup}
                         scopeCssClass={grammar.activeGrammarContext?.scopeCssClass}
                         showTranslations={showTranslations}
                         isLocked={Boolean(grammar.lockedSpanKey)}
@@ -421,75 +277,18 @@ export default function App() {
                         onClearLock={grammar.clearLock}
                         onDismiss={() => {
                           grammar.resetSelection();
-                          setSelectedPlainWord(null);
+                          wordLookup.clearPlainWord();
                         }}
                         isSpeechSupported={speech.isSupported}
                         speakingKey={speech.speakingKey}
                         onToggleSpeak={speech.toggleSpeak}
-                        isActiveSaved={
-                          grammar.activeGrammarContext
-                            ? savedDeck.isSaved(
-                                makeGrammarDeckId(
-                                  grammar.activeGrammarContext.sentenceId,
-                                  grammar.activeGrammarContext.annotation.spanId
-                                )
-                              )
-                            : activeWordLookup?.vocabEntry
-                              ? savedDeck.isSaved(
-                                  makeVocabDeckId(activeWordLookup.vocabEntry)
-                                )
-                              : activeWordLookup?.starterCard
-                                ? savedDeck.isSaved(activeWordLookup.starterCard.id)
-                                : false
-                        }
-                        onToggleSaveActive={
-                          grammar.activeGrammarContext && archive.activeArticle
-                            ? () =>
-                                savedDeck.toggleGrammarAnnotation(
-                                  archive.activeArticle!,
-                                  grammar.activeGrammarContext!.sentenceId,
-                                  grammar.activeGrammarContext!.annotation,
-                                  grammar.activeGrammarContext!.contextFi,
-                                  grammar.activeGrammarContext!
-                                    .contextTranslations
-                                )
-                            : activeWordLookup?.vocabEntry && archive.activeArticle
-                              ? () =>
-                                  savedDeck.toggleVocabEntry(
-                                    archive.activeArticle!,
-                                    activeWordLookup.vocabEntry!
-                                  )
-                              : activeWordLookup?.starterCard
-                                ? () => {
-                                    const nowIso = new Date().toISOString();
-                                    savedDeck.toggleCustomItem({
-                                      ...activeWordLookup.starterCard!,
-                                      savedAt: nowIso,
-                                      mastered: false,
-                                      srs: {
-                                        intervalDays: 0,
-                                        reps: 0,
-                                        lapses: 0,
-                                        dueAt: nowIso,
-                                      },
-                                    });
-                                  }
-                                : undefined
-                        }
+                        isActiveSaved={activeDeckActions.isSaved}
+                        onToggleSaveActive={activeDeckActions.onToggleSave}
                       />
                     </div>
                   </div>
                 ) : (
-                  <div className="max-w-2xl space-y-4 py-8">
-                    <div className="h-5 w-1/3 animate-pulse rounded bg-[var(--bg-surface)]" />
-                    <div className="h-8 w-4/5 animate-pulse rounded bg-[var(--bg-surface)]" />
-                    <div className="h-4 w-full animate-pulse rounded bg-[var(--bg-surface)]" />
-                    {archive.isLoadingArticle && (
-                      <p className="text-xs text-[var(--ink-muted)]">
-                        {messages.loading.articleAnalysis}
-                      </p>
-                    )}
-                  </div>
+                  <ArticleLoadingSkeleton showStatusText={archive.isLoadingArticle} />
                 )}
               </div>
             )}
@@ -518,13 +317,7 @@ export default function App() {
                   onAddStarterDeck={savedDeck.addMissingItems}
                 />
               ) : (
-                <div className="mx-auto max-w-[1360px] px-6 py-10">
-                  <div className="max-w-2xl space-y-4 py-8">
-                    <div className="h-5 w-1/3 animate-pulse rounded bg-[var(--bg-surface)]" />
-                    <div className="h-8 w-4/5 animate-pulse rounded bg-[var(--bg-surface)]" />
-                    <div className="h-4 w-full animate-pulse rounded bg-[var(--bg-surface)]" />
-                  </div>
-                </div>
+                <ArticleLoadingSkeleton withContainerPadding />
               ))}
           </>
         )}

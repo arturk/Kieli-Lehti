@@ -19,6 +19,20 @@ export interface RecallChallenge {
   options: RecallChallengeOption[];
 }
 
+function selectChallengeScopeRules<
+  T extends { id: CanonicalGrammarRuleId },
+>(rules: ReadonlyArray<T>, correctRuleId: CanonicalGrammarRuleId, maxOptions = 4): T[] {
+  if (rules.length <= maxOptions) {
+    return [...rules];
+  }
+  const selected = new Set<CanonicalGrammarRuleId>([correctRuleId]);
+  for (const r of rules) {
+    if (selected.size >= maxOptions) break;
+    selected.add(r.id);
+  }
+  return rules.filter((r) => selected.has(r.id));
+}
+
 export function buildRecallChallenge(
   params: {
     promptFi: string;
@@ -54,7 +68,10 @@ export function buildRecallChallenge(
         mode: "cloze",
         maskedPrompt,
         correctRuleId: targetRuleId,
-        options: targetMatch.scope.rules.slice(0, 4).map((sibling) => ({
+        options: selectChallengeScopeRules(
+          targetMatch.scope.rules,
+          targetRuleId
+        ).map((sibling) => ({
           ruleId: sibling.id,
           label: sibling.pattern,
           hint: sibling.shortContrast[locale],
@@ -75,7 +92,10 @@ export function buildRecallChallenge(
     mode: "scope",
     maskedPrompt: params.promptFi,
     correctRuleId: primaryRuleId,
-    options: primaryMatch.scope.rules.slice(0, 4).map((sibling) => ({
+    options: selectChallengeScopeRules(
+      primaryMatch.scope.rules,
+      primaryRuleId
+    ).map((sibling) => ({
       ruleId: sibling.id,
       label: sibling.shortName[locale],
       hint: sibling.shortContrast[locale],

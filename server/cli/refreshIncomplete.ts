@@ -1,7 +1,7 @@
 import "dotenv/config";
 import { AiProviderPool } from "../ai/providerPool.ts";
 import { serverConfig } from "../config/env.ts";
-import { sparseReanalyzer } from "../services/sparseReanalyzer.ts";
+import { incompleteArticleRefresher } from "../services/incompleteRefresher.ts";
 
 function parseLimitArg(argv: string[]): number {
   const arg = argv.find((a) => a.startsWith("--limit="));
@@ -19,7 +19,7 @@ async function main() {
   );
 
   try {
-    const summary = await sparseReanalyzer.refreshIncompleteFromSources({
+    const summary = await incompleteArticleRefresher.refreshIncompleteFromSources({
       limit,
       dryRun,
       onProgress: (msg) => console.log(msg),
