@@ -11,9 +11,9 @@
     "reanalyze-sparse": "tsx server/cli/reanalyzeSparse.ts",
     "refresh-incomplete": "tsx server/cli/refreshIncomplete.ts",
     "backfill-cloudflare": "tsx server/cli/backfillCloudflare.ts",
-    "cf:migrate:local": "wrangler d1 migrations apply kieli-lehti-db --local",
-    "cf:migrate:remote": "wrangler d1 migrations apply kieli-lehti-db --remote",
-    "cf:deploy": "vite build && wrangler deploy",
+    "cf:migrate:local": "npx --yes wrangler@4 d1 migrations apply kieli-lehti-db --local",
+    "cf:migrate:remote": "npx --yes wrangler@4 d1 migrations apply kieli-lehti-db --remote",
+    "cf:deploy": "vite build && npx --yes wrangler@4 deploy",
     "eval:schema": "tsx server/eval/verifyArchiveAndStaticRules.ts",
     "build": "vite build",
     "preview": "vite preview",
@@ -44,7 +44,6 @@
     "esbuild": "^0.28.0",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.21.0",
-    "typescript": "^7.0.2",
-    "wrangler": "^4.170.0"
+    "typescript": "^7.0.2"
   }
 }

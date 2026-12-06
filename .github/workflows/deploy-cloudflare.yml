@@ -50,5 +50,5 @@ jobs:
             echo "Error: Configure CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in repository secrets." >&2
             exit 1
           fi
-          npx wrangler d1 migrations apply kieli-lehti-db --remote
-          npx wrangler deploy
+          npx --yes wrangler@4 d1 migrations apply kieli-lehti-db --remote
+          npx --yes wrangler@4 deploy

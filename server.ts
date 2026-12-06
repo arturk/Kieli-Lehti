@@ -17,6 +17,7 @@ import {
 import { buildRobotsTxt, buildSitemapUrlsetXml } from "./worker/seo.ts";
 
 const SAFE_ARTICLE_ID_REGEX = /^[a-z0-9_-]{4,80}$/;
+const UPSTREAM_FETCH_TIMEOUT_MS = 8_000;
 
 function buildEmptyEditionPage(page: number, limit: number): EditionPageResponse {
   return {
@@ -107,7 +108,9 @@ async function startServer() {
     const cfUrl = serverConfig.cloudflarePublishUrl;
     if (cfUrl) {
       try {
-        const upstream = await fetch(`${cfUrl}/sitemap.xml`);
+        const upstream = await fetch(`${cfUrl}/sitemap.xml`, {
+          signal: AbortSignal.timeout(UPSTREAM_FETCH_TIMEOUT_MS),
+        });
         if (upstream.ok) {
           const xml = (await upstream.text()).replaceAll(cfUrl, origin);
           res.type("application/xml; charset=utf-8").send(xml);
@@ -128,7 +131,9 @@ async function startServer() {
     const cfUrl = serverConfig.cloudflarePublishUrl;
     if (cfUrl) {
       try {
-        const upstream = await fetch(`${cfUrl}/sitemap-${page}.xml`);
+        const upstream = await fetch(`${cfUrl}/sitemap-${page}.xml`, {
+          signal: AbortSignal.timeout(UPSTREAM_FETCH_TIMEOUT_MS),
+        });
         if (upstream.status === 404) {
           res.status(404).type("text/plain; charset=utf-8").send("Sitemap page not found.");
           return;
@@ -214,6 +219,7 @@ async function startServer() {
       const upstream = await fetch(`${cfUrl}/api/edition?${params.toString()}`, {
         cache: bypassCache ? "no-store" : "default",
         headers: bypassCache ? { "Cache-Control": "no-cache" } : undefined,
+        signal: AbortSignal.timeout(UPSTREAM_FETCH_TIMEOUT_MS),
       });
       if (!upstream.ok) {
         res.status(upstream.status).json({
@@ -272,7 +278,8 @@ async function startServer() {
       }
 
       const upstream = await fetch(
-        `${cfUrl}/api/articles/${encodeURIComponent(normalizedId)}${version}`
+        `${cfUrl}/api/articles/${encodeURIComponent(normalizedId)}${version}`,
+        { signal: AbortSignal.timeout(UPSTREAM_FETCH_TIMEOUT_MS) }
       );
       if (upstream.status === 404) {
         res.status(404).json({ error: "Article not found." });
@@ -308,11 +315,13 @@ async function startServer() {
     });
   }
 
-  app.listen(serverConfig.port, "0.0.0.0", () => {
+  const server = app.listen(serverConfig.port, "0.0.0.0", () => {
     console.log(
       `Kieli & Lehti dev server listening on http://localhost:${serverConfig.port}`
     );
   });
+  server.keepAliveTimeout = 65_000;
+  server.headersTimeout = 66_000;
 }
 
 startServer().catch((err) => {
