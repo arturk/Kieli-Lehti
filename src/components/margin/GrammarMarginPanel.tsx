@@ -23,6 +23,7 @@ import {
 import { buildRecallChallenge } from "../../utils/recallChallengeBuilder";
 import { MorphemePhraseDisplay } from "../common/MorphemePhraseDisplay";
 import { RecallChallengeWidget } from "../common/RecallChallengeWidget";
+import { SaveFlashcardButton } from "../common/SaveFlashcardButton";
 import { SpeechButton } from "../common/SpeechButton";
 import { GrammarNoteDrawers } from "./GrammarNoteDrawers";
 
@@ -41,6 +42,8 @@ interface GrammarMarginPanelProps {
   isSpeechSupported: boolean;
   speakingKey: string | null;
   onToggleSpeak?: (key: string, text: string) => void;
+  isSaved?: boolean;
+  onToggleSave?: () => void;
 }
 
 export function GrammarMarginPanel({
@@ -58,6 +61,8 @@ export function GrammarMarginPanel({
   isSpeechSupported,
   speakingKey,
   onToggleSpeak,
+  isSaved = false,
+  onToggleSave,
 }: GrammarMarginPanelProps) {
   const { locale, messages, t } = useI18n();
   const [hoveredRuleId, setHoveredRuleId] =
@@ -154,10 +159,17 @@ export function GrammarMarginPanel({
       <div className={effectiveScopeClass}>
         <div className="flex items-center justify-between gap-2">
           <span
-            className={`grammar-span ${effectiveScopeClass} grammar-swatch inline-block text-xs font-medium`}
+            className={`grammar-span ${effectiveScopeClass} grammar-swatch inline-block text-xs font-medium min-w-0`}
           >
             {activeAnnotation.label}
           </span>
+          {onToggleSave && (
+            <SaveFlashcardButton
+              isSaved={isSaved}
+              onToggle={onToggleSave}
+              variant="compact"
+            />
+          )}
         </div>
 
         <div className="mt-2.5 flex items-start justify-between gap-2">

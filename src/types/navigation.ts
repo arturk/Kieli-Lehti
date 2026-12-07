@@ -1,4 +1,4 @@
-export type AppView = "edition" | "reader" | "lexicon";
+export type AppView = "edition" | "reader" | "lexicon" | "flashcards";
 
 export interface RouteParams {
   view: AppView;

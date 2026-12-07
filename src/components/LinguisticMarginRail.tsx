@@ -44,6 +44,10 @@ interface LinguisticMarginRailProps {
   positionMode?: InspectorPosition;
   floatingCorner?: FloatingCorner;
   onChangeFloatingCorner?: (corner: FloatingCorner) => void;
+  isAnnotationSaved?: boolean;
+  onToggleSaveAnnotation?: () => void;
+  isWordLookupSaved?: boolean;
+  onToggleSaveWordLookup?: () => void;
 }
 
 const CORNER_ANCHOR_CLASS: Record<FloatingCorner, string> = {
@@ -70,6 +74,10 @@ export function LinguisticMarginRail({
   positionMode = "right",
   floatingCorner = "bottom-right",
   onChangeFloatingCorner,
+  isAnnotationSaved = false,
+  onToggleSaveAnnotation,
+  isWordLookupSaved = false,
+  onToggleSaveWordLookup,
 }: LinguisticMarginRailProps) {
   const { locale, messages } = useI18n();
   const [revealInFiMode, setRevealInFiMode] = useState(false);
@@ -436,6 +444,10 @@ export function LinguisticMarginRail({
             mapping={mobileMapping}
             isExpanded={isMobileNoteExpanded}
             contentId={mobileNoteContentId}
+            isSaved={activeAnnotation ? isAnnotationSaved : isWordLookupSaved}
+            onToggleSave={
+              activeAnnotation ? onToggleSaveAnnotation : onToggleSaveWordLookup
+            }
             onToggleExpand={() => setIsMobileNoteExpanded((expanded) => !expanded)}
             onClose={() => {
               setIsMobileNoteExpanded(false);
@@ -467,6 +479,8 @@ export function LinguisticMarginRail({
                 isSpeechSupported={isSpeechSupported}
                 speakingKey={speakingKey}
                 onToggleSpeak={onToggleSpeak}
+                isSaved={isAnnotationSaved}
+                onToggleSave={onToggleSaveAnnotation}
               />
             ) : (
               <WordLookupMarginPanel
@@ -478,6 +492,8 @@ export function LinguisticMarginRail({
                 isSpeechSupported={isSpeechSupported}
                 speakingKey={speakingKey}
                 onToggleSpeak={onToggleSpeak}
+                isSaved={isWordLookupSaved}
+                onToggleSave={onToggleSaveWordLookup}
               />
             )}
           </div>

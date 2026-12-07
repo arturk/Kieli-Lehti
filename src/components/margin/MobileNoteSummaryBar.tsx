@@ -1,5 +1,6 @@
 import { ChevronDown, ChevronUp, X } from "lucide-react";
 import { useI18n } from "../../i18n/I18nContext";
+import { SaveFlashcardButton } from "../common/SaveFlashcardButton";
 
 interface MobileNoteSummaryBarProps {
   kicker: string;
@@ -7,6 +8,8 @@ interface MobileNoteSummaryBarProps {
   mapping?: string;
   isExpanded: boolean;
   contentId: string;
+  isSaved?: boolean;
+  onToggleSave?: () => void;
   onToggleExpand: () => void;
   onClose: () => void;
 }
@@ -17,6 +20,8 @@ export function MobileNoteSummaryBar({
   mapping,
   isExpanded,
   contentId,
+  isSaved = false,
+  onToggleSave,
   onToggleExpand,
   onClose,
 }: MobileNoteSummaryBarProps) {
@@ -24,7 +29,7 @@ export function MobileNoteSummaryBar({
 
   return (
     <div
-      className={`flex items-center gap-2.5 px-4 pt-3 lg:hidden ${
+      className={`flex items-center gap-2 px-4 pt-3 lg:hidden ${
         isExpanded
           ? "border-b border-[var(--hairline)] pb-3"
           : "pb-[calc(env(safe-area-inset-bottom)+0.75rem)]"
@@ -44,6 +49,13 @@ export function MobileNoteSummaryBar({
           )}
         </p>
       </div>
+      {onToggleSave && (
+        <SaveFlashcardButton
+          isSaved={isSaved}
+          onToggle={onToggleSave}
+          variant="icon"
+        />
+      )}
       <button
         type="button"
         aria-expanded={isExpanded}
@@ -54,7 +66,7 @@ export function MobileNoteSummaryBar({
             : messages.marginRail.expandNote
         }
         onClick={onToggleExpand}
-        className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-md bg-[var(--accent-lapis)] px-3.5 text-xs font-semibold text-white hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-lapis)] cursor-pointer"
+        className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-md bg-[var(--accent-lapis)] px-3 text-xs font-semibold text-white hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-lapis)] cursor-pointer"
       >
         <span>
           {isExpanded

@@ -271,3 +271,16 @@ export function canLookupBeginnerWord(
   );
 }
 
+export const CORE_WORD_GLOSS_POOL: ReadonlyArray<{
+  lemma: string;
+  glosses: Record<TargetLanguage, string>;
+}> = Object.values(CORE_BEGINNER_WORDS).reduce<
+  Array<{ lemma: string; glosses: Record<TargetLanguage, string> }>
+>((acc, item) => {
+  if (!acc.some((existing) => existing.glosses.en === item.glosses.en)) {
+    acc.push({ lemma: item.lemma, glosses: item.glosses });
+  }
+  return acc;
+}, []);
+
+

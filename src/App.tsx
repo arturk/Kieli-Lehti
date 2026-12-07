@@ -6,6 +6,7 @@ import {
   InitialArchiveSkeleton,
 } from "./components/ArchiveStatusViews";
 import { EditionView } from "./components/EditionView";
+import { FlashcardsView } from "./components/FlashcardsView";
 import { GuideModal } from "./components/GuideSection";
 import { LexiconView } from "./components/LexiconView";
 import { LinguisticMarginRail } from "./components/LinguisticMarginRail";
@@ -16,6 +17,7 @@ import { useAppRoute } from "./hooks/useAppRoute";
 import { useArticleArchive } from "./hooks/useArticleArchive";
 import { useEditionFilters } from "./hooks/useEditionFilters";
 import { useFinnishSpeech } from "./hooks/useFinnishSpeech";
+import { useFlashcardDeck } from "./hooks/useFlashcardDeck";
 import { useGrammarSelection } from "./hooks/useGrammarSelection";
 import { usePlainWordLookup } from "./hooks/usePlainWordLookup";
 import { useI18n } from "./i18n/I18nContext";
@@ -79,6 +81,7 @@ export default function App() {
 
   const grammar = useGrammarSelection(archive.activeArticle);
   const speech = useFinnishSpeech();
+  const flashcardDeck = useFlashcardDeck();
   const wordLookup = usePlainWordLookup(
     archive.activeArticle,
     locale,
@@ -204,6 +207,40 @@ export default function App() {
     grammar.activeGrammarContext || wordLookup.activeWordLookup
   );
 
+  const activeGrammarSentence = useMemo(() => {
+    if (!archive.activeArticle || !grammar.activeGrammarContext) return null;
+    return (
+      archive.activeArticle.sentences.find(
+        (s) => s.id === grammar.activeGrammarContext!.sentenceId
+      ) ?? null
+    );
+  }, [archive.activeArticle, grammar.activeGrammarContext]);
+
+  const activeWordSentence = useMemo(() => {
+    if (!archive.activeArticle || !wordLookup.activePlainWordSentenceId) {
+      return null;
+    }
+    return (
+      archive.activeArticle.sentences.find(
+        (s) => s.id === wordLookup.activePlainWordSentenceId
+      ) ?? null
+    );
+  }, [archive.activeArticle, wordLookup.activePlainWordSentenceId]);
+
+  const isActiveAnnotationSaved = Boolean(
+    grammar.activeGrammarContext &&
+      flashcardDeck.isGrammarAnnotationSaved(
+        grammar.activeGrammarContext.annotation
+      )
+  );
+
+  const isActiveWordLookupSaved = Boolean(
+    wordLookup.activeWordLookup &&
+      flashcardDeck.isVocabSaved(
+        wordLookup.activeWordLookup.lemma || wordLookup.activeWordLookup.surface
+      )
+  );
+
   const isDockedLayout =
     inspectorPosition === "right" || inspectorPosition === "left";
 
@@ -212,6 +249,7 @@ export default function App() {
       <TopBar
         activeView={route.activeView}
         canOpenLexicon={Boolean(archive.activeArticle || route.selectedArticleId)}
+        savedCardCount={flashcardDeck.savedCards.length}
         onGoHome={() => route.navigateTo("edition", route.selectedArticleId)}
         onOpenLexicon={() =>
           route.navigateTo(
@@ -219,42 +257,77 @@ export default function App() {
             archive.activeArticle?.id ?? route.selectedArticleId
           )
         }
+        onOpenFlashcards={() =>
+          route.navigateTo(
+            "flashcards",
+            archive.activeArticle?.id ?? route.selectedArticleId
+          )
+        }
         onOpenHelpModal={() => setIsHelpModalOpen(true)}
       />
 
       <main className="flex-1">
-        {archive.isLoadingIndex && !archive.edition && <InitialArchiveSkeleton />}
-
-        {archive.error && (
-          <ArchiveErrorBanner
-            error={archive.error}
-            onRetry={() => void archive.reloadIndex()}
+        {route.activeView === "flashcards" ? (
+          <FlashcardsView
+            savedCards={flashcardDeck.savedCards}
+            practiceStats={flashcardDeck.practiceStats}
+            activeArticleId={archive.activeArticle?.id ?? route.selectedArticleId}
+            showTranslations={showTranslations}
+            onChangeShowTranslations={handleChangeShowTranslations}
+            onBackToEdition={() =>
+              route.navigateTo("edition", route.selectedArticleId)
+            }
+            onBackToReader={() =>
+              route.navigateTo(
+                "reader",
+                archive.activeArticle?.id ?? route.selectedArticleId
+              )
+            }
+            onRecordAttempt={flashcardDeck.recordCardAttempt}
+            onRemoveSavedCard={flashcardDeck.removeSavedCard}
+            onExportJson={flashcardDeck.exportDeckJson}
+            onImportJson={flashcardDeck.importDeckJson}
           />
-        )}
-
-        {hasEmptyArchive && <EmptyArchiveNotice />}
-
-        {archive.edition && archive.edition.sourceCounts.all > 0 && (
+        ) : (
           <>
-            {route.activeView === "edition" && (
-              <EditionView
-                edition={archive.edition}
-                selectedArticleId={route.selectedArticleId}
-                sourceFilter={filters.sourceFilter}
-                searchQuery={filters.searchQuery}
-                isFetchingEdition={archive.isFetchingEdition}
-                onChangePage={filters.setEditionPage}
-                onChangeSourceFilter={filters.changeSourceFilter}
-                onChangeSearchQuery={filters.changeSearchQuery}
-                onResetFilters={filters.resetFilters}
-                showTranslations={showTranslations}
-                onChangeShowTranslations={handleChangeShowTranslations}
-                onOpenArticle={(id) => route.navigateTo("reader", id)}
-                onOpenLexicon={(id) => route.navigateTo("lexicon", id)}
-                showOnboarding={showOnboarding}
-                onDismissOnboarding={handleDismissOnboarding}
+            {archive.isLoadingIndex && !archive.edition && (
+              <InitialArchiveSkeleton />
+            )}
+
+            {archive.error && (
+              <ArchiveErrorBanner
+                error={archive.error}
+                onRetry={() => void archive.reloadIndex()}
               />
             )}
+
+            {hasEmptyArchive && <EmptyArchiveNotice />}
+
+            {archive.edition && archive.edition.sourceCounts.all > 0 && (
+              <>
+                {route.activeView === "edition" && (
+                  <EditionView
+                    edition={archive.edition}
+                    selectedArticleId={route.selectedArticleId}
+                    sourceFilter={filters.sourceFilter}
+                    searchQuery={filters.searchQuery}
+                    isFetchingEdition={archive.isFetchingEdition}
+                    onChangePage={filters.setEditionPage}
+                    onChangeSourceFilter={filters.changeSourceFilter}
+                    onChangeSearchQuery={filters.changeSearchQuery}
+                    onResetFilters={filters.resetFilters}
+                    showTranslations={showTranslations}
+                    onChangeShowTranslations={handleChangeShowTranslations}
+                    onOpenArticle={(id) => route.navigateTo("reader", id)}
+                    onOpenLexicon={(id) => route.navigateTo("lexicon", id)}
+                    onOpenFlashcards={() =>
+                      route.navigateTo("flashcards", route.selectedArticleId)
+                    }
+                    savedCardCount={flashcardDeck.savedCards.length}
+                    showOnboarding={showOnboarding}
+                    onDismissOnboarding={handleDismissOnboarding}
+                  />
+                )}
 
             {route.activeView === "reader" && (
               <div
@@ -300,6 +373,13 @@ export default function App() {
                         onOpenLexicon={() =>
                           route.navigateTo("lexicon", archive.activeArticle!.id)
                         }
+                        onOpenFlashcards={() =>
+                          route.navigateTo(
+                            "flashcards",
+                            archive.activeArticle!.id
+                          )
+                        }
+                        savedCardCount={flashcardDeck.savedCards.length}
                         showSyllables={showSyllables}
                         onChangeShowSyllables={handleChangeShowSyllables}
                         canInspectWord={wordLookup.canInspectPlainWord}
@@ -350,6 +430,28 @@ export default function App() {
                         positionMode={inspectorPosition}
                         floatingCorner={floatingCorner}
                         onChangeFloatingCorner={handleChangeFloatingCorner}
+                        isAnnotationSaved={isActiveAnnotationSaved}
+                        onToggleSaveAnnotation={() => {
+                          if (!archive.activeArticle || !grammar.activeGrammarContext) {
+                            return;
+                          }
+                          flashcardDeck.toggleSaveGrammarAnnotation(
+                            grammar.activeGrammarContext.annotation,
+                            archive.activeArticle,
+                            activeGrammarSentence
+                          );
+                        }}
+                        isWordLookupSaved={isActiveWordLookupSaved}
+                        onToggleSaveWordLookup={() => {
+                          if (!archive.activeArticle || !wordLookup.activeWordLookup) {
+                            return;
+                          }
+                          flashcardDeck.toggleSaveWordLookup(
+                            wordLookup.activeWordLookup,
+                            archive.activeArticle,
+                            activeWordSentence
+                          );
+                        }}
                       />
                     </div>
                   </div>
@@ -373,10 +475,23 @@ export default function App() {
                   onOpenReader={() =>
                     route.navigateTo("reader", archive.activeArticle!.id)
                   }
+                  onOpenFlashcards={() =>
+                    route.navigateTo("flashcards", archive.activeArticle!.id)
+                  }
+                  savedCardCount={flashcardDeck.savedCards.length}
+                  isWordSaved={flashcardDeck.isVocabSaved}
+                  onToggleSaveWord={(entry) =>
+                    flashcardDeck.toggleSaveVocabEntry(
+                      entry,
+                      archive.activeArticle!
+                    )
+                  }
                 />
               ) : (
                 <ArticleLoadingSkeleton withContainerPadding />
               ))}
+              </>
+            )}
           </>
         )}
       </main>

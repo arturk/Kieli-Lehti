@@ -20,6 +20,10 @@ export function readRouteFromLocation(): RouteParams {
   const rawView = params.get("view") ?? "";
 
   const articleId = SAFE_ARTICLE_ID_REGEX.test(rawArticle) ? rawArticle : "";
+  if (rawView === "flashcards") {
+    return { view: "flashcards", articleId };
+  }
+
   if (!articleId) {
     return { view: "edition", articleId: "" };
   }
@@ -75,7 +79,17 @@ export function syncEditionQueryToHistory(query: EditionQueryParams): void {
 
 export function buildUrlForRoute(route: RouteParams): string {
   const url = new URL(window.location.href);
-  if (route.view === "edition" || !route.articleId) {
+  if (route.view === "flashcards") {
+    url.searchParams.set("view", "flashcards");
+    if (route.articleId) {
+      url.searchParams.set("article", route.articleId);
+    } else {
+      url.searchParams.delete("article");
+    }
+    url.searchParams.delete("page");
+    url.searchParams.delete("source");
+    url.searchParams.delete("q");
+  } else if (route.view === "edition" || !route.articleId) {
     url.searchParams.delete("article");
     url.searchParams.delete("view");
   } else {

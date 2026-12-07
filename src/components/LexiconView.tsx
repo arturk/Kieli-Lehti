@@ -28,6 +28,10 @@ interface LexiconViewProps {
   onSelectArticle: (id: string) => void;
   onBackToList: () => void;
   onOpenReader: () => void;
+  onOpenFlashcards: () => void;
+  savedCardCount: number;
+  isWordSaved: (lemmaOrForm: string) => boolean;
+  onToggleSaveWord: (entry: VocabEntry) => void;
 }
 
 export function LexiconView({
@@ -38,6 +42,10 @@ export function LexiconView({
   onSelectArticle,
   onBackToList,
   onOpenReader,
+  onOpenFlashcards,
+  savedCardCount,
+  isWordSaved,
+  onToggleSaveWord,
 }: LexiconViewProps) {
   const { locale, messages, t } = useI18n();
   const [query, setQuery] = useState("");
@@ -194,7 +202,7 @@ export function LexiconView({
                 setIsReviewOpen((prev) => !prev);
                 setIsFlipped(false);
               }}
-              className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer disabled:opacity-40 ${
+              className={`inline-flex min-h-10 items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer disabled:opacity-40 ${
                 isReviewOpen
                   ? "border-[var(--accent-lapis)] bg-[var(--accent-lapis)] text-white"
                   : "border-[var(--hairline)] bg-[var(--bg-card)] text-[var(--ink-primary)] hover:bg-[var(--bg-surface)]"
@@ -207,12 +215,25 @@ export function LexiconView({
                   : messages.lexicon.quickReview}
               </span>
             </button>
+
+            <button
+              type="button"
+              onClick={onOpenFlashcards}
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-3 py-1.5 text-xs font-medium text-[var(--ink-primary)] whitespace-nowrap shrink-0 hover:bg-[var(--bg-surface)] transition-colors duration-150 cursor-pointer"
+            >
+              <span>{messages.nav.flashcardsLabel}</span>
+              {savedCardCount > 0 && (
+                <span className="font-mono-code text-[11px] text-[var(--ink-muted)] tabular-nums">
+                  ({savedCardCount})
+                </span>
+              )}
+            </button>
           </div>
         </div>
       </div>
 
       {isReviewOpen && reviewCards.length > 0 && (
-        <section className="mt-6 rounded-lg border border-[var(--hairline)] bg-[var(--bg-card)] p-6">
+        <section className="mt-6 rounded-lg border border-[var(--hairline)] bg-[var(--bg-card)] p-5 sm:p-6">
           <FlashcardReviewSurface
             cards={reviewCards}
             currentIndex={reviewIndex}
@@ -239,6 +260,8 @@ export function LexiconView({
           revealLangs={revealLangs}
           revealedRowIds={revealedRowIds}
           onToggleReveal={toggleRowReveal}
+          isWordSaved={isWordSaved}
+          onToggleSaveWord={onToggleSaveWord}
         />
       )}
     </div>

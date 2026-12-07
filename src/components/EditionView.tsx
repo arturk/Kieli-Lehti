@@ -1,4 +1,4 @@
-import { Search } from "lucide-react";
+import { Layers, Search } from "lucide-react";
 import { useI18n } from "../i18n/I18nContext";
 import type {
   EditionPageResponse,
@@ -24,6 +24,8 @@ interface EditionViewProps {
   onChangeShowTranslations: (show: boolean) => void;
   onOpenArticle: (articleId: string) => void;
   onOpenLexicon: (articleId: string) => void;
+  onOpenFlashcards: () => void;
+  savedCardCount: number;
   showOnboarding: boolean;
   onDismissOnboarding: () => void;
 }
@@ -42,6 +44,8 @@ export function EditionView({
   onChangeShowTranslations,
   onOpenArticle,
   onOpenLexicon,
+  onOpenFlashcards,
+  savedCardCount,
   showOnboarding,
   onDismissOnboarding,
 }: EditionViewProps) {
@@ -169,6 +173,18 @@ export function EditionView({
               showTranslations={showTranslations}
               onChange={onChangeShowTranslations}
             />
+
+            <button
+              type="button"
+              onClick={onOpenFlashcards}
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-3.5 py-1.5 text-xs font-medium text-[var(--ink-primary)] whitespace-nowrap shrink-0 hover:bg-[var(--bg-surface)] transition-colors cursor-pointer"
+            >
+              <Layers className="h-3.5 w-3.5 text-[var(--accent-lapis)]" aria-hidden="true" />
+              <span>{messages.nav.flashcardsLabel}</span>
+              <span className="font-mono-code text-[11px] text-[var(--ink-muted)] tabular-nums">
+                · {savedCardCount} + 33
+              </span>
+            </button>
           </div>
         </div>
       </div>

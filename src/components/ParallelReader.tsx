@@ -1,4 +1,4 @@
-import { ExternalLink, Gauge, TextQuote } from "lucide-react";
+import { ExternalLink, Gauge, Layers, TextQuote } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { FinnishSpeechRate } from "../hooks/useFinnishSpeech";
 import { useI18n } from "../i18n/I18nContext";
@@ -37,6 +37,8 @@ interface ParallelReaderProps {
   onHoverSpan: (sentenceId: string | null, spanId: string | null) => void;
   onToggleLockSpan: (sentenceId: string, spanId: string) => void;
   onOpenLexicon: () => void;
+  onOpenFlashcards: () => void;
+  savedCardCount: number;
   showSyllables: boolean;
   onChangeShowSyllables: (show: boolean) => void;
   canInspectWord?: (rawWord: string) => boolean;
@@ -72,6 +74,8 @@ export function ParallelReader({
   onHoverSpan,
   onToggleLockSpan,
   onOpenLexicon,
+  onOpenFlashcards,
+  savedCardCount,
   showSyllables,
   onChangeShowSyllables,
   canInspectWord,
@@ -223,11 +227,25 @@ export function ParallelReader({
           <button
             type="button"
             onClick={onOpenLexicon}
-            className="rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-3.5 py-1.5 text-xs font-medium text-[var(--ink-primary)] whitespace-nowrap shrink-0 hover:bg-[var(--bg-surface)] transition-colors duration-150 cursor-pointer"
+            className="min-h-9 rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-3.5 py-1.5 text-xs font-medium text-[var(--ink-primary)] whitespace-nowrap shrink-0 hover:bg-[var(--bg-surface)] transition-colors duration-150 cursor-pointer"
           >
             {t(messages.reader.articleLexiconButton, {
               count: article.vocabulary.length,
             })}
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenFlashcards}
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-3 py-1.5 text-xs font-medium text-[var(--ink-primary)] whitespace-nowrap shrink-0 hover:bg-[var(--bg-surface)] transition-colors duration-150 cursor-pointer"
+          >
+            <Layers className="h-3.5 w-3.5 text-[var(--accent-lapis)]" aria-hidden="true" />
+            <span>{messages.nav.flashcardsLabel}</span>
+            {savedCardCount > 0 && (
+              <span className="font-mono-code text-[11px] text-[var(--ink-muted)] tabular-nums">
+                ({savedCardCount})
+              </span>
+            )}
           </button>
 
           <CopyLinkButton

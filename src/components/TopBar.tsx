@@ -1,4 +1,4 @@
-import { CircleHelp } from "lucide-react";
+import { CircleHelp, Layers } from "lucide-react";
 import { useI18n } from "../i18n/I18nContext";
 import type { AppView } from "../types/navigation";
 import { LocaleSwitcher } from "./LocaleSwitcher";
@@ -6,28 +6,32 @@ import { LocaleSwitcher } from "./LocaleSwitcher";
 interface TopBarProps {
   activeView: AppView;
   canOpenLexicon: boolean;
+  savedCardCount: number;
   onGoHome: () => void;
   onOpenLexicon: () => void;
+  onOpenFlashcards: () => void;
   onOpenHelpModal: () => void;
 }
 
 export function TopBar({
   activeView,
   canOpenLexicon,
+  savedCardCount,
   onGoHome,
   onOpenLexicon,
+  onOpenFlashcards,
   onOpenHelpModal,
 }: TopBarProps) {
   const { messages } = useI18n();
 
   return (
     <header className="sticky top-0 z-30 border-b border-[var(--hairline)] bg-[var(--bg-canvas)]/95 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-4 sm:gap-8 px-4 sm:px-6 py-3">
+      <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-2 sm:gap-8 px-3 sm:px-6 py-3">
         {/* Zone 1: Single-element Brand Wordmark */}
         <button
           type="button"
           onClick={onGoHome}
-          className="inline-flex items-center gap-2.5 font-serif-editorial text-lg sm:text-xl font-semibold tracking-tight text-[var(--ink-primary)] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-lapis)]"
+          className="inline-flex items-center gap-2 sm:gap-2.5 font-serif-editorial text-base sm:text-xl font-semibold tracking-tight text-[var(--ink-primary)] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-lapis)]"
         >
           <svg
             viewBox="0 0 20 14"
@@ -52,7 +56,7 @@ export function TopBar({
         {/* Zone 2: Concise single-line navigation links */}
         <nav
           aria-label="Primary navigation"
-          className="flex items-center gap-3 sm:gap-6 min-w-0"
+          className="flex items-center gap-2.5 sm:gap-6 min-w-0"
         >
           <button
             type="button"
@@ -79,6 +83,24 @@ export function TopBar({
               {messages.nav.lexiconLabel}
             </button>
           )}
+
+          <button
+            type="button"
+            onClick={onOpenFlashcards}
+            className={`inline-flex items-center gap-1.5 border-b-2 py-1 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-lapis)] ${
+              activeView === "flashcards"
+                ? "border-[var(--accent-lapis)] text-[var(--ink-primary)]"
+                : "border-transparent text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+            }`}
+          >
+            <Layers className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>{messages.nav.flashcardsLabel}</span>
+            {savedCardCount > 0 && (
+              <span className="hidden sm:inline font-mono-code text-[11px] text-[var(--ink-muted)] tabular-nums">
+                ({savedCardCount})
+              </span>
+            )}
+          </button>
 
           <button
             type="button"

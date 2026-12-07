@@ -1,6 +1,7 @@
 import type { BeginnerWordLookup } from "../../data/beginnerStarterData";
 import { useI18n } from "../../i18n/I18nContext";
 import { LANGUAGE_LABELS, type TargetLanguage } from "../../types/linguistics";
+import { SaveFlashcardButton } from "../common/SaveFlashcardButton";
 import { SpeechButton } from "../common/SpeechButton";
 
 interface WordLookupMarginPanelProps {
@@ -12,6 +13,8 @@ interface WordLookupMarginPanelProps {
   isSpeechSupported: boolean;
   speakingKey: string | null;
   onToggleSpeak?: (key: string, text: string) => void;
+  isSaved?: boolean;
+  onToggleSave?: () => void;
 }
 
 export function WordLookupMarginPanel({
@@ -23,6 +26,8 @@ export function WordLookupMarginPanel({
   isSpeechSupported,
   speakingKey,
   onToggleSpeak,
+  isSaved = false,
+  onToggleSave,
 }: WordLookupMarginPanelProps) {
   const { locale, messages } = useI18n();
   const speechKey = `word::${lookup.surface}`;
@@ -33,6 +38,13 @@ export function WordLookupMarginPanel({
         <span className="text-xs font-medium text-[var(--ink-secondary)]">
           {lookup.partOfSpeech}
         </span>
+        {onToggleSave && (
+          <SaveFlashcardButton
+            isSaved={isSaved}
+            onToggle={onToggleSave}
+            variant="compact"
+          />
+        )}
       </div>
 
       <div className="flex items-start justify-between gap-2">

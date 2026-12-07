@@ -176,6 +176,7 @@ export interface TranslationMessages {
     reviewNext: string;
     recallClozePrompt: string;
     recallScopePrompt: string;
+    recallMeaningPrompt: string;
     recallTryAgain: string;
   };
   pagination: {
@@ -217,6 +218,52 @@ export interface TranslationMessages {
   nav: {
     editionLabel: string;
     lexiconLabel: string;
+    flashcardsLabel: string;
+  };
+  flashcards: {
+    kicker: string;
+    title: string;
+    summaryWords: string;
+    summaryGrammar: string;
+    summaryCoreRules: string;
+    sessionScore: string;
+    deckTabsAria: string;
+    tabAll: string;
+    tabWords: string;
+    tabGrammar: string;
+    tabCoreRules: string;
+    scopeFilterAria: string;
+    scopeAllOption: string;
+    searchPlaceholder: string;
+    shuffleOff: string;
+    shuffledOn: string;
+    studyStageAria: string;
+    noFilteredMatchesTitle: string;
+    noFilteredMatchesBody: string;
+    emptyWordsTitle: string;
+    emptyGrammarTitle: string;
+    emptySavedHint: string;
+    practiceCoreRulesCta: string;
+    libraryHeading: string;
+    kindSavedGrammar: string;
+    kindCoreRule: string;
+    saveAction: string;
+    savedAction: string;
+    saveToDeckAria: string;
+    removeFromDeckAria: string;
+    removeCard: string;
+    removeCardAria: string;
+    exportJson: string;
+    importJson: string;
+    importConfirmLabel: string;
+    importReadySummary: string;
+    importMerge: string;
+    importReplace: string;
+    cancelImport: string;
+    exportSuccess: string;
+    importSuccess: string;
+    importInvalidError: string;
+    importEmptyError: string;
   };
   workspace: {
     inspectorPositionLabel: string;

@@ -61,6 +61,7 @@ export function usePlainWordLookup(
   return {
     activeWordLookup,
     activePlainWordKey,
+    activePlainWordSentenceId: selectedPlainWord?.sentenceId ?? null,
     canInspectPlainWord,
     handleInspectPlainWord,
     clearPlainWord,
