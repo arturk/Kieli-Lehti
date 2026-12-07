@@ -12,6 +12,20 @@ export function canonicalizeFinnishForComparison(text: string): string {
   );
 }
 
+const OUTER_PUNCT_ONLY_RE = /^[.,!?;:–—\-'"’”‘“«»()[\]]+$/;
+const LEADING_SPAN_PUNCT_RE = /^[\s.,!?;:–—'"’”‘“«»()[\]]+/;
+const TRAILING_SPAN_PUNCT_RE = /[\s.,!?;:–—'"’”‘“«»()[\]]+$/;
+
+function pushPlainSegment(result: TextSegment[], text: string): void {
+  if (!text) return;
+  const prev = result[result.length - 1];
+  if (prev && !prev.spanId) {
+    prev.text += text;
+  } else {
+    result.push({ text });
+  }
+}
+
 export function splitBoundarySpacesOutsideSpans(
   segments: TextSegment[]
 ): TextSegment[] {
@@ -20,17 +34,12 @@ export function splitBoundarySpacesOutsideSpans(
   for (const seg of segments) {
     if (!seg.text) continue;
     if (!seg.spanId) {
-      const prev = result[result.length - 1];
-      if (prev && !prev.spanId) {
-        prev.text += seg.text;
-      } else {
-        result.push({ text: seg.text });
-      }
+      pushPlainSegment(result, seg.text);
       continue;
     }
 
-    const leadingMatch = seg.text.match(/^\s+/);
-    const trailingMatch = seg.text.match(/\s+$/);
+    const leadingMatch = seg.text.match(LEADING_SPAN_PUNCT_RE);
+    const trailingMatch = seg.text.match(TRAILING_SPAN_PUNCT_RE);
     const leading = leadingMatch ? leadingMatch[0] : "";
     const trailing =
       trailingMatch && trailingMatch[0].length < seg.text.length
@@ -38,29 +47,24 @@ export function splitBoundarySpacesOutsideSpans(
         : "";
     const core = seg.text.slice(leading.length, seg.text.length - trailing.length);
 
-    if (!core) {
-      const prev = result[result.length - 1];
-      if (prev && !prev.spanId) {
-        prev.text += seg.text;
-      } else {
-        result.push({ text: seg.text });
-      }
+    if (!core || OUTER_PUNCT_ONLY_RE.test(core)) {
+      pushPlainSegment(result, seg.text);
       continue;
     }
 
     if (leading) {
-      const prev = result[result.length - 1];
-      if (prev && !prev.spanId) {
-        prev.text += leading;
-      } else {
-        result.push({ text: leading });
-      }
+      pushPlainSegment(result, leading);
     }
 
-    result.push({ text: core, spanId: seg.spanId });
+    const prev = result[result.length - 1];
+    if (prev && prev.spanId === seg.spanId) {
+      prev.text += core;
+    } else {
+      result.push({ text: core, spanId: seg.spanId });
+    }
 
     if (trailing) {
-      result.push({ text: trailing });
+      pushPlainSegment(result, trailing);
     }
   }
 
@@ -201,7 +205,11 @@ export function sanitizeSegments(
   const mapped = segments
     .filter((seg) => typeof seg.text === "string" && seg.text.length > 0)
     .map((seg) => {
-      if (seg.spanId && validSpanIds.has(seg.spanId)) {
+      if (
+        seg.spanId &&
+        validSpanIds.has(seg.spanId) &&
+        !OUTER_PUNCT_ONLY_RE.test(seg.text.trim())
+      ) {
         return { text: seg.text, spanId: seg.spanId };
       }
       return { text: seg.text };
@@ -209,22 +217,24 @@ export function sanitizeSegments(
 
   const nonPunctSpanIds = new Set<string>();
   for (const seg of mapped) {
-    if (seg.spanId && !/^[.!?]+$/.test(seg.text.trim())) {
+    if (seg.spanId && !OUTER_PUNCT_ONLY_RE.test(seg.text.trim())) {
       nonPunctSpanIds.add(seg.spanId);
     }
   }
 
-  return mapped.map((seg, idx) => {
-    if (
-      idx === mapped.length - 1 &&
-      seg.spanId &&
-      /^[.!?]+$/.test(seg.text.trim()) &&
-      nonPunctSpanIds.has(seg.spanId)
-    ) {
-      return { text: seg.text };
-    }
-    return seg;
-  });
+  return splitBoundarySpacesOutsideSpans(
+    mapped.map((seg, idx) => {
+      if (
+        idx === mapped.length - 1 &&
+        seg.spanId &&
+        /^[.!?]+$/.test(seg.text.trim()) &&
+        nonPunctSpanIds.has(seg.spanId)
+      ) {
+        return { text: seg.text };
+      }
+      return seg;
+    })
+  );
 }
 
 export function extractSpanPhrase(

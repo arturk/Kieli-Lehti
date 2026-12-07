@@ -149,7 +149,7 @@ function regexLabelRule(
 const LABEL_FRAGMENT_RULES: ReadonlyArray<LabelFragmentRule> = [
   // Multi-word specialized patterns checked first
   {
-    test: (f) => f.includes("postpositio"),
+    test: (f) => f.includes("postpositio") && !f.includes("prepositio"),
     resolve: () => "postpositio-genetiivi",
     stopAfterMatch: true,
   },
@@ -289,7 +289,7 @@ function collectLabelRuleIds(
   const fullLabelLower = ann.label.trim().toLowerCase();
   if (!fullLabelLower) return;
 
-  if (fullLabelLower.includes("postpositio")) {
+  if (fullLabelLower.includes("postpositio") && !fullLabelLower.includes("prepositio")) {
     add("postpositio-genetiivi");
   }
   if (

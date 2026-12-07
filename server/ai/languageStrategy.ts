@@ -12,13 +12,13 @@ const STRATEGIES: Record<TargetLanguage, LanguageStrategy> = {
     code: "en",
     name: "English",
     promptGuidance:
-      "Clear, natural journalistic English matching the exact meaning and syntactic relationships of the Finnish original.",
+      "Clear, natural journalistic English matching the exact meaning of the Finnish original—use natural English word order and punctuation (never copy Finnish commas before 'that', and match quotation marks cleanly).",
   },
   ru: {
     code: "ru",
     name: "Russian",
     promptGuidance:
-      "Accurate literary/journalistic Russian suited for a post-YKI learner, preserving case/aspect precision and natural Russian word order.",
+      "Accurate literary/journalistic Russian suited for a post-YKI learner, preserving case/aspect precision, natural Russian word order, and consistent Cyrillic transliteration of all foreign personal names, clubs, and leagues throughout the article.",
   },
 };
 
@@ -132,7 +132,7 @@ function buildArticleAnalysisObjectSchema(
                       steps: buildLanguageStringMapSchema(strategies),
                       wordSteps: {
                         type: Type.ARRAY,
-                        description: "2-4 step word transformation chain (base -> stem -> ending) showing why each letter shifts.",
+                        description: "Required 2-4 step word transformation chain (base -> stem -> ending) showing why each letter shifts.",
                         items: {
                           type: Type.OBJECT,
                           properties: {
@@ -147,7 +147,7 @@ function buildArticleAnalysisObjectSchema(
                       exampleFi: { type: Type.STRING },
                       translation: buildLanguageStringMapSchema(strategies),
                     },
-                    required: ["goal", "steps", "exampleFi", "translation"],
+                    required: ["goal", "steps", "wordSteps", "trick", "exampleFi", "translation"],
                   },
                 },
               },

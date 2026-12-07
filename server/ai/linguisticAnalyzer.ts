@@ -32,10 +32,19 @@ import {
   SINGLE_ARTICLE_JSON_CONTRACT,
   STATIC_ANALYSIS_SYSTEM_INSTRUCTION,
   STATIC_SIMPLIFY_SYSTEM_INSTRUCTION,
+  type ArticleChunkContext,
   type ExplanationRewriteInput,
 } from "./promptTemplates.ts";
-import { AiProviderPool, ProviderExecutionError } from "./providerPool.ts";
-import { applyStaticGrammarChecks } from "./staticGrammarValidator.ts";
+import {
+  AiProviderPool,
+  classifyFailureKind,
+  ProviderExecutionError,
+} from "./providerPool.ts";
+import {
+  applyStaticGrammarChecks,
+  collectSimpleExplanationRepairTargets,
+  sanitizeSimpleExplanationText,
+} from "./staticGrammarValidator.ts";
 
 export { ArticleValidationError, type ExplanationRewriteInput };
 
@@ -136,6 +145,70 @@ export class LinguisticAnalyzer {
     return LinguisticAnalyzer.instance;
   }
 
+  private async applyPostAnalysisHygieneAndMicroRepair(
+    article: AnalyzedArticle,
+    onLog?: (msg: string) => void
+  ): Promise<AnalyzedArticle> {
+    let checked = applyStaticGrammarChecks(article);
+    const repairTargets = collectSimpleExplanationRepairTargets(checked.article);
+
+    if (repairTargets.length > 0) {
+      onLog?.(
+        `[Micro-Repair] ${checked.article.id}: ${repairTargets.length} simpleExplanations note(s) failed 2-sentence/jargon check; running single scoped rewrite.`
+      );
+      try {
+        const rewritten = await this.simplifyExplanationsBurst(
+          repairTargets.map((t) => t.input),
+          onLog,
+          { allowSplitRetry: false }
+        );
+
+        if (rewritten.size > 0) {
+          const nextSentences = checked.article.sentences.map((sent, sIdx) => ({
+            ...sent,
+            grammarAnnotations: sent.grammarAnnotations.map((ann, aIdx) => {
+              const target = repairTargets.find(
+                (t) => t.sentenceIdx === sIdx && t.annotationIdx === aIdx
+              );
+              if (!target) return ann;
+              const fix = rewritten.get(target.input.idx);
+              if (!fix) return ann;
+              const en = sanitizeSimpleExplanationText(fix.en);
+              const ru = sanitizeSimpleExplanationText(fix.ru);
+              if (!en || !ru) return ann;
+              return {
+                ...ann,
+                simpleExplanations: { en, ru },
+                explanations: { en, ru },
+              };
+            }),
+          }));
+          checked = applyStaticGrammarChecks({
+            ...checked.article,
+            sentences: nextSentences,
+          });
+        }
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        if (classifyFailureKind(err, msg) === "daily_quota") {
+          throw err;
+        }
+        onLog?.(
+          `[Micro-Repair Warning] ${checked.article.id}: skipped rewrite (${msg}); keeping deterministic grammar checks.`
+        );
+      }
+    }
+
+    onLog?.(
+      `[Static Check] ${checked.article.id}: attached ruleIds on ${checked.summary.ruleIdsAttached}/${checked.summary.annotationsChecked} note(s)${
+        checked.summary.guardsAdjusted > 0
+          ? `, adjusted ${checked.summary.guardsAdjusted} trap(s)`
+          : ""
+      }.`
+    );
+    return checked.article;
+  }
+
   public analyzeArticle(
     raw: RawNewsArticle,
     onLog?: (msg: string) => void
@@ -148,13 +221,7 @@ export class LinguisticAnalyzer {
 
     const promise = (async () => {
       const article = await this.runSingleAnalysis(raw, onLog);
-      const checked = applyStaticGrammarChecks(article);
-      if (checked.summary.guardsAdjusted > 0) {
-        onLog?.(
-          `[Static Check] ${checked.article.id}: attached ruleIds on ${checked.summary.ruleIdsAttached}/${checked.summary.annotationsChecked} note(s), repaired ${checked.summary.guardsAdjusted} morphology trap(s).`
-        );
-      }
-      return checked.article;
+      return this.applyPostAnalysisHygieneAndMicroRepair(article, onLog);
     })().finally(() => {
       this.inflightJobs.delete(jobKey);
     });
@@ -168,17 +235,13 @@ export class LinguisticAnalyzer {
     onLog?: (msg: string) => void
   ): Promise<AnalyzedArticle[]> {
     const analyzed = await this.analyzeArticleBatchInternal(rawArticles, onLog);
-    return analyzed.map((article) => {
-      const checked = applyStaticGrammarChecks(article);
-      onLog?.(
-        `[Static Check] ${checked.article.id}: attached ruleIds on ${checked.summary.ruleIdsAttached}/${checked.summary.annotationsChecked} note(s)${
-          checked.summary.guardsAdjusted > 0
-            ? `, adjusted ${checked.summary.guardsAdjusted} trap(s)`
-            : ""
-        }.`
+    const finalized: AnalyzedArticle[] = [];
+    for (const article of analyzed) {
+      finalized.push(
+        await this.applyPostAnalysisHygieneAndMicroRepair(article, onLog)
       );
-      return checked.article;
-    });
+    }
+    return finalized;
   }
 
   private async analyzeArticleBatchInternal(
@@ -357,9 +420,11 @@ export class LinguisticAnalyzer {
 
   public async simplifyExplanationsBurst(
     items: ExplanationRewriteInput[],
-    onLog?: (msg: string) => void
+    onLog?: (msg: string) => void,
+    options: { allowSplitRetry?: boolean } = {}
   ): Promise<Map<number, Record<TargetLanguage, string>>> {
     if (items.length === 0) return new Map();
+    const allowSplitRetry = options.allowSplitRetry !== false;
 
     try {
       const payload = await this.runSimplifyBurstCall(items, onLog);
@@ -382,21 +447,27 @@ export class LinguisticAnalyzer {
         }
       }
 
-      const missing = items.filter((item) => !result.has(item.idx));
-      if (missing.length > 0) {
-        onLog?.(
-          `Single burst omitted ${missing.length} annotation(s); retrying missing subset.`
-        );
-        const recovered = await this.simplifyExplanationsBurst(missing, onLog);
-        for (const [k, v] of recovered.entries()) {
-          result.set(k, v);
+      if (allowSplitRetry) {
+        const missing = items.filter((item) => !result.has(item.idx));
+        if (missing.length > 0) {
+          onLog?.(
+            `Single burst omitted ${missing.length} annotation(s); retrying missing subset.`
+          );
+          const recovered = await this.simplifyExplanationsBurst(
+            missing,
+            onLog,
+            options
+          );
+          for (const [k, v] of recovered.entries()) {
+            result.set(k, v);
+          }
         }
       }
 
       return result;
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
-      if (!isSplittableBatchError(err, msg) || items.length <= 1) {
+      if (!allowSplitRetry || !isSplittableBatchError(err, msg) || items.length <= 1) {
         throw err;
       }
 
@@ -404,8 +475,16 @@ export class LinguisticAnalyzer {
       onLog?.(
         `Burst of ${items.length} annotations hit parse/output limit (${msg}); splitting into ${mid} + ${items.length - mid}.`
       );
-      const left = await this.simplifyExplanationsBurst(items.slice(0, mid), onLog);
-      const right = await this.simplifyExplanationsBurst(items.slice(mid), onLog);
+      const left = await this.simplifyExplanationsBurst(
+        items.slice(0, mid),
+        onLog,
+        options
+      );
+      const right = await this.simplifyExplanationsBurst(
+        items.slice(mid),
+        onLog,
+        options
+      );
       return new Map([...left.entries(), ...right.entries()]);
     }
   }
@@ -492,9 +571,10 @@ export class LinguisticAnalyzer {
     sliceSentences: SplitFinnishSentence[],
     shortId: string,
     minVocabOverride: number | undefined,
-    onLog?: (msg: string) => void
+    onLog?: (msg: string) => void,
+    chunkContext?: ArticleChunkContext
   ): Promise<AnalyzedArticle> {
-    const prompt = buildSingleArticlePrompt(raw, sliceSentences);
+    const prompt = buildSingleArticlePrompt(raw, sliceSentences, chunkContext);
 
     const { result } = await this.pool.executeJson(
       {
@@ -519,6 +599,45 @@ export class LinguisticAnalyzer {
     return result;
   }
 
+  private extractRussianEntityTerms(
+    article: AnalyzedArticle,
+    maxTerms = 12
+  ): string[] {
+    const found: string[] = [];
+    const seen = new Set<string>();
+    const ruTexts = [
+      article.titleTranslations.ru,
+      article.leadTranslations.ru,
+      ...article.sentences.map((s) =>
+        s.translations.ru.map((seg) => seg.text).join("")
+      ),
+    ];
+
+    for (const line of ruTexts) {
+      if (!line) continue;
+      // Pick uppercase acronyms (e.g. НХЛ, ЕС, США) anywhere and capitalized Cyrillic proper names mid-sentence
+      const acronymMatches = line.match(/\b[А-ЯЁA-Z]{2,6}\b/g) ?? [];
+      for (const tok of acronymMatches) {
+        if (!seen.has(tok)) {
+          seen.add(tok);
+          found.push(tok);
+        }
+      }
+      const midSentenceMatches =
+        line.match(/(?<=[^.!?«“"\s]\s+)[А-ЯЁ][а-яё]{2,}(?:-[А-ЯЁ]?[а-яё]+)?/g) ??
+        [];
+      for (const tok of midSentenceMatches) {
+        if (!seen.has(tok)) {
+          seen.add(tok);
+          found.push(tok);
+        }
+      }
+      if (found.length >= maxTerms) break;
+    }
+
+    return found.slice(0, maxTerms);
+  }
+
   private async runSingleAnalysis(
     raw: RawNewsArticle,
     onLog?: (msg: string) => void
@@ -540,11 +659,16 @@ export class LinguisticAnalyzer {
       );
     }
 
+    const totalChunks = Math.ceil(
+      expectedSentences.length / LONG_ARTICLE_CHUNK_SIZE
+    );
     onLog?.(
-      `Long article "${raw.titleFi}" (${expectedSentences.length} sentences) split into ${LONG_ARTICLE_CHUNK_SIZE}-sentence chunks for complete fidelity.`
+      `Long article "${raw.titleFi}" (${expectedSentences.length} sentences) split into ${totalChunks} chunks of up to ${LONG_ARTICLE_CHUNK_SIZE} sentences for complete fidelity.`
     );
 
     const chunkResults: AnalyzedArticle[] = [];
+    const establishedEntities = new Set<string>();
+
     for (
       let start = 0;
       start < expectedSentences.length;
@@ -555,14 +679,29 @@ export class LinguisticAnalyzer {
         start + LONG_ARTICLE_CHUNK_SIZE
       );
       const chunkIdx = Math.floor(start / LONG_ARTICLE_CHUNK_SIZE) + 1;
+      const chunkContext: ArticleChunkContext | undefined =
+        chunkIdx > 1
+          ? {
+              chunkIndex: chunkIdx,
+              totalChunks,
+              titleTranslations: chunkResults[0]?.titleTranslations,
+              leadTranslations: chunkResults[0]?.leadTranslations,
+              entityTerms: Array.from(establishedEntities).slice(0, 12),
+            }
+          : undefined;
+
       const part = await this.runSentenceSliceAnalysis(
         raw,
         slice,
         `${shortId}-p${chunkIdx}`,
         start === 0 ? undefined : 0,
-        onLog
+        onLog,
+        chunkContext
       );
       chunkResults.push(part);
+      for (const term of this.extractRussianEntityTerms(part)) {
+        establishedEntities.add(term);
+      }
     }
 
     const first = chunkResults[0];

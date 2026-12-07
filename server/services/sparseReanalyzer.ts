@@ -54,7 +54,7 @@ export function computeArticleSpanCoverage(article: AnalyzedArticle): number {
 
 export function countUnannotatedSubstantiveSentences(
   article: AnalyzedArticle,
-  minWords = 7
+  minWords = 5
 ): number {
   let count = 0;
   for (const sent of article.sentences) {

@@ -444,6 +444,11 @@ export function validateMaterializedArticle(
       );
     }
 
+    const wordCount = expected.text
+      .trim()
+      .split(/\s+/)
+      .filter((tok) => /[a-zäöåA-ZÄÖÅ]{2,}/.test(tok)).length;
+
     for (const ann of sent.grammarAnnotations) {
       if (
         !ann.label ||
@@ -458,17 +463,40 @@ export function validateMaterializedArticle(
           `Sentence S${expected.sentenceIndex} has incomplete grammar annotation (${ann.spanId}).`
         );
       }
-    }
 
-    const wordCount = expected.text
-      .trim()
-      .split(/\s+/)
-      .filter((tok) => /[a-zäöåA-ZÄÖÅ]{2,}/.test(tok)).length;
+      if (wordCount >= 5 || sent.grammarAnnotations.length >= 2) {
+        const enAligned = extractSpanPhrase(sent.translations.en, ann.spanId);
+        const ruAligned = extractSpanPhrase(sent.translations.ru, ann.spanId);
+        if (!enAligned || !ruAligned) {
+          throw new ArticleValidationError(
+            `Sentence S${expected.sentenceIndex} missing aligned translation span (${ann.spanId}).`
+          );
+        }
+      }
+
+      if (!ann.usageExamples || ann.usageExamples.length === 0) {
+        throw new ArticleValidationError(
+          `Sentence S${expected.sentenceIndex} missing usageExamples (${ann.spanId}).`
+        );
+      }
+      for (const ex of ann.usageExamples) {
+        if (
+          !ex.wordSteps ||
+          ex.wordSteps.length < 2 ||
+          !ex.trick?.en ||
+          !ex.trick?.ru
+        ) {
+          throw new ArticleValidationError(
+            `Sentence S${expected.sentenceIndex} missing required wordSteps or trick (${ann.spanId}).`
+          );
+        }
+      }
+    }
 
     if (wordCount >= 4) {
       substantiveSentenceCount += 1;
     }
-    if (wordCount >= 7 && sent.grammarAnnotations.length === 0) {
+    if (wordCount >= 5 && sent.grammarAnnotations.length === 0) {
       throw new ArticleValidationError(
         `Sentence S${expected.sentenceIndex} has ${wordCount} words with 0 grammar annotations.`
       );

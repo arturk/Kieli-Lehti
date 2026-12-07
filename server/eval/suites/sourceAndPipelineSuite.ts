@@ -9,6 +9,10 @@ import {
   packArticleBatches,
 } from "../../ai/linguisticAnalyzer.ts";
 import {
+  buildSingleArticlePrompt,
+  formatArticleForPrompt,
+} from "../../ai/promptTemplates.ts";
+import {
   AiProviderPool,
   classifyFailureKind,
   getGeminiThinkingLevelForTask,
@@ -16,6 +20,8 @@ import {
 } from "../../ai/providerPool.ts";
 import {
   repairTranslationJoinSpacing,
+  sanitizeSegments,
+  splitBoundarySpacesOutsideSpans,
   trimSpuriousTrailingPeriod,
 } from "../../ai/segmentAlignment.ts";
 import { countUnannotatedSubstantiveSentences } from "../../services/sparseReanalyzer.ts";
@@ -177,6 +183,44 @@ export function verifySourceExtractionAndPipeline(): void {
                 en: "Elative -sta marks the topic (elatiivi).",
                 ru: "Элатив на -sta обозначает тему (elatiivi).",
               },
+              usageExamples: [
+                {
+                  goal: {
+                    en: "Talk about a city or topic",
+                    ru: "Сказать, о каком городе или теме идёт речь",
+                  },
+                  steps: {
+                    en: "Take the base word and glue -sta at the end.",
+                    ru: "Возьмите слово и добавьте -sta в конец.",
+                  },
+                  wordSteps: [
+                    {
+                      formFi: "matka",
+                      reason: {
+                        en: "Start with the basic word.",
+                        ru: "Возьмите базовое слово.",
+                      },
+                    },
+                    {
+                      formFi: "matka·sta",
+                      changeHint: "+ sta",
+                      reason: {
+                        en: "Add -sta so it means 'about the trip'.",
+                        ru: "Добавьте -sta для значения «о поездке».",
+                      },
+                    },
+                  ],
+                  trick: {
+                    en: "Stories come out of a topic, so use -sta.",
+                    ru: "Рассказ выходит «из» темы, поэтому нужно -sta.",
+                  },
+                  exampleFi: "Puhumme tästä asiasta.",
+                  translation: {
+                    en: "We are talking about this matter.",
+                    ru: "Мы говорим об этом деле.",
+                  },
+                },
+              ],
             },
           ],
         },
@@ -273,6 +317,44 @@ export function verifySourceExtractionAndPipeline(): void {
                 en: "Elative -sta marks the topic (elatiivi).",
                 ru: "Элатив на -sta обозначает тему (elatiivi).",
               },
+              usageExamples: [
+                {
+                  goal: {
+                    en: "Talk about a city or topic",
+                    ru: "Сказать, о каком городе или теме идёт речь",
+                  },
+                  steps: {
+                    en: "Take the base word and glue -sta at the end.",
+                    ru: "Возьмите слово и добавьте -sta в конец.",
+                  },
+                  wordSteps: [
+                    {
+                      formFi: "matka",
+                      reason: {
+                        en: "Start with the basic word.",
+                        ru: "Возьмите базовое слово.",
+                      },
+                    },
+                    {
+                      formFi: "matka·sta",
+                      changeHint: "+ sta",
+                      reason: {
+                        en: "Add -sta so it means 'about the trip'.",
+                        ru: "Добавьте -sta для значения «о поездке».",
+                      },
+                    },
+                  ],
+                  trick: {
+                    en: "Stories come out of a topic, so use -sta.",
+                    ru: "Рассказ выходит «из» темы, поэтому нужно -sta.",
+                  },
+                  exampleFi: "Puhumme tästä asiasta.",
+                  translation: {
+                    en: "We are talking about this matter.",
+                    ru: "Мы говорим об этом деле.",
+                  },
+                },
+              ],
             },
           ],
         },
@@ -337,6 +419,160 @@ export function verifySourceExtractionAndPipeline(): void {
     ArticleValidationError
   );
   assert.equal(countUnannotatedSubstantiveSentences(sparseChunkMaterialized), 1);
+
+  const sanitizedPunct = sanitizeSegments(
+    [
+      { text: " ”Puhuu", spanId: "s1" },
+      { text: "–", spanId: "s1" },
+      { text: "matka", spanId: "s1" },
+      { text: "sta, ", spanId: "s1" },
+    ],
+    new Set(["s1"])
+  );
+  assert.deepEqual(sanitizedPunct, [
+    { text: " ”" },
+    { text: "Puhuu", spanId: "s1" },
+    { text: "–" },
+    { text: "matkasta", spanId: "s1" },
+    { text: ", " },
+  ]);
+  const mergedAdjacent = splitBoundarySpacesOutsideSpans([
+    { text: "matka", spanId: "s1" },
+    { text: "sta", spanId: "s1" },
+  ]);
+  assert.deepEqual(mergedAdjacent, [{ text: "matkasta", spanId: "s1" }]);
+
+  const missingWordStepsArticle = {
+    ...resilientMaterialized,
+    sentences: [
+      {
+        ...resilientMaterialized.sentences[0],
+        grammarAnnotations: [
+          {
+            ...resilientMaterialized.sentences[0].grammarAnnotations[0],
+            usageExamples: [
+              {
+                ...resilientMaterialized.sentences[0].grammarAnnotations[0]
+                  .usageExamples![0],
+                wordSteps: undefined,
+              },
+            ],
+          },
+        ],
+      },
+      resilientMaterialized.sentences[1],
+    ],
+  };
+  assert.throws(
+    () =>
+      validateMaterializedArticle(
+        extractedYle,
+        missingWordStepsArticle,
+        resilientExpected
+      ),
+    ArticleValidationError
+  );
+
+  const missingRuSpanExpected = [
+    {
+      sentenceIndex: 0,
+      paragraphIndex: 0,
+      text: "Hän kertoi asiasta hyvin selvästi.",
+    },
+  ];
+  const missingRuSpanMaterialized = materializeArticle(
+    extractedYle,
+    {
+      titleTranslations: { en: "Test headline", ru: "Тестовый заголовок" },
+      leadTranslations: { en: "Test lead", ru: "Тестовый лид" },
+      sentences: [
+        {
+          sentenceIndex: 0,
+          fiSegments: [
+            { text: "Hän kertoi " },
+            { text: "asiasta", spanId: "s1" },
+            { text: " hyvin selvästi." },
+          ],
+          translations: {
+            en: [
+              { text: "He spoke " },
+              { text: "about the matter", spanId: "s1" },
+              { text: " very clearly." },
+            ],
+            ru: [{ text: "Он говорил об этом деле очень ясно." }],
+          },
+          grammarAnnotations: [
+            {
+              spanId: "s1",
+              category: "case",
+              label: "Elatiivi",
+              ruleIds: ["elatiivi"],
+              lemma: "asia",
+              simpleExplanations: {
+                en: "Adds -sta at the end to show what he spoke about. English uses 'about' instead.",
+                ru: "Добавляет -sta в конец слова для темы речи. В русском для этого ставят «о».",
+              },
+              grammarBookExplanations: {
+                en: "Elative -sta marks the topic (elatiivi).",
+                ru: "Элатив на -sta обозначает тему (elatiivi).",
+              },
+              usageExamples:
+                resilientMaterialized.sentences[0].grammarAnnotations[0]
+                  .usageExamples,
+            },
+          ],
+        },
+      ],
+      vocabulary: [
+        {
+          sentenceIndex: 0,
+          lemma: "asia",
+          formInArticle: "asiasta",
+          partOfSpeech: "substantiivi",
+          morphologyNote: "yks. elat.",
+          glosses: { en: "matter", ru: "дело" },
+        },
+        {
+          sentenceIndex: 0,
+          lemma: "kertoa",
+          formInArticle: "kertoi",
+          partOfSpeech: "verbi",
+          morphologyNote: "imperfekti",
+          glosses: { en: "to tell", ru: "рассказать" },
+        },
+        {
+          sentenceIndex: 0,
+          lemma: "selvästi",
+          formInArticle: "selvästi",
+          partOfSpeech: "adverbi",
+          morphologyNote: "tapa",
+          glosses: { en: "clearly", ru: "ясно" },
+        },
+      ],
+    },
+    missingRuSpanExpected
+  );
+  assert.throws(
+    () =>
+      validateMaterializedArticle(
+        extractedYle,
+        missingRuSpanMaterialized,
+        missingRuSpanExpected
+      ),
+    ArticleValidationError
+  );
+
+  const chunkPrompt = buildSingleArticlePrompt(extractedYle, resilientExpected, {
+    chunkIndex: 2,
+    totalChunks: 3,
+    titleTranslations: { en: "Test headline", ru: "Тестовый заголовок" },
+    entityTerms: ["Марьяла", "Ойлерз", "НХЛ"],
+  });
+  assert.ok(chunkPrompt.includes("Chunk: 2/3"));
+  assert.ok(chunkPrompt.includes("Марьяла, Ойлерз, НХЛ"));
+  assert.ok(
+    formatArticleForPrompt(extractedYle, resilientExpected).includes("[S0]")
+  );
 
   assert.equal(
     getGeminiThinkingLevelForTask("gemini-4-hydrogen", "single-article"),

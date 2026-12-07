@@ -4,7 +4,12 @@ import {
   type AnalyzedArticle,
 } from "../../../src/types/linguistics.ts";
 import { sanitizeArticleDocument } from "../../../src/utils/articleSchema.ts";
-import { applyStaticGrammarChecks } from "../../ai/staticGrammarValidator.ts";
+import { resolveGrammarScopesForAnnotation } from "../../../src/utils/grammarScopeResolver.ts";
+import {
+  applyStaticGrammarChecks,
+  collectSimpleExplanationRepairTargets,
+  countPlainSentences,
+} from "../../ai/staticGrammarValidator.ts";
 import { CEFR_RE } from "./catalogHygieneSuite.ts";
 
 export function verifyStaticChecksAndSanitizer(): void {
@@ -315,4 +320,205 @@ export function verifyStaticChecksAndSanitizer(): void {
   assert.ok(cleanedEx);
   assert.equal(cleanedEx.wordSteps, undefined);
   assert.equal(cleanedEx.trick, undefined);
+
+  assert.equal(
+    countPlainSentences(
+      "Uses -sta on the end... like 'about it'. English says 'about' instead."
+    ),
+    2
+  );
+  assert.equal(
+    countPlainSentences("Only one sentence with 3.5 percent inside."),
+    1
+  );
+
+  const regressionTrapsArticle: AnalyzedArticle = {
+    ...syntheticArticle,
+    sentences: [
+      {
+        ...syntheticArticle.sentences[0],
+        fiSegments: [
+          { text: "Tapahtumapaikalta", spanId: "s1" },
+          { text: " " },
+          { text: "on löytynyt", spanId: "s2" },
+          { text: " johtolankoja, he " },
+          { text: "haluavat kokeilla", spanId: "s3" },
+          { text: " uutta ennen ja " },
+          { text: "olemaan käyttämättä", spanId: "s4" },
+          { text: " puhelinta " },
+          { text: "ennen ottelua", spanId: "s5" },
+          { text: ", ja hän " },
+          { text: "matkusti", spanId: "s6" },
+          { text: "." },
+        ],
+        translations: {
+          en: [
+            { text: "At the scene", spanId: "s1" },
+            { text: " clues " },
+            { text: "have been found", spanId: "s2" },
+            { text: ", they " },
+            { text: "want to try", spanId: "s3" },
+            { text: " new things and " },
+            { text: "to refrain from using", spanId: "s4" },
+            { text: " a phone " },
+            { text: "before the match", spanId: "s5" },
+            { text: ", and he " },
+            { text: "traveled", spanId: "s6" },
+            { text: "." },
+          ],
+          ru: [
+            { text: "На месте происшествия", spanId: "s1" },
+            { text: " " },
+            { text: "были найдены", spanId: "s2" },
+            { text: " улики, они " },
+            { text: "хотят попробовать", spanId: "s3" },
+            { text: " новое и " },
+            { text: "воздерживаться от использования", spanId: "s4" },
+            { text: " телефона " },
+            { text: "перед матчем", spanId: "s5" },
+            { text: ", и он " },
+            { text: "поехал", spanId: "s6" },
+            { text: "." },
+          ],
+        },
+        grammarAnnotations: [
+          {
+            spanId: "s1",
+            category: "case",
+            label: "Elatiivi",
+            ruleIds: ["elatiivi"],
+            lemma: "tapahtumapaikka",
+            finnishFeature: "Tapahtumapaikalta",
+            mappings: { en: "At the scene", ru: "На месте происшествия" },
+            explanations: {
+              en: "The -lta ending shows the surface location from which something comes.",
+              ru: "Окончание -lta показывает место происшествия.",
+            },
+            simpleExplanations: {
+              en: "Adds -lta to show where clues were found. English says 'at the scene'.",
+              ru: "Добавляет -lta, чтобы показать место находки. В русском говорят «на месте».",
+            },
+          },
+          {
+            spanId: "s2",
+            category: "clause",
+            label: "Passiivi",
+            ruleIds: ["passiivi"],
+            lemma: "löytyä",
+            finnishFeature: "on löytynyt",
+            mappings: { en: "have been found", ru: "были найдены" },
+            explanations: {
+              en: "Only one sentence here with stem jargon.",
+              ru: "Только одно предложение про пассив.",
+            },
+            simpleExplanations: {
+              en: "Only one sentence using the stem.",
+              ru: "Одно предложение про пассив.",
+            },
+          },
+          {
+            spanId: "s3",
+            category: "rection",
+            label: "MA-infinitiivi-illatiivi",
+            ruleIds: ["ma-infinitiivi-illatiivi"],
+            lemma: "haluta kokeilla",
+            finnishFeature: "haluavat kokeilla",
+            mappings: { en: "want to try", ru: "хотят попробовать" },
+            explanations: {
+              en: "Stitches two action words together with -a at the end. English puts 'to' between them.",
+              ru: "Соединяет два действия с помощью концовки -a. В русском просто идёт «хотят попробовать».",
+            },
+            simpleExplanations: {
+              en: "Stitches two action words together with -a at the end. English puts 'to' between them.",
+              ru: "Соединяет два действия с помощью концовки -a. В русском просто идёт «хотят попробовать».",
+            },
+          },
+          {
+            spanId: "s4",
+            category: "rection",
+            label: "MA-infinitiivi-inessiivi",
+            ruleIds: ["ma-infinitiivi-inessiivi"],
+            lemma: "olla käyttämättä",
+            finnishFeature: "olemaan käyttämättä",
+            mappings: {
+              en: "to refrain from using",
+              ru: "воздерживаться от использования",
+            },
+            explanations: {
+              en: "Uses -matta to mean without doing something. English says 'without using'.",
+              ru: "Добавляет -matta для значения «без использования». В русском говорят «не используя».",
+            },
+            simpleExplanations: {
+              en: "Uses -matta to mean without doing something. English says 'without using'.",
+              ru: "Добавляет -matta для значения «без использования». В русском говорят «не используя».",
+            },
+          },
+          {
+            spanId: "s5",
+            category: "case",
+            label: "Postpositio + genetiivi",
+            ruleIds: ["postpositio-genetiivi"],
+            lemma: "ennen ottelu",
+            finnishFeature: "ennen ottelua",
+            mappings: { en: "before the match", ru: "перед матчем" },
+            explanations: {
+              en: "Uses ennen before the word with -a at the end. English puts 'before' in front too.",
+              ru: "Ставит ennen перед словом с концовкой -a. В русском тоже ставят «перед».",
+            },
+            simpleExplanations: {
+              en: "Uses ennen before the word with -a at the end. English puts 'before' in front too.",
+              ru: "Ставит ennen перед словом с концовкой -a. В русском тоже ставят «перед».",
+            },
+          },
+          {
+            spanId: "s6",
+            category: "case",
+            label: "Imperfekti",
+            ruleIds: ["imperfekti"],
+            lemma: "matkustaa",
+            finnishFeature: "matkusti",
+            mappings: { en: "traveled", ru: "поехал" },
+            explanations: {
+              en: "Adds -i to show the trip happened in the past. English uses -ed here.",
+              ru: "Добавляет -i, чтобы показать прошлое время. В русском используют -л.",
+            },
+            simpleExplanations: {
+              en: "Adds -i to show the trip happened in the past. English uses -ed here.",
+              ru: "Добавляет -i, чтобы показать прошлое время. В русском используют -л.",
+            },
+          },
+        ],
+      },
+    ],
+  };
+
+  const trapsChecked = applyStaticGrammarChecks(regressionTrapsArticle);
+  const trapAnns = trapsChecked.article.sentences[0].grammarAnnotations;
+  assert.equal(trapAnns[0].label, "Ablatiivi");
+  assert.deepEqual(trapAnns[0].ruleIds, ["ablatiivi"]);
+  assert.equal(trapAnns[1].label, "Perfekti");
+  assert.deepEqual(trapAnns[1].ruleIds, ["perfekti"]);
+  assert.equal(trapAnns[2].label, "A-infinitiivi");
+  assert.deepEqual(trapAnns[2].ruleIds, ["a-infinitiivi"]);
+  assert.equal(trapAnns[3].ruleIds?.includes("ma-infinitiivi-inessiivi"), false);
+  assert.equal(trapAnns[3].ruleIds?.includes("verbirektio"), true);
+  assert.equal(trapAnns[4].label, "Prepositio + partitiivi");
+  assert.deepEqual(trapAnns[4].ruleIds, ["partitiivi"]);
+  assert.equal(
+    resolveGrammarScopesForAnnotation(trapAnns[4]).some(
+      (r) => r.rule.id === "postpositio-genetiivi"
+    ),
+    false
+  );
+  assert.equal(trapAnns[5].category, "clause");
+
+  const repairTargets = collectSimpleExplanationRepairTargets(
+    trapsChecked.article
+  );
+  assert.equal(repairTargets.length, 1);
+  assert.equal(repairTargets[0].annotationIdx, 1);
+  assert.ok(repairTargets[0].reasons.some((r) => r.includes('en jargon "stem"')));
+  assert.ok(
+    repairTargets[0].reasons.some((r) => r.includes('ru jargon "пассив"'))
+  );
 }

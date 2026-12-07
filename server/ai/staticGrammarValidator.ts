@@ -32,22 +32,59 @@ const SIMPLE_JARGON_BLOCKLIST = [
   "inessive",
   "elative",
   "illative",
+  "adessive",
+  "ablative",
+  "allative",
+  "essive",
+  "translative",
   "infinitive",
   "predicate",
   "morphological",
   "syntactic",
+  "suffix",
+  "stem",
+  "clause",
+  "modifier",
+  "subject",
+  "object",
+  "plural",
+  "singular",
+  "passive",
+  "participle",
+  "conditional",
   "управляет",
+  "падеж",
   "партитив",
   "номинатив",
   "генитив",
   "инессив",
   "элатив",
   "иллатив",
+  "адессив",
+  "аблатив",
+  "аллатив",
+  "эссив",
+  "транслатив",
   "инфинитив",
   "предикат",
   "сказуемое",
   "подлежащее",
+  "дополнен",
+  "причасти",
   "деепричастие",
+  "суффикс",
+  "основа",
+  "основу",
+  "основе",
+  "основы",
+  "множественн",
+  "единственн",
+  "пассив",
+  "глагол",
+  "существительн",
+  "прилагательн",
+  "предлог",
+  "послелог",
 ];
 
 const BRACKETED_FINNISH_GRAMMAR_TAG_RE =
@@ -58,6 +95,21 @@ export interface StaticCheckSummary {
   ruleIdsAttached: number;
   guardsAdjusted: number;
   warnings: string[];
+}
+
+export interface SimpleExplanationRepairTarget {
+  sentenceIdx: number;
+  annotationIdx: number;
+  reasons: string[];
+  input: {
+    idx: number;
+    finnishFeature: string;
+    label: string;
+    lemma: string;
+    sentenceFi: string;
+    mappings: { en: string; ru: string };
+    currentExplanations: { en: string; ru: string };
+  };
 }
 
 export function getCanonicalRuleIdPromptList(): string {
@@ -78,6 +130,87 @@ export function sanitizeSimpleExplanationText(text: string): string {
     .replace(/\s+([.,!?;:])/g, "$1")
     .replace(/\s{2,}/g, " ")
     .trim();
+}
+
+export function countPlainSentences(text: string): number {
+  const normalized = text
+    .trim()
+    .replace(/\.{3}|…/g, " ")
+    .replace(/\b(?:e\.g\.|i\.e\.|esim\.|mm\.)/gi, "eg")
+    .replace(/(?:^|\s)(?:т\.е\.|т\.д\.|т\.п\.|напр\.)/gi, " тд")
+    .replace(/(\d)\.(?=\d)/g, "$1")
+    .replace(/\([^)\n]{1,80}\)/g, (m) => m.replace(/[.!?]/g, ""))
+    .replace(
+      /(?<=^|[\s(])(?:"[^"\n]{1,80}"|'[^'\n]{1,80}'|“[^”\n]{1,80}”|‘[^’\n]{1,80}’|«[^»\n]{1,80}»)(?=$|[\s.,!?;:)])/g,
+      (m) => m.replace(/[.!?]/g, "")
+    );
+  if (!normalized) return 0;
+  const parts = normalized
+    .split(/[.!?]+(?=\s+|$)/)
+    .map((p) => p.trim())
+    .filter((p) => p.length > 0);
+  return parts.length;
+}
+
+function findSimpleJargonTerm(text: string): string | null {
+  const lower = text.toLowerCase();
+  for (const term of SIMPLE_JARGON_BLOCKLIST) {
+    const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const isAscii = /^[a-z]+$/i.test(term);
+    const re = isAscii
+      ? new RegExp(`\\b${escaped}\\b`, "i")
+      : new RegExp(`(?:^|[^а-яёa-zäöå])${escaped}`, "i");
+    if (re.test(lower)) {
+      return term;
+    }
+  }
+  return null;
+}
+
+export function inspectSimpleExplanationQuality(
+  simple: { en: string; ru: string } | undefined
+): string[] {
+  if (!simple || !simple.en.trim() || !simple.ru.trim()) {
+    return ["missing simpleExplanations"];
+  }
+  const reasons: string[] = [];
+  const enTerm = findSimpleJargonTerm(simple.en);
+  if (enTerm) reasons.push(`en jargon "${enTerm}"`);
+  const ruTerm = findSimpleJargonTerm(simple.ru);
+  if (ruTerm) reasons.push(`ru jargon "${ruTerm}"`);
+  const enCount = countPlainSentences(simple.en);
+  if (enCount !== 2) reasons.push(`en sentence count ${enCount}`);
+  const ruCount = countPlainSentences(simple.ru);
+  if (ruCount !== 2) reasons.push(`ru sentence count ${ruCount}`);
+  return reasons;
+}
+
+export function collectSimpleExplanationRepairTargets(
+  article: AnalyzedArticle
+): SimpleExplanationRepairTarget[] {
+  const targets: SimpleExplanationRepairTarget[] = [];
+  article.sentences.forEach((sentence, sentenceIdx) => {
+    const sentenceFi = sentence.fiSegments.map((seg) => seg.text).join("");
+    sentence.grammarAnnotations.forEach((ann, annotationIdx) => {
+      const reasons = inspectSimpleExplanationQuality(ann.simpleExplanations);
+      if (reasons.length === 0) return;
+      targets.push({
+        sentenceIdx,
+        annotationIdx,
+        reasons,
+        input: {
+          idx: targets.length,
+          finnishFeature: ann.finnishFeature,
+          label: ann.label,
+          lemma: ann.lemma,
+          sentenceFi,
+          mappings: ann.mappings,
+          currentExplanations: ann.simpleExplanations ?? ann.explanations,
+        },
+      });
+    });
+  });
+  return targets;
 }
 
 function normalizeCandidateRuleIds(
@@ -140,13 +273,14 @@ export function applyStaticGrammarChecks(article: AnalyzedArticle): {
           : undefined;
 
         if (sanitizedSimple) {
-          for (const term of SIMPLE_JARGON_BLOCKLIST) {
-            if (
-              sanitizedSimple.en.toLowerCase().includes(term) ||
-              sanitizedSimple.ru.toLowerCase().includes(term)
-            ) {
+          for (const reason of inspectSimpleExplanationQuality(sanitizedSimple)) {
+            if (reason.includes("jargon")) {
               warnings.push(
-                `${sentence.id}:${ann.spanId} simpleExplanations contains textbook term "${term}".`
+                `${sentence.id}:${ann.spanId} simpleExplanations contains textbook term (${reason}).`
+              );
+            } else {
+              warnings.push(
+                `${sentence.id}:${ann.spanId} simpleExplanations ${reason}.`
               );
             }
           }

@@ -4,7 +4,9 @@ import { extractCanonicalRuleIdsFromAnnotation } from "./grammarScopeResolver.ts
 
 const NEGATIVE_VERB_RE = /\b(?:en|et|ei|eikä|emme|ette|eivät)\b/i;
 const PASSIVE_SUFFIX_RE =
-  /(?:taan|tään|daan|dään|laan|lään|naan|nään|raan|rään|tiin|ttiin|ttu|tty|tu|ty|da|dä|ta|tä|la|lä|na|nä|ra|rä)\b/i;
+  /(?:taan|tään|daan|dään|laan|lään|naan|nään|raan|rään|ttiin|tiin|ttu|tty|ttava|ttävä)$/i;
+const ACTIVE_PARTICIPLE_NUT_RE = /^[a-zäöå]{3,}(?:nut|nyt|neet)$/i;
+const AUXILIARY_OLLA_RE = /^(?:on|oli|ovat|olivat|ole|olisi|olisivat)$/i;
 const POSSESSIVE_NSA_RE = /^[a-zäöå]{3,}(?:nsa|nsä)$/i;
 
 const NON_TRANSLATIVE_TOKENS = new Set([
@@ -23,11 +25,53 @@ const ALLATIVE_TOKEN_RE = /^[a-zäöå]{3,}lle$/i;
 const INESSIVE_TOKEN_RE = /^[a-zäöå]{2,}(?:ssa|ssä)$/i;
 const ELATIVE_TOKEN_RE = /^[a-zäöå]{2,}(?:sta|stä)$/i;
 const MA_INFINITIVE_LOCAL_RE = /(?:massa|mässä|masta|mästä)$/i;
+const MA_ILLATIVE_TOKEN_RE = /^[a-zäöå]{4,}(?:maan|mään)$/i;
+const MA_INESSIVE_TOKEN_RE = /^[a-zäöå]{4,}(?:massa|mässä)$/i;
+const MA_ELATIVE_TOKEN_RE = /^[a-zäöå]{4,}(?:masta|mästä)$/i;
+const ABESSIVE_MATTA_TOKEN_RE = /^[a-zäöå]{4,}(?:matta|mättä)$/i;
 
 const PERCEPTION_VERB_RE =
   /\b(?:tuntu(?:a|u|vat|i|isi|nut|nyt)?|kuulosta(?:a|vat|i|isi|nut)?|näyttä(?:ä|vät|i|isi|nyt)?|maistu(?:a|u|vat|i|isi|nut)?|tuoksu(?:a|u|vat|i|isi|nut)?|haise(?:e|vat|i|isi)?|vaikutta(?:a|vat|i|isi|nut)?)\b/i;
 const STATE_CHANGE_VERB_RE =
   /\b(?:muuttu(?:a|u|vat|i|isi|nut)?|tul(?:la|ee|evat|i|isi|lut)|kasva(?:a|vat|i|isi|nut)?|käänty(?:ä|y|vät|i|isi|nyt)?|opiskel(?:la|ee|evat|i|isi|lut)|valmistu(?:a|u|vat|i|isi|nut)?)\b/i;
+const A_INF_MODAL_VERB_RE =
+  /\b(?:halu(?:ta|aa|avat|si|sivat|nneet)|voi(?:da|vat|si)?|täyty(?:y|i|isi)|pitä(?:ä|isi)|yrittä(?:ä|vät|i|isi|nyt)|aiko(?:a|o|vat|i)|osa(?:ta|a|avat|si)|saatta(?:a|vat|i|isi))\b/i;
+
+const CASE_FAMILY_RULE_IDS = new Set<CanonicalGrammarRuleId>([
+  "inessiivi",
+  "elatiivi",
+  "illatiivi",
+  "adessiivi",
+  "ablatiivi",
+  "allatiivi",
+  "nominatiivi",
+  "genetiivi",
+  "partitiivi",
+  "essiivi",
+  "translatiivi",
+  "postpositio-genetiivi",
+  "omistusliite",
+  "lukusana-partitiivi",
+]);
+
+const CLAUSE_VERB_FAMILY_RULE_IDS = new Set<CanonicalGrammarRuleId>([
+  "preesens",
+  "imperfekti",
+  "perfekti",
+  "pluskvamperfekti",
+  "passiivi",
+  "kieltolause",
+  "konditionaali",
+  "ehtolause",
+  "relatiivilause",
+  "partisiippirakenne",
+  "eksistentiaalilause",
+]);
+
+const CONNECTOR_FAMILY_RULE_IDS = new Set<CanonicalGrammarRuleId>([
+  "liitepartikkeli",
+  "konjunktio",
+]);
 
 function tokenizeLowerWords(phrase: string): string[] {
   return phrase
@@ -307,6 +351,192 @@ export function repairGrammarAnnotation(
       verificationStatus: "contradiction-repaired",
     };
     guardsAdjusted += 1;
+  }
+
+  // Deterministic guard 7: unambiguous elatiivi (-sta/-stä) <-> ablatiivi (-lta/-ltä) swap
+  if (
+    resolvedIds.includes("elatiivi") &&
+    !resolvedIds.includes("ablatiivi") &&
+    !resolvedIds.includes("ma-infinitiivi-elatiivi") &&
+    !hasPureElativeToken &&
+    hasAblativeToken
+  ) {
+    resolvedIds = replaceRuleId(resolvedIds, "elatiivi", "ablatiivi");
+    const fixProse = (text: string): string =>
+      rewriteConflictingCaseText(
+        text,
+        /\belative\b/gi,
+        "ablative",
+        /элатив[а-я]*/gi,
+        "аблатив"
+      );
+    next = {
+      ...next,
+      label: replaceCaseWordInLabel(next.label, /\belatiivi\b/gi, "Ablatiivi"),
+      explanations: {
+        en: fixProse(next.explanations.en),
+        ru: fixProse(next.explanations.ru),
+      },
+      ...(next.simpleExplanations
+        ? {
+            simpleExplanations: {
+              en: fixProse(next.simpleExplanations.en),
+              ru: fixProse(next.simpleExplanations.ru),
+            },
+          }
+        : {}),
+      ...(next.grammarBookExplanations
+        ? {
+            grammarBookExplanations: {
+              en: fixProse(next.grammarBookExplanations.en),
+              ru: fixProse(next.grammarBookExplanations.ru),
+            },
+          }
+        : {}),
+      verificationStatus: "contradiction-repaired",
+    };
+    guardsAdjusted += 1;
+  } else if (
+    resolvedIds.includes("ablatiivi") &&
+    !resolvedIds.includes("elatiivi") &&
+    !hasAblativeToken &&
+    hasPureElativeToken &&
+    /-st[aä]\b/i.test(explanationBlob)
+  ) {
+    resolvedIds = replaceRuleId(resolvedIds, "ablatiivi", "elatiivi");
+    next = {
+      ...next,
+      label: replaceCaseWordInLabel(next.label, /\bablatiivi\b/gi, "Elatiivi"),
+      verificationStatus: "contradiction-repaired",
+    };
+    guardsAdjusted += 1;
+  }
+
+  // Deterministic guard 8: active intransitive -nut/-nyt (e.g. "on löytynyt") falsely tagged as passiivi
+  if (resolvedIds.includes("passiivi")) {
+    const hasPassiveForm = tokens.some((tok) => PASSIVE_SUFFIX_RE.test(tok));
+    const hasActiveNutParticiple = tokens.some((tok) =>
+      ACTIVE_PARTICIPLE_NUT_RE.test(tok)
+    );
+    const hasOllaAux = tokens.some((tok) => AUXILIARY_OLLA_RE.test(tok));
+    if (!hasPassiveForm && hasActiveNutParticiple && hasOllaAux) {
+      const targetTense: CanonicalGrammarRuleId = tokens.some(
+        (tok) => tok === "oli" || tok === "olivat"
+      )
+        ? "pluskvamperfekti"
+        : "perfekti";
+      resolvedIds = resolvedIds.filter((id) => id !== "passiivi");
+      if (!resolvedIds.includes(targetTense)) {
+        resolvedIds = [targetTense, ...resolvedIds].slice(0, 3);
+      }
+      const nextLabel = next.label
+        .replace(/passiivin\s+/gi, "")
+        .replace(/\bpassiivi\b/gi, targetTense === "pluskvamperfekti" ? "Pluskvamperfekti" : "Perfekti")
+        .trim();
+      const fixBook = next.grammarBookExplanations
+        ? {
+            en: "The active perfect (perfekti) combines present-tense olla with the -nut/-nyt participle to show a completed event whose result is present now, without passive morphology.",
+            ru: "Активный перфект (perfekti) сочетает глагол olla в настоящем времени с причастием на -nut/-nyt, показывая совершившееся событие без пассивного суффикса.",
+          }
+        : undefined;
+      next = {
+        ...next,
+        label: nextLabel ? nextLabel.charAt(0).toUpperCase() + nextLabel.slice(1) : "Perfekti",
+        ...(fixBook ? { grammarBookExplanations: fixBook } : {}),
+        verificationStatus: "contradiction-repaired",
+      };
+      guardsAdjusted += 1;
+    }
+  }
+
+  // Deterministic guard 9: A-infinitive or -matta/-mättä abessive falsely tagged as ma-infinitiivi-*
+  const hasMaIllative = tokens.some((tok) => MA_ILLATIVE_TOKEN_RE.test(tok));
+  const hasMaInessive = tokens.some((tok) => MA_INESSIVE_TOKEN_RE.test(tok));
+  const hasMaElative = tokens.some((tok) => MA_ELATIVE_TOKEN_RE.test(tok));
+  const hasAbessiveMatta = tokens.some((tok) => ABESSIVE_MATTA_TOKEN_RE.test(tok));
+
+  if (
+    resolvedIds.includes("ma-infinitiivi-illatiivi") &&
+    !hasMaIllative &&
+    (resolvedIds.includes("a-infinitiivi") ||
+      A_INF_MODAL_VERB_RE.test(next.finnishFeature) ||
+      next.label.toLowerCase().includes("a-infinitiivi"))
+  ) {
+    resolvedIds = resolvedIds.filter((id) => id !== "ma-infinitiivi-illatiivi");
+    if (!resolvedIds.includes("a-infinitiivi")) {
+      resolvedIds = ["a-infinitiivi" as const, ...resolvedIds].slice(0, 3);
+    }
+    next = {
+      ...next,
+      label: replaceCaseWordInLabel(
+        next.label,
+        /\bma-infinitiivi-illatiivi\b/gi,
+        "A-infinitiivi"
+      ),
+      verificationStatus: "contradiction-repaired",
+    };
+    guardsAdjusted += 1;
+  }
+
+  if (
+    resolvedIds.includes("ma-infinitiivi-inessiivi") &&
+    !hasMaInessive &&
+    hasAbessiveMatta
+  ) {
+    resolvedIds = resolvedIds.filter((id) => id !== "ma-infinitiivi-inessiivi");
+    if (hasMaIllative && !resolvedIds.includes("ma-infinitiivi-illatiivi")) {
+      resolvedIds = [...resolvedIds, "ma-infinitiivi-illatiivi" as const].slice(0, 3);
+    }
+    if (!resolvedIds.includes("verbirektio")) {
+      resolvedIds = [...resolvedIds, "verbirektio" as const].slice(0, 3);
+    }
+    next = {
+      ...next,
+      label: hasMaIllative
+        ? "MA-infinitiivi (-maan) + abessiivi (-matta)"
+        : "Verbirektio + abessiivi (-matta)",
+      verificationStatus: "contradiction-repaired",
+    };
+    guardsAdjusted += 1;
+  }
+
+  if (resolvedIds.includes("ma-infinitiivi-elatiivi") && !hasMaElative) {
+    resolvedIds = replaceRuleId(resolvedIds, "ma-infinitiivi-elatiivi", "elatiivi");
+    guardsAdjusted += 1;
+  }
+
+  // Deterministic guard 10: preposition "ennen + partitiivi" falsely tagged as postpositio-genetiivi
+  if (
+    resolvedIds.includes("postpositio-genetiivi") &&
+    tokens.length >= 2 &&
+    tokens[0] === "ennen"
+  ) {
+    resolvedIds = replaceRuleId(resolvedIds, "postpositio-genetiivi", "partitiivi");
+    next = {
+      ...next,
+      label: /postpositio/i.test(next.label)
+        ? next.label
+            .replace(/postpositio/gi, "Prepositio")
+            .replace(/genetiivi/gi, "partitiivi")
+        : "Prepositio + partitiivi",
+      verificationStatus: "contradiction-repaired",
+    };
+    guardsAdjusted += 1;
+  }
+
+  // Deterministic guard 11: category "case" used on pure verb/clause or connector annotations
+  if (
+    next.category === "case" &&
+    resolvedIds.length > 0 &&
+    !resolvedIds.some((id) => CASE_FAMILY_RULE_IDS.has(id) || id === "verbirektio")
+  ) {
+    if (resolvedIds.every((id) => CONNECTOR_FAMILY_RULE_IDS.has(id))) {
+      next = { ...next, category: "connector" };
+      guardsAdjusted += 1;
+    } else if (resolvedIds.some((id) => CLAUSE_VERB_FAMILY_RULE_IDS.has(id))) {
+      next = { ...next, category: "clause" };
+      guardsAdjusted += 1;
+    }
   }
 
   let attachedRuleIds = false;

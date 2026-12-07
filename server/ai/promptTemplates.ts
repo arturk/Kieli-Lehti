@@ -68,6 +68,27 @@ const STATIC_CACHEABLE_EXAMPLE = `{
                 "en": "Take the describing word and the thing word, and add -t to the end of both.",
                 "ru": "Возьмите оба слова в паре и добавьте окончание -t к каждому из них."
               },
+              "wordSteps": [
+                {
+                  "formFi": "matkustaja",
+                  "reason": {
+                    "en": "Start with the basic dictionary word for one traveler.",
+                    "ru": "Начните с обычного слова для одного пассажира."
+                  }
+                },
+                {
+                  "formFi": "matkustaja·t",
+                  "changeHint": "+ t",
+                  "reason": {
+                    "en": "Add -t to both describing and naming words to show there are many.",
+                    "ru": "Добавьте -t к обоим словам, чтобы показать, что их много."
+                  }
+                }
+              ],
+              "trick": {
+                "en": "Matching team jerseys: when there is more than one, every word in the pair wears -t.",
+                "ru": "Одинаковая форма в команде: когда их много, оба слова надевают -t."
+              },
               "exampleFi": "Uudet junat kulkevat nopeasti.",
               "translation": {
                 "en": "The new trains run fast.",
@@ -99,6 +120,27 @@ const STATIC_CACHEABLE_EXAMPLE = `{
               "steps": {
                 "en": "Start with 'odottaa', then take the thing you wait for and add -a/-ä to the end.",
                 "ru": "Возьмите слово «odottaa», а к тому, кого ждёте, добавьте концовку -a/-ä."
+              },
+              "wordSteps": [
+                {
+                  "formFi": "bussi",
+                  "reason": {
+                    "en": "Start with the basic word for one bus.",
+                    "ru": "Возьмите базовое слово для одного автобуса."
+                  }
+                },
+                {
+                  "formFi": "bussi·a",
+                  "changeHint": "+ a",
+                  "reason": {
+                    "en": "Add -a because waiting is still ongoing and the bus has not arrived yet.",
+                    "ru": "Добавьте -a, так как ожидание ещё длится и автобус не приехал."
+                  }
+                }
+              ],
+              "trick": {
+                "en": "Waiting for an unarrived thing? Stick -a/-ä at the end like an open 'still waiting' sign.",
+                "ru": "Ждёте чего-то, что ещё не пришло? Ставьте -a/-ä в конец как знак «всё ещё жду»."
               },
               "exampleFi": "Odotan bussia pysäkillä.",
               "translation": {
@@ -213,6 +255,27 @@ const STATIC_CACHEABLE_EXAMPLE = `{
                 "en": "Start with 'kerron' (I tell) and stick -sta or -stä onto the end of the topic word.",
                 "ru": "Начните с «kerron» (расскажу) и приклейте -sta или -stä в конец темы рассказа."
               },
+              "wordSteps": [
+                {
+                  "formFi": "matka",
+                  "reason": {
+                    "en": "Start with the basic word for a trip.",
+                    "ru": "Возьмите базовое слово «поездка»."
+                  }
+                },
+                {
+                  "formFi": "matka·sta",
+                  "changeHint": "+ sta",
+                  "reason": {
+                    "en": "Glue -sta onto the end so it means 'about the trip'.",
+                    "ru": "Добавьте -sta в конец, чтобы получилось «о поездке»."
+                  }
+                }
+              ],
+              "trick": {
+                "en": "Stories come OUT OF a topic: stick -sta/-stä onto whatever you are talking about.",
+                "ru": "Рассказ как бы выходит «из» темы: ставьте -sta/-stä к тому, о чём говорите."
+              },
               "exampleFi": "Kerron matkasta huomenna.",
               "translation": {
                 "en": "I will tell about the trip tomorrow.",
@@ -250,28 +313,41 @@ ${languageBrief}
 CRITICAL INSTRUCTIONS FOR TRILINGUAL ALIGNMENT (apply to every article):
 1. Sentences are already split and numbered [S0], [S1], ... in reading order. Return one entry in \`sentences\` for EVERY input \`[S{N}]\` with matching \`sentenceIndex: N\`. Do NOT omit, merge, or skip any sentence.
 2. For each sentence:
-   - Copy \`[S{N}]\` verbatim into \`fiSegments\`: concatenating \`fiSegments.map(s => s.text).join("")\` MUST match the exact original Finnish sentence character-for-character (keep every space, letter, and punctuation mark; put leading/trailing spaces into plain un-tagged segments \`{ "text": " " }\` and leave terminal \`.\`/\`!\`/\`?\` untagged).
-   - Concatenating \`translations.en.map(s => s.text).join("")\` and \`translations.ru.map(s => s.text).join("")\` MUST produce natural, accurate English and Russian translations.
-   - Partition EVERY multi-word sentence (>= 5 words) into 1 to 2 meaningful, non-overlapping grammatical phrases (up to 3 on long multi-clause sentences): NEVER leave a >= 5-word sentence with \`grammarAnnotations: []\`. Pick subject noun phrases, verb + governed noun/infinitive/complement, local case or postposition phrases, enclitic particles (\`-kin/-kaan/-ko/-han\`), or subordinate clauses. Keep spans tight around the words carrying the grammar point (do NOT swallow preceding reporting clauses like \`ja sanoi, että ...\` into a case span). Leave bare punctuation or glue spaces untagged, and never tag a lone verb without its governed noun/infinitive complement.
+   - Copy \`[S{N}]\` verbatim into \`fiSegments\`: concatenating \`fiSegments.map(s => s.text).join("")\` MUST match the exact original Finnish sentence character-for-character (keep every space, letter, and punctuation mark; put leading/trailing spaces into plain un-tagged segments \`{ "text": " " }\`).
+   - NEVER put punctuation-only tokens (\`.\`, \`,\`, \`!\`, \`?\`, \`–\`, \`”\`, \`«\`, \`»\`) or leading/trailing spaces inside a tagged \`spanId\` segment. Leave punctuation outside \`spanId\`, and avoid splitting one continuous phrase into fragmented single-word segments with the same \`spanId\`.
+   - Concatenating \`translations.en.map(s => s.text).join("")\` and \`translations.ru.map(s => s.text).join("")\` MUST produce natural, idiomatic English and Russian translations:
+     * In English, NEVER copy Finnish commas before \`that\` (\`sanoi, että\` -> \`said that\`), fix quotation spacing cleanly (\`"speak..."\` not \`” speak..."\`), use natural English word order (not \`At the scene has been found also...\`), and translate Finnish expressions idiomatically (\`parikymppinen\` = "in their twenties", NOT "twenty-something-year-old").
+     * In Russian, transliterate ALL foreign personal names, sports clubs, and leagues consistently into Cyrillic across the entire article (e.g., \`Марьяла\`, \`Ойлерз\`, \`НХЛ\`, \`Бэбкок\`), never flipping between Latin and Cyrillic mid-article.
+   - Partition EVERY multi-word sentence (>= 5 words) into 1 to 3 meaningful, non-overlapping grammatical phrases: NEVER leave a >= 5-word sentence with \`grammarAnnotations: []\`. Keep spans tight around the words carrying the grammar point (do NOT swallow preceding reporting clauses like \`ja sanoi, että ...\` into a case span, and NEVER tag a lone verb without its governed noun/infinitive complement).
    - Tag each selected grammatical phrase with a short \`spanId\` (e.g. "s1", "s2").
-   - Ensure the EXACT same \`spanId\` set appears in \`fiSegments\`, \`translations.en\`, \`translations.ru\`, AND \`grammarAnnotations\`.
-   - When Finnish word order packs words together in one block while English/Russian splits them around another clause (for example, a pre-nominal Finnish participle \`[Jokereista lähtöpassit saanut](s1) [Maxime Fortier on palaamassa](s2)\` vs. English \`[Maxime Fortier](s2), [who got his marching orders from Jokerit](s1), [is returning](s2)\`), or vice versa (such as Finnish split negation \`[ei](s1) ollut ... [kuullut](s1)\`), reuse the SAME \`spanId\` on each separated piece instead of swallowing unrelated words into another span.
+   - Ensure the EXACT same \`spanId\` set appears in ALL FOUR places: \`fiSegments\`, \`translations.en\`, \`translations.ru\`, AND \`grammarAnnotations\`. Never omit a \`spanId\` in \`en\` or \`ru\`, and include matching prepositions (e.g. \`on X\`, \`в X\`, \`As Minister\`) inside the tagged translation span.
+   - When Finnish word order packs words together in one block while English/Russian splits them around another clause (for example, a pre-nominal Finnish participle \`[Jokereista lähtöpassit saanut](s1) [Maxime Fortier on palaamassa](s2)\` vs. English \`[Maxime Fortier](s2), [who got his marching orders from Jokerit](s1), [is returning](s2)\`), or Finnish split negation \`[ei](s1) ollut ... [kuullut](s1)\`, reuse the SAME \`spanId\` on each separated piece instead of swallowing unrelated words.
    - Do NOT output \`finnishFeature\` or \`mappings\`; the caller computes those directly from your \`spanId\` segments (joining split pieces with \`...\`).
-3. For \`category\`, strictly use one of: "case", "rection", "clause", "subject", "connector".
-4. For \`ruleIds\`, output 1 to 3 canonical IDs from this exact list matching every grammar rule active in the phrase (for example \`["perfekti", "ma-infinitiivi-illatiivi"]\` for \`on pyrkinyt ratkaisemaan\`, or \`["liitepartikkeli"]\` for \`henkilöstökin\`):
+3. For \`category\`, strictly use the matching category:
+   - \`"case"\`: noun/adjective case endings and postpositions/prepositions
+   - \`"rection"\`: verb + governed case or infinitive complement
+   - \`"clause"\`: verb tenses (\`preesens\`, \`imperfekti\`, \`perfekti\`, \`pluskvamperfekti\`), \`passiivi\`, \`kieltolause\`, \`konditionaali\`, participles, or subordinate clauses
+   - \`"subject"\`: subject noun phrases
+   - \`"connector"\`: conjunctions and enclitic particles (\`-kin/-kaan/-ko/-han\`)
+4. For \`ruleIds\`, output 1 to 3 canonical IDs from this exact list matching every grammar rule active in the phrase:
    ${getCanonicalRuleIdPromptList()}
-   - Case ending accuracy check: perception verbs (\`tuntua\`, \`kuulostaa\`, \`näyttää\`, \`maistua\`, \`tuoksua\`) + \`-lta/-ltä\` ALWAYS use \`"ablatiivi"\` (Ablatiivi), NEVER \`"translatiivi"\` (\`-ksi\`) or \`"adessiivi"\` (\`-lla/-llä\`). Reserve \`"translatiivi"\` strictly for actual \`-ksi\` forms.
-5. In \`grammarAnnotations\`, keep output crisp and compact while populating ALL THREE layered study fields in both \`en\` and \`ru\` (never include CEFR tags like A1/B1/C1):
-   - \`simpleExplanations\`: Explain how this phrase works as if talking directly to an 8-9 year old child who has NEVER heard of grammar words. Write exactly two short, warm, concrete sentences:
-     * STRICT JARGON BAN for \`simpleExplanations\`: Do NOT put bracketed grammar terms like \`(partitiivi)\`, \`(elatiivi)\`, or \`(ma-infinitiivi-illatiivi)\` inside \`simpleExplanations\`—keep all official Finnish grammar names inside \`grammarBookExplanations\`. NEVER use linguistics words like \`governs\`, \`partitive\`, \`nominative\`, \`genitive\`, \`inessive\`, \`elative\`, \`illative\`, \`infinitive\`, \`predicate\`, \`suffix\`, \`stem\`, \`clause\`, \`modifier\`, \`subject\`, \`object\`, \`plural\`, \`singular\`, \`управляет\`, \`падеж\`, \`партитив\`, \`номинатив\`, \`генитив\`, \`инфинитив\`, \`суффикс\`, \`основа\`, \`предикат\`, \`сказуемое\`, \`подлежащее\`, \`дополнение\`, \`причастие\`. Use everyday words like \`ending\`, \`word\`, \`action word\`, \`helper word\`, \`more than one\`, \`pointing arrow\`, \`окончание\`, \`концовка\`, \`слово\`, \`слово-действие\`.
+   - High-frequency morphology trap checks:
+     * \`-lta/-ltä\` (\`Tapahtumapaikalta\`, \`tuntuvat rajuilta\`) ALWAYS uses \`"ablatiivi"\`, NEVER \`"elatiivi"\` (\`-sta/-stä\`) or \`"translatiivi"\` (\`-ksi\`). Reserve \`"translatiivi"\` strictly for actual \`-ksi\` forms.
+     * Intransitive active past participles \`-nut/-nyt\` (\`on löytynyt\`, \`on tullut\`, \`on tapahtunut\`) use \`"perfekti"\` (NEVER \`"passiivi"\`; \`"passiivi"\` requires \`-taan/-daan/-tiin\` or passive \`-tu/-ty/-ttu/-tty\` as in \`on löydetty\`).
+     * \`haluta / voida / täytyä / yrittää\` + \`-a/-ä/-da/-ta/-la\` (\`kokeilla\`) ALWAYS uses \`"a-infinitiivi"\`, NEVER \`"ma-infinitiivi-illatiivi"\` (which requires \`-maan/-mään\`).
+     * \`-matta/-mättä\` (\`käyttämättä\`) is the abessive form (\`"verbirektio"\`), NEVER \`"ma-infinitiivi-inessiivi"\` (which requires \`-massa/-mässä\`).
+     * \`ennen + partitiivi\` (\`ennen ottelua\`) is a preposition taking \`"partitiivi"\`, NEVER \`"postpositio-genetiivi"\`.
+5. In \`grammarAnnotations\`, populate ALL THREE layered study fields in both \`en\` and \`ru\` (never include CEFR tags like A1/B1/C1):
+   - \`simpleExplanations\`: Explain how this phrase works as if talking directly to an 8-9 year old child who has NEVER heard of grammar words. Write EXACTLY TWO short, warm, concrete sentences (never 1 sentence, never 3 sentences):
+     * STRICT JARGON BAN for \`simpleExplanations\`: Do NOT put bracketed grammar terms like \`(partitiivi)\`, \`(elatiivi)\`, or \`(ma-infinitiivi-illatiivi)\` inside \`simpleExplanations\`—keep all official Finnish grammar names inside \`grammarBookExplanations\`. NEVER use linguistics words like \`governs\`, \`partitive\`, \`nominative\`, \`genitive\`, \`inessive\`, \`elative\`, \`illative\`, \`infinitive\`, \`predicate\`, \`suffix\`, \`stem\`, \`clause\`, \`modifier\`, \`subject\`, \`object\`, \`plural\`, \`singular\`, \`passive\`, \`participle\`, \`conditional\`, \`управляет\`, \`падеж\`, \`партитив\`, \`номинатив\`, \`генитив\`, \`инфинитив\`, \`суффикс\`, \`основа\`, \`предикат\`, \`сказуемое\`, \`подлежащее\`, \`дополнение\`, \`причастие\`, \`деепричастие\`, \`пассив\`, \`множественное\`, \`единственное\`, \`глагол\`, \`существительное\`, \`прилагательное\`, \`предлог\`, \`послелог\`. Use everyday words like \`ending\`, \`word\`, \`action word\`, \`helper word\`, \`more than one\`, \`pointing arrow\`, \`окончание\`, \`концовка\`, \`слово\`, \`слово-действие\`.
      * Sentence 1: Show which ending or helper word Finnish glues onto these words and what picture/feeling it gives.
      * Sentence 2: Compare in plain everyday speech how English or Russian says the same thing.
    - \`grammarBookExplanations\`: Write 2 crisp grammar-textbook sentences giving the real grammatical rule, official Finnish terms in brackets (e.g. \`(partitiivi)\`, \`(verbirektio)\`, \`(ma-infinitiivi-illatiivi)\`), stem/formation mechanics, and syntactic conditions.
-   - \`usageExamples\`: Provide 1 concise conversational "how-to-use-it" recipe (2 max only when a multi-rule contrast genuinely needs it) showing an everyday way to apply the same rule on fresh words (not repeating the article sentence verbatim):
+   - \`usageExamples\`: Provide 1 concise conversational "how-to-use-it" recipe showing an everyday way to apply the same rule on fresh words (not repeating the article sentence verbatim). EVERY \`usageExamples\` entry MUST include ALL fields below:
      * \`goal\` (en, ru): 1 short sentence saying what the speaker wants to express.
      * \`steps\` (en, ru): 1 crisp plain-language summary of how the form is built.
-     * \`wordSteps\`: 2–3 compact step nodes (\`formFi\`, optional \`changeHint\` like \`-e, + isi\` or \`kk -> k\`, and 1 short \`reason\` in \`en\`/\`ru\` explaining *why* that stem, vowel, or consonant changed). Keep concise to save tokens.
-     * \`trick\` (en, ru): 1 short playful everyday metaphor or teacher memory trick (e.g. "whole apple vs. half apple", "dream bubble -isi- on the present stem", "springy bridge under -n").
+     * \`wordSteps\` (REQUIRED, 2–4 compact nodes): \`formFi\`, optional \`changeHint\` like \`-e, + isi\` or \`kk -> k\`, and 1 short \`reason\` in \`en\`/\`ru\` explaining *why* that stem, vowel, or consonant changed.
+     * \`trick\` (REQUIRED, en, ru): 1 short playful everyday metaphor or teacher memory trick (e.g. "whole apple vs. half apple", "dream bubble -isi- on the present stem").
      * \`exampleFi\`: Short natural Finnish example sentence illustrating that recipe.
      * \`translation\` (en, ru): Accurate English and Russian translation of \`exampleFi\`.
 6. Extract 5–7 useful Finnish vocabulary items in \`vocabulary\` with \`sentenceIndex\` pointing to the \`[S{N}]\` sentence where \`formInArticle\` appears, plus \`glosses.en\` and \`glosses.ru\`. Do NOT repeat context sentences; the caller copies them from \`sentences[sentenceIndex]\`.
@@ -299,7 +375,7 @@ export const SINGLE_ARTICLE_JSON_CONTRACT = `Top-level JSON object keys:
 {
   "titleTranslations": { "en": string, "ru": string },
   "leadTranslations": { "en": string, "ru": string },
-  "sentences": [{ "sentenceIndex": integer, "fiSegments": [{ "text": string, "spanId"?: string }], "translations": { "en": [{ "text": string, "spanId"?: string }], "ru": [{ "text": string, "spanId"?: string }] }, "grammarAnnotations": [{ "spanId": string, "category": "case"|"rection"|"clause"|"subject"|"connector", "label": string, "ruleIds": string[], "lemma": string, "simpleExplanations": { "en": string, "ru": string }, "grammarBookExplanations": { "en": string, "ru": string }, "usageExamples": [{ "goal": { "en": string, "ru": string }, "steps": { "en": string, "ru": string }, "wordSteps"?: [{ "formFi": string, "changeHint"?: string, "reason": { "en": string, "ru": string } }], "trick"?: { "en": string, "ru": string }, "exampleFi": string, "translation": { "en": string, "ru": string } }] }] }],
+  "sentences": [{ "sentenceIndex": integer, "fiSegments": [{ "text": string, "spanId"?: string }], "translations": { "en": [{ "text": string, "spanId"?: string }], "ru": [{ "text": string, "spanId"?: string }] }, "grammarAnnotations": [{ "spanId": string, "category": "case"|"rection"|"clause"|"subject"|"connector", "label": string, "ruleIds": string[], "lemma": string, "simpleExplanations": { "en": string, "ru": string }, "grammarBookExplanations": { "en": string, "ru": string }, "usageExamples": [{ "goal": { "en": string, "ru": string }, "steps": { "en": string, "ru": string }, "wordSteps": [{ "formFi": string, "changeHint"?: string, "reason": { "en": string, "ru": string } }], "trick": { "en": string, "ru": string }, "exampleFi": string, "translation": { "en": string, "ru": string } }] }] }],
   "vocabulary": [{ "sentenceIndex": integer, "lemma": string, "formInArticle": string, "partOfSpeech": string, "morphologyNote": string, "glosses": { "en": string, "ru": string } }]
 }`;
 
@@ -321,10 +397,19 @@ export const SIMPLIFY_JSON_CONTRACT = `Top-level JSON object key:
   "items": [{ "idx": integer, "en": string, "ru": string }]
 }`;
 
+export interface ArticleChunkContext {
+  chunkIndex: number;
+  totalChunks: number;
+  titleTranslations?: Record<TargetLanguage, string>;
+  leadTranslations?: Record<TargetLanguage, string>;
+  entityTerms?: string[];
+}
+
 export function formatArticleForPrompt(
   raw: RawNewsArticle,
   sentences: SplitFinnishSentence[],
-  articleIndex?: number
+  articleIndex?: number,
+  chunkContext?: ArticleChunkContext
 ): string {
   const header =
     typeof articleIndex === "number"
@@ -336,19 +421,42 @@ export function formatArticleForPrompt(
     .map((s) => `[S${s.sentenceIndex}]: ${s.text}`)
     .join("\n");
 
+  const contextLines: string[] = [];
+  if (chunkContext && chunkContext.totalChunks > 1) {
+    contextLines.push(
+      `Chunk: ${chunkContext.chunkIndex}/${chunkContext.totalChunks} (keep Russian name/team Cyrillic transliterations and tone consistent with earlier chunks)`
+    );
+    if (chunkContext.titleTranslations?.ru) {
+      contextLines.push(
+        `Established Headline (EN/RU): ${chunkContext.titleTranslations.en} | ${chunkContext.titleTranslations.ru}`
+      );
+    }
+    if (chunkContext.entityTerms && chunkContext.entityTerms.length > 0) {
+      contextLines.push(
+        `Already established Russian entity forms (reuse exact Cyrillic spellings): ${chunkContext.entityTerms.join(", ")}`
+      );
+    }
+  }
+
   return `${header}
 Source: ${raw.source} (${raw.section})
 Headline (FI): ${raw.titleFi}
-Lead (FI): ${raw.leadFi}
+Lead (FI): ${raw.leadFi}${contextLines.length > 0 ? `\n${contextLines.join("\n")}` : ""}
 Sentences (return exact sentenceIndex S${firstIdx}..S${lastIdx}):
 ${numberedSentences}`;
 }
 
 export function buildSingleArticlePrompt(
   raw: RawNewsArticle,
-  sentences: SplitFinnishSentence[]
+  sentences: SplitFinnishSentence[],
+  chunkContext?: ArticleChunkContext
 ): string {
-  const articleBlock = formatArticleForPrompt(raw, sentences);
+  const articleBlock = formatArticleForPrompt(
+    raw,
+    sentences,
+    undefined,
+    chunkContext
+  );
   return `Analyze the single Finnish news article below and return one complete JSON object containing every pre-split \`[S{N}]\` sentence in full.
 
 Article to analyze:
@@ -392,7 +500,7 @@ Rules for EVERY item (both \`en\` and \`ru\`):
 1. Write exactly TWO short, concrete sentences in warm everyday language.
 2. Sentence 1 (What happens): Show which ending or helper word Finnish glues onto \`phrase\` and what picture or meaning it gives. Do NOT put bracketed grammar labels like \`(partitiivi)\` or \`(ma-infinitiivi-illatiivi)\`.
 3. Sentence 2 (Comparison): Explain in everyday words how English or Russian says the same idea.
-4. STRICT JARGON BAN: Never use words like \`governs\`, \`partitive\`, \`nominative\`, \`genitive\`, \`inessive\`, \`elative\`, \`illative\`, \`infinitive\`, \`predicate\`, \`suffix\`, \`stem\`, \`clause\`, \`modifier\`, \`subject\`, \`object\`, \`управляет\`, \`падеж\`, \`партитив\`, \`номинатив\`, \`генитив\`, \`инфинитив\`, \`суффикс\`, \`основа\`, \`предикат\`, \`сказуемое\`, \`подлежащее\`, \`дополнение\`, \`причастие\`.
+4. STRICT JARGON BAN: Never use words like \`governs\`, \`partitive\`, \`nominative\`, \`genitive\`, \`inessive\`, \`elative\`, \`illative\`, \`infinitive\`, \`predicate\`, \`suffix\`, \`stem\`, \`clause\`, \`modifier\`, \`subject\`, \`object\`, \`plural\`, \`singular\`, \`passive\`, \`participle\`, \`conditional\`, \`управляет\`, \`падеж\`, \`партитив\`, \`номинатив\`, \`генитив\`, \`инфинитив\`, \`суффикс\`, \`основа\`, \`предикат\`, \`сказуемое\`, \`подлежащее\`, \`дополнение\`, \`причастие\`, \`деепричастие\`, \`пассив\`, \`множественное\`, \`единственное\`, \`глагол\`, \`существительное\`, \`прилагательное\`, \`предлог\`, \`послелог\`.
 5. Return a JSON object with \`items\` containing one entry for every input \`idx\`.
 
 Input annotations JSON:
