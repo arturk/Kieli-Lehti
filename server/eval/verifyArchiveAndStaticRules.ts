@@ -4,7 +4,7 @@ import {
 } from "./suites/archiveAndCacheSuite.ts";
 import { verifyCatalogHygiene } from "./suites/catalogHygieneSuite.ts";
 import {
-  verifyRecallSrsAndFiltering,
+  verifyRecallAndFiltering,
   verifyRuleResolutionAndMorphemes,
   verifyTextHighlighter,
 } from "./suites/grammarUiLogicSuite.ts";
@@ -15,7 +15,7 @@ async function main(): Promise<void> {
   verifyCatalogHygiene();
   verifyRuleResolutionAndMorphemes();
   verifyTextHighlighter();
-  verifyRecallSrsAndFiltering();
+  verifyRecallAndFiltering();
   verifySourceExtractionAndPipeline();
   verifyStaticChecksAndSanitizer();
   await verifyEditionCacheAndFreshness();

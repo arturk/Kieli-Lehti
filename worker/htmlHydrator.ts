@@ -3,7 +3,7 @@ import { buildJsonLdForPage } from "./seo.ts";
 
 const DEFAULT_TITLE = "Kieli & Lehti — Finnish News & Grammar Reader";
 const DEFAULT_DESCRIPTION =
-  "Read daily Yle and Ilta-Sanomat Finnish news with English and Russian translations, interactive grammar notes, and spaced-repetition flashcards.";
+  "Read daily Yle and Ilta-Sanomat Finnish news with English and Russian translations, interactive grammar notes, and contextual article glossaries.";
 
 function serializeForInlineScript(data: unknown): string {
   return JSON.stringify(data)

@@ -1,6 +1,6 @@
 # Kieli & Lehti
 
-A Finnish news reader and grammar study workbench powered by **Yle Uutiset** and **Ilta-Sanomat**, static-verified plain-language grammar notes, beginner word guides, browser-local Finnish speech synthesis, and spaced-repetition flashcards.
+A Finnish news reader and grammar study workbench powered by **Yle Uutiset** and **Ilta-Sanomat**, static-verified plain-language grammar notes, beginner word guides, contextual article glossaries, and browser-local Finnish speech synthesis.
 
 ---
 
@@ -37,7 +37,7 @@ Kieli & Lehti separates **offline/scheduled AI news analysis** from **fast edge 
   [ React + TypeScript + Tailwind SPA (src/) ]
    • Edition list (source filter, FTS search, URL state)
    • Parallel Reader + Linguistic Margin Rail + Word Lookup
-   • Finnish TTS (Web Speech API) & localStorage SRS Flashcard Deck
+   • Finnish TTS (Web Speech API) & Article Lexicon Quick Review
 ```
 
 ---
@@ -93,8 +93,8 @@ Running `npm run dev` starts Express on port `3000` (`server.ts`):
   - Supports **Syllables (`ta·vu·tus`)** mode (`src/utils/finnishSyllables.ts`), click-to-inspect **Word Guide** lookups on plain words (`src/data/beginnerStarterData.ts`), and Finnish TTS read-aloud (`src/hooks/useFinnishSpeech.ts` using browser `window.speechSynthesis` with `fi-FI` voice selection and `1x` / `0.75x` toggle).
 - **Linguistic Margin Rail (`src/components/LinguisticMarginRail.tsx`, `src/components/margin/`)**:
   - Displays morpheme stem/ending splits (`src/utils/morphemeSplitter.ts`), in-article occurrences (`Also in this article`), interactive Finnish-only recall quizzes (`src/utils/recallChallengeBuilder.ts`), and static scope/rule guides (`src/data/grammarScopeRules.ts`, `9` scopes / `33` trilingual rules).
-- **Lexicon & Spaced-Repetition Deck (`src/components/LexiconView.tsx`, `src/hooks/useSavedDeck.ts`)**:
-  - Stores bookmarked vocabulary and grammar items in `localStorage` (`src/utils/savedDeckStorage.ts`), includes a **10-card Starter Core Pack** for absolute beginners, and schedules reviews using `Again / Good / Easy` intervals.
+- **Article Lexicon & Quick Review (`src/components/LexiconView.tsx`)**:
+  - Provides searchable contextual glossaries for every article with lemma, article form, morphology notes, bilingual glosses, and per-article quick review cards.
 
 ---
 
@@ -128,10 +128,10 @@ Running `npm run dev` starts Express on port `3000` (`server.ts`):
 │   ├── App.tsx                        # Top-level view & modal composer
 │   ├── components/                    # UI views & subcomponents (common/, edition/, lexicon/, margin/, reader/)
 │   ├── data/                          # Static grammar scopes/examples, beginner starter data, highlighter lexicon
-│   ├── hooks/                         # Route, archive, filter, grammar selection, word lookup, TTS, saved deck
+│   ├── hooks/                         # Route, archive, filter, grammar selection, word lookup & TTS hooks
 │   ├── i18n/                          # Finnish, English & Russian interface localization
-│   ├── types/                         # Shared linguistic, API, flashcard & navigation types
-│   └── utils/                         # Schema validation/repair, morpheme split, highlighter, SRS, URL sync
+│   ├── types/                         # Shared linguistic, API, review & navigation types
+│   └── utils/                         # Schema validation/repair, morpheme split, highlighter & URL sync
 └── .github/workflows/                 # CI/CD workflows (deploy-cloudflare.yml, update-news.yml)
 ```
 

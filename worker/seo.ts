@@ -153,7 +153,7 @@ export function buildJsonLdForPage(
     operatingSystem: "All",
     inLanguage: ["fi", "en", "ru"],
     description:
-      "Read daily Yle and Ilta-Sanomat Finnish news with English and Russian translations, interactive grammar notes, and spaced-repetition flashcards.",
+      "Read daily Yle and Ilta-Sanomat Finnish news with English and Russian translations, interactive grammar notes, and contextual article glossaries.",
     offers: {
       "@type": "Offer",
       price: "0",

@@ -10,7 +10,6 @@ import { GuideModal } from "./components/GuideSection";
 import { LexiconView } from "./components/LexiconView";
 import { LinguisticMarginRail } from "./components/LinguisticMarginRail";
 import { ParallelReader } from "./components/ParallelReader";
-import { SavedDeckModal } from "./components/SavedDeckModal";
 import { SiteFooter, SupportFloatingCard } from "./components/SupportSection";
 import { TopBar } from "./components/TopBar";
 import { useAppRoute } from "./hooks/useAppRoute";
@@ -19,17 +18,24 @@ import { useEditionFilters } from "./hooks/useEditionFilters";
 import { useFinnishSpeech } from "./hooks/useFinnishSpeech";
 import { useGrammarSelection } from "./hooks/useGrammarSelection";
 import { usePlainWordLookup } from "./hooks/usePlainWordLookup";
-import { useSavedDeck } from "./hooks/useSavedDeck";
 import { useI18n } from "./i18n/I18nContext";
-import { resolveActiveMarginDeckActions } from "./utils/activeMarginDeck";
 import { toSyntheticArticleSummary } from "./utils/archiveClient";
 import {
+  readInitialFloatingCorner,
+  readInitialInspectorPosition,
+  readInitialReadingWidth,
   readInitialShowSyllables,
   readInitialShowTranslations,
   readOnboardingDismissed,
+  saveFloatingCorner,
+  saveInspectorPosition,
   saveOnboardingDismissed,
+  saveReadingWidth,
   saveShowSyllables,
   saveShowTranslations,
+  type FloatingCorner,
+  type InspectorPosition,
+  type ReadingWidth,
 } from "./utils/userPreferences";
 
 export default function App() {
@@ -40,7 +46,14 @@ export default function App() {
   const [showSyllables, setShowSyllables] = useState<boolean>(() =>
     readInitialShowSyllables()
   );
-  const [isSavedModalOpen, setIsSavedModalOpen] = useState(false);
+  const [inspectorPosition, setInspectorPosition] =
+    useState<InspectorPosition>(() => readInitialInspectorPosition());
+  const [readingWidth, setReadingWidth] = useState<ReadingWidth>(() =>
+    readInitialReadingWidth()
+  );
+  const [floatingCorner, setFloatingCorner] = useState<FloatingCorner>(() =>
+    readInitialFloatingCorner()
+  );
   const [isHelpModalOpen, setIsHelpModalOpen] = useState(false);
   const [showOnboarding, setShowOnboarding] = useState(
     () => !readOnboardingDismissed()
@@ -66,7 +79,6 @@ export default function App() {
 
   const grammar = useGrammarSelection(archive.activeArticle);
   const speech = useFinnishSpeech();
-  const savedDeck = useSavedDeck();
   const wordLookup = usePlainWordLookup(
     archive.activeArticle,
     locale,
@@ -76,6 +88,32 @@ export default function App() {
   resetGrammarSelectionRef.current = grammar.resetSelection;
   clearPlainWordRef.current = wordLookup.clearPlainWord;
   stopSpeechRef.current = speech.stop;
+
+  // Ergonomic keyboard shortcuts for inspector screen positioning in Reader
+  useEffect(() => {
+    if (route.activeView !== "reader") return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (!event.altKey || event.ctrlKey || event.metaKey) return;
+      const key = event.key.toLowerCase();
+      if (key === "l") {
+        event.preventDefault();
+        handleChangeInspectorPosition("left");
+      } else if (key === "r") {
+        event.preventDefault();
+        handleChangeInspectorPosition("right");
+      } else if (key === "f") {
+        event.preventDefault();
+        handleChangeInspectorPosition("floating");
+      } else if (key === "z") {
+        event.preventDefault();
+        handleChangeInspectorPosition("focus");
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [route.activeView]);
 
   const handleToggleLockGrammarSpan = useCallback(
     (sentenceId: string, spanId: string) => {
@@ -93,6 +131,21 @@ export default function App() {
   const handleChangeShowSyllables = (show: boolean) => {
     setShowSyllables(show);
     saveShowSyllables(show);
+  };
+
+  const handleChangeInspectorPosition = (pos: InspectorPosition) => {
+    setInspectorPosition(pos);
+    saveInspectorPosition(pos);
+  };
+
+  const handleChangeReadingWidth = (width: ReadingWidth) => {
+    setReadingWidth(width);
+    saveReadingWidth(width);
+  };
+
+  const handleChangeFloatingCorner = (corner: FloatingCorner) => {
+    setFloatingCorner(corner);
+    saveFloatingCorner(corner);
   };
 
   const handleDismissOnboarding = () => {
@@ -130,14 +183,6 @@ export default function App() {
     }
   }, [archive.edition, archive.articleNotFound, route.reconcileWithArchive]);
 
-  const availableArticleIds = useMemo(() => {
-    if (!archive.edition) return undefined;
-    if (archive.edition.totalItems > archive.edition.items.length) {
-      return undefined;
-    }
-    return new Set(archive.edition.items.map((item) => item.id));
-  }, [archive.edition]);
-
   const readerItems = useMemo(() => {
     const baseItems = archive.edition?.items ?? [];
     if (
@@ -149,22 +194,6 @@ export default function App() {
     return baseItems;
   }, [archive.edition, archive.activeArticle]);
 
-  const activeDeckActions = useMemo(
-    () =>
-      resolveActiveMarginDeckActions(
-        archive.activeArticle,
-        grammar.activeGrammarContext,
-        wordLookup.activeWordLookup,
-        savedDeck
-      ),
-    [
-      archive.activeArticle,
-      grammar.activeGrammarContext,
-      wordLookup.activeWordLookup,
-      savedDeck,
-    ]
-  );
-
   const hasEmptyArchive = Boolean(
     archive.edition &&
       archive.edition.sourceCounts.all === 0 &&
@@ -175,12 +204,21 @@ export default function App() {
     grammar.activeGrammarContext || wordLookup.activeWordLookup
   );
 
+  const isDockedLayout =
+    inspectorPosition === "right" || inspectorPosition === "left";
+
   return (
     <div className="flex min-h-screen flex-col bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
       <TopBar
+        activeView={route.activeView}
+        canOpenLexicon={Boolean(archive.activeArticle || route.selectedArticleId)}
         onGoHome={() => route.navigateTo("edition", route.selectedArticleId)}
-        savedCount={savedDeck.items.length}
-        onOpenSavedModal={() => setIsSavedModalOpen(true)}
+        onOpenLexicon={() =>
+          route.navigateTo(
+            "lexicon",
+            archive.activeArticle?.id ?? route.selectedArticleId
+          )
+        }
         onOpenHelpModal={() => setIsHelpModalOpen(true)}
       />
 
@@ -220,15 +258,31 @@ export default function App() {
 
             {route.activeView === "reader" && (
               <div
-                className={`mx-auto max-w-[1360px] px-6 pt-10 ${
+                className={`mx-auto px-6 pt-8 ${
+                  isDockedLayout ? "max-w-[1360px]" : "max-w-[960px]"
+                } ${
                   hasMarginContent
-                    ? "pb-[calc(8rem+env(safe-area-inset-bottom))] lg:pb-10"
-                    : "pb-10"
+                    ? "pb-[calc(8rem+env(safe-area-inset-bottom))] lg:pb-12"
+                    : "pb-12"
                 }`}
               >
                 {archive.activeArticle ? (
-                  <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
-                    <div className="lg:col-span-8">
+                  <div
+                    className={
+                      isDockedLayout
+                        ? "grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start"
+                        : "block"
+                    }
+                  >
+                    <div
+                      className={
+                        isDockedLayout
+                          ? inspectorPosition === "left"
+                            ? "lg:col-span-8 lg:order-2"
+                            : "lg:col-span-8 lg:order-1"
+                          : ""
+                      }
+                    >
                       <ParallelReader
                         items={readerItems}
                         article={archive.activeArticle}
@@ -256,12 +310,23 @@ export default function App() {
                         speechRate={speech.speechRate}
                         onToggleSpeechRate={speech.toggleSpeechRate}
                         onToggleSpeak={speech.toggleSpeak}
+                        inspectorPosition={inspectorPosition}
+                        onChangeInspectorPosition={handleChangeInspectorPosition}
+                        readingWidth={readingWidth}
+                        onChangeReadingWidth={handleChangeReadingWidth}
                       />
                     </div>
+
                     <div
-                      className={`lg:col-span-4 lg:sticky lg:top-24 lg:self-start ${
-                        hasMarginContent ? "" : "hidden lg:block"
-                      }`}
+                      className={
+                        isDockedLayout
+                          ? `lg:col-span-4 lg:sticky lg:top-24 lg:self-start ${
+                              inspectorPosition === "left"
+                                ? "lg:order-1"
+                                : "lg:order-2"
+                            } ${hasMarginContent ? "" : "hidden lg:block"}`
+                          : ""
+                      }
                     >
                       <LinguisticMarginRail
                         sentenceId={grammar.activeGrammarContext?.sentenceId}
@@ -282,8 +347,9 @@ export default function App() {
                         isSpeechSupported={speech.isSupported}
                         speakingKey={speech.speakingKey}
                         onToggleSpeak={speech.toggleSpeak}
-                        isActiveSaved={activeDeckActions.isSaved}
-                        onToggleSaveActive={activeDeckActions.onToggleSave}
+                        positionMode={inspectorPosition}
+                        floatingCorner={floatingCorner}
+                        onChangeFloatingCorner={handleChangeFloatingCorner}
                       />
                     </div>
                   </div>
@@ -307,14 +373,6 @@ export default function App() {
                   onOpenReader={() =>
                     route.navigateTo("reader", archive.activeArticle!.id)
                   }
-                  savedDeckItems={savedDeck.items}
-                  isItemSaved={savedDeck.isSaved}
-                  onToggleSaveVocab={savedDeck.toggleVocabEntry}
-                  onToggleMastered={savedDeck.toggleMastered}
-                  onRateCard={savedDeck.rateCard}
-                  onRemoveSavedItem={savedDeck.removeItem}
-                  onClearSavedDeck={savedDeck.clearDeck}
-                  onAddStarterDeck={savedDeck.addMissingItems}
                 />
               ) : (
                 <ArticleLoadingSkeleton withContainerPadding />
@@ -324,22 +382,7 @@ export default function App() {
       </main>
 
       <SiteFooter />
-      <SupportFloatingCard />
-      <SavedDeckModal
-        isOpen={isSavedModalOpen}
-        onClose={() => setIsSavedModalOpen(false)}
-        items={savedDeck.items}
-        onToggleMastered={savedDeck.toggleMastered}
-        onRateCard={savedDeck.rateCard}
-        onRemoveItem={savedDeck.removeItem}
-        onClearDeck={savedDeck.clearDeck}
-        onAddStarterDeck={savedDeck.addMissingItems}
-        onOpenArticle={(articleId) => {
-          setIsSavedModalOpen(false);
-          route.navigateTo("reader", articleId);
-        }}
-        availableArticleIds={availableArticleIds}
-      />
+      {route.activeView !== "reader" && <SupportFloatingCard />}
       <GuideModal
         isOpen={isHelpModalOpen}
         onClose={() => setIsHelpModalOpen(false)}

@@ -1,4 +1,4 @@
-import { ArrowUpRight, BookOpen } from "lucide-react";
+import { BookOpen } from "lucide-react";
 import { useI18n } from "../../i18n/I18nContext";
 import {
   toSafeExternalUrl,
@@ -9,6 +9,7 @@ import {
 interface EditionArticleCardProps {
   item: ArticleSummary;
   storyNumber: number;
+  isLead?: boolean;
   isCurrent: boolean;
   visibleLangs: ReadonlyArray<TargetLanguage>;
   onOpenArticle: (articleId: string) => void;
@@ -18,6 +19,7 @@ interface EditionArticleCardProps {
 export function EditionArticleCard({
   item,
   storyNumber,
+  isLead = false,
   isCurrent,
   visibleLangs,
   onOpenArticle,
@@ -27,9 +29,15 @@ export function EditionArticleCard({
   const safeUrl = toSafeExternalUrl(item.url);
 
   return (
-    <article className="py-7">
+    <article
+      className={
+        isLead
+          ? "my-6 rounded-lg border border-[var(--hairline)] bg-[var(--bg-card)] p-6 sm:p-7 studio-corner-frame"
+          : "py-7"
+      }
+    >
       <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--ink-muted)]">
-        <span className="font-mono-code tabular-nums">
+        <span className="font-mono-code font-medium text-[var(--accent-lapis)] tabular-nums">
           {String(storyNumber).padStart(2, "0")}
         </span>
         <span aria-hidden="true">·</span>
@@ -48,7 +56,11 @@ export function EditionArticleCard({
         </span>
       </div>
 
-      <h2 className="mt-2 font-serif-editorial text-2xl font-semibold leading-snug text-[var(--ink-primary)] [text-wrap:balance]">
+      <h2
+        className={`mt-2.5 font-serif-editorial font-semibold leading-snug text-[var(--ink-primary)] [text-wrap:balance] ${
+          isLead ? "text-2xl sm:text-[1.85rem]" : "text-xl sm:text-2xl"
+        }`}
+      >
         <button
           type="button"
           onClick={() => onOpenArticle(item.id)}
@@ -67,12 +79,16 @@ export function EditionArticleCard({
         </p>
       ))}
 
-      <p className="mt-3 max-w-[75ch] text-sm text-[var(--ink-secondary)] leading-relaxed line-clamp-2">
+      <p
+        className={`mt-3 max-w-[75ch] text-sm text-[var(--ink-secondary)] leading-relaxed ${
+          isLead ? "line-clamp-3" : "line-clamp-2"
+        }`}
+      >
         {item.leadFi}
       </p>
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--ink-muted)] font-mono-code">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--ink-muted)] font-mono-code tabular-nums">
           <span>
             {t(messages.edition.sentencesCount, {
               count: item.sentenceCount,
@@ -116,9 +132,9 @@ export function EditionArticleCard({
             type="button"
             onClick={() => onOpenArticle(item.id)}
             className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
-              isCurrent
-                ? "bg-[var(--ink-primary)] text-white"
-                : "bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:bg-[var(--ink-primary)] hover:text-white"
+              isCurrent || isLead
+                ? "bg-[var(--accent-lapis)] text-white hover:opacity-90"
+                : "bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:bg-[var(--accent-lapis)] hover:text-white"
             }`}
           >
             <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
@@ -128,21 +144,6 @@ export function EditionArticleCard({
                 : messages.edition.openInReader}
             </span>
           </button>
-          {safeUrl && (
-            <a
-              href={safeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              title={safeUrl}
-              aria-label={t(messages.edition.openOriginalAria, {
-                source: item.source,
-              })}
-              className="inline-flex items-center gap-1 rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-2.5 py-1.5 text-xs font-medium text-[var(--ink-secondary)] whitespace-nowrap shrink-0 hover:bg-[var(--bg-surface)] hover:text-[var(--ink-primary)] transition-colors duration-150"
-            >
-              <span>{messages.reader.original}</span>
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
-          )}
         </div>
       </div>
 

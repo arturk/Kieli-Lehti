@@ -5,6 +5,17 @@ const SHOW_TRANSLATIONS_STORAGE_KEY = "kieli-lehti-show-translations";
 const LEGACY_TRANSLATION_MODE_STORAGE_KEY = "kieli-lehti-translation-mode";
 const ONBOARDING_DISMISSED_KEY = "kieli-lehti-onboarding-dismissed";
 const SHOW_SYLLABLES_STORAGE_KEY = "kieli-lehti-show-syllables";
+const INSPECTOR_POSITION_KEY = "kieli-lehti-inspector-position";
+const READING_WIDTH_KEY = "kieli-lehti-reading-width";
+const FLOATING_CORNER_KEY = "kieli-lehti-floating-corner";
+
+export type InspectorPosition = "right" | "left" | "floating" | "focus";
+export type ReadingWidth = "narrow" | "standard" | "wide";
+export type FloatingCorner =
+  | "bottom-right"
+  | "top-right"
+  | "bottom-left"
+  | "top-left";
 
 function readStorageItem(key: string): string | null {
   if (typeof window === "undefined") return null;
@@ -96,4 +107,50 @@ export function readInitialShowSyllables(): boolean {
 
 export function saveShowSyllables(show: boolean): void {
   writeStorageItem(SHOW_SYLLABLES_STORAGE_KEY, show ? "1" : "0");
+}
+
+export function readInitialInspectorPosition(): InspectorPosition {
+  const saved = readStorageItem(INSPECTOR_POSITION_KEY);
+  if (
+    saved === "right" ||
+    saved === "left" ||
+    saved === "floating" ||
+    saved === "focus"
+  ) {
+    return saved;
+  }
+  return "right";
+}
+
+export function saveInspectorPosition(position: InspectorPosition): void {
+  writeStorageItem(INSPECTOR_POSITION_KEY, position);
+}
+
+export function readInitialReadingWidth(): ReadingWidth {
+  const saved = readStorageItem(READING_WIDTH_KEY);
+  if (saved === "narrow" || saved === "standard" || saved === "wide") {
+    return saved;
+  }
+  return "standard";
+}
+
+export function saveReadingWidth(width: ReadingWidth): void {
+  writeStorageItem(READING_WIDTH_KEY, width);
+}
+
+export function readInitialFloatingCorner(): FloatingCorner {
+  const saved = readStorageItem(FLOATING_CORNER_KEY);
+  if (
+    saved === "bottom-right" ||
+    saved === "top-right" ||
+    saved === "bottom-left" ||
+    saved === "top-left"
+  ) {
+    return saved;
+  }
+  return "bottom-right";
+}
+
+export function saveFloatingCorner(corner: FloatingCorner): void {
+  writeStorageItem(FLOATING_CORNER_KEY, corner);
 }

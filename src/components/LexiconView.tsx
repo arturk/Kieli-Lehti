@@ -1,15 +1,7 @@
-import { BookOpen, ExternalLink, Layers, List, Plus, Search, Trash2 } from "lucide-react";
+import { BookOpen, ExternalLink, Layers, List, Search } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import {
-  createStarterCoreDeckItems,
-  STARTER_CORE_CARD_COUNT,
-} from "../data/beginnerStarterData";
 import { useI18n } from "../i18n/I18nContext";
-import type {
-  RecallRating,
-  ReviewCardViewModel,
-  SavedDeckItem,
-} from "../types/flashcards";
+import type { ReviewCardViewModel } from "../types/flashcards";
 import {
   getRevealTargetLanguages,
   getTargetLanguageForLocale,
@@ -19,21 +11,14 @@ import {
   type ArticleSummary,
   type VocabEntry,
 } from "../types/linguistics";
-import {
-  filterSavedDeckItems,
-  filterVocabEntries,
-} from "../utils/articleFiltering";
-import {
-  savedItemToReviewCard,
-  vocabEntryToReviewCard,
-} from "../utils/flashcardMappers";
+import { filterVocabEntries } from "../utils/articleFiltering";
+import { vocabEntryToReviewCard } from "../utils/flashcardMappers";
 import { buildUrlForRoute } from "../utils/urlSync";
 import { ArticleSelect } from "./common/ArticleSelect";
 import { CopyLinkButton } from "./common/CopyLinkButton";
 import { FlashcardReviewSurface } from "./common/FlashcardReviewSurface";
 import { TranslationToggle } from "./common/TranslationToggle";
-import { ArticleLexiconTable, SavedDeckTable } from "./lexicon/LexiconTables";
-import { SavedDeckEmptyState } from "./lexicon/SavedDeckEmptyState";
+import { ArticleLexiconTable } from "./lexicon/LexiconTables";
 
 interface LexiconViewProps {
   items: ArticleSummary[];
@@ -43,14 +28,6 @@ interface LexiconViewProps {
   onSelectArticle: (id: string) => void;
   onBackToList: () => void;
   onOpenReader: () => void;
-  savedDeckItems: SavedDeckItem[];
-  isItemSaved: (id: string) => boolean;
-  onToggleSaveVocab: (article: AnalyzedArticle, entry: VocabEntry) => void;
-  onToggleMastered: (id: string) => void;
-  onRateCard: (id: string, rating: RecallRating) => void;
-  onRemoveSavedItem: (id: string) => void;
-  onClearSavedDeck: () => void;
-  onAddStarterDeck?: (items: SavedDeckItem[]) => void;
 }
 
 export function LexiconView({
@@ -61,17 +38,8 @@ export function LexiconView({
   onSelectArticle,
   onBackToList,
   onOpenReader,
-  savedDeckItems,
-  isItemSaved,
-  onToggleSaveVocab,
-  onToggleMastered,
-  onRateCard,
-  onRemoveSavedItem,
-  onClearSavedDeck,
-  onAddStarterDeck,
 }: LexiconViewProps) {
   const { locale, messages, t } = useI18n();
-  const [scope, setScope] = useState<"article" | "saved">("article");
   const [query, setQuery] = useState("");
   const [revealedRowIds, setRevealedRowIds] = useState<Record<string, boolean>>(
     {}
@@ -88,34 +56,20 @@ export function LexiconView({
   useEffect(() => {
     setReviewIndex(0);
     setIsFlipped(false);
-  }, [activeArticle.id, scope]);
-
-  const starterItems = useMemo(() => createStarterCoreDeckItems(), []);
-  const hasMissingStarterCards = useMemo(() => {
-    const savedIds = new Set(savedDeckItems.map((item) => item.id));
-    return starterItems.some((item) => !savedIds.has(item.id));
-  }, [savedDeckItems, starterItems]);
+  }, [activeArticle.id]);
 
   const articleRows: VocabEntry[] = useMemo(
     () => filterVocabEntries(activeArticle.vocabulary, query, targetLang),
     [activeArticle.vocabulary, query, targetLang]
   );
 
-  const savedRows: SavedDeckItem[] = useMemo(
-    () => filterSavedDeckItems(savedDeckItems, query, targetLang),
-    [savedDeckItems, query, targetLang]
+  const reviewCards: ReviewCardViewModel[] = useMemo(
+    () =>
+      articleRows.map((entry) =>
+        vocabEntryToReviewCard(entry, activeArticle, messages.lexicon)
+      ),
+    [articleRows, activeArticle, messages.lexicon]
   );
-
-  const reviewCards: ReviewCardViewModel[] = useMemo(() => {
-    if (scope === "saved") {
-      return savedRows.map((item) =>
-        savedItemToReviewCard(item, messages.lexicon)
-      );
-    }
-    return articleRows.map((entry) =>
-      vocabEntryToReviewCard(entry, activeArticle, messages.lexicon)
-    );
-  }, [scope, savedRows, articleRows, activeArticle, messages.lexicon]);
 
   const toggleRowReveal = (rowId: string) => {
     setRevealedRowIds((prev) => ({
@@ -134,46 +88,40 @@ export function LexiconView({
       <div className="grid grid-cols-1 gap-6 border-b border-[var(--hairline)] pb-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
         <div className="min-w-0">
           <p className="text-xs font-medium text-[var(--ink-muted)]">
-            {scope === "saved"
-              ? messages.lexicon.savedDeckKicker
-              : messages.lexicon.kicker}
+            {messages.lexicon.kicker}
           </p>
           <h1 className="mt-2 font-serif-editorial text-3xl font-semibold text-[var(--ink-primary)] [text-wrap:balance]">
-            {scope === "saved"
-              ? messages.lexicon.savedDeckTitle
-              : activeArticle.titleFi}
+            {activeArticle.titleFi}
           </h1>
-          {scope === "article" && activeSubtitle && (
+          {activeSubtitle && (
             <p className="mt-1 font-serif-editorial text-sm text-[var(--ink-secondary)]">
               {activeSubtitle}
             </p>
           )}
-          {scope === "article" && (
-            <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[var(--ink-muted)]">
-              <span className="font-medium text-[var(--ink-secondary)]">
-                {activeArticle.source}
-              </span>
-              <span aria-hidden="true">·</span>
-              <span>{activeArticle.section}</span>
-              {safeArticleUrl && (
-                <>
-                  <span aria-hidden="true">·</span>
-                  <span className="whitespace-nowrap">
-                    {messages.reader.originalUrlLabel}
-                  </span>
-                  <a
-                    href={safeArticleUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-mono-code text-[var(--accent-lapis)] underline decoration-[var(--hairline)] underline-offset-4 hover:decoration-[var(--accent-lapis)] break-all"
-                  >
-                    <span>{safeArticleUrl}</span>
-                    <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
-                  </a>
-                </>
-              )}
-            </div>
-          )}
+          <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[var(--ink-muted)]">
+            <span className="font-medium text-[var(--ink-secondary)]">
+              {activeArticle.source}
+            </span>
+            <span aria-hidden="true">·</span>
+            <span>{activeArticle.section}</span>
+            {safeArticleUrl && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span className="whitespace-nowrap">
+                  {messages.reader.originalUrlLabel}
+                </span>
+                <a
+                  href={safeArticleUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-mono-code text-[var(--accent-lapis)] underline decoration-[var(--hairline)] underline-offset-4 hover:decoration-[var(--accent-lapis)] break-all"
+                >
+                  <span>{safeArticleUrl}</span>
+                  <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+                </a>
+              </>
+            )}
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5 shrink-0">
@@ -208,48 +156,13 @@ export function LexiconView({
       <div className="mt-6 space-y-3">
         <div className="grid grid-cols-1 gap-3 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
           <div className="flex flex-wrap items-center gap-3 min-w-0">
-            <div
-              role="group"
-              aria-label={messages.lexicon.scopeGroupAria}
-              className="inline-flex items-center gap-1 rounded-lg bg-[var(--bg-surface)] p-1 shrink-0"
-            >
-              <button
-                type="button"
-                onClick={() => setScope("article")}
-                className={`rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
-                  scope === "article"
-                    ? "bg-[var(--bg-card)] text-[var(--ink-primary)] shadow-xs"
-                    : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-                }`}
-              >
-                {t(messages.lexicon.scopeArticle, {
-                  count: activeArticle.vocabulary.length,
-                })}
-              </button>
-              <button
-                type="button"
-                onClick={() => setScope("saved")}
-                className={`rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
-                  scope === "saved"
-                    ? "bg-[var(--bg-card)] text-[var(--ink-primary)] shadow-xs"
-                    : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-                }`}
-              >
-                {t(messages.lexicon.scopeSavedDeck, {
-                  count: savedDeckItems.length,
-                })}
-              </button>
-            </div>
-
-            {scope === "article" && (
-              <ArticleSelect
-                items={items}
-                value={activeArticle.id}
-                ariaLabel={messages.lexicon.selectArticleAria}
-                onChange={onSelectArticle}
-                className="min-w-0 max-w-[340px] w-full sm:w-auto rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-3 py-1.5 text-xs text-[var(--ink-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent-lapis)]"
-              />
-            )}
+            <ArticleSelect
+              items={items}
+              value={activeArticle.id}
+              ariaLabel={messages.lexicon.selectArticleAria}
+              onChange={onSelectArticle}
+              className="min-w-0 max-w-[340px] w-full sm:w-auto rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-3 py-1.5 text-xs text-[var(--ink-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent-lapis)]"
+            />
           </div>
 
           <label className="relative block w-full md:w-72 shrink-0">
@@ -294,32 +207,6 @@ export function LexiconView({
                   : messages.lexicon.quickReview}
               </span>
             </button>
-
-            {scope === "saved" && onAddStarterDeck && hasMissingStarterCards && (
-              <button
-                type="button"
-                onClick={() => onAddStarterDeck(createStarterCoreDeckItems())}
-                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--accent-lapis)]/40 bg-[var(--bg-card)] px-3 py-1.5 text-xs font-medium text-[var(--accent-lapis)] whitespace-nowrap shrink-0 hover:bg-[var(--bg-surface)] transition-colors duration-150 cursor-pointer"
-              >
-                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>
-                  {t(messages.savedPopup.loadStarterDeck, {
-                    count: STARTER_CORE_CARD_COUNT,
-                  })}
-                </span>
-              </button>
-            )}
-
-            {scope === "saved" && savedDeckItems.length > 0 && (
-              <button
-                type="button"
-                onClick={onClearSavedDeck}
-                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-3 py-1.5 text-xs font-medium text-[var(--ink-secondary)] whitespace-nowrap shrink-0 hover:bg-[var(--bg-surface)] hover:text-[#9a3412] transition-colors duration-150 cursor-pointer"
-              >
-                <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{messages.lexicon.clearSavedDeck}</span>
-              </button>
-            )}
           </div>
         </div>
       </div>
@@ -335,36 +222,12 @@ export function LexiconView({
               setIsFlipped(false);
             }}
             onToggleFlip={() => setIsFlipped((prev) => !prev)}
-            onToggleMastered={scope === "saved" ? onToggleMastered : undefined}
-            onRateCard={scope === "saved" ? onRateCard : undefined}
             minCardHeightClass="min-h-[156px]"
           />
         </section>
       )}
 
-      {scope === "saved" ? (
-        savedDeckItems.length === 0 ? (
-          <SavedDeckEmptyState
-            onAddStarterDeck={onAddStarterDeck}
-            onBackToArticleLexicon={() => setScope("article")}
-          />
-        ) : savedRows.length === 0 ? (
-          <div className="mt-10 rounded-lg border border-[var(--hairline)] bg-[var(--bg-card)] p-10 text-center text-sm text-[var(--ink-secondary)]">
-            {t(messages.lexicon.noMatches, { query })}
-          </div>
-        ) : (
-          <SavedDeckTable
-            rows={savedRows}
-            isFiOnly={isFiOnly}
-            visibleLangs={visibleLangs}
-            revealLangs={revealLangs}
-            revealedRowIds={revealedRowIds}
-            onToggleReveal={toggleRowReveal}
-            onToggleMastered={onToggleMastered}
-            onRemoveItem={onRemoveSavedItem}
-          />
-        )
-      ) : articleRows.length === 0 ? (
+      {articleRows.length === 0 ? (
         <div className="mt-10 rounded-lg border border-[var(--hairline)] bg-[var(--bg-card)] p-10 text-center text-sm text-[var(--ink-secondary)]">
           {t(messages.lexicon.noMatches, { query })}
         </div>
@@ -376,8 +239,6 @@ export function LexiconView({
           revealLangs={revealLangs}
           revealedRowIds={revealedRowIds}
           onToggleReveal={toggleRowReveal}
-          isItemSaved={isItemSaved}
-          onToggleSave={(entry) => onToggleSaveVocab(activeArticle, entry)}
         />
       )}
     </div>

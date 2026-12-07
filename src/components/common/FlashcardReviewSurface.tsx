@@ -1,21 +1,17 @@
 import {
-  BookOpen,
-  Check,
   ChevronLeft,
   ChevronRight,
   RotateCw,
   Square,
-  Trash2,
   Volume2,
 } from "lucide-react";
 import { useMemo } from "react";
 import { useFinnishSpeech } from "../../hooks/useFinnishSpeech";
 import { useI18n } from "../../i18n/I18nContext";
-import type { RecallRating, ReviewCardViewModel } from "../../types/flashcards";
+import type { ReviewCardViewModel } from "../../types/flashcards";
 import { getRevealTargetLanguages } from "../../types/linguistics";
 import { splitPhraseIntoMorphemes } from "../../utils/morphemeSplitter";
 import { buildRecallChallenge } from "../../utils/recallChallengeBuilder";
-import { previewSrsIntervalDays } from "../../utils/savedDeckStorage";
 import { MorphemePhraseDisplay } from "./MorphemePhraseDisplay";
 import { RecallChallengeWidget } from "./RecallChallengeWidget";
 
@@ -25,11 +21,6 @@ interface FlashcardReviewSurfaceProps {
   isFlipped: boolean;
   onChangeIndex: (nextIndex: number) => void;
   onToggleFlip: () => void;
-  onToggleMastered?: (id: string) => void;
-  onRateCard?: (id: string, rating: RecallRating) => void;
-  onRemoveCard?: (id: string) => void;
-  onOpenArticle?: (articleId: string) => void;
-  isSourceArticleAvailable?: (articleId: string) => boolean;
   showSourceMeta?: boolean;
   minCardHeightClass?: string;
 }
@@ -40,11 +31,6 @@ export function FlashcardReviewSurface({
   isFlipped,
   onChangeIndex,
   onToggleFlip,
-  onToggleMastered,
-  onRateCard,
-  onRemoveCard,
-  onOpenArticle,
-  isSourceArticleAvailable,
   showSourceMeta = false,
   minCardHeightClass = "min-h-[168px]",
 }: FlashcardReviewSurfaceProps) {
@@ -84,24 +70,6 @@ export function FlashcardReviewSurface({
 
   const scopeClass = currentCard.scopeCssClass ?? "grammar-slot-0";
 
-  const handleRating = (rating: RecallRating) => {
-    if (!onRateCard) return;
-    const targetId = currentCard.id;
-    onRateCard(targetId, rating);
-    if (cards.length > 1 && safeIndex < cards.length - 1) {
-      onChangeIndex(safeIndex + 1);
-    } else if (isFlipped) {
-      onToggleFlip();
-    }
-  };
-
-  const formatSrsHint = (rating: RecallRating): string => {
-    const days = previewSrsIntervalDays(currentCard.srs, rating);
-    return days <= 0
-      ? messages.lexicon.srsNow
-      : t(messages.lexicon.srsDaysShort, { days });
-  };
-
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -114,28 +82,6 @@ export function FlashcardReviewSurface({
           </span>
           <span aria-hidden="true">·</span>
           <span>{currentCard.kindLabel}</span>
-          {currentCard.canMarkMastered && (
-            <>
-              <span aria-hidden="true">·</span>
-              <span
-                className={
-                  currentCard.mastered
-                    ? "font-medium text-[#166534]"
-                    : currentCard.isDue
-                      ? "font-medium text-[var(--accent-lapis)]"
-                      : "text-[var(--ink-secondary)]"
-                }
-              >
-                {currentCard.mastered
-                  ? messages.lexicon.reviewMastered
-                  : currentCard.isDue
-                    ? messages.lexicon.srsDueLabel
-                    : t(messages.lexicon.srsDaysShort, {
-                        days: currentCard.srs?.intervalDays ?? 1,
-                      })}
-              </span>
-            </>
-          )}
         </div>
 
         <div className="flex items-center gap-1.5">
@@ -163,31 +109,6 @@ export function FlashcardReviewSurface({
                 <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
               )}
               <span className="hidden sm:inline">{messages.reader.listenPhraseAria}</span>
-            </button>
-          )}
-          {currentCard.canMarkMastered && onToggleMastered && (
-            <button
-              type="button"
-              onClick={() => onToggleMastered(currentCard.id)}
-              className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                currentCard.mastered
-                  ? "border-[#166534]/40 bg-[var(--bg-surface)] text-[#166534]"
-                  : "border-[var(--hairline)] bg-[var(--bg-card)] text-[var(--ink-primary)] hover:bg-[var(--bg-surface)]"
-              }`}
-            >
-              <Check className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{messages.lexicon.reviewMarkMastered}</span>
-            </button>
-          )}
-          {onRemoveCard && (
-            <button
-              type="button"
-              onClick={() => onRemoveCard(currentCard.id)}
-              aria-label={messages.lexicon.removeCard}
-              title={messages.lexicon.removeCard}
-              className="inline-flex items-center rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] p-1.5 text-xs text-[var(--ink-muted)] hover:bg-[var(--bg-surface)] hover:text-[#9a3412] transition-colors cursor-pointer"
-            >
-              <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           )}
         </div>
@@ -321,46 +242,6 @@ export function FlashcardReviewSurface({
                 </p>
               )}
             </div>
-
-            {onRateCard && currentCard.canMarkMastered && (
-              <div className="border-t border-[var(--hairline)]/70 pt-3 flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[11px] font-medium text-[var(--ink-muted)]">
-                  {messages.lexicon.srsRatePrompt}
-                </span>
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => handleRating("again")}
-                    className="inline-flex items-baseline gap-1.5 rounded-md border border-[#9a3412]/40 bg-[var(--bg-card)] px-2.5 py-1 text-xs font-medium text-[#9a3412] hover:bg-[var(--bg-surface)] transition-colors cursor-pointer"
-                  >
-                    <span>{messages.lexicon.srsAgain}</span>
-                    <span className="font-mono-code text-[10px] opacity-80">
-                      {formatSrsHint("again")}
-                    </span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleRating("good")}
-                    className="inline-flex items-baseline gap-1.5 rounded-md border border-[var(--accent-lapis)]/40 bg-[var(--bg-card)] px-2.5 py-1 text-xs font-medium text-[var(--accent-lapis)] hover:bg-[var(--bg-surface)] transition-colors cursor-pointer"
-                  >
-                    <span>{messages.lexicon.srsGood}</span>
-                    <span className="font-mono-code text-[10px] opacity-80">
-                      {formatSrsHint("good")}
-                    </span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleRating("easy")}
-                    className="inline-flex items-baseline gap-1.5 rounded-md border border-[#166534]/40 bg-[var(--bg-card)] px-2.5 py-1 text-xs font-medium text-[#166534] hover:bg-[var(--bg-surface)] transition-colors cursor-pointer"
-                  >
-                    <span>{messages.lexicon.srsEasy}</span>
-                    <span className="font-mono-code text-[10px] opacity-80">
-                      {formatSrsHint("easy")}
-                    </span>
-                  </button>
-                </div>
-              </div>
-            )}
           </div>
         )}
       </div>
@@ -389,19 +270,6 @@ export function FlashcardReviewSurface({
                 : messages.lexicon.reviewFlipToReveal}
             </span>
           </button>
-
-          {onOpenArticle &&
-            (!isSourceArticleAvailable ||
-              isSourceArticleAvailable(currentCard.articleId)) && (
-              <button
-                type="button"
-                onClick={() => onOpenArticle(currentCard.articleId)}
-                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--hairline)] bg-[var(--bg-card)] px-3 py-1.5 text-xs font-medium text-[var(--ink-secondary)] whitespace-nowrap shrink-0 hover:bg-[var(--bg-surface)] hover:text-[var(--ink-primary)] transition-colors cursor-pointer"
-              >
-                <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{messages.savedPopup.openSourceArticle}</span>
-              </button>
-            )}
         </div>
 
         <button

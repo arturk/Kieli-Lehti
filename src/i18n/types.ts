@@ -106,8 +106,6 @@ export interface TranslationMessages {
   marginRail: {
     title: string;
     unlock: string;
-    saveToDeck: string;
-    savedToDeck: string;
     lemmaLabel: string;
     parallelCorrespondence: string;
     linguisticExplanation: string;
@@ -154,36 +152,21 @@ export interface TranslationMessages {
   };
   lexicon: {
     kicker: string;
-    savedDeckKicker: string;
-    savedDeckTitle: string;
     backToReader: string;
     selectArticleAria: string;
-    scopeGroupAria: string;
-    scopeArticle: string;
-    scopeSavedDeck: string;
     quickReview: string;
     closeReview: string;
     copyLink: string;
     copiedLink: string;
-    clearSavedDeck: string;
     searchPlaceholder: string;
     noMatches: string;
-    savedDeckEmptyTitle: string;
-    savedDeckEmptyHint: string;
-    backToArticleLexicon: string;
     colNumber: string;
     colLemmaForm: string;
     colMorphology: string;
     colGloss: string;
     colContext: string;
-    colDeck: string;
     inTextLabel: string;
-    sourceLabel: string;
     kindVocabulary: string;
-    kindGrammar: string;
-    saveCard: string;
-    savedCard: string;
-    removeCard: string;
     revealGlossAndTranslation: string;
     hideTranslations: string;
     reviewProgress: string;
@@ -191,41 +174,9 @@ export interface TranslationMessages {
     reviewFlipToPrompt: string;
     reviewPrev: string;
     reviewNext: string;
-    reviewMarkMastered: string;
-    reviewMastered: string;
     recallClozePrompt: string;
     recallScopePrompt: string;
     recallTryAgain: string;
-    srsRatePrompt: string;
-    srsAgain: string;
-    srsGood: string;
-    srsEasy: string;
-    srsNow: string;
-    srsDaysShort: string;
-    srsDueLabel: string;
-  };
-  savedPopup: {
-    topBarButton: string;
-    topBarButtonAria: string;
-    dialogAria: string;
-    kicker: string;
-    title: string;
-    closeAria: string;
-    filterGroupAria: string;
-    filterDue: string;
-    filterAll: string;
-    filterMastered: string;
-    emptyTitle: string;
-    emptyHint: string;
-    emptyFilterHint: string;
-    showAllCards: string;
-    openSourceArticle: string;
-    storageNote: string;
-    clearDeck: string;
-    keyboardHint: string;
-    loadStarterDeck: string;
-    starterDeckAdded: string;
-    starterDeckHint: string;
   };
   pagination: {
     navAria: string;
@@ -262,5 +213,38 @@ export interface TranslationMessages {
     donateAria: string;
     siteFooterTagline: string;
     siteFooterSupportLink: string;
+  };
+  nav: {
+    editionLabel: string;
+    lexiconLabel: string;
+  };
+  workspace: {
+    inspectorPositionLabel: string;
+    dockRight: string;
+    dockLeft: string;
+    floating: string;
+    focus: string;
+    columnWidthLabel: string;
+    widthNarrow: string;
+    widthStandard: string;
+    widthWide: string;
+    readingDepthLabel: string;
+    dragHandleAria: string;
+    snapCornerLabel: string;
+    resetPositionAria: string;
+    focusPromptHint: string;
+    layoutInfoAria: string;
+    layoutInfoTitle: string;
+    layoutInfoBody: string;
+    grammarLegendButton: string;
+    grammarLegendAria: string;
+    grammarLegendTitle: string;
+    grammarLegendIntro: string;
+    grammarLegendItems: ReadonlyArray<{
+      cssClass: string;
+      sampleFi: string;
+      label: string;
+      strokeNote: string;
+    }>;
   };
 }

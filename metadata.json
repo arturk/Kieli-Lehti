@@ -1,6 +1,6 @@
 {
   "name": "Kieli & Lehti",
-  "description": "Scholarly Finnish news reader and linguistic workbench with live Yle Uutiset and Ilta-Sanomat feeds, synchronized Finnish-Russian grammar highlighting, and contextual vocabulary flashcards.",
+  "description": "Scholarly Finnish news reader and linguistic workbench with live Yle Uutiset and Ilta-Sanomat feeds, synchronized Finnish-Russian grammar highlighting, and contextual article glossaries.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

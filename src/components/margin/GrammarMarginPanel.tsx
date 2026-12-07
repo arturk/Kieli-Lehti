@@ -25,7 +25,6 @@ import { MorphemePhraseDisplay } from "../common/MorphemePhraseDisplay";
 import { RecallChallengeWidget } from "../common/RecallChallengeWidget";
 import { SpeechButton } from "../common/SpeechButton";
 import { GrammarNoteDrawers } from "./GrammarNoteDrawers";
-import { SaveToDeckButton } from "./SaveToDeckButton";
 
 interface GrammarMarginPanelProps {
   sentenceId?: string | null;
@@ -39,8 +38,6 @@ interface GrammarMarginPanelProps {
   onRevealInFiMode: () => void;
   resonantExamples: ReadonlyArray<ResonantExampleItem>;
   onJumpToSpan?: (sentenceId: string, spanId: string) => void;
-  isActiveSaved: boolean;
-  onToggleSaveActive?: () => void;
   isSpeechSupported: boolean;
   speakingKey: string | null;
   onToggleSpeak?: (key: string, text: string) => void;
@@ -58,8 +55,6 @@ export function GrammarMarginPanel({
   onRevealInFiMode,
   resonantExamples,
   onJumpToSpan,
-  isActiveSaved,
-  onToggleSaveActive,
   isSpeechSupported,
   speakingKey,
   onToggleSpeak,
@@ -163,12 +158,6 @@ export function GrammarMarginPanel({
           >
             {activeAnnotation.label}
           </span>
-          {onToggleSaveActive && (
-            <SaveToDeckButton
-              isSaved={isActiveSaved}
-              onToggle={onToggleSaveActive}
-            />
-          )}
         </div>
 
         <div className="mt-2.5 flex items-start justify-between gap-2">

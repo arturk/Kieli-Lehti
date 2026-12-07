@@ -17,11 +17,6 @@ import {
 } from "../../../src/utils/grammarVisualSignature.ts";
 import { splitPhraseIntoMorphemes } from "../../../src/utils/morphemeSplitter.ts";
 import { buildRecallChallenge } from "../../../src/utils/recallChallengeBuilder.ts";
-import {
-  applyMasteredToggle,
-  applySrsRating,
-  isSavedItemDue,
-} from "../../../src/utils/savedDeckStorage.ts";
 
 export function verifyRuleResolutionAndMorphemes(): void {
   const compoundMatches = resolveGrammarScopesForAnnotation({
@@ -185,7 +180,7 @@ export function verifyTextHighlighter(): void {
   );
 }
 
-export function verifyRecallSrsAndFiltering(): void {
+export function verifyRecallAndFiltering(): void {
   const challenge = buildRecallChallenge(
     { promptFi: "tilanteesta", ruleIds: ["elatiivi"] },
     "en"
@@ -209,39 +204,6 @@ export function verifyRecallSrsAndFiltering(): void {
     encliticChallenge.options.find((o) => o.isCorrect)?.ruleId,
     "liitepartikkeli"
   );
-
-  const scheduled = applySrsRating(
-    {
-      id: "grammar::s1::sp1",
-      kind: "grammar",
-      articleId: "a1",
-      articleTitleFi: "Test",
-      source: "Yle Uutiset",
-      promptFi: "tilanteesta",
-      subtitleFi: "Elatiivi",
-      metaNote: "tilanne",
-      glosses: { en: "about the situation", ru: "о ситуации" },
-      contextFi: "Keskustelemme tilanteesta.",
-      contextTranslations: { en: "We discuss the situation.", ru: "Мы обсуждаем ситуацию." },
-      savedAt: "2026-12-01T00:00:00.000Z",
-      mastered: false,
-    },
-    "good",
-    Date.UTC(2026, 11, 2, 10, 0, 0)
-  );
-  assert.equal(scheduled.srs?.intervalDays, 1);
-  assert.equal(
-    isSavedItemDue(scheduled, Date.UTC(2026, 11, 2, 12, 0, 0)),
-    false
-  );
-  assert.equal(
-    isSavedItemDue(scheduled, Date.UTC(2026, 11, 3, 12, 0, 0)),
-    true
-  );
-
-  const toggledMastered = applyMasteredToggle(scheduled);
-  assert.equal(toggledMastered.mastered, true);
-  assert.equal(applyMasteredToggle(toggledMastered).mastered, false);
 
   const filteredSummaries = filterEditionItems(
     [

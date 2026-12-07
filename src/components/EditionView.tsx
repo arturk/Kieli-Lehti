@@ -195,17 +195,22 @@ export function EditionView({
               isFetchingEdition ? "opacity-60" : "opacity-100"
             }`}
           >
-            {edition.items.map((item, idx) => (
-              <EditionArticleCard
-                key={item.id}
-                item={item}
-                storyNumber={(edition.page - 1) * edition.limit + idx + 1}
-                isCurrent={item.id === selectedArticleId}
-                visibleLangs={visibleLangs}
-                onOpenArticle={onOpenArticle}
-                onOpenLexicon={onOpenLexicon}
-              />
-            ))}
+            {edition.items.map((item, idx) => {
+              const isLeadStory =
+                edition.page === 1 && !hasActiveFilter && idx === 0;
+              return (
+                <EditionArticleCard
+                  key={item.id}
+                  item={item}
+                  storyNumber={(edition.page - 1) * edition.limit + idx + 1}
+                  isLead={isLeadStory}
+                  isCurrent={item.id === selectedArticleId}
+                  visibleLangs={visibleLangs}
+                  onOpenArticle={onOpenArticle}
+                  onOpenLexicon={onOpenLexicon}
+                />
+              );
+            })}
           </div>
 
           <PaginationBar

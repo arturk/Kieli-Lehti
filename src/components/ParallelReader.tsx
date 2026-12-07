@@ -1,5 +1,5 @@
 import { ExternalLink, Gauge, TextQuote } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { FinnishSpeechRate } from "../hooks/useFinnishSpeech";
 import { useI18n } from "../i18n/I18nContext";
 import {
@@ -13,11 +13,16 @@ import {
 } from "../types/linguistics";
 import { syllabifyFinnishText } from "../utils/finnishSyllables";
 import { buildUrlForRoute } from "../utils/urlSync";
+import type {
+  InspectorPosition,
+  ReadingWidth,
+} from "../utils/userPreferences";
 import { CopyLinkButton } from "./common/CopyLinkButton";
 import { SpeechButton } from "./common/SpeechButton";
 import { TranslationToggle } from "./common/TranslationToggle";
 import { ReaderSentenceItem } from "./reader/ReaderSentenceItem";
 import { ReaderToolbar } from "./reader/ReaderToolbar";
+import { ReaderWorkspaceControls } from "./reader/ReaderWorkspaceControls";
 
 interface ParallelReaderProps {
   items: ArticleSummary[];
@@ -42,7 +47,17 @@ interface ParallelReaderProps {
   speechRate: FinnishSpeechRate;
   onToggleSpeechRate: () => void;
   onToggleSpeak: (key: string, text: string) => void;
+  inspectorPosition: InspectorPosition;
+  onChangeInspectorPosition: (pos: InspectorPosition) => void;
+  readingWidth: ReadingWidth;
+  onChangeReadingWidth: (width: ReadingWidth) => void;
 }
+
+const WIDTH_CLASS_MAP: Record<ReadingWidth, string> = {
+  narrow: "max-w-[60ch]",
+  standard: "max-w-[72ch]",
+  wide: "max-w-[82ch]",
+};
 
 export function ParallelReader({
   items,
@@ -67,15 +82,43 @@ export function ParallelReader({
   speechRate,
   onToggleSpeechRate,
   onToggleSpeak,
+  inspectorPosition,
+  onChangeInspectorPosition,
+  readingWidth,
+  onChangeReadingWidth,
 }: ParallelReaderProps) {
   const { locale, messages, t } = useI18n();
   const [revealedSentenceIds, setRevealedSentenceIds] = useState<
     Record<string, boolean>
   >({});
+  const [readingDepth, setReadingDepth] = useState(0);
+  const proseContainerRef = useRef<HTMLDivElement | null>(null);
+
   const headerLangs = getVisibleTargetLanguages(locale, showTranslations);
   const revealLangs = getRevealTargetLanguages(locale);
   const isFiOnlyActive = headerLangs.length === 0;
   const safeArticleUrl = toSafeExternalUrl(article.url);
+  const widthClass = WIDTH_CLASS_MAP[readingWidth];
+
+  useEffect(() => {
+    const updateDepth = () => {
+      const el = proseContainerRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const totalScrollable = Math.max(1, el.offsetHeight - window.innerHeight * 0.55);
+      const passed = Math.max(0, -rect.top + 120);
+      const ratio = Math.min(100, Math.round((passed / totalScrollable) * 100));
+      setReadingDepth(ratio);
+    };
+
+    updateDepth();
+    window.addEventListener("scroll", updateDepth, { passive: true });
+    window.addEventListener("resize", updateDepth, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", updateDepth);
+      window.removeEventListener("resize", updateDepth);
+    };
+  }, [article.id]);
 
   const toggleSentenceReveal = (sentenceId: string) => {
     setRevealedSentenceIds((prev) => ({
@@ -110,6 +153,23 @@ export function ParallelReader({
 
   return (
     <div className="min-w-0">
+      {/* Hairline reading-depth indicator */}
+      <div
+        className="sticky top-[57px] z-20 mb-4 -mx-1 px-1 pt-1 bg-[var(--bg-canvas)]/90 backdrop-blur-xs"
+        aria-label={messages.workspace.readingDepthLabel}
+      >
+        <div className="flex items-center justify-between gap-2 pb-1 text-[10px] font-mono-code text-[var(--ink-muted)] tabular-nums">
+          <span>{messages.workspace.readingDepthLabel}</span>
+          <span>{readingDepth}%</span>
+        </div>
+        <div className="h-[2px] w-full overflow-hidden rounded-full bg-[var(--bg-surface)]">
+          <div
+            className="h-full bg-[var(--accent-lapis)] transition-[width] duration-150 ease-out"
+            style={{ width: `${readingDepth}%` }}
+          />
+        </div>
+      </div>
+
       <ReaderToolbar
         items={items}
         activeArticleId={article.id}
@@ -117,7 +177,22 @@ export function ParallelReader({
         onBackToList={onBackToList}
       />
 
-      <header className="max-w-[72ch] border-b border-[var(--hairline)] pb-6">
+      <div className="mb-6">
+        <ReaderWorkspaceControls
+          inspectorPosition={inspectorPosition}
+          onChangeInspectorPosition={onChangeInspectorPosition}
+          readingWidth={readingWidth}
+          onChangeReadingWidth={onChangeReadingWidth}
+        />
+      </div>
+
+      {inspectorPosition === "focus" && (
+        <p className={`${widthClass} mb-5 text-xs text-[var(--ink-muted)]`}>
+          {messages.workspace.focusPromptHint}
+        </p>
+      )}
+
+      <header className={`${widthClass} border-b border-[var(--hairline)] pb-6`}>
         <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--ink-muted)]">
           <span className="font-medium text-[var(--ink-secondary)]">
             {article.source}
@@ -125,27 +200,9 @@ export function ParallelReader({
           <span aria-hidden="true">·</span>
           <span>{article.section}</span>
           <span aria-hidden="true">·</span>
-          <span className="font-mono-code">
+          <span className="font-mono-code tabular-nums">
             {t(messages.reader.minRead, { minutes: article.readingMinutes })}
           </span>
-          {safeArticleUrl && (
-            <>
-              <span aria-hidden="true">·</span>
-              <a
-                href={safeArticleUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                title={safeArticleUrl}
-                aria-label={t(messages.edition.openOriginalAria, {
-                  source: article.source,
-                })}
-                className="inline-flex items-center gap-1 hover:text-[var(--ink-primary)] underline decoration-[var(--hairline)] underline-offset-4"
-              >
-                <span>{messages.reader.original}</span>
-                <ExternalLink className="h-3 w-3" aria-hidden="true" />
-              </a>
-            </>
-          )}
         </div>
 
         <h1 className="mt-3 font-serif-editorial text-3xl sm:text-[2.25rem] font-semibold leading-[1.2] tracking-tight text-[var(--ink-primary)] [text-wrap:balance]">
@@ -193,7 +250,9 @@ export function ParallelReader({
         </div>
       </header>
 
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--hairline)] pb-4">
+      <div
+        className={`${widthClass} mt-6 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--hairline)] pb-4`}
+      >
         <TranslationToggle
           showTranslations={showTranslations}
           onChange={onChangeShowTranslations}
@@ -236,7 +295,7 @@ export function ParallelReader({
         </div>
       </div>
 
-      <div className="mt-8 max-w-[72ch] space-y-10">
+      <div ref={proseContainerRef} className={`mt-8 ${widthClass} space-y-10`}>
         {paragraphGroups.map((group, pIdx) => (
           <section key={group.paragraphIndex} className="space-y-7">
             {group.sentences.map((sent, sIdx) => (
@@ -268,7 +327,9 @@ export function ParallelReader({
         ))}
       </div>
 
-      <footer className="mt-12 max-w-[72ch] border-t border-[var(--hairline)] pt-5 space-y-2 text-xs text-[var(--ink-muted)]">
+      <footer
+        className={`mt-12 ${widthClass} border-t border-[var(--hairline)] pt-5 space-y-2 text-xs text-[var(--ink-muted)]`}
+      >
         <p className="leading-relaxed text-[var(--ink-secondary)]">
           {t(messages.reader.authorRightsNote, { source: article.source })}
         </p>

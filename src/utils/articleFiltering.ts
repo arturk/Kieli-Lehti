@@ -1,4 +1,3 @@
-import type { SavedDeckItem } from "../types/flashcards";
 import type {
   ArticleSummary,
   NewsSource,
@@ -56,18 +55,3 @@ export function filterVocabEntries(
   );
 }
 
-export function filterSavedDeckItems(
-  items: ReadonlyArray<SavedDeckItem>,
-  query: string,
-  targetLang: TargetLanguage | null
-): SavedDeckItem[] {
-  const q = query.trim().toLowerCase();
-  if (!q) return [...items];
-  return items.filter(
-    (r) =>
-      r.promptFi.toLowerCase().includes(q) ||
-      r.subtitleFi.toLowerCase().includes(q) ||
-      r.articleTitleFi.toLowerCase().includes(q) ||
-      matchesLocalizedTexts(q, targetLang, r.glosses)
-  );
-}
