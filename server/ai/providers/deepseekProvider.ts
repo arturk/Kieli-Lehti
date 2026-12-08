@@ -37,6 +37,7 @@ export class DeepSeekFlashProvider implements AiModelProvider {
   public readonly id = "deepseek";
   public readonly keyGroup = "deepseek";
   public readonly model = "deepseek-flash";
+  public readonly isPaid = true;
   public readonly preferredMaxBatchSize = serverConfig.maxArticlesPerBatch;
   private readonly endpoint = "https://api.deepseek.com/chat/completions";
 

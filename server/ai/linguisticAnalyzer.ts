@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import {
   LANGUAGE_SIGNATURE,
   type AnalyzedArticle,
+  type GrammarUsageExample,
   type TargetLanguage,
   type VocabEntry,
 } from "../../src/types/linguistics.ts";
@@ -12,28 +13,37 @@ import {
 } from "../utils/finnishSentences.ts";
 import {
   ArticleValidationError,
+  hasCompleteUsageExamples,
+  inspectSliceRecoverability,
   materializeArticle,
+  sanitizeUsageExamplesPayload,
   validateMaterializedArticle,
   type GeminiAnalysisPayload,
   type GeminiBatchPayload,
+  type RawUsageExamplePayload,
 } from "./articleMaterializer.ts";
 import {
   buildBatchLinguisticResponseSchema,
   buildLinguisticResponseSchema,
+  buildRepairUsageExamplesSchema,
   buildSimplifyExplanationsSchema,
 } from "./languageStrategy.ts";
 import {
   BATCH_ARTICLES_JSON_CONTRACT,
   buildBatchArticlesPrompt,
+  buildRepairUsageExamplesPrompt,
   buildSimplifyExplanationsPrompt,
   buildSingleArticlePrompt,
   formatArticleForPrompt,
+  REPAIR_USAGE_EXAMPLES_JSON_CONTRACT,
   SIMPLIFY_JSON_CONTRACT,
   SINGLE_ARTICLE_JSON_CONTRACT,
   STATIC_ANALYSIS_SYSTEM_INSTRUCTION,
+  STATIC_REPAIR_USAGE_EXAMPLES_SYSTEM_INSTRUCTION,
   STATIC_SIMPLIFY_SYSTEM_INSTRUCTION,
   type ArticleChunkContext,
   type ExplanationRewriteInput,
+  type UsageExampleRepairInput,
 } from "./promptTemplates.ts";
 import {
   AiProviderPool,
@@ -46,10 +56,14 @@ import {
   sanitizeSimpleExplanationText,
 } from "./staticGrammarValidator.ts";
 
-export { ArticleValidationError, type ExplanationRewriteInput };
+export {
+  ArticleValidationError,
+  type ExplanationRewriteInput,
+  type UsageExampleRepairInput,
+};
 
 export const MAX_SENTENCES_PER_BATCH = 6;
-export const MAX_SENTENCES_PER_SINGLE_CALL = 7;
+export const MAX_SENTENCES_PER_SINGLE_CALL = 6;
 const LONG_ARTICLE_CHUNK_SIZE = 5;
 
 export function packArticleBatches(
@@ -90,6 +104,13 @@ interface SimplifyBurstPayload {
     idx: number;
     en: string;
     ru: string;
+  }>;
+}
+
+interface RepairUsageExamplesBurstPayload {
+  items: Array<{
+    idx: number;
+    usageExamples: RawUsageExamplePayload[];
   }>;
 }
 
@@ -135,6 +156,7 @@ export class LinguisticAnalyzer {
   private readonly singleSchema = buildLinguisticResponseSchema();
   private readonly batchSchema = buildBatchLinguisticResponseSchema();
   private readonly simplifySchema = buildSimplifyExplanationsSchema();
+  private readonly repairUsageExamplesSchema = buildRepairUsageExamplesSchema();
 
   private constructor() {}
 
@@ -306,7 +328,28 @@ export class LinguisticAnalyzer {
         }
 
         try {
-          const analyzed = materializeArticle(raw, payload, expectedSentences);
+          let analyzed = materializeArticle(raw, payload, expectedSentences);
+          const report = inspectSliceRecoverability(
+            raw,
+            analyzed,
+            expectedSentences
+          );
+          if (report.fatalErrors.length > 0) {
+            throw new ArticleValidationError(report.fatalErrors[0]);
+          }
+          if (report.repairableSentenceIndices.length > 0) {
+            throw new ArticleValidationError(
+              report.repairableSentenceReasons[0] ??
+                "Batch article needs sentence-level retry."
+            );
+          }
+          if (report.missingUsageExampleTargets.length > 0) {
+            analyzed = await this.repairMissingUsageExamplesOnArticle(
+              analyzed,
+              `batch-${i}`,
+              onLog
+            );
+          }
           validateMaterializedArticle(raw, analyzed, expectedSentences);
           results.push(analyzed);
         } catch (validationErr) {
@@ -566,13 +609,179 @@ export class LinguisticAnalyzer {
     return mapped;
   }
 
+  public async repairUsageExamplesBurst(
+    items: UsageExampleRepairInput[],
+    onLog?: (msg: string) => void,
+    options: { allowSplitRetry?: boolean } = {}
+  ): Promise<Map<number, GrammarUsageExample[]>> {
+    if (items.length === 0) return new Map();
+    const allowSplitRetry = options.allowSplitRetry !== false;
+
+    try {
+      const payload = await this.runRepairUsageExamplesCall(items, onLog);
+      const result = new Map<number, GrammarUsageExample[]>();
+      const validIds = new Set(items.map((item) => item.idx));
+
+      for (const entry of payload.items) {
+        if (typeof entry.idx !== "number" || !validIds.has(entry.idx)) continue;
+        const cleaned = sanitizeUsageExamplesPayload(entry.usageExamples);
+        const isComplete =
+          cleaned.length > 0 &&
+          cleaned.every(
+            (ex) =>
+              Boolean(ex.wordSteps && ex.wordSteps.length >= 2) &&
+              Boolean(ex.trick?.en) &&
+              Boolean(ex.trick?.ru)
+          );
+        if (isComplete) {
+          result.set(entry.idx, cleaned);
+        }
+      }
+
+      if (allowSplitRetry) {
+        const missing = items.filter((item) => !result.has(item.idx));
+        if (missing.length > 0 && missing.length < items.length) {
+          onLog?.(
+            `Usage-example repair omitted ${missing.length} annotation(s); retrying missing subset.`
+          );
+          const recovered = await this.repairUsageExamplesBurst(
+            missing,
+            onLog,
+            { allowSplitRetry: false }
+          );
+          for (const [k, v] of recovered.entries()) {
+            result.set(k, v);
+          }
+        }
+      }
+
+      return result;
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      if (!allowSplitRetry || !isSplittableBatchError(err, msg) || items.length <= 1) {
+        throw err;
+      }
+
+      const mid = Math.ceil(items.length / 2);
+      onLog?.(
+        `Usage-example repair burst of ${items.length} hit parse/output limit (${msg}); splitting into ${mid} + ${items.length - mid}.`
+      );
+      const left = await this.repairUsageExamplesBurst(
+        items.slice(0, mid),
+        onLog,
+        options
+      );
+      const right = await this.repairUsageExamplesBurst(
+        items.slice(mid),
+        onLog,
+        options
+      );
+      return new Map([...left.entries(), ...right.entries()]);
+    }
+  }
+
+  private async runRepairUsageExamplesCall(
+    items: UsageExampleRepairInput[],
+    onLog?: (msg: string) => void
+  ): Promise<RepairUsageExamplesBurstPayload> {
+    const prompt = buildRepairUsageExamplesPrompt(items);
+    const { result } = await this.pool.executeJson(
+      {
+        task: "repair-usage-examples",
+        label: `repair-ex-${items.length}`,
+        systemInstruction: STATIC_REPAIR_USAGE_EXAMPLES_SYSTEM_INSTRUCTION,
+        userPrompt: prompt,
+        responseSchema: this.repairUsageExamplesSchema,
+        jsonContractHint: REPAIR_USAGE_EXAMPLES_JSON_CONTRACT,
+      },
+      (jsonText) => {
+        const parsed = JSON.parse(jsonText) as RepairUsageExamplesBurstPayload;
+        if (!parsed || !Array.isArray(parsed.items)) {
+          throw new Error("Usage-example repair response missing items array.");
+        }
+        return parsed;
+      },
+      onLog
+    );
+
+    return result;
+  }
+
+  private async repairMissingUsageExamplesOnArticle(
+    article: AnalyzedArticle,
+    logScope: string,
+    onLog?: (msg: string) => void
+  ): Promise<AnalyzedArticle> {
+    const targets: Array<{
+      sentenceIdx: number;
+      annotationIdx: number;
+      input: UsageExampleRepairInput;
+    }> = [];
+
+    article.sentences.forEach((sent, sentenceIdx) => {
+      const sentenceFi = sent.fiSegments.map((seg) => seg.text).join("");
+      sent.grammarAnnotations.forEach((ann, annotationIdx) => {
+        if (hasCompleteUsageExamples(ann)) return;
+        targets.push({
+          sentenceIdx,
+          annotationIdx,
+          input: {
+            idx: targets.length,
+            finnishFeature: ann.finnishFeature,
+            label: ann.label,
+            lemma: ann.lemma,
+            sentenceFi,
+            mappings: ann.mappings,
+            explanationEn:
+              ann.simpleExplanations?.en ?? ann.explanations.en ?? "",
+            explanationRu:
+              ann.simpleExplanations?.ru ?? ann.explanations.ru ?? "",
+          },
+        });
+      });
+    });
+
+    if (targets.length === 0) return article;
+
+    onLog?.(
+      `[Micro-Repair] ${logScope}: ${targets.length} annotation(s) missing complete usageExamples/wordSteps/trick; running scoped repair.`
+    );
+
+    const repairedMap = await this.repairUsageExamplesBurst(
+      targets.map((t) => t.input),
+      onLog
+    );
+
+    if (repairedMap.size === 0) return article;
+
+    return {
+      ...article,
+      sentences: article.sentences.map((sent, sIdx) => ({
+        ...sent,
+        grammarAnnotations: sent.grammarAnnotations.map((ann, aIdx) => {
+          const match = targets.find(
+            (t) => t.sentenceIdx === sIdx && t.annotationIdx === aIdx
+          );
+          if (!match) return ann;
+          const fixed = repairedMap.get(match.input.idx);
+          if (!fixed || fixed.length === 0) return ann;
+          return {
+            ...ann,
+            usageExamples: fixed,
+          };
+        }),
+      })),
+    };
+  }
+
   private async runSentenceSliceAnalysis(
     raw: RawNewsArticle,
     sliceSentences: SplitFinnishSentence[],
     shortId: string,
     minVocabOverride: number | undefined,
     onLog?: (msg: string) => void,
-    chunkContext?: ArticleChunkContext
+    chunkContext?: ArticleChunkContext,
+    allowPartialRecovery = true
   ): Promise<AnalyzedArticle> {
     const prompt = buildSingleArticlePrompt(raw, sliceSentences, chunkContext);
 
@@ -588,15 +797,70 @@ export class LinguisticAnalyzer {
       (jsonText) => {
         const payload = JSON.parse(jsonText) as GeminiAnalysisPayload;
         const analyzed = materializeArticle(raw, payload, sliceSentences);
-        validateMaterializedArticle(raw, analyzed, sliceSentences, {
-          minVocabOverride,
-        });
-        return analyzed;
+        if (!allowPartialRecovery) {
+          validateMaterializedArticle(raw, analyzed, sliceSentences, {
+            minVocabOverride,
+          });
+          return { analyzed, repairableSentenceIndices: [] as number[] };
+        }
+        const report = inspectSliceRecoverability(
+          raw,
+          analyzed,
+          sliceSentences,
+          { minVocabOverride }
+        );
+        if (report.fatalErrors.length > 0) {
+          throw new ArticleValidationError(report.fatalErrors[0]);
+        }
+        return {
+          analyzed,
+          repairableSentenceIndices: report.repairableSentenceIndices,
+        };
       },
       onLog
     );
 
-    return result;
+    let current = result.analyzed;
+
+    if (allowPartialRecovery && result.repairableSentenceIndices.length > 0) {
+      onLog?.(
+        `[Slice-Repair] single-${shortId}: recovering ${result.repairableSentenceIndices.length} incomplete sentence(s) individually without discarding valid sentences.`
+      );
+      const nextSentences = [...current.sentences];
+      for (const sIdx of result.repairableSentenceIndices) {
+        const targetSentence = sliceSentences[sIdx];
+        if (!targetSentence) continue;
+        const repairedPart = await this.runSentenceSliceAnalysis(
+          raw,
+          [targetSentence],
+          `${shortId}-r${targetSentence.sentenceIndex}`,
+          0,
+          onLog,
+          chunkContext,
+          false
+        );
+        if (repairedPart.sentences[0]) {
+          nextSentences[sIdx] = repairedPart.sentences[0];
+        }
+      }
+      current = {
+        ...current,
+        sentences: nextSentences,
+      };
+    }
+
+    if (allowPartialRecovery) {
+      current = await this.repairMissingUsageExamplesOnArticle(
+        current,
+        `single-${shortId}`,
+        onLog
+      );
+    }
+
+    validateMaterializedArticle(raw, current, sliceSentences, {
+      minVocabOverride,
+    });
+    return current;
   }
 
   private extractRussianEntityTerms(
@@ -668,6 +932,7 @@ export class LinguisticAnalyzer {
 
     const chunkResults: AnalyzedArticle[] = [];
     const establishedEntities = new Set<string>();
+    const collectedVocabLemmas = new Set<string>();
 
     for (
       let start = 0;
@@ -687,6 +952,7 @@ export class LinguisticAnalyzer {
               titleTranslations: chunkResults[0]?.titleTranslations,
               leadTranslations: chunkResults[0]?.leadTranslations,
               entityTerms: Array.from(establishedEntities).slice(0, 12),
+              skipVocabulary: collectedVocabLemmas.size >= 12,
             }
           : undefined;
 
@@ -701,6 +967,10 @@ export class LinguisticAnalyzer {
       chunkResults.push(part);
       for (const term of this.extractRussianEntityTerms(part)) {
         establishedEntities.add(term);
+      }
+      for (const item of part.vocabulary) {
+        const key = item.lemma.trim().toLowerCase();
+        if (key) collectedVocabLemmas.add(key);
       }
     }
 

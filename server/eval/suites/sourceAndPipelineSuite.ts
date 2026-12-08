@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { ThinkingLevel } from "@google/genai";
 import {
+  inspectSliceRecoverability,
   materializeArticle,
   validateMaterializedArticle,
 } from "../../ai/articleMaterializer.ts";
@@ -16,6 +17,7 @@ import {
   AiProviderPool,
   classifyFailureKind,
   getGeminiThinkingLevelForTask,
+  ProviderExecutionError,
   sanitizeErrorDetail,
 } from "../../ai/providerPool.ts";
 import {
@@ -619,9 +621,145 @@ export function verifySourceExtractionAndPipeline(): void {
     sanitizeErrorDetail("POST https://example.com?key=secret123 Bearer abc.def"),
     "POST https://example.com?key=[REDACTED] Bearer [REDACTED]"
   );
-  assert.ok(
-    AiProviderPool.getInstance()
-      .formatRunSummaryLines()
-      .some((l) => l.includes("gemini-4-hydrogen"))
+  const chunkSkipVocabPrompt = buildSingleArticlePrompt(extractedYle, resilientExpected, {
+    chunkIndex: 3,
+    totalChunks: 4,
+    skipVocabulary: true,
+  });
+  assert.ok(chunkSkipVocabPrompt.includes('return "vocabulary": []'));
+
+  // Test partial recoverability: 1 missing wordSteps/trick or 1 unannotated sentence in a 3-sentence slice
+  const threeSentenceExpected = [
+    ...resilientExpected,
+    {
+      sentenceIndex: 2,
+      paragraphIndex: 1,
+      text: "Tilanne jatkuu edelleen hyvin vakaana koko maassa.",
+    },
+  ];
+  const baseAnn = resilientMaterialized.sentences[0].grammarAnnotations[0];
+  const threeSentenceRecoverable = {
+    ...resilientMaterialized,
+    sentences: [
+      {
+        ...resilientMaterialized.sentences[0],
+        grammarAnnotations: [
+          {
+            ...baseAnn,
+            usageExamples: [
+              {
+                ...baseAnn.usageExamples![0],
+                wordSteps: [baseAnn.usageExamples![0].wordSteps![0]],
+              },
+            ],
+          },
+        ],
+      },
+      {
+        ...resilientMaterialized.sentences[1],
+        fiSegments: [{ text: "Tilanne jatkuu vakaana kaikilla alueilla nyt." }],
+        translations: {
+          en: [{ text: "The situation remains stable in all regions now." }],
+          ru: [{ text: "Ситуация остаётся стабильной во всех регионах сейчас." }],
+        },
+        grammarAnnotations: [],
+      },
+      {
+        id: `${resilientMaterialized.id}-sent-2`,
+        paragraphIndex: 1,
+        fiSegments: [
+          { text: "Tilanne " },
+          { text: "jatkuu edelleen", spanId: "s1" },
+          { text: " hyvin vakaana koko maassa." },
+        ],
+        translations: {
+          en: [
+            { text: "The situation " },
+            { text: "continues still", spanId: "s1" },
+            { text: " very stable across the country." },
+          ],
+          ru: [
+            { text: "Ситуация " },
+            { text: "продолжает оставаться", spanId: "s1" },
+            { text: " очень стабильной по всей стране." },
+          ],
+        },
+        grammarAnnotations: [{ ...baseAnn, spanId: "s1" }],
+      },
+    ],
+  };
+  const threeExpectedWithLongS1 = [
+    threeSentenceExpected[0],
+    {
+      sentenceIndex: 1,
+      paragraphIndex: 1,
+      text: "Tilanne jatkuu vakaana kaikilla alueilla nyt.",
+    },
+    threeSentenceExpected[2],
+  ];
+  const recoverReport = inspectSliceRecoverability(
+    extractedYle,
+    threeSentenceRecoverable,
+    threeExpectedWithLongS1
   );
+  assert.equal(recoverReport.fatalErrors.length, 0);
+  assert.deepEqual(recoverReport.repairableSentenceIndices, [1]);
+  assert.equal(recoverReport.missingUsageExampleTargets.length, 1);
+  assert.equal(recoverReport.missingUsageExampleTargets[0].sentenceIdx, 0);
+
+  // Systemic failure (2/3 sentences unannotated) must remain fatal inside executeJson
+  const systemicFailure = {
+    ...threeSentenceRecoverable,
+    sentences: [
+      threeSentenceRecoverable.sentences[0],
+      threeSentenceRecoverable.sentences[1],
+      {
+        ...threeSentenceRecoverable.sentences[2],
+        fiSegments: [{ text: "Tilanne jatkuu edelleen hyvin vakaana koko maassa." }],
+        grammarAnnotations: [],
+      },
+    ],
+  };
+  const systemicReport = inspectSliceRecoverability(
+    extractedYle,
+    systemicFailure,
+    threeExpectedWithLongS1
+  );
+  assert.ok(systemicReport.fatalErrors.length > 0);
+
+  assert.equal(
+    getGeminiThinkingLevelForTask("gemini-3.1-flash-lite", "repair-usage-examples"),
+    ThinkingLevel.LOW
+  );
+
+  const pool = AiProviderPool.getInstance();
+  assert.ok(
+    pool.formatRunSummaryLines().some((l) => l.includes("gemini-4-hydrogen"))
+  );
+  assert.equal(pool.getTransientCooldownMs(1), 25_000);
+  assert.equal(pool.getTransientCooldownMs(2), 60_000);
+  assert.equal(pool.getTransientCooldownMs(3), 120_000);
+  assert.equal(pool.getTransientCooldownMs(5), 180_000);
+
+  const syntheticFreeProvider = {
+    id: "test-gemini-temp",
+    keyGroup: "gemini",
+    model: "gemini-4-hydrogen",
+    isPaid: false,
+    preferredMaxBatchSize: 2,
+    isConfigured: () => true,
+    generateJson: async () => ({ jsonText: "{}", finishReason: "STOP" }),
+  };
+  const transient503 = new ProviderExecutionError("503 UNAVAILABLE", {
+    failoverEligible: true,
+    retryableSameProvider: true,
+  });
+  assert.equal(pool.applyFailurePolicy(syntheticFreeProvider, transient503, true), "cooldown_25s");
+  assert.equal(pool.applyFailurePolicy(syntheticFreeProvider, transient503, true), "cooldown_60s");
+  assert.equal(pool.applyFailurePolicy(syntheticFreeProvider, transient503, true), "cooldown_120s");
+  assert.equal(pool.isProviderDisabled(syntheticFreeProvider.id), false);
+  pool.recordProviderSuccess(syntheticFreeProvider.id);
+  assert.equal(pool.getProviderCooldownUntil(syntheticFreeProvider.id), 0);
+  assert.equal(pool.applyFailurePolicy(syntheticFreeProvider, transient503, true), "cooldown_25s");
+  pool.recordProviderSuccess(syntheticFreeProvider.id);
 }

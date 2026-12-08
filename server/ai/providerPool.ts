@@ -42,7 +42,13 @@ export type {
 
 export class AiProviderPool {
   private static instance: AiProviderPool | null = null;
-  private static readonly TRANSIENT_COOLDOWN_MS = 60_000;
+  private static readonly TRANSIENT_COOLDOWN_STEPS_MS = [
+    25_000,
+    60_000,
+    120_000,
+    180_000,
+  ] as const;
+  private static readonly FREE_COOLDOWN_GRACE_WAIT_MS = 20_000;
 
   private readonly providers: AiModelProvider[] = [
     new GeminiProvider({
@@ -128,7 +134,51 @@ export class AiProviderPool {
     this.diagnostics.writeGitHubStepSummary(statsList);
   }
 
-  private applyFailurePolicy(
+  private getImminentFreeCooldownWait(): {
+    provider: AiModelProvider;
+    waitMs: number;
+  } | null {
+    const now = Date.now();
+    const freeNonDisabled = this.providers.filter(
+      (provider) =>
+        !provider.isPaid &&
+        provider.isConfigured() &&
+        !this.disabledProviders.has(provider.id)
+    );
+    if (freeNonDisabled.length === 0) return null;
+
+    if (
+      freeNonDisabled.some(
+        (provider) => now >= (this.cooldownUntil.get(provider.id) ?? 0)
+      )
+    ) {
+      return null;
+    }
+
+    let soonest: { provider: AiModelProvider; waitMs: number } | null = null;
+    for (const provider of freeNonDisabled) {
+      const remainMs = Math.max(
+        0,
+        (this.cooldownUntil.get(provider.id) ?? 0) - now
+      );
+      if (
+        remainMs > 0 &&
+        remainMs <= AiProviderPool.FREE_COOLDOWN_GRACE_WAIT_MS &&
+        (!soonest || remainMs < soonest.waitMs)
+      ) {
+        soonest = { provider, waitMs: remainMs };
+      }
+    }
+    return soonest;
+  }
+
+  public getTransientCooldownMs(consecutiveFailures: number): number {
+    const steps = AiProviderPool.TRANSIENT_COOLDOWN_STEPS_MS;
+    const idx = Math.max(0, Math.min(consecutiveFailures - 1, steps.length - 1));
+    return steps[idx];
+  }
+
+  public applyFailurePolicy(
     provider: AiModelProvider,
     err: ProviderExecutionError,
     hasBackup: boolean
@@ -148,17 +198,24 @@ export class AiProviderPool {
     if (hasBackup && err.failoverEligible) {
       const count = (this.transientFailureCount.get(provider.id) ?? 0) + 1;
       this.transientFailureCount.set(provider.id, count);
-      if (count >= 3) {
-        this.disabledProviders.add(provider.id);
-        return "disable_after_3_transient_failures";
-      }
-      this.cooldownUntil.set(
-        provider.id,
-        Date.now() + AiProviderPool.TRANSIENT_COOLDOWN_MS
-      );
-      return "cooldown_5m";
+      const cooldownMs = this.getTransientCooldownMs(count);
+      this.cooldownUntil.set(provider.id, Date.now() + cooldownMs);
+      return `cooldown_${Math.round(cooldownMs / 1000)}s`;
     }
     return "";
+  }
+
+  public recordProviderSuccess(providerId: string): void {
+    this.cooldownUntil.delete(providerId);
+    this.transientFailureCount.delete(providerId);
+  }
+
+  public isProviderDisabled(providerId: string): boolean {
+    return this.disabledProviders.has(providerId);
+  }
+
+  public getProviderCooldownUntil(providerId: string): number {
+    return this.cooldownUntil.get(providerId) ?? 0;
   }
 
   public async executeJson<T>(
@@ -167,6 +224,14 @@ export class AiProviderPool {
     onLog?: (msg: string) => void
   ): Promise<{ result: T; provider: AiModelProvider }> {
     this.logInventoryOnce(onLog);
+
+    const imminentFree = this.getImminentFreeCooldownWait();
+    if (imminentFree) {
+      onLog?.(
+        `[AI Pace] Waiting ${imminentFree.waitMs}ms for free provider ${imminentFree.provider.id} (${imminentFree.provider.model}) cooldown before using paid backup.`
+      );
+      await sleep(imminentFree.waitMs);
+    }
 
     const activeProviders = this.getActiveProviders();
     if (activeProviders.length === 0) {
@@ -212,8 +277,7 @@ export class AiProviderPool {
           const durationMs = Date.now() - startedAt;
 
           this.diagnostics.recordSuccess(provider, durationMs, generated.usage);
-          this.cooldownUntil.delete(provider.id);
-          this.transientFailureCount.delete(provider.id);
+          this.recordProviderSuccess(provider.id);
 
           const thinkingPart = generated.thinkingLevel
             ? ` | thinking=${generated.thinkingLevel}`

@@ -64,6 +64,46 @@ function buildSegmentedTranslationsSchema(strategies: LanguageStrategy[]) {
   };
 }
 
+function buildUsageExamplesSchema(strategies: LanguageStrategy[]) {
+  return {
+    type: Type.ARRAY,
+    description:
+      "1 concise conversational recipe with wordSteps and a playful teacher trick.",
+    items: {
+      type: Type.OBJECT,
+      properties: {
+        goal: buildLanguageStringMapSchema(strategies),
+        steps: buildLanguageStringMapSchema(strategies),
+        wordSteps: {
+          type: Type.ARRAY,
+          description:
+            "Required 2-4 step word transformation chain (base -> stem -> ending) showing why each letter shifts.",
+          items: {
+            type: Type.OBJECT,
+            properties: {
+              formFi: { type: Type.STRING },
+              changeHint: { type: Type.STRING },
+              reason: buildLanguageStringMapSchema(strategies),
+            },
+            required: ["formFi", "reason"],
+          },
+        },
+        trick: buildLanguageStringMapSchema(strategies),
+        exampleFi: { type: Type.STRING },
+        translation: buildLanguageStringMapSchema(strategies),
+      },
+      required: [
+        "goal",
+        "steps",
+        "wordSteps",
+        "trick",
+        "exampleFi",
+        "translation",
+      ],
+    },
+  };
+}
+
 function buildArticleAnalysisObjectSchema(
   strategies: LanguageStrategy[],
   includeArticleIndex: boolean
@@ -122,34 +162,7 @@ function buildArticleAnalysisObjectSchema(
                 lemma: { type: Type.STRING },
                 simpleExplanations: buildLanguageStringMapSchema(strategies),
                 grammarBookExplanations: buildLanguageStringMapSchema(strategies),
-                usageExamples: {
-                  type: Type.ARRAY,
-                  description: "1 concise conversational recipe with wordSteps and a playful teacher trick.",
-                  items: {
-                    type: Type.OBJECT,
-                    properties: {
-                      goal: buildLanguageStringMapSchema(strategies),
-                      steps: buildLanguageStringMapSchema(strategies),
-                      wordSteps: {
-                        type: Type.ARRAY,
-                        description: "Required 2-4 step word transformation chain (base -> stem -> ending) showing why each letter shifts.",
-                        items: {
-                          type: Type.OBJECT,
-                          properties: {
-                            formFi: { type: Type.STRING },
-                            changeHint: { type: Type.STRING },
-                            reason: buildLanguageStringMapSchema(strategies),
-                          },
-                          required: ["formFi", "reason"],
-                        },
-                      },
-                      trick: buildLanguageStringMapSchema(strategies),
-                      exampleFi: { type: Type.STRING },
-                      translation: buildLanguageStringMapSchema(strategies),
-                    },
-                    required: ["goal", "steps", "wordSteps", "trick", "exampleFi", "translation"],
-                  },
-                },
+                usageExamples: buildUsageExamplesSchema(strategies),
               },
               required: [
                 "spanId",
@@ -238,6 +251,28 @@ export function buildSimplifyExplanationsSchema() {
             ru: { type: Type.STRING },
           },
           required: ["idx", "en", "ru"],
+        },
+      },
+    },
+    required: ["items"],
+  };
+}
+
+export function buildRepairUsageExamplesSchema(
+  strategies: LanguageStrategy[] = getTargetLanguageStrategies()
+) {
+  return {
+    type: Type.OBJECT,
+    properties: {
+      items: {
+        type: Type.ARRAY,
+        items: {
+          type: Type.OBJECT,
+          properties: {
+            idx: { type: Type.INTEGER },
+            usageExamples: buildUsageExamplesSchema(strategies),
+          },
+          required: ["idx", "usageExamples"],
         },
       },
     },

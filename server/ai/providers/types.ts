@@ -1,7 +1,8 @@
 export type AiTaskKind =
   | "single-article"
   | "batch-articles"
-  | "simplify-explanations";
+  | "simplify-explanations"
+  | "repair-usage-examples";
 
 export type AiFailureKind =
   | "daily_quota"
@@ -94,6 +95,7 @@ export interface AiModelProvider {
   readonly id: string;
   readonly keyGroup: string;
   readonly model: string;
+  readonly isPaid: boolean;
   readonly preferredMaxBatchSize: number;
   isConfigured(): boolean;
   generateJson(

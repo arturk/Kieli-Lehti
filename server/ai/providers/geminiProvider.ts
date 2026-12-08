@@ -34,6 +34,7 @@ export class GeminiProvider implements AiModelProvider {
   public readonly id: string;
   public readonly keyGroup = "gemini";
   public readonly model: string;
+  public readonly isPaid = false;
   public readonly preferredMaxBatchSize = serverConfig.maxArticlesPerBatch;
   private client: GoogleGenAI | null = null;
   private cachedApiKey = "";

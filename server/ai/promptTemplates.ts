@@ -17,6 +17,17 @@ export interface ExplanationRewriteInput {
   currentExplanations: Record<TargetLanguage, string>;
 }
 
+export interface UsageExampleRepairInput {
+  idx: number;
+  finnishFeature: string;
+  label: string;
+  lemma: string;
+  sentenceFi: string;
+  mappings: Record<TargetLanguage, string>;
+  explanationEn: string;
+  explanationRu: string;
+}
+
 const STATIC_CACHEABLE_EXAMPLE = `{
   "titleTranslations": { "en": "Finland adds new winter trains", "ru": "Финляндия запускает новые зимние поезда" },
   "leadTranslations": { "en": "Rail connections to Lapland are increasing in December.", "ru": "Железнодорожное сообщение с Лапландией расширяется в декабре." },
@@ -371,13 +382,63 @@ Example JSON output:
   ]
 }`;
 
+export const STATIC_REPAIR_USAGE_EXAMPLES_SYSTEM_INSTRUCTION = `You are a friendly Finnish language tutor creating concise, playful "how-to-use-it" usage recipes in English and Russian. Return strictly valid JSON matching the requested schema.
+
+Example JSON output:
+{
+  "items": [
+    {
+      "idx": 0,
+      "usageExamples": [
+        {
+          "goal": {
+            "en": "I want to tell someone about a trip or film",
+            "ru": "Хочу рассказать кому-то о поездке или фильме"
+          },
+          "steps": {
+            "en": "Start with 'kerron' (I tell) and stick -sta or -stä onto the end of the topic word.",
+            "ru": "Начните с «kerron» (расскажу) и приклейте -sta или -stä в конец темы рассказа."
+          },
+          "wordSteps": [
+            {
+              "formFi": "matka",
+              "reason": {
+                "en": "Start with the basic word for a trip.",
+                "ru": "Возьмите базовое слово «поездка»."
+              }
+            },
+            {
+              "formFi": "matka·sta",
+              "changeHint": "+ sta",
+              "reason": {
+                "en": "Glue -sta onto the end so it means 'about the trip'.",
+                "ru": "Добавьте -sta в конец, чтобы получилось «о поездке»."
+              }
+            }
+          ],
+          "trick": {
+            "en": "Stories come OUT OF a topic: stick -sta/-stä onto whatever you are talking about.",
+            "ru": "Рассказ как бы выходит «из» темы: ставьте -sta/-stä к тому, о чём говорите."
+          },
+          "exampleFi": "Kerron matkasta huomenna.",
+          "translation": {
+            "en": "I will tell about the trip tomorrow.",
+            "ru": "Я расскажу о поездке завтра."
+          }
+        }
+      ]
+    }
+  ]
+}`;
+
 export const SINGLE_ARTICLE_JSON_CONTRACT = `Top-level JSON object keys:
 {
   "titleTranslations": { "en": string, "ru": string },
   "leadTranslations": { "en": string, "ru": string },
   "sentences": [{ "sentenceIndex": integer, "fiSegments": [{ "text": string, "spanId"?: string }], "translations": { "en": [{ "text": string, "spanId"?: string }], "ru": [{ "text": string, "spanId"?: string }] }, "grammarAnnotations": [{ "spanId": string, "category": "case"|"rection"|"clause"|"subject"|"connector", "label": string, "ruleIds": string[], "lemma": string, "simpleExplanations": { "en": string, "ru": string }, "grammarBookExplanations": { "en": string, "ru": string }, "usageExamples": [{ "goal": { "en": string, "ru": string }, "steps": { "en": string, "ru": string }, "wordSteps": [{ "formFi": string, "changeHint"?: string, "reason": { "en": string, "ru": string } }], "trick": { "en": string, "ru": string }, "exampleFi": string, "translation": { "en": string, "ru": string } }] }] }],
   "vocabulary": [{ "sentenceIndex": integer, "lemma": string, "formInArticle": string, "partOfSpeech": string, "morphologyNote": string, "glosses": { "en": string, "ru": string } }]
-}`;
+}
+REQUIRED: Every sentence with >=5 words MUST have 1-3 grammarAnnotations (never []). Every grammarAnnotation MUST include usageExamples[0] with at least 2 wordSteps and both trick.en and trick.ru.`;
 
 export const BATCH_ARTICLES_JSON_CONTRACT = `Top-level JSON object key:
 {
@@ -390,12 +451,19 @@ export const BATCH_ARTICLES_JSON_CONTRACT = `Top-level JSON object key:
       "vocabulary": [...]
     }
   ]
-}`;
+}
+REQUIRED: Every sentence with >=5 words MUST have 1-3 grammarAnnotations (never []). Every grammarAnnotation MUST include usageExamples[0] with at least 2 wordSteps and both trick.en and trick.ru.`;
 
 export const SIMPLIFY_JSON_CONTRACT = `Top-level JSON object key:
 {
   "items": [{ "idx": integer, "en": string, "ru": string }]
 }`;
+
+export const REPAIR_USAGE_EXAMPLES_JSON_CONTRACT = `Top-level JSON object key:
+{
+  "items": [{ "idx": integer, "usageExamples": [{ "goal": { "en": string, "ru": string }, "steps": { "en": string, "ru": string }, "wordSteps": [{ "formFi": string, "changeHint"?: string, "reason": { "en": string, "ru": string } }], "trick": { "en": string, "ru": string }, "exampleFi": string, "translation": { "en": string, "ru": string } }] }]
+}
+REQUIRED: Every item MUST have usageExamples[0] with 2-4 wordSteps (each with formFi + reason.en + reason.ru) and both trick.en and trick.ru.`;
 
 export interface ArticleChunkContext {
   chunkIndex: number;
@@ -403,6 +471,7 @@ export interface ArticleChunkContext {
   titleTranslations?: Record<TargetLanguage, string>;
   leadTranslations?: Record<TargetLanguage, string>;
   entityTerms?: string[];
+  skipVocabulary?: boolean;
 }
 
 export function formatArticleForPrompt(
@@ -434,6 +503,11 @@ export function formatArticleForPrompt(
     if (chunkContext.entityTerms && chunkContext.entityTerms.length > 0) {
       contextLines.push(
         `Already established Russian entity forms (reuse exact Cyrillic spellings): ${chunkContext.entityTerms.join(", ")}`
+      );
+    }
+    if (chunkContext.skipVocabulary) {
+      contextLines.push(
+        `Vocabulary quota already filled by earlier chunks; return "vocabulary": [].`
       );
     }
   }
@@ -502,6 +576,33 @@ Rules for EVERY item (both \`en\` and \`ru\`):
 3. Sentence 2 (Comparison): Explain in everyday words how English or Russian says the same idea.
 4. STRICT JARGON BAN: Never use words like \`governs\`, \`partitive\`, \`nominative\`, \`genitive\`, \`inessive\`, \`elative\`, \`illative\`, \`infinitive\`, \`predicate\`, \`suffix\`, \`stem\`, \`clause\`, \`modifier\`, \`subject\`, \`object\`, \`plural\`, \`singular\`, \`passive\`, \`participle\`, \`conditional\`, \`управляет\`, \`падеж\`, \`партитив\`, \`номинатив\`, \`генитив\`, \`инфинитив\`, \`суффикс\`, \`основа\`, \`предикат\`, \`сказуемое\`, \`подлежащее\`, \`дополнение\`, \`причастие\`, \`деепричастие\`, \`пассив\`, \`множественное\`, \`единственное\`, \`глагол\`, \`существительное\`, \`прилагательное\`, \`предлог\`, \`послелог\`.
 5. Return a JSON object with \`items\` containing one entry for every input \`idx\`.
+
+Input annotations JSON:
+${JSON.stringify(compactItems)}`;
+}
+
+export function buildRepairUsageExamplesPrompt(
+  items: UsageExampleRepairInput[]
+): string {
+  const compactItems = items.map((item) => ({
+    idx: item.idx,
+    phrase: item.finnishFeature,
+    term: item.label,
+    base: item.lemma,
+    sentence: item.sentenceFi,
+    enMatch: item.mappings.en,
+    ruMatch: item.mappings.ru,
+    noteEn: item.explanationEn,
+    noteRu: item.explanationRu,
+  }));
+
+  return `Generate 1 complete conversational \`usageExamples\` recipe for EACH of the ${items.length} Finnish grammar annotation(s) below using fresh everyday words (not repeating the article sentence verbatim).
+
+Requirements for EVERY item:
+1. \`usageExamples\` MUST contain 1 entry with ALL fields: \`goal\` (en, ru), \`steps\` (en, ru), \`wordSteps\` (2–4 nodes), \`trick\` (en, ru), \`exampleFi\`, \`translation\` (en, ru).
+2. \`wordSteps\` MUST have at least 2 nodes (\`formFi\`, optional \`changeHint\`, and \`reason.en\` + \`reason.ru\`) showing base -> stem/ending step by step.
+3. \`trick\` MUST have a short playful memory trick in both \`en\` and \`ru\`.
+4. Return a JSON object with \`items\` containing one entry for every input \`idx\`.
 
 Input annotations JSON:
 ${JSON.stringify(compactItems)}`;

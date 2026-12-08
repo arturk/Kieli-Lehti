@@ -5,6 +5,7 @@ import {
   type AnalyzedArticle,
   type GrammarAnnotation,
   type GrammarCategory,
+  type GrammarUsageExample,
   type TargetLanguage,
   type TextSegment,
   type VocabEntry,
@@ -98,6 +99,61 @@ export interface GeminiAnalysisPayload {
 
 export interface GeminiBatchPayload {
   articles: GeminiAnalysisPayload[];
+}
+
+export function sanitizeUsageExamplesPayload(
+  rawExamples: RawUsageExamplePayload[] | undefined
+): GrammarUsageExample[] {
+  if (!Array.isArray(rawExamples)) return [];
+  return rawExamples
+    .map((ex) => {
+      const validWordSteps = Array.isArray(ex.wordSteps)
+        ? ex.wordSteps
+            .slice(0, 6)
+            .map((ws) => ({
+              formFi: (ws.formFi ?? "").trim(),
+              ...(typeof ws.changeHint === "string" && ws.changeHint.trim()
+                ? { changeHint: ws.changeHint.trim() }
+                : {}),
+              reason: {
+                en: (ws.reason?.en ?? "").trim(),
+                ru: (ws.reason?.ru ?? "").trim(),
+              },
+            }))
+            .filter((ws) => ws.formFi && ws.reason.en && ws.reason.ru)
+        : [];
+      const trickEn = (ex.trick?.en ?? "").trim();
+      const trickRu = (ex.trick?.ru ?? "").trim();
+
+      return {
+        goal: {
+          en: (ex.goal?.en ?? "").trim(),
+          ru: (ex.goal?.ru ?? "").trim(),
+        },
+        steps: {
+          en: (ex.steps?.en ?? "").trim(),
+          ru: (ex.steps?.ru ?? "").trim(),
+        },
+        ...(validWordSteps.length > 0 ? { wordSteps: validWordSteps } : {}),
+        ...(trickEn && trickRu ? { trick: { en: trickEn, ru: trickRu } } : {}),
+        exampleFi: (ex.exampleFi ?? "").trim(),
+        translation: {
+          en: (ex.translation?.en ?? "").trim(),
+          ru: (ex.translation?.ru ?? "").trim(),
+        },
+      };
+    })
+    .filter(
+      (ex) =>
+        ex.goal.en &&
+        ex.goal.ru &&
+        ex.steps.en &&
+        ex.steps.ru &&
+        ex.exampleFi &&
+        ex.translation.en &&
+        ex.translation.ru
+    )
+    .slice(0, 3);
 }
 
 export function resolveSentenceForVocab(
@@ -222,57 +278,7 @@ export function materializeArticle(
       const simpleRu = (ann.simpleExplanations?.ru ?? ann.explanations?.ru ?? "").trim();
       const bookEn = (ann.grammarBookExplanations?.en ?? "").trim();
       const bookRu = (ann.grammarBookExplanations?.ru ?? "").trim();
-      const validExamples = Array.isArray(ann.usageExamples)
-        ? ann.usageExamples
-            .map((ex) => {
-              const validWordSteps = Array.isArray(ex.wordSteps)
-                ? ex.wordSteps
-                    .slice(0, 6)
-                    .map((ws) => ({
-                      formFi: (ws.formFi ?? "").trim(),
-                      ...(typeof ws.changeHint === "string" && ws.changeHint.trim()
-                        ? { changeHint: ws.changeHint.trim() }
-                        : {}),
-                      reason: {
-                        en: (ws.reason?.en ?? "").trim(),
-                        ru: (ws.reason?.ru ?? "").trim(),
-                      },
-                    }))
-                    .filter((ws) => ws.formFi && ws.reason.en && ws.reason.ru)
-                : [];
-              const trickEn = (ex.trick?.en ?? "").trim();
-              const trickRu = (ex.trick?.ru ?? "").trim();
-
-              return {
-                goal: {
-                  en: (ex.goal?.en ?? "").trim(),
-                  ru: (ex.goal?.ru ?? "").trim(),
-                },
-                steps: {
-                  en: (ex.steps?.en ?? "").trim(),
-                  ru: (ex.steps?.ru ?? "").trim(),
-                },
-                ...(validWordSteps.length > 0 ? { wordSteps: validWordSteps } : {}),
-                ...(trickEn && trickRu ? { trick: { en: trickEn, ru: trickRu } } : {}),
-                exampleFi: (ex.exampleFi ?? "").trim(),
-                translation: {
-                  en: (ex.translation?.en ?? "").trim(),
-                  ru: (ex.translation?.ru ?? "").trim(),
-                },
-              };
-            })
-            .filter(
-              (ex) =>
-                ex.goal.en &&
-                ex.goal.ru &&
-                ex.steps.en &&
-                ex.steps.ru &&
-                ex.exampleFi &&
-                ex.translation.en &&
-                ex.translation.ru
-            )
-            .slice(0, 3)
-        : [];
+      const validExamples = sanitizeUsageExamplesPayload(ann.usageExamples);
 
       annotationsMap.set(normSpanId, {
         spanId: normSpanId,
@@ -544,4 +550,227 @@ export function validateMaterializedArticle(
       );
     }
   }
+}
+
+export interface UsageExampleRepairTarget {
+  sentenceIdx: number;
+  annotationIdx: number;
+  reason: string;
+}
+
+export interface SliceRecoverabilityReport {
+  fatalErrors: string[];
+  repairableSentenceIndices: number[];
+  repairableSentenceReasons: string[];
+  missingUsageExampleTargets: UsageExampleRepairTarget[];
+}
+
+export function hasCompleteUsageExamples(ann: GrammarAnnotation): boolean {
+  if (!ann.usageExamples || ann.usageExamples.length === 0) return false;
+  return ann.usageExamples.every(
+    (ex) =>
+      Boolean(ex.wordSteps && ex.wordSteps.length >= 2) &&
+      Boolean(ex.trick?.en) &&
+      Boolean(ex.trick?.ru)
+  );
+}
+
+export function inspectSliceRecoverability(
+  raw: RawNewsArticle,
+  article: AnalyzedArticle,
+  expectedSentences: SplitFinnishSentence[],
+  options: { minVocabOverride?: number } = {}
+): SliceRecoverabilityReport {
+  const fatalErrors: string[] = [];
+  const repairableSentenceIndices: number[] = [];
+  const repairableSentenceReasons: string[] = [];
+  const missingUsageExampleTargets: UsageExampleRepairTarget[] = [];
+
+  if (!article.titleTranslations.en || !article.titleTranslations.ru) {
+    fatalErrors.push("Missing headline translation(s).");
+  }
+
+  if (
+    raw.leadFi.trim().length > 0 &&
+    (!article.leadTranslations.en || !article.leadTranslations.ru)
+  ) {
+    fatalErrors.push("Missing lead translation(s).");
+  }
+
+  if (expectedSentences.length === 0) {
+    fatalErrors.push("Article has no split input sentences.");
+  }
+
+  if (article.sentences.length !== expectedSentences.length) {
+    fatalErrors.push(
+      `Sentence count mismatch: expected ${expectedSentences.length}, got ${article.sentences.length}.`
+    );
+  }
+
+  if (fatalErrors.length > 0) {
+    return {
+      fatalErrors,
+      repairableSentenceIndices,
+      repairableSentenceReasons,
+      missingUsageExampleTargets,
+    };
+  }
+
+  let validAnnotatedSentenceCount = 0;
+  let substantiveSentenceCount = 0;
+
+  for (let i = 0; i < article.sentences.length; i += 1) {
+    const sent = article.sentences[i];
+    const expected = expectedSentences[i];
+
+    const fiJoined = sent.fiSegments.map((s) => s.text).join("");
+    const reconstructedCanon = canonicalizeFinnishForComparison(fiJoined);
+    const expectedCanon = canonicalizeFinnishForComparison(expected.text);
+
+    if (
+      reconstructedCanon !== expectedCanon &&
+      reconstructedCanon.replace(/\s+/g, "") !== expectedCanon.replace(/\s+/g, "")
+    ) {
+      fatalErrors.push(
+        `Sentence S${expected.sentenceIndex} Finnish text mismatch (expected="${expectedCanon.slice(0, 120)}" vs got="${reconstructedCanon.slice(0, 120)}").`
+      );
+      continue;
+    }
+
+    const enText = normalizeWhitespace(
+      sent.translations.en.map((s) => s.text).join("")
+    );
+    const ruText = normalizeWhitespace(
+      sent.translations.ru.map((s) => s.text).join("")
+    );
+    if (!enText || !ruText) {
+      fatalErrors.push(
+        `Sentence S${expected.sentenceIndex} missing English or Russian translation.`
+      );
+      continue;
+    }
+
+    const wordCount = expected.text
+      .trim()
+      .split(/\s+/)
+      .filter((tok) => /[a-zäöåA-ZÄÖÅ]{2,}/.test(tok)).length;
+
+    if (wordCount >= 4) {
+      substantiveSentenceCount += 1;
+    }
+
+    let sentenceReason: string | null = null;
+    const sentUsageTargets: UsageExampleRepairTarget[] = [];
+
+    if (wordCount >= 5 && sent.grammarAnnotations.length === 0) {
+      sentenceReason = `Sentence S${expected.sentenceIndex} has ${wordCount} words with 0 grammar annotations.`;
+    } else {
+      for (let aIdx = 0; aIdx < sent.grammarAnnotations.length; aIdx += 1) {
+        const ann = sent.grammarAnnotations[aIdx];
+        if (
+          !ann.label ||
+          !ann.lemma ||
+          !ann.finnishFeature ||
+          !ann.mappings.en ||
+          !ann.mappings.ru ||
+          !ann.explanations.en ||
+          !ann.explanations.ru
+        ) {
+          sentenceReason = `Sentence S${expected.sentenceIndex} has incomplete grammar annotation (${ann.spanId}).`;
+          break;
+        }
+
+        if (wordCount >= 5 || sent.grammarAnnotations.length >= 2) {
+          const enAligned = extractSpanPhrase(sent.translations.en, ann.spanId);
+          const ruAligned = extractSpanPhrase(sent.translations.ru, ann.spanId);
+          if (!enAligned || !ruAligned) {
+            sentenceReason = `Sentence S${expected.sentenceIndex} missing aligned translation span (${ann.spanId}).`;
+            break;
+          }
+        }
+
+        if (!hasCompleteUsageExamples(ann)) {
+          sentUsageTargets.push({
+            sentenceIdx: i,
+            annotationIdx: aIdx,
+            reason:
+              !ann.usageExamples || ann.usageExamples.length === 0
+                ? `Sentence S${expected.sentenceIndex} missing usageExamples (${ann.spanId}).`
+                : `Sentence S${expected.sentenceIndex} missing required wordSteps or trick (${ann.spanId}).`,
+          });
+        }
+      }
+    }
+
+    if (sentenceReason) {
+      repairableSentenceIndices.push(i);
+      repairableSentenceReasons.push(sentenceReason);
+    } else {
+      if (sent.grammarAnnotations.length > 0) {
+        validAnnotatedSentenceCount += 1;
+      }
+      missingUsageExampleTargets.push(...sentUsageTargets);
+    }
+  }
+
+  const maxRecoverableSentences =
+    expectedSentences.length <= 2
+      ? 0
+      : Math.min(2, Math.floor(expectedSentences.length / 2));
+
+  if (repairableSentenceIndices.length > maxRecoverableSentences) {
+    fatalErrors.push(
+      repairableSentenceReasons[0] ??
+        "Too many sentences failed annotation alignment."
+    );
+  }
+
+  const targetSentenceBase =
+    substantiveSentenceCount > 0
+      ? substantiveSentenceCount
+      : article.sentences.length;
+  const minAnnotatedAfterRecovery = Math.max(
+    1,
+    Math.ceil(targetSentenceBase * 0.75)
+  );
+  if (
+    validAnnotatedSentenceCount + repairableSentenceIndices.length <
+    minAnnotatedAfterRecovery
+  ) {
+    fatalErrors.push(
+      `Insufficient aligned grammar annotations: ${validAnnotatedSentenceCount}/${article.sentences.length} sentences annotated.`
+    );
+  }
+
+  const minVocab =
+    options.minVocabOverride ?? Math.min(5, Math.max(3, article.sentences.length));
+  if (article.vocabulary.length < minVocab) {
+    fatalErrors.push(
+      `Too few vocabulary items: ${article.vocabulary.length} < ${minVocab}.`
+    );
+  }
+
+  for (const vocab of article.vocabulary) {
+    if (
+      !vocab.lemma ||
+      !vocab.formInArticle ||
+      !vocab.glosses.en ||
+      !vocab.glosses.ru ||
+      !vocab.contextFi ||
+      !vocab.contextTranslations.en ||
+      !vocab.contextTranslations.ru
+    ) {
+      fatalErrors.push(
+        `Incomplete vocabulary entry (${vocab.lemma || "unknown"}).`
+      );
+      break;
+    }
+  }
+
+  return {
+    fatalErrors,
+    repairableSentenceIndices,
+    repairableSentenceReasons,
+    missingUsageExampleTargets,
+  };
 }
