@@ -227,6 +227,11 @@ export const fiMessages: TranslationMessages = {
     siteFooterTagline:
       "Kieli & Lehti · Yle Uutisten ja Ilta-Sanomien artikkelit rinnakkaisin englannin- ja venäjänkielisin kielioppihuomioin",
     siteFooterSupportLink: "Tue hanketta",
+    siteFooterFeedbackPrompt:
+      "Onko sinulla parannusehdotuksia, ideoita tai kommentteja? Jätä palautteesi yhteisömme Facebook-ryhmään.",
+    siteFooterFeedbackLink: "Facebook-palauteryhmä",
+    siteFooterFeedbackAria:
+      "Jätä parannusehdotuksia Kieli & Lehti -Facebook-ryhmässä",
   },
   nav: {
     editionLabel: "Uutiset",

@@ -1,10 +1,12 @@
-import { ArrowUpRight, Coffee, X } from "lucide-react";
+import { ArrowUpRight, Coffee, MessageSquare, X } from "lucide-react";
 import { useState } from "react";
 import nordicCoffeeImage from "../assets/images/nordic_coffee_broadsheet_1795942834737.jpg";
 import { useI18n } from "../i18n/I18nContext";
 
 const PAYPAL_DONATE_URL =
   "https://www.paypal.com/donate/?hosted_button_id=6Y9MHRLTFJE2S";
+const FEEDBACK_GROUP_URL =
+  "https://www.facebook.com/groups/1140975068696297";
 
 function SupportCompactCard({
   onMinimize,
@@ -98,6 +100,27 @@ export function SiteFooter() {
       <div className="mx-auto max-w-[1360px] px-6 py-8 space-y-6">
         <div className="md:hidden max-w-xs">
           <SupportCompactCard />
+        </div>
+
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-lg border border-[var(--hairline)] bg-[var(--bg-card)]/85 px-4 py-3">
+          <div className="flex items-start sm:items-center gap-2.5 text-sm text-[var(--ink-secondary)]">
+            <MessageSquare
+              className="h-4 w-4 text-[var(--accent-lapis)] shrink-0 mt-0.5 sm:mt-0"
+              aria-hidden="true"
+            />
+            <p className="leading-snug">{messages.support.siteFooterFeedbackPrompt}</p>
+          </div>
+
+          <a
+            href={FEEDBACK_GROUP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={messages.support.siteFooterFeedbackAria}
+            className="inline-flex items-center gap-1.5 self-start sm:self-auto rounded-md border border-[var(--accent-lapis)]/30 bg-[var(--accent-lapis)]/8 px-3 py-1.5 text-xs font-medium text-[var(--accent-lapis)] whitespace-nowrap shrink-0 transition-colors hover:bg-[var(--accent-lapis)] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-lapis)]"
+          >
+            <span>{messages.support.siteFooterFeedbackLink}</span>
+            <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          </a>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-[var(--ink-muted)]">

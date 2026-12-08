@@ -214,6 +214,9 @@ export interface TranslationMessages {
     donateAria: string;
     siteFooterTagline: string;
     siteFooterSupportLink: string;
+    siteFooterFeedbackPrompt: string;
+    siteFooterFeedbackLink: string;
+    siteFooterFeedbackAria: string;
   };
   nav: {
     editionLabel: string;

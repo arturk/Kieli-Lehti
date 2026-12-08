@@ -227,6 +227,11 @@ export const enMessages: TranslationMessages = {
     siteFooterTagline:
       "Kieli & Lehti · Finnish news from Yle Uutiset & Ilta-Sanomat with aligned English & Russian study notes",
     siteFooterSupportLink: "Support this project",
+    siteFooterFeedbackPrompt:
+      "Have ideas, bug reports, or comments for improvements? Leave your feedback in our community group.",
+    siteFooterFeedbackLink: "Facebook feedback group",
+    siteFooterFeedbackAria:
+      "Leave comments for improvements in the Kieli & Lehti Facebook group",
   },
   nav: {
     editionLabel: "Edition",

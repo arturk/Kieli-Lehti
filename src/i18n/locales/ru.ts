@@ -227,6 +227,11 @@ export const ruMessages: TranslationMessages = {
     siteFooterTagline:
       "Kieli & Lehti · Новости Yle Uutiset и Ilta-Sanomat с параллельным разбором на английском и русском",
     siteFooterSupportLink: "Поддержать проект",
+    siteFooterFeedbackPrompt:
+      "Есть идеи, замечания или предложения по улучшению? Оставляйте комментарии в нашей группе в Facebook.",
+    siteFooterFeedbackLink: "Группа обратной связи в Facebook",
+    siteFooterFeedbackAria:
+      "Оставить комментарии по улучшению в группе Kieli & Lehti в Facebook",
   },
   nav: {
     editionLabel: "Выпуск",
